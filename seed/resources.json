@@ -3235,5 +3235,17 @@
   ],
   "url": "/resources/teacher/icse-comprehensions/#p-47",
   "access": "assigned"
+ },
+ {
+  "id": "wr-un-stage",
+  "title": "Un stage en entreprise",
+  "desc": "Full writing guide as a mind map: vocabulary, rules, WAGOLLs, toolboxes, scenarios and the model essay.",
+  "group": "ICSE writing: Mind maps",
+  "skill": "Writing",
+  "boards": [
+   "ICSE"
+  ],
+  "url": "/resources/icse-writing/un-stage/",
+  "access": "open"
  }
 ]

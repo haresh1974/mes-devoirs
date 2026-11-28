@@ -56,6 +56,7 @@ const spSub=(r)=>SPM[r.id]||'Nature and environment';
 const strip=(r)=>r.group.replace(/^[^:]+: /,'');
 const COLLS=[
  {k:'dial',ic:'💬',t:'Speaking dialogues',d:'Role-play dialogues sorted by topic.',test:(r)=>r.group.indexOf('ICSE dialogues')===0,sub:strip},
+ {k:'wr',ic:'🧠',t:'Writing mind maps',d:'Full writing guides with vocabulary, models and toolboxes.',test:(r)=>r.group.indexOf('ICSE writing')===0,sub:strip},
  {k:'rc',ic:'📖',t:'Reading comprehension',d:'Passages with questions, from board and school papers.',test:(r)=>r.group==='Reading comprehension (ICSE)',sub:rcSub,order:['Board papers 1995 to 2026','Practice sets','School and preliminary papers']},
  {k:'gr',ic:'✏️',t:'Grammar tests',d:'Slip tests, practice sheets and full 40-mark tests.',test:(r)=>r.group.indexOf('Grammar tests')===0,sub:strip,order:['Slip tests','Practice sheets','Full grammar tests (40 marks)']},
  {k:'isp',ic:'🎤',t:'Speaking practice',d:'Role plays, themes and timed speaking tests.',test:(r)=>r.group==='IGCSE speaking',sub:spSub,order:['Start here','Travel and transport','Communication and technology','Nature and environment','Education']},
