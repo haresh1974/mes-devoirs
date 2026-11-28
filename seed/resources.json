@@ -3237,10 +3237,22 @@
   "access": "assigned"
  },
  {
+  "id": "wr-un-stage-vocab",
+  "title": "Vocabulary map",
+  "desc": "Words and verbs by idea, with a sentence for every word. Quick revision.",
+  "group": "ICSE writing: Un stage en entreprise",
+  "skill": "Writing",
+  "boards": [
+   "ICSE"
+  ],
+  "url": "/resources/icse-writing/un-stage-vocab/",
+  "access": "open"
+ },
+ {
   "id": "wr-un-stage",
-  "title": "Un stage en entreprise",
-  "desc": "Full writing guide as a mind map: vocabulary, rules, WAGOLLs, toolboxes, scenarios and the model essay.",
-  "group": "ICSE writing: Mind maps",
+  "title": "Full guide map",
+  "desc": "The whole worksheet as a mind map: rules, WAGOLLs, toolboxes and the model essay.",
+  "group": "ICSE writing: Un stage en entreprise",
   "skill": "Writing",
   "boards": [
    "ICSE"
