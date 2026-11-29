@@ -3261,6 +3261,18 @@
   "access": "open"
  },
  {
+  "id": "igl-index",
+  "title": "All papers · index",
+  "desc": "One page listing all 39 IGCSE Listening papers (2021 to 2026), newest first. Pick a paper and open it.",
+  "group": "IGCSE Listening",
+  "skill": "Listening",
+  "boards": [
+   "IGCSE"
+  ],
+  "url": "/resources/igcse-listening/",
+  "access": "open"
+ },
+ {
   "id": "igl-w25-11",
   "title": "October/November 2025 · Paper 11",
   "desc": "Cambridge IGCSE French 0520 Paper 1 Listening. Real exam audio, the paper on screen, hints on request, English help and the transcript with tap-a-word meanings. Hand in to be marked.",
