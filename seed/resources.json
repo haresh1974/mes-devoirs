@@ -3259,5 +3259,17 @@
   ],
   "url": "/resources/icse-writing/un-stage/",
   "access": "open"
+ },
+ {
+  "id": "igl-w25-11",
+  "title": "October/November 2025 · Paper 11",
+  "desc": "Cambridge IGCSE French 0520 Paper 1 Listening. Real exam audio, the question paper on screen, hints on request, English help, the transcript with tap-a-word meanings, and instant marking.",
+  "group": "IGCSE Listening",
+  "skill": "Listening",
+  "boards": [
+   "IGCSE"
+  ],
+  "url": "https://haresh1974.github.io/10IGCSE_Listening/?p=w25_11",
+  "access": "open"
  }
 ]
