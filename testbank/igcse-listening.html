@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IGCSE French Listening · Learn French with Haresh Sir</title>
+<link rel="stylesheet" href="https://haresh1974.github.io/10IGCSE_Listening/app.css">
+</head>
+<body>
+<header id="top">
+  <button id="back" class="ib" title="Back" aria-label="Back">‹</button>
+  <div class="ttl"><b id="ptitle">IGCSE French · Listening</b><small id="psub"></small></div>
+  <button id="btnMode" class="tg" title="Practice or exam conditions">🎧 Practice</button>
+  <button id="btnZoomO" class="ib" title="Smaller">A−</button>
+  <button id="btnZoomI" class="ib" title="Bigger">A+</button>
+  <button id="btnCheck" class="ib" title="Check my answers" hidden>📋</button>
+  <button id="btnLock" class="ib" title="Teacher">🔒</button>
+</header>
+<div id="audiobar">
+  <button id="bPlay" class="pl" aria-label="Play">▶</button>
+  <button id="bBack" class="ib sk" title="Back 10 seconds">⏪10</button>
+  <button id="bFwd" class="ib sk" title="Forward 10 seconds">10⏩</button>
+  <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position">
+  <span id="time">0:00</span>
+  <select id="chap" title="Jump to"></select>
+  <select id="speed" title="Speed"><option value="0.8">0.8×</option><option value="1" selected>1×</option><option value="1.2">1.2×</option></select>
+  <button id="bTr" class="tg" title="Pause and read the transcript">📄 Transcript</button>
+</div>
+<div id="examnote" hidden>🕑 Exam conditions: the recording plays once; you cannot pause, rewind or read the transcript. Tick your answers on the paper. The helpers still work.</div>
+<button id="helpnote" hidden>🔒 Helpers used up for this session · tap for options</button>
+<main id="wrap">
+  <section id="pages"></section>
+  <aside id="tr" hidden>
+    <div class="trh"><b>📄 Transcript</b><select id="trChap"></select><button id="trX" class="ib">✕</button></div>
+    <div id="trBody"></div>
+  </aside>
+</main>
+<div id="pop" hidden></div>
+<div id="modal" hidden><div class="card" id="modalCard"></div></div>
+<audio id="au" preload="metadata"></audio>
+<script>window.__BASE='https://haresh1974.github.io/10IGCSE_Listening/';window.__SITE=/*__SITE__*/null;</script>
+<script src="https://haresh1974.github.io/10IGCSE_Listening/app.js"></script>
+</body>
+</html>
