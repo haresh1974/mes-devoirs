@@ -662,7 +662,7 @@ async function siteInit() {
     } else if (SITE.mode === 'review') {
       const j = await siteJson('/api/tests/assignments/' + SITE.assignment + '/submission/' + SITE.sid);
       state.answers = {}; const v = (j.answers && j.answers.v) || {}; Object.keys(v).forEach(k => { state.answers[fromKey(k)] = v[k]; });
-      state.tmarks = j.tmarks || {}; restoreAnswers(); setLocked(true); applyKey(j.key); setReveal(true); showCheck(false);
+      state.tmarks = j.tmarks || {}; state.mstate = j.marks_state || {}; restoreAnswers(); setLocked(true); applyKey(j.key); setReveal(true); showCheck(false);
     } else {
       const j = await siteJson('/api/tests/answers/' + SITE.test); if (j && j.released) applyKey(j.answers);
     }
@@ -803,7 +803,7 @@ function ckOne0(qid, A) {
 }
 function ckTeach(r) {
   const cur = r.confirmed ? r.got : (r.auto != null ? r.auto : r.got), opts = []; for (let i = 0; i <= r.marks; i++) opts.push(`<option value="${i}" ${i === cur ? 'selected' : ''}>${i}</option>`);
-  return `<div class="tmk"><b>👩‍🏫 Your mark</b> <select data-tq="${r.qid}">${opts.join('')}</select> / ${r.marks} <button class="mini tmsave" data-tq="${r.qid}">${r.confirmed ? 'Update' : 'Confirm'}</button> <span class="tms">${r.confirmed ? 'Saved · the student sees this mark' : 'The app suggests ' + (r.auto != null ? r.auto : r.got) + '. Not confirmed yet.'}</span></div>`;
+  return `<div class="tmk"><b>👩‍🏫 Your mark</b> <select data-tq="${r.qid}">${opts.join('')}</select> / ${r.marks} <button class="mini tmsave" data-tq="${r.qid}">${r.confirmed ? 'Update' : 'Confirm'}</button> <span class="tms">${r.confirmed ? 'Saved · the student sees it after you release the marks' : 'The app suggests ' + (r.auto != null ? r.auto : r.got) + '. Not confirmed yet.'}</span></div>`;
 }
 function ckCard(r) {
   const lab = { good: '✅ Correct', part: '🟡 Not quite', bad: '❌ Not correct', blank: '⬜ Not answered' }[r.status];
@@ -823,7 +823,8 @@ function openCheck() {
   let ov = $('#ckov'); if (!ov) { ov = document.createElement('div'); ov.id = 'ckov'; document.body.appendChild(ov); }
   const wrong = rs.filter(r => r.status !== 'good');
   ov.innerHTML = `<div class="ckw"><div class="ckt"><button class="ib" id="ckx" aria-label="Close">✕</button><h2>${SITE && SITE.mode === 'review' ? '📋 Marking: ' + esc(SITE.sname || 'student') : '📋 Check my answers'}</h2></div>
-    ${SITE && SITE.mode === 'review' ? `<div class="ckdone">✍️ Written answers confirmed by you: <b>${wr.filter(r => r.confirmed).length} of ${wr.length}</b>. Read each written answer, set the mark and press Confirm. You can also change the mark of any letter, tick or number answer. The student then sees your mark instead of the app’s.</div>` : ''}
+    ${SITE && SITE.mode === 'review' ? `<div class="ckdone">✍️ Written answers confirmed by you: <b>${wr.filter(r => r.confirmed).length} of ${wr.length}</b>. Read each written answer, set the mark and press Confirm. You can also change the mark of any letter, tick or number answer. The student does not see your marks until you press <b>Release marks</b> below.</div>` : ''}
+    ${SITE && SITE.mode === 'review' ? (() => { const ms = state.mstate || {}, has = Object.keys(state.tmarks || {}).some(k => k[0] !== '_'); const msg = !has ? 'Change a mark first, then release it.' : !ms.released ? '⏳ Not released yet. The student cannot see your marks.' : ms.dirty ? '⚠️ You changed marks after releasing. The student still sees the earlier marks.' : '✅ Released. The student can see these marks.'; const can = has && (!ms.released || ms.dirty); return `<div class="tmk" style="margin:8px 0"><b>📣 Marks for ${esc(SITE.sname || 'the student')}</b> ${msg} <button class="btn" id="ckrel" ${can ? '' : 'disabled'} style="margin-top:6px">📣 Release marks to the student</button></div>`; })() : ''}
     <div class="cks"><div class="ckbig"><b>${sum(ex)}</b>/${tot(ex)}<small>letters, ticks and numbers<br>${ex.some(r => r.confirmed) ? '(you changed some)' : '(exact)'}</small></div><div class="ckbig"><b>${sum(wr)}</b>/${tot(wr)}<small>written answers<br>${wr.some(r => r.confirmed) ? '(teacher-checked where marked)' : '(computer’s first check)'}</small></div></div>
     <p class="ckdisc">Letters, ticks and numbers are marked exactly. For <b>written answers</b> the app compares your words with the official answer and the examiners’ notes. It is a careful first check, not the final word: your teacher confirms the mark.</p>
     <details class="ckleg"><summary>📖 What do HA, INV, tc and the other examiner codes mean?</summary><div class="ckbody">
@@ -836,15 +837,16 @@ function openCheck() {
   $('#ckx').onclick = closeCheck;
   ov.querySelectorAll('.tmsave').forEach(b => b.onclick = async () => {
     const q = b.dataset.tq, mark = +ov.querySelector('select[data-tq="' + q + '"]').value; b.disabled = true;
-    try { const r = await fetch('/api/tests/assignments/' + SITE.assignment + '/submission/' + SITE.sid + '/tmarks', { method: 'PUT', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q, mark }) }); const j = await r.json(); if (!r.ok) throw new Error(j.error); state.tmarks = j.tmarks || {}; const y = ov.scrollTop; openCheck(); ov.scrollTop = y; toast('Saved ✓', true); saveTotal(); }
+    try { const r = await fetch('/api/tests/assignments/' + SITE.assignment + '/submission/' + SITE.sid + '/tmarks', { method: 'PUT', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q, mark }) }); const j = await r.json(); if (!r.ok) throw new Error(j.error); state.tmarks = j.tmarks || {}; await saveTotal(); const y = ov.scrollTop; openCheck(); ov.scrollTop = y; toast('Saved ✓ (not released yet)', true); }
     catch (e) { b.disabled = false; toast('Could not save: ' + e.message, false); }
   });
+  const rb = $('#ckrel'); if (rb) rb.onclick = async () => { rb.disabled = true; try { await saveTotal(); const r = await fetch('/api/tests/assignments/' + SITE.assignment + '/submission/' + SITE.sid + '/release-marks', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: '{}' }); const j = await r.json(); if (!r.ok) throw new Error(j.error); state.mstate = j.state; const y = ov.scrollTop; openCheck(); ov.scrollTop = y; toast('Marks released to the student ✓', true); } catch (e) { rb.disabled = false; toast('Could not release: ' + e.message, false); } };
   ov.querySelectorAll('.ckfilter .chip').forEach(b => b.onclick = () => { ov.querySelectorAll('.ckfilter .chip').forEach(x => x.classList.toggle('on', x === b)); ov.querySelectorAll('.ckq').forEach(c => { c.hidden = b.dataset.f === 'wrong' && c.classList.contains('s-good'); }); });
   ov.querySelectorAll('.ckh .mini').forEach(b => b.onclick = () => { closeCheck(); renderHelp(b.dataset.q, 'ans'); setSheet('help', { q: b.dataset.q }); });
 }
 async function saveTotal() { // remembers the teacher's total so the Self-study list can show it
   try { const A = state.unlocked[state.paper.id], all = ckQuestionIds().map(id => ckOne(id, A)).filter(Boolean);
-    await fetch('/api/tests/assignments/' + SITE.assignment + '/submission/' + SITE.sid + '/tmarks', { method: 'PUT', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sum: { got: all.reduce((n, r) => n + r.got, 0), out: all.reduce((n, r) => n + r.marks, 0) } }) }); } catch (e) { /* the marks themselves are already saved */ }
+    await fetch('/api/tests/assignments/' + SITE.assignment + '/submission/' + SITE.sid + '/tmarks', { method: 'PUT', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sum: { got: all.reduce((n, r) => n + r.got, 0), out: all.reduce((n, r) => n + r.marks, 0) } }) }).then(r => r.json()).then(j => { if (j && j.state) state.mstate = j.state; }); } catch (e) { /* the marks themselves are already saved */ }
 }
 function closeCheck() { const ov = $('#ckov'); if (ov) ov.hidden = true; document.body.classList.remove('ckopen'); }
 function showCheck(auto) {

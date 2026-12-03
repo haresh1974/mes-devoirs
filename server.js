@@ -678,8 +678,8 @@ app.get('/api/student/home', studentOnly(async (req, res) => {
     const rel = await db.get('SELECT released_at FROM test_releases WHERE assignment_id = ? AND student_id = ?', [a.id, s.id]);
     const sub = await db.get('SELECT submitted_at, tmarks FROM guided_subs WHERE assignment_id = ? AND student_id = ?', [a.id, s.id]);
     if (rel && sub && sub.submitted_at) {
-      const sm = parseJ(sub.tmarks)._sum; // the teacher's total, once they have marked the paper
-      ready.push({ aid: a.id, title: t.title, at: Math.max(Number(rel.released_at), sm ? Number(sm.at) || 0 : 0), marks: sm ? { got: sm.got, out: sm.out } : null, marked_at: sm ? Number(sm.at) || 0 : 0 });
+      const pub = parseJ(sub.tmarks)._pub, sm = pub && pub.sum; // only marks the teacher has released
+      ready.push({ aid: a.id, title: t.title, at: Math.max(Number(rel.released_at), pub ? Number(pub.at) || 0 : 0), marks: sm ? { got: sm.got, out: sm.out } : null, marked_at: pub ? Number(pub.at) || 0 : 0 });
     }
   }
   ready.sort((x, y) => y.at - x.at);
@@ -889,6 +889,14 @@ const ownTestAsg = async (req, id) => {
 };
 // a student can only reach an assignment given to their own class, once it has started
 const parseJ = (x) => { try { return x ? JSON.parse(x) : {}; } catch (e) { return {}; } };
+
+// The teacher's marks are a draft until they press "Release marks"; students only ever see the released copy (_pub).
+const liveMarks = (tm) => { const o = {}; Object.keys(tm).filter((k) => k[0] !== '_').sort().forEach((k) => { o[k] = tm[k]; }); return o; };
+const marksState = (tm) => {
+  const has = Object.keys(liveMarks(tm)).length > 0, pub = tm._pub || null;
+  const same = !!pub && JSON.stringify(liveMarks(tm)) === JSON.stringify(pub.marks || {}) && JSON.stringify(tm._sum || null) === JSON.stringify(pub.sum || null);
+  return { reviewed: has, released: !!pub, dirty: has && !same, released_at: pub ? pub.at : null };
+};
 // a paper the student opened on their own from Resources (the teacher has not assigned it to the class): it is marked as soon as they hand in
 async function isSelfStudy(a) {
   const r = RESOURCES.find((x) => x.guided === a.test_id);
@@ -967,7 +975,7 @@ app.get('/api/tests/assignments/:id/results', teacherOnly(async (req, res) => {
   const rs = await db.all('SELECT id,student_id,status,started_at,finished_at,score,out_of,percent,secs,leaves,away_secs,auto,fix_done,fix_total FROM test_results WHERE assignment_id = ?', [o.a.id]);
   const by = {}; rs.forEach((r) => { by[r.student_id] = r; });
   const rel = new Set((await db.all('SELECT student_id FROM test_releases WHERE assignment_id = ?', [o.a.id])).map((x) => x.student_id));
-  const subs = {}, fin = {}; (await db.all('SELECT student_id, submitted_at, tmarks FROM guided_subs WHERE assignment_id = ?', [o.a.id])).forEach((x) => { subs[x.student_id] = x.submitted_at ? Number(x.submitted_at) : 0; const tm = parseJ(x.tmarks); if (tm._sum) fin[x.student_id] = { got: tm._sum.got, out: tm._sum.out }; });
+  const subs = {}, fin = {}; (await db.all('SELECT student_id, submitted_at, tmarks FROM guided_subs WHERE assignment_id = ?', [o.a.id])).forEach((x) => { subs[x.student_id] = x.submitted_at ? Number(x.submitted_at) : 0; const tm = parseJ(x.tmarks); if (tm._sum) fin[x.student_id] = { got: tm._sum.got, out: tm._sum.out, released: !!tm._pub, dirty: marksState(tm).dirty }; });
   res.json({
     assignment: { id: o.a.id, start_at: o.a.start_at, due_at: o.a.due_at, lock_on: !!o.a.lock_on, max_leaves: o.a.max_leaves },
     test: pubTest(t), cls: { id: o.c.id, name: o.c.name },
@@ -1023,7 +1031,7 @@ app.get('/api/student/tests/:aid/answers', studentOnly(async (req, res) => {
   res.set('Cache-Control', 'no-store');
   const sub = await db.get('SELECT submitted_at, tmarks FROM guided_subs WHERE assignment_id = ? AND student_id = ?', [a.id, req.student.id]);
   if (!rel || !(sub && sub.submitted_at)) return res.json({ released: false }); // answers open only after the student hands in AND the teacher releases
-  res.json({ released: true, answers: JSON.parse(fs.readFileSync(answersFile(t), 'utf8')), tmarks: parseJ(sub.tmarks) });
+  res.json({ released: true, answers: JSON.parse(fs.readFileSync(answersFile(t), 'utf8')), tmarks: (parseJ(sub.tmarks)._pub || {}).marks || {} });
 }));
 const cleanAnswers = (b) => {
   const g = {}, c = {}, v = {};
@@ -1086,8 +1094,8 @@ app.get('/api/tests/selfstudy', teacherOnly(async (req, res) => {
       for (const g of subs) {
         if (!nm[g.student_id]) continue;
         let marks = null; try { marks = g.marks ? JSON.parse(g.marks) : null; } catch (e) { /* none */ }
-        const tm = parseJ(g.tmarks), reviewed = Object.keys(tm).filter((k) => k !== '_sum').length > 0;
-        out.push({ aid: a.id, sid: g.student_id, student: nm[g.student_id], class_id: c.id, cls: c.name, paper: t.title, submitted_at: g.submitted_at ? Number(g.submitted_at) : null, updated_at: Number(g.updated_at), marks, final: tm._sum ? { got: tm._sum.got, out: tm._sum.out } : null, reviewed });
+        const tm = parseJ(g.tmarks), ms = marksState(tm), reviewed = ms.reviewed;
+        out.push({ aid: a.id, sid: g.student_id, student: nm[g.student_id], class_id: c.id, cls: c.name, paper: t.title, submitted_at: g.submitted_at ? Number(g.submitted_at) : null, updated_at: Number(g.updated_at), marks, final: tm._sum ? { got: tm._sum.got, out: tm._sum.out } : null, reviewed, mreleased: ms.released, mdirty: ms.dirty });
       }
     }
   }
@@ -1103,7 +1111,7 @@ app.get('/api/tests/assignments/:id/submission/:sid', teacherOnly(async (req, re
   const r = await db.get('SELECT answers, submitted_at, tmarks FROM guided_subs WHERE assignment_id = ? AND student_id = ?', [o.a.id, st.id]);
   let answers = null; try { answers = r ? JSON.parse(r.answers) : null; } catch (e) { /* none */ }
   res.set('Cache-Control', 'no-store');
-  res.json({ student: st.name, answers, tmarks: parseJ(r && r.tmarks), submitted_at: r && r.submitted_at ? Number(r.submitted_at) : null, key: JSON.parse(fs.readFileSync(answersFile(t), 'utf8')) });
+  res.json({ student: st.name, answers, tmarks: parseJ(r && r.tmarks), marks_state: marksState(parseJ(r && r.tmarks)), submitted_at: r && r.submitted_at ? Number(r.submitted_at) : null, key: JSON.parse(fs.readFileSync(answersFile(t), 'utf8')) });
 }));
 app.put('/api/tests/assignments/:id/submission/:sid/tmarks', teacherOnly(async (req, res) => {
   const o = await ownTestAsg(req, req.params.id);
@@ -1115,13 +1123,24 @@ app.put('/api/tests/assignments/:id/submission/:sid/tmarks', teacherOnly(async (
     const m2 = parseJ(g.tmarks), n = (x) => Math.max(0, Math.min(500, Math.round(Number(x) * 2) / 2 || 0));
     m2._sum = { got: n(sm.got), out: n(sm.out), at: now() };
     await db.run('UPDATE guided_subs SET tmarks = ? WHERE assignment_id = ? AND student_id = ?', [JSON.stringify(m2), o.a.id, req.params.sid]);
-    return res.json({ ok: true });
+    return res.json({ ok: true, state: marksState(m2) });
   }
   const q = clean((req.body || {}).q, 20); if (!q) return res.status(400).json({ error: 'Which question?' });
   const m = parseJ(g.tmarks), mk = (req.body || {}).mark;
   if (mk === null || mk === undefined || mk === '') delete m[q]; else m[q] = Math.max(0, Math.min(20, Math.round(Number(mk) * 2) / 2 || 0));
   await db.run('UPDATE guided_subs SET tmarks = ? WHERE assignment_id = ? AND student_id = ?', [JSON.stringify(m), o.a.id, req.params.sid]);
-  res.json({ ok: true, tmarks: m });
+  res.json({ ok: true, tmarks: m, state: marksState(m) });
+}));
+app.post('/api/tests/assignments/:id/submission/:sid/release-marks', teacherOnly(async (req, res) => {
+  const o = await ownTestAsg(req, req.params.id);
+  if (!o || !isGuided(testById(o.a.test_id))) return res.status(404).json({ error: 'Not found.' });
+  const g = await db.get('SELECT tmarks FROM guided_subs WHERE assignment_id = ? AND student_id = ?', [o.a.id, req.params.sid]);
+  if (!g) return res.status(404).json({ error: 'This student has no work on this paper.' });
+  const tm = parseJ(g.tmarks);
+  if (!tm._sum) return res.status(400).json({ error: 'Set at least one mark first.' });
+  tm._pub = { marks: liveMarks(tm), sum: tm._sum, at: now() };
+  await db.run('UPDATE guided_subs SET tmarks = ? WHERE assignment_id = ? AND student_id = ?', [JSON.stringify(tm), o.a.id, req.params.sid]);
+  res.json({ ok: true, state: marksState(tm) });
 }));
 app.get('/tests/review/:aid/:sid', wrap(async (req, res) => {
   const tc = await auth(req, 'teacher');
