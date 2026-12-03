@@ -742,10 +742,9 @@ function ckEvidence(qid) { // French words under the yellow highlight
 }
 function ckQuestionIds() { const ids = []; state.paper.sections.forEach(s => s.ids.forEach(i => ids.push(i))); return ids; }
 state.tmarks = {};
-function ckOne(qid, A) { // the app's first check, replaced by the teacher's own mark when there is one
+function ckOne(qid, A) { // the app's first check, replaced by the teacher's own mark when there is one (any question, including letters and ticks)
   const r = ckOne0(qid, A); const tm = state.tmarks && state.tmarks[qid];
-  if (r && !r.exact && tm != null && r.status !== 'blank') { r.auto = r.got; r.got = Math.min(r.marks, Math.max(0, +tm)); r.confirmed = true; r.status = r.got >= r.marks ? 'good' : (r.got > 0 ? 'part' : 'bad'); }
-  else if (r && !r.exact && tm != null) { r.auto = r.got; r.got = Math.min(r.marks, Math.max(0, +tm)); r.confirmed = true; }
+  if (r && tm != null) { r.auto = r.got; r.got = Math.min(r.marks, Math.max(0, +tm)); r.confirmed = true; if (!(r.status === 'blank' && r.got === 0)) r.status = r.got >= r.marks ? 'good' : (r.got > 0 ? 'part' : 'bad'); }
   return r;
 }
 function ckOne0(qid, A) {
@@ -812,7 +811,7 @@ function ckCard(r) {
   const off = r.exact ? esc(r.official) : r.official.map((x, i) => (r.official.length > 1 ? (i + 1) + ' ' : '') + esc(x)).join('<br>');
   return `<div class="ckq s-${r.status}"><div class="ckh"><b>${qLabel(r.qid)}</b><span class="vd">${lab}</span><span class="mk">${r.confirmed ? '👩‍🏫 ' : ''}${r.got}/${r.marks}</span><button class="mini" data-q="${r.qid}" title="Open the help for this question">💡</button></div>
     <div class="ckr"><div><small>You wrote</small><div class="you">${r.exact ? esc(mine) : mine}</div></div><div><small>Official answer</small><div class="off">${off}</div></div></div>
-    ${!r.exact && SITE && SITE.mode === 'review' ? ckTeach(r) : (r.confirmed ? '<div class="tmk ok">👩‍🏫 Your teacher checked this answer and gave <b>' + r.got + '/' + r.marks + '</b>.</div>' : '')}
+    ${SITE && SITE.mode === 'review' ? ckTeach(r) : (r.confirmed ? '<div class="tmk ok">👩‍🏫 Your teacher checked this answer and gave <b>' + r.got + '/' + r.marks + '</b>.</div>' : '')}
     ${r.status === 'good' && !r.why.length ? '' : '<ul class="why">' + r.why.map(w => '<li>' + w + '</li>').join('') + '</ul>'}
     ${r.notes && r.status !== 'good' ? '<details class="ckn"' + (r.exact ? '' : ' open') + '><summary>What the examiners wrote about this question</summary>' + ckNote(r.notes) + '</details>' : (r.notes ? '<details class="ckn"><summary>Examiner notes</summary>' + ckNote(r.notes) + '</details>' : '')}</div>`;
 }
@@ -824,8 +823,8 @@ function openCheck() {
   let ov = $('#ckov'); if (!ov) { ov = document.createElement('div'); ov.id = 'ckov'; document.body.appendChild(ov); }
   const wrong = rs.filter(r => r.status !== 'good');
   ov.innerHTML = `<div class="ckw"><div class="ckt"><button class="ib" id="ckx" aria-label="Close">✕</button><h2>${SITE && SITE.mode === 'review' ? '📋 Marking: ' + esc(SITE.sname || 'student') : '📋 Check my answers'}</h2></div>
-    ${SITE && SITE.mode === 'review' ? `<div class="ckdone">✍️ Written answers confirmed by you: <b>${wr.filter(r => r.confirmed).length} of ${wr.length}</b>. Read each written answer, set the mark and press Confirm. The student then sees your mark instead of the app’s first check.</div>` : ''}
-    <div class="cks"><div class="ckbig"><b>${sum(ex)}</b>/${tot(ex)}<small>letters, ticks and numbers<br>(exact)</small></div><div class="ckbig"><b>${sum(wr)}</b>/${tot(wr)}<small>written answers<br>${wr.some(r => r.confirmed) ? '(teacher-checked where marked)' : '(computer’s first check)'}</small></div></div>
+    ${SITE && SITE.mode === 'review' ? `<div class="ckdone">✍️ Written answers confirmed by you: <b>${wr.filter(r => r.confirmed).length} of ${wr.length}</b>. Read each written answer, set the mark and press Confirm. You can also change the mark of any letter, tick or number answer. The student then sees your mark instead of the app’s.</div>` : ''}
+    <div class="cks"><div class="ckbig"><b>${sum(ex)}</b>/${tot(ex)}<small>letters, ticks and numbers<br>${ex.some(r => r.confirmed) ? '(you changed some)' : '(exact)'}</small></div><div class="ckbig"><b>${sum(wr)}</b>/${tot(wr)}<small>written answers<br>${wr.some(r => r.confirmed) ? '(teacher-checked where marked)' : '(computer’s first check)'}</small></div></div>
     <p class="ckdisc">Letters, ticks and numbers are marked exactly. For <b>written answers</b> the app compares your words with the official answer and the examiners’ notes. It is a careful first check, not the final word: your teacher confirms the mark.</p>
     <details class="ckleg"><summary>📖 What do HA, INV, tc and the other examiner codes mean?</summary><div class="ckbody">
       <p>These come from the official Cambridge mark scheme, which uses them to say <i>why</i> an answer gets or loses a mark.</p>
@@ -837,11 +836,15 @@ function openCheck() {
   $('#ckx').onclick = closeCheck;
   ov.querySelectorAll('.tmsave').forEach(b => b.onclick = async () => {
     const q = b.dataset.tq, mark = +ov.querySelector('select[data-tq="' + q + '"]').value; b.disabled = true;
-    try { const r = await fetch('/api/tests/assignments/' + SITE.assignment + '/submission/' + SITE.sid + '/tmarks', { method: 'PUT', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q, mark }) }); const j = await r.json(); if (!r.ok) throw new Error(j.error); state.tmarks = j.tmarks || {}; const y = ov.scrollTop; openCheck(); ov.scrollTop = y; toast('Saved ✓', true); }
+    try { const r = await fetch('/api/tests/assignments/' + SITE.assignment + '/submission/' + SITE.sid + '/tmarks', { method: 'PUT', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q, mark }) }); const j = await r.json(); if (!r.ok) throw new Error(j.error); state.tmarks = j.tmarks || {}; const y = ov.scrollTop; openCheck(); ov.scrollTop = y; toast('Saved ✓', true); saveTotal(); }
     catch (e) { b.disabled = false; toast('Could not save: ' + e.message, false); }
   });
   ov.querySelectorAll('.ckfilter .chip').forEach(b => b.onclick = () => { ov.querySelectorAll('.ckfilter .chip').forEach(x => x.classList.toggle('on', x === b)); ov.querySelectorAll('.ckq').forEach(c => { c.hidden = b.dataset.f === 'wrong' && c.classList.contains('s-good'); }); });
   ov.querySelectorAll('.ckh .mini').forEach(b => b.onclick = () => { closeCheck(); renderHelp(b.dataset.q, 'ans'); setSheet('help', { q: b.dataset.q }); });
+}
+async function saveTotal() { // remembers the teacher's total so the Self-study list can show it
+  try { const A = state.unlocked[state.paper.id], all = ckQuestionIds().map(id => ckOne(id, A)).filter(Boolean);
+    await fetch('/api/tests/assignments/' + SITE.assignment + '/submission/' + SITE.sid + '/tmarks', { method: 'PUT', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sum: { got: all.reduce((n, r) => n + r.got, 0), out: all.reduce((n, r) => n + r.marks, 0) } }) }); } catch (e) { /* the marks themselves are already saved */ }
 }
 function closeCheck() { const ov = $('#ckov'); if (ov) ov.hidden = true; document.body.classList.remove('ckopen'); }
 function showCheck(auto) {

@@ -964,11 +964,11 @@ app.get('/api/tests/assignments/:id/results', teacherOnly(async (req, res) => {
   const rs = await db.all('SELECT id,student_id,status,started_at,finished_at,score,out_of,percent,secs,leaves,away_secs,auto,fix_done,fix_total FROM test_results WHERE assignment_id = ?', [o.a.id]);
   const by = {}; rs.forEach((r) => { by[r.student_id] = r; });
   const rel = new Set((await db.all('SELECT student_id FROM test_releases WHERE assignment_id = ?', [o.a.id])).map((x) => x.student_id));
-  const subs = {}; (await db.all('SELECT student_id, submitted_at FROM guided_subs WHERE assignment_id = ?', [o.a.id])).forEach((x) => { subs[x.student_id] = x.submitted_at ? Number(x.submitted_at) : 0; });
+  const subs = {}, fin = {}; (await db.all('SELECT student_id, submitted_at, tmarks FROM guided_subs WHERE assignment_id = ?', [o.a.id])).forEach((x) => { subs[x.student_id] = x.submitted_at ? Number(x.submitted_at) : 0; const tm = parseJ(x.tmarks); if (tm._sum) fin[x.student_id] = { got: tm._sum.got, out: tm._sum.out }; });
   res.json({
     assignment: { id: o.a.id, start_at: o.a.start_at, due_at: o.a.due_at, lock_on: !!o.a.lock_on, max_leaves: o.a.max_leaves },
     test: pubTest(t), cls: { id: o.c.id, name: o.c.name },
-    students: students.map((s) => { const r = by[s.id]; return { id: s.id, name: s.name, released: rel.has(s.id), has_draft: s.id in subs, submitted_at: subs[s.id] || null, result_id: r ? r.id : null, status: r ? r.status : 'none',
+    students: students.map((s) => { const r = by[s.id]; return { id: s.id, name: s.name, released: rel.has(s.id), has_draft: s.id in subs, final: fin[s.id] || null, submitted_at: subs[s.id] || null, result_id: r ? r.id : null, status: r ? r.status : 'none',
       score: r ? r.score : null, out_of: r ? r.out_of : null, percent: r ? r.percent : null, secs: r ? r.secs : null, leaves: r ? r.leaves : 0, away: r ? r.away_secs : 0, auto: r ? !!r.auto : false,
       fix_done: r ? r.fix_done : null, fix_total: r ? r.fix_total : null, finished_at: r ? r.finished_at : null, started_at: r ? r.started_at : null }; })
   });
@@ -1079,11 +1079,12 @@ app.get('/api/tests/selfstudy', teacherOnly(async (req, res) => {
     const nm = {}; students.forEach((s) => { nm[s.id] = s.name; });
     for (const a of asg) {
       const t = testById(a.test_id); if (!isGuided(t) || !(await isSelfStudy(a))) continue;
-      const subs = await db.all('SELECT student_id, submitted_at, updated_at, marks FROM guided_subs WHERE assignment_id = ?', [a.id]);
+      const subs = await db.all('SELECT student_id, submitted_at, updated_at, marks, tmarks FROM guided_subs WHERE assignment_id = ?', [a.id]);
       for (const g of subs) {
         if (!nm[g.student_id]) continue;
         let marks = null; try { marks = g.marks ? JSON.parse(g.marks) : null; } catch (e) { /* none */ }
-        out.push({ aid: a.id, sid: g.student_id, student: nm[g.student_id], class_id: c.id, cls: c.name, paper: t.title, submitted_at: g.submitted_at ? Number(g.submitted_at) : null, updated_at: Number(g.updated_at), marks });
+        const tm = parseJ(g.tmarks), reviewed = Object.keys(tm).filter((k) => k !== '_sum').length > 0;
+        out.push({ aid: a.id, sid: g.student_id, student: nm[g.student_id], class_id: c.id, cls: c.name, paper: t.title, submitted_at: g.submitted_at ? Number(g.submitted_at) : null, updated_at: Number(g.updated_at), marks, final: tm._sum ? { got: tm._sum.got, out: tm._sum.out } : null, reviewed });
       }
     }
   }
@@ -1106,6 +1107,13 @@ app.put('/api/tests/assignments/:id/submission/:sid/tmarks', teacherOnly(async (
   if (!o || !isGuided(testById(o.a.test_id))) return res.status(404).json({ error: 'Not found.' });
   const g = await db.get('SELECT tmarks FROM guided_subs WHERE assignment_id = ? AND student_id = ?', [o.a.id, req.params.sid]);
   if (!g) return res.status(404).json({ error: 'This student has no work on this paper.' });
+  const sm = (req.body || {}).sum;
+  if (sm) { // the teacher's running total, kept beside the per-question marks
+    const m2 = parseJ(g.tmarks), n = (x) => Math.max(0, Math.min(500, Math.round(Number(x) * 2) / 2 || 0));
+    m2._sum = { got: n(sm.got), out: n(sm.out), at: now() };
+    await db.run('UPDATE guided_subs SET tmarks = ? WHERE assignment_id = ? AND student_id = ?', [JSON.stringify(m2), o.a.id, req.params.sid]);
+    return res.json({ ok: true });
+  }
   const q = clean((req.body || {}).q, 20); if (!q) return res.status(400).json({ error: 'Which question?' });
   const m = parseJ(g.tmarks), mk = (req.body || {}).mark;
   if (mk === null || mk === undefined || mk === '') delete m[q]; else m[q] = Math.max(0, Math.min(20, Math.round(Number(mk) * 2) / 2 || 0));
