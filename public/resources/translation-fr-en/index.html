@@ -1,4 +1,8 @@
-<title>Translation Practice Online</title>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="French to English translation practice with hint points, auto-marking and an answer key.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&display=swap">
+<title>French to English · Translation Lab</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
 <style>
@@ -188,7 +192,52 @@ textarea{width:100%;min-height:84px;font:inherit;font-size:18px;padding:12px 14p
 .nav button:disabled{opacity:.4;cursor:default}
 .legend.tl+.bkref{margin-top:14px}
 .legend.tl:empty{display:none}.bkref{margin:10px 0}
+
+/* ===== Shared look with the English to French Translation Lab ===== */
+:root{--bg:#EEF2F9;--surface:#FFFFFF;--surface2:#F5F8FD;--fg:#14213D;--muted:#566379;--line:#D5DDEB;--accent:#1F46A8;--on-accent:#FFFFFF;--accent-soft:#E3EBFB;--red:#D63C3F;
+  --good:#17784A;--warn:#946008;--bad:#B23B24;--shadow:0 1px 2px rgba(20,33,61,.06),0 6px 18px rgba(20,33,61,.07);--f-head:'Fredoka',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1424;--surface:#172038;--surface2:#1D2842;--fg:#E9EEFA;--muted:#A5B0C8;--line:#2C3957;--accent:#8FB1FF;--on-accent:#0E1424;--accent-soft:#22305A;--red:#FF7B7E;--good:#6FD6A3;--warn:#F2BD5E;--bad:#FF907A;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 22px rgba(0,0,0,.28)}}
+body{padding-block:0 56px}
+.wrap{max-width:940px}
+h1,h2{font-family:var(--f-head)}
+.fr,.rdtxt,.bktxt,.tcard .ti{font-family:var(--font-fr)}
+.topwrap{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px));background:var(--surface);border-bottom:1px solid var(--line)}
+.flag{height:5px;background:linear-gradient(90deg,#1F46A8 0 33.4%,#FFFFFF 33.4% 66.6%,#D63C3F 66.6%);margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)))}
+.top{max-width:940px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1}.brand svg{flex:none}
+.brand b{font-family:var(--f-head);font-weight:600;font-size:18px;line-height:1.1;display:block}
+.brand small{color:var(--muted);font-size:12.5px;display:block;letter-spacing:.02em}
+.iconbtn{font:inherit;border:1.5px solid var(--line);background:var(--surface2);color:var(--fg);border-radius:10px;padding:7px 12px;font-weight:600;font-size:14px;display:inline-flex;gap:6px;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap}
+.iconbtn[aria-pressed="false"]{opacity:.65}
+.btn{box-shadow:0 3px 0 color-mix(in srgb,var(--accent) 60%,#000);border-width:2px;border-radius:12px;font-weight:700;padding:11px 22px}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #14307A}.btn.ghost{box-shadow:none}
+.hero{padding:26px 0 4px;display:flex;flex-direction:column;gap:10px}
+.hero h1{font-size:clamp(34px,7vw,54px);letter-spacing:-.01em}.hero h1 span{color:var(--accent)}
+.hero p{color:var(--muted);max-width:60ch;font-size:17px;margin:0}
+.pagehead{padding-top:20px}.pagehead small{display:block;color:var(--muted);font-size:14px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;margin:6px 0 4px}
+.pagehead h1{font-size:clamp(26px,5vw,38px)}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,24px);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px}
+.step>h2{font-size:21px;display:flex;gap:10px;align-items:center;margin:0;flex-wrap:wrap}
+.step>p{margin:0;color:var(--muted)}
+.stepn{width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:inline-grid;place-items:center;font:600 16px var(--f-head);flex:none}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.tcard{border:2px solid var(--line);background:var(--surface2);border-radius:14px;padding:12px 14px;gap:3px}
+.tcard .em{font-size:26px;line-height:1}
+.tcard .ti{font-size:20px;font-weight:600;line-height:1.2}
+.tcard .gl{margin:0;font-size:14px;color:var(--muted)}
+.tcard .meta{font-size:13px;padding-top:4px}
+.bkth{background:var(--surface2)}.bkth h2{font-family:var(--f-head);font-size:19px}
+.bklist button{background:var(--surface);border-radius:10px}
+.card,.tabs .tab,.bar{border-radius:16px}
+.card{box-shadow:var(--shadow)}
+.tab{border-width:2px}
+.tab[aria-selected="true"]{background:var(--accent-soft)}
+@media(max-width:560px){.brand small{display:none}.iconbtn{padding:7px 10px}}
+@media(max-width:560px){.brand div{display:none}.top{gap:8px}}
+.brand div{min-width:0}.brand b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
+</head><body>
+<div id="topbar"></div>
 <div class="wrap">
   <header id="head"></header>
   <div class="tabs" role="tablist" id="tabs"></div>
@@ -409,13 +458,13 @@ function viewBook(){
     <div class="nav"><button ${pv?`data-read="${pv.id}"`:'disabled'}>← ${pv?esc(pv.num):''}</button><span>${esc(p.num)} of ${BKALL.length}</span><button ${nx?`data-read="${nx.id}"`:'disabled'}>${nx?esc(nx.num):''} →</button></div></div>`}
 function renderBook(){
   const p=bkp;
-  $('head').innerHTML=`<div class="hdr"><div><button class="back" data-home>← All texts</button><h1>${esc(p.num)} ${esc(p.sub)}</h1><p class="sub">Studio GCSE booklet · ${esc(BOOK.themes.find(t=>t.n===p.th).title)}</p></div>${sndBtn()}</div>`;
+  $('head').innerHTML=`<div class="pagehead"><button class="back" data-home>← All texts</button><small>Studio GCSE booklet · ${esc(BOOK.themes.find(t=>t.n===p.th).title)}</small><h1>${esc(p.num)} ${esc(p.sub)}</h1></div>`;
   $('tabs').hidden=true;$('bar').hidden=true;$('stage').innerHTML=viewBook()}
 function bookHome(){
-  return `<h2 class="sec" id="booklet">Studio GCSE booklet: French → English</h2>
-  <p class="secsub">Read-only passages from the booklet. Tap a word to see its meaning and the English tense to use. Nothing to type, nothing is marked.</p>
+  return `<section class="step" id="booklet"><h2>📘 Studio GCSE booklet <span style="font-size:14px;font-weight:600;color:var(--muted)">· tap-a-word practice, no typing</span></h2>
+  <p>Read-only passages from the booklet. Tap a word to see its meaning and the English tense to use. Nothing to type, nothing is marked.</p>
   <div class="bkgrid">${BOOK.themes.map(t=>`<div class="tcard bkth"><span class="no">Theme ${t.n}</span><h2>${esc(t.title)}</h2>
-    <ul class="bklist">${t.passages.map((p,i)=>`<li><button data-read="${p.id}"><b>${t.n}.${i+1}</b> ${esc(p.sub)}</button></li>`).join('')}</ul></div>`).join('')}</div>`}
+    <ul class="bklist">${t.passages.map((p,i)=>`<li><button data-read="${p.id}"><b>${t.n}.${i+1}</b> ${esc(p.sub)}</button></li>`).join('')}</ul></div>`).join('')}</div></section>`}
 
 /* ---------- 2-minute preview ---------- */
 const PREV={},TS={};let tmr=null;
@@ -435,21 +484,26 @@ function viewRead(){
 const TABS=[['read','Read first','2 minutes for the gist'],['translate','Translate and check','Type it, auto-marked on key points'],['tiles','Word tiles','Tap to build, phone friendly'],['strategy','Strategy detective','Name the strategy, get a profile'],['review','My work vs key','Side by side with the answer key']];
 function progress(t){const s=ST[t.id];if(!s)return 0;const n=s.A.filter(a=>a.res).length;return Math.round(100*n/t.chunks.length)}
 function renderHome(){
-  $('head').innerHTML=`<div class="hdr"><div><h1>Translation Practice Online</h1><p class="sub">Sixteen French passages from the Presentation 3 series, plus a read-only booklet section further down. Pick one, then choose how to practise it.</p></div>${sndBtn()}</div>`;
+  $('head').innerHTML=`<section class="hero"><h1>Translate<span> !</span></h1><p>Read the French text, think with the colour-coded hint points, then write it in English. Every answer is marked on the spot, and you finish with a summary and the answer key. No paper needed.</p></section>`;
   $('tabs').hidden=true;$('bar').hidden=true;
-  $('stage').innerHTML=`<div class="grid">${TEXTS.map((t,i)=>{const np=t.chunks.reduce((x,c)=>x+c.pts.length,0),p=progress(t);
-    return `<button class="tcard" data-open="${t.id}"><span class="no">Text ${i+1}</span><h2>${esc(t.name)}</h2><p>${esc(t.gist)}</p>
+  $('stage').innerHTML=`<section class="step"><h2><span class="stepn">1</span>Choose a text</h2><div class="tgrid">${TEXTS.map((t,i)=>{const np=t.chunks.reduce((x,c)=>x+c.pts.length,0),p=progress(t);
+    return `<button class="tcard" data-open="${t.id}"><span class="em" aria-hidden="true">${EMO[t.id]||'📄'}</span><span class="no">Text ${i+1}</span><span class="ti">${esc(t.name)}</span><span class="gl">${esc(t.gist)}</span>
     <span class="meter" aria-hidden="true"><span style="width:${p}%"></span></span>
-    <span class="meta"><span>${t.chunks.length} chunks, ${np} hint points</span><span>${p?p+'% checked':'Not started'}</span></span></button>`}).join('')}</div>${bookHome()}`}
-function sndBtn(){return `<button class="snd" id="snd" aria-pressed="${soundOn}" data-snd>${soundOn?'Sound on':'Sound off'}</button>`}
+    <span class="meta"><span>${t.chunks.length} chunks · ${np} points</span><span>${p?p+'% checked':'Not started'}</span></span></button>`}).join('')}</div></section>${bookHome()}`}
+function sndBtn(){return `<button class="iconbtn" id="snd" aria-pressed="${soundOn}" data-snd>${soundOn?'Sound on':'Sound off'}</button>`}
+const EMO={pantalon:'👖',alimentation:'🥗',vedette:'⭐',avion:'✈️',cousteau:'🐠',cuisine:'🍽️',diplomatie:'🏅',elodie:'📺',environnement:'🌍',maison:'🏡',roupies:'💰',sylvie:'👩',valentin:'💌',zebres:'🦓',kipling:'📖',voyages:'🧳'};
+function topbar(){
+  return `<div class="topwrap"><div class="top"><div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#1F46A8"/><path d="M7 10h20M7 17h20M7 24h12" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="26" cy="24" r="3.4" fill="#D63C3F"/></svg>
+    <div><b>Learn French with Haresh Sir</b><small>Fravashi Academy · Translate</small></div></div>
+    ${(cur||bkp)?'<button class="iconbtn" data-home>All texts</button>':''}<a class="iconbtn" href="/resources/">← Resources</a>${sndBtn()}</div></div><div class="flag" aria-hidden="true"></div>`}
 function renderText(){
-  $('head').innerHTML=`<div class="hdr"><div><button class="back" data-home>← All texts</button><h1>${esc(cur.name)}</h1><p class="sub">${tab==='read'?'':esc(cur.gist)}</p></div>${sndBtn()}</div>`;
+  $('head').innerHTML=`<div class="pagehead"><button class="back" data-home>← All texts</button><small>Text ${TEXTS.indexOf(cur)+1}</small><h1>${esc(cur.name)}</h1><p class="sub">${tab==='read'?'':esc(cur.gist)}</p></div>`;
   $('tabs').hidden=false;
   $('tabs').innerHTML=TABS.map(t=>`<button class="tab" role="tab" aria-selected="${t[0]===tab}" data-tab="${t[0]}">${t[1]}<small>${t[2]}</small></button>`).join('');
   $('mode').innerHTML=Object.keys(MODES).map(k=>`<button aria-pressed="${k===mode}" data-mode="${k}">${MODES[k][0]}</button>`).join('');
   $('modehelp').textContent=MODES[mode][1];$('cost').checked=cost;$('bar').hidden=tab==='strategy'||tab==='review'||tab==='read';
   $('stage').innerHTML=tab==='read'?viewRead():tab==='translate'?viewTranslate():tab==='tiles'?viewTiles():tab==='review'?viewReview():viewStrat()}
-function render(){clearInterval(tmr);if(bkp)renderBook();else if(cur)renderText();else renderHome()}
+function render(){clearInterval(tmr);$('topbar').innerHTML=topbar();if(bkp)renderBook();else if(cur)renderText();else renderHome()}
 function check1(){const i=CIX().translate,a=AA()[i],c=cur.chunks[i];a.txt=$('ans').value;
   a.lastRaw=c.pts.map(p=>mark(a.txt,p,mode));a.res=points(c,a.lastRaw,a.hints);ding(a.res.tot/c.pts.length)}
 function check2(){const i=CIX().tiles,b=BB()[i],c=cur.chunks[i];const txt=b.used.map(k=>b.tiles[k]).join(' ');
@@ -494,3 +548,4 @@ function fromHash(){const h=location.hash.slice(1);bkp=null;bkSel=-1;let toBk=fa
 window.addEventListener('hashchange',fromHash);fromHash();
 
 </script>
+</body></html>

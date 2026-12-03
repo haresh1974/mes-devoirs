@@ -293,6 +293,8 @@ a.btn{text-decoration:none;display:inline-block}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tp{color:#8FB0FF}:root:not([data-theme="light"]) .tpc{color:#FFA26B}:root:not([data-theme="light"]) .timp{color:#E39BD6}:root:not([data-theme="light"]) .tfut{color:#6FD6A3}:root:not([data-theme="light"]) .tfp{color:#59D6D6}:root:not([data-theme="light"]) .tcond{color:#B79BFF}:root:not([data-theme="light"]) .tinf{color:#A5B0C8}}
 :root[data-theme="dark"] .tp{color:#8FB0FF}:root[data-theme="dark"] .tpc{color:#FFA26B}:root[data-theme="dark"] .timp{color:#E39BD6}:root[data-theme="dark"] .tfut{color:#6FD6A3}:root[data-theme="dark"] .tfp{color:#59D6D6}:root[data-theme="dark"] .tcond{color:#B79BFF}:root[data-theme="dark"] .tinf{color:#A5B0C8}
 
+@media(max-width:560px){.brand div{display:none}.top{gap:8px}}
+.brand div{min-width:0}.brand b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 <noscript><p style="padding:20px;font:16px sans-serif">Please turn on JavaScript to use this page.</p></noscript>
 </head><body>
@@ -640,6 +642,7 @@ const TOP = () => `<div class="topwrap"><div class="top">
   <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#1F46A8"/><rect x="0" y="23" width="34" height="11" fill="#FFFFFF" opacity=".0"/><path d="M7 10h20M7 17h20M7 24h12" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="26" cy="24" r="3.4" fill="#D63C3F"/></svg>
   <div><b>Learn French with Haresh Sir</b><small>Fravashi Academy · Traduisez !</small></div></div>
   ${st.view !== 'home' ? `<button class="iconbtn" data-act="${st.view === 'play' ? 'quit-ask' : 'home'}">Home</button>` : ''}
+  ${st.view === 'play' ? '' : '<a class="iconbtn" href="/resources/" style="text-decoration:none">← Resources</a>'}
   <button class="iconbtn" data-act="snd" aria-pressed="${st.sound}" aria-label="Sound ${st.sound ? 'on' : 'off'}">${st.sound ? 'Sound on' : 'Sound off'}</button></div></div><div class="flag" aria-hidden="true"></div>`;
 
 function viewHome() {
