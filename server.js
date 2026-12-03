@@ -676,8 +676,11 @@ app.get('/api/student/home', studentOnly(async (req, res) => {
   for (const a of tAsg) {
     const t = testById(a.test_id); if (!isGuided(t)) continue;
     const rel = await db.get('SELECT released_at FROM test_releases WHERE assignment_id = ? AND student_id = ?', [a.id, s.id]);
-    const sub = await db.get('SELECT submitted_at FROM guided_subs WHERE assignment_id = ? AND student_id = ?', [a.id, s.id]);
-    if (rel && sub && sub.submitted_at) ready.push({ aid: a.id, title: t.title, at: Number(rel.released_at) });
+    const sub = await db.get('SELECT submitted_at, tmarks FROM guided_subs WHERE assignment_id = ? AND student_id = ?', [a.id, s.id]);
+    if (rel && sub && sub.submitted_at) {
+      const sm = parseJ(sub.tmarks)._sum; // the teacher's total, once they have marked the paper
+      ready.push({ aid: a.id, title: t.title, at: Math.max(Number(rel.released_at), sm ? Number(sm.at) || 0 : 0), marks: sm ? { got: sm.got, out: sm.out } : null, marked_at: sm ? Number(sm.at) || 0 : 0 });
+    }
   }
   ready.sort((x, y) => y.at - x.at);
   const linked = await linkedStudents(s);
