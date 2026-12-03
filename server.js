@@ -29,9 +29,10 @@ function parseCookies(req) {
   });
   return out;
 }
-function setSession(res, req, token) {
+// Teachers and students use different cookies, so both apps can be signed in on one phone.
+function setSession(res, req, token, kind) {
   const secure = req.secure ? '; Secure' : '';
-  res.setHeader('Set-Cookie', `sid=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${30 * 86400}${secure}`);
+  res.setHeader('Set-Cookie', `${kind === 'teacher' ? 'tsid' : 'sid'}=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${30 * 86400}${secure}`);
 }
 
 const hits = new Map();
@@ -49,10 +50,15 @@ const wrap = (fn) => (req, res) => fn(req, res).catch((e) => { console.error(e);
 const STUDY_SECS = +process.env.STUDY_SECS || 360;
 let db;
 async function auth(req, kind) {
-  const tok = parseCookies(req).sid;
-  if (!tok) return null;
-  const s = await db.get('SELECT * FROM sessions WHERE token = ?', [tok]);
-  if (!s || s.kind !== kind || now() - s.created > 30 * DAY) return null;
+  const ck = parseCookies(req);
+  const toks = kind === 'teacher' ? [ck.tsid, ck.sid] : [ck.sid]; // sid also covers teacher sessions made before the split
+  let s = null;
+  for (const tok of toks) {
+    if (!tok) continue;
+    const r = await db.get('SELECT * FROM sessions WHERE token = ?', [tok]);
+    if (r && r.kind === kind && now() - r.created <= 30 * DAY) { s = r; break; }
+  }
+  if (!s) return null;
   if (kind === 'teacher') return db.get('SELECT id, email, name FROM teachers WHERE id = ?', [s.user_id]);
   return db.get('SELECT * FROM students WHERE id = ?', [s.user_id]);
 }
@@ -92,7 +98,7 @@ app.post('/api/teacher/register', wrap(async (req, res) => {
   await db.run('INSERT INTO teachers (id,email,name,salt,hash,created) VALUES (?,?,?,?,?,?)', [id, email, name, salt, hashPw(pw, salt), now()]);
   const token = crypto.randomBytes(32).toString('hex');
   await db.run('INSERT INTO sessions (token,kind,user_id,created) VALUES (?,?,?,?)', [token, 'teacher', id, now()]);
-  setSession(res, req, token);
+  setSession(res, req, token, 'teacher');
   res.json({ ok: true });
 }));
 
@@ -106,7 +112,7 @@ app.post('/api/teacher/login', wrap(async (req, res) => {
   if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return bad();
   const token = crypto.randomBytes(32).toString('hex');
   await db.run('INSERT INTO sessions (token,kind,user_id,created) VALUES (?,?,?,?)', [token, 'teacher', t.id, now()]);
-  setSession(res, req, token);
+  setSession(res, req, token, 'teacher');
   res.json({ ok: true });
 }));
 
@@ -120,21 +126,25 @@ app.post('/api/student/login', wrap(async (req, res) => {
   const token = crypto.randomBytes(32).toString('hex');
   await db.run('INSERT INTO sessions (token,kind,user_id,created) VALUES (?,?,?,?)', [token, 'student', s.id, now()]);
   await db.run('UPDATE students SET last_active = ? WHERE id = ?', [now(), s.id]);
-  setSession(res, req, token);
+  setSession(res, req, token, 'student');
   res.json({ ok: true });
 }));
 
 app.post('/api/logout', wrap(async (req, res) => {
-  const tok = parseCookies(req).sid;
-  if (tok) await db.run('DELETE FROM sessions WHERE token = ?', [tok]);
-  res.setHeader('Set-Cookie', 'sid=; HttpOnly; Path=/; Max-Age=0');
+  const ck = parseCookies(req), k = (req.body || {}).kind, clear = [];
+  const drop = async (name) => { if (ck[name]) await db.run('DELETE FROM sessions WHERE token = ?', [ck[name]]); clear.push(`${name}=; HttpOnly; Path=/; Max-Age=0`); };
+  if (k !== 'student') await drop('tsid');
+  if (k !== 'teacher') await drop('sid');
+  else if (ck.sid) { const r = await db.get('SELECT kind FROM sessions WHERE token = ?', [ck.sid]); if (r && r.kind === 'teacher') await drop('sid'); }
+  res.setHeader('Set-Cookie', clear);
   res.json({ ok: true });
 }));
 
 app.get('/api/me', wrap(async (req, res) => {
-  const t = await auth(req, 'teacher');
+  const as = req.query.as;
+  const t = as === 'student' ? null : await auth(req, 'teacher');
   if (t) return res.json({ role: 'teacher', name: t.name, email: t.email });
-  const s = await auth(req, 'student');
+  const s = as === 'teacher' ? null : await auth(req, 'student');
   if (s) return res.json({ role: 'student', name: s.name });
   res.json({ role: null });
 }));
@@ -263,7 +273,7 @@ let RESOURCES = [];
 try { RESOURCES = JSON.parse(fs.readFileSync(path.join(__dirname, 'seed', 'resources.json'), 'utf8')); } catch (e) { /* none */ }
 const boardOk = (r, board) => !board || board === 'Both' || r.boards.includes(board);
 app.get('/api/resources', wrap(async (req, res) => {
-  const t = await auth(req, 'teacher');
+  const t = req.query.as === 'student' ? null : await auth(req, 'teacher');
   if (t) {
     const classes = await db.all('SELECT id,name,board FROM classes WHERE teacher_id = ? ORDER BY created', [t.id]);
     const guided = {};
@@ -391,6 +401,31 @@ app.delete('/api/assignments/:id', teacherOnly(async (req, res) => {
   if (!a) return res.status(404).json({ error: 'Not found.' });
   await db.run('DELETE FROM assignments WHERE id = ?', [a.id]);
   res.json({ ok: true });
+}));
+
+/* ---------- demo student: lets a teacher see the student side without a real child's PIN ---------- */
+app.post('/api/teacher/demo-student', teacherOnly(async (req, res) => {
+  const t = req.teacher;
+  let c = await db.get('SELECT * FROM classes WHERE teacher_id = ? AND name = ?', [t.id, 'Demo class (for testing)']);
+  if (!c) {
+    let code = newCode();
+    while (await db.get('SELECT id FROM classes WHERE code = ?', [code])) code = newCode();
+    const id = uid();
+    await db.run('INSERT INTO classes (id,teacher_id,name,language,tiers,code,board,created) VALUES (?,?,?,?,?,?,?,?)', [id, t.id, 'Demo class (for testing)', 'French', JSON.stringify(['Foundation', 'Higher']), code, 'Both', now()]);
+    c = await db.get('SELECT * FROM classes WHERE id = ?', [id]);
+  }
+  let st = await db.get('SELECT * FROM students WHERE class_id = ? AND name = ?', [c.id, 'Demo Student']);
+  if (!st) {
+    const existing = await db.all('SELECT pin FROM students WHERE class_id = ?', [c.id]);
+    const id = uid(), pin = newPin(new Set(existing.map((x) => x.pin)));
+    await db.run('INSERT INTO students (id,class_id,name,pin,created,last_active) VALUES (?,?,?,?,?,?)', [id, c.id, 'Demo Student', pin, now(), now()]);
+    st = await db.get('SELECT * FROM students WHERE id = ?', [id]);
+  }
+  await db.run('DELETE FROM sessions WHERE kind = ? AND user_id = ?', ['student', st.id]);
+  const token = crypto.randomBytes(32).toString('hex');
+  await db.run('INSERT INTO sessions (token,kind,user_id,created) VALUES (?,?,?,?)', [token, 'student', st.id, now()]);
+  setSession(res, req, token, 'student'); // the teacher's own sign-in is a different cookie and stays as it is
+  res.json({ ok: true, code: c.code, pin: st.pin });
 }));
 
 /* ---------- teacher: students ---------- */
@@ -646,7 +681,7 @@ app.get('/api/student/home', studentOnly(async (req, res) => {
   }
   ready.sort((x, y) => y.at - x.at);
   const linked = await linkedStudents(s);
-  res.json({ ready: ready.slice(0, 5), classes: linked.map((r) => ({ id: r.id, name: r.cname, current: r.id === s.id })), student: { name: s.name, coins }, cls: { name: c.name, language: c.language }, homework: out, notices, tts: ttsOn(), tests: { total: tAsg.length, todo: tTodo } });
+  res.json({ ready: ready.slice(0, 5), classes: linked.map((r) => ({ id: r.id, name: r.cname, current: r.id === s.id })), student: { name: s.name, coins, demo: s.name === 'Demo Student' }, cls: { name: c.name, language: c.language }, homework: out, notices, tts: ttsOn(), tests: { total: tAsg.length, todo: tTodo } });
 }));
 app.get('/api/student/homework/:id', studentOnly(async (req, res) => {
   const hw = await studentHw(req, req.params.id);
@@ -1277,6 +1312,18 @@ app.use('/resources/teacher', (req, res, next) => {
     return hws.some((h) => (h.extra || '').includes('/resources/teacher/' + seg + '/'));
   })().then((ok) => { if (!ok) return res.redirect('/'); res.set('Cache-Control', 'private, no-cache'); next(); }).catch(next);
 }, express.static(path.join(__dirname, 'private')));
+/* ---------- installable apps: the same site, opened as a Teacher app or a Student app ---------- */
+const APP_LOOK = { teacher: { color: '#2e4fc4', title: 'French with Haresh: Teacher' }, student: { color: '#d8402f', title: 'French with Haresh: Student' } };
+for (const kind of Object.keys(APP_LOOK)) {
+  app.get([`/${kind}-app`, `/${kind}-app/`], (req, res, next) => {
+    fs.readFile(path.join(__dirname, 'public', 'index.html'), 'utf8', (err, html) => {
+      if (err) return next(err);
+      const L = APP_LOOK[kind];
+      const head = `<link rel="manifest" href="/${kind}.webmanifest"><meta name="theme-color" content="${L.color}"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="${kind === 'teacher' ? 'Teacher' : 'Student'}"><link rel="apple-touch-icon" href="/icons/${kind}-apple-180.png"><script>window.APP='${kind}';if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})</script>`;
+      res.set('Cache-Control', 'no-cache').type('html').send(html.replace('<title>French with Haresh</title>', `<title>${L.title}</title>`).replace('</head>', head + '</head>'));
+    });
+  });
+}
 app.use(express.static(path.join(__dirname, 'public'), { etag: true, setHeaders: (res, f) => { if (/\.(js|css|html)$/.test(f)) res.set('Cache-Control', 'no-cache'); } }));
 app.get('*', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
 

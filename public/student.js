@@ -52,6 +52,7 @@ ROUTES.push([/^\/s$/, async () => {
   $('#app').innerHTML = `<div class="sbody shome">${sTop(d.student.coins, false)}
     <header class="hello"><h1>Bonjour, ${esc(first)} !</h1><p>${line}</p>
       <div class="myc">${(d.classes || []).map((c) => `<button class="${c.current ? 'on' : ''}" data-act="sSwitch" data-id="${esc(c.id)}" ${c.current ? 'aria-current="true"' : ''}>${many && c.current ? '✓ ' : ''}${esc(c.name)}</button>`).join('')}<button class="add" data-act="sJoin">＋ Join a class</button></div></header>
+    ${d.student.demo ? '<div class="notice"><span>🧪</span><div style="flex:1"><b>Demo student</b><div>You are looking at the student side as your teacher.</div></div><a class="btn sm" href="/teacher-app#/t">← Back to teacher</a></div>' : ''}
     ${notes}${(d.ready || []).map((r) => `<div class="notice" style="background:#e9f8ee;border-color:#8fd3a3"><span>🔓</span><div style="flex:1"><b>Your answers are released</b><div>${esc(r.title)}</div></div><a class="btn green sm" style="text-decoration:none" href="/tests/run/${esc(r.aid)}?results=1">📋 See my results</a></div>`).join('')}${hero}
     <div class="qtiles ${d.tests && d.tests.total ? 'three' : ''}">${tile('sPractice', '🎮', 'Games', 'Play and practise', 'bleu')}${d.tests && d.tests.total ? tile('sTests', '📝', 'Tests', 'From your teacher', 'menthe', d.tests.todo ? d.tests.todo + ' to do' : '') : ''}${tile('sRes', '📚', 'Resources', 'Read, speak, translate', 'soleil')}</div>
     ${rest.length ? `<h2 class="sec">${next ? 'More homework' : 'My homework'}</h2>${rest.map(card).join('')}` : ''}

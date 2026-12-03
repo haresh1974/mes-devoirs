@@ -6,7 +6,11 @@ const ACT = {};          // click actions: data-act="name"
 const ROUTES = [];       // [regex, handler]
 let cleanup = null;      // called when leaving a screen
 
+// Which installed app this window belongs to: 'teacher', 'student' or none (plain browser).
+const APP = window.APP || sessionStorage.getItem('app') || null;
+if (window.APP) { try { sessionStorage.setItem('app', window.APP); } catch (e) {} }
 async function api(path, method, body) {
+  if (path === '/me' && APP) path += '?as=' + APP;
   const r = await fetch('/api' + path, {
     method: method || 'GET', credentials: 'same-origin',
     headers: body ? { 'Content-Type': 'application/json' } : {},
@@ -195,7 +199,7 @@ document.addEventListener('click', (e) => {
 document.addEventListener('change', (e) => { const t = e.target.closest('select[data-act]'); const fn = t && ACT[t.dataset.act]; if (fn) fn(t, e); });
 ACT.home = () => go('#/');
 ACT.close = () => closeModal();
-ACT.logout = async () => { try { await api('/logout', 'POST', {}); } catch (e) {} go('#/'); };
+ACT.logout = async () => { const kind = /^#\/t(\/|$)/.test(location.hash) ? 'teacher' : /^#\/s(\/|$)/.test(location.hash) ? 'student' : undefined; try { await api('/logout', 'POST', { kind }); } catch (e) {} go('#/'); };
 
 /* landing & sign-in */
 function studentLoginPage(prefill) {
@@ -211,6 +215,7 @@ function studentLoginPage(prefill) {
 /* The public address only shows student sign-in. Teachers use #/teacher-login directly. */
 ROUTES.push([/^\/$/, async () => {
   const me = await api('/me');
+  if (APP === 'teacher') return go(me.role === 'teacher' ? '#/t' : '#/teacher-login');
   if (me.role === 'teacher') return go('#/t');
   if (me.role === 'student') return go('#/s');
   studentLoginPage();

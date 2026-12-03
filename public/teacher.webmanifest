@@ -1,0 +1,32 @@
+{
+ "id": "/teacher-app",
+ "name": "French with Haresh: Teacher",
+ "short_name": "Teacher",
+ "description": "French homework and practice from Haresh Sir.",
+ "start_url": "/teacher-app",
+ "scope": "/",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#eef6ff",
+ "theme_color": "#2e4fc4",
+ "icons": [
+  {
+   "src": "/icons/teacher-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/icons/teacher-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/icons/teacher-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
