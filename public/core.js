@@ -249,3 +249,43 @@ ACT.doTeacher = async () => {
     go('#/t');
   } catch (e) { $('#err').textContent = e.message; }
 };
+
+/* pull down to refresh (installed apps have no browser refresh button) */
+(function () {
+  const OK = /^#\/(s|s\/tests|s\/practice|t|t\/class\/\w+|t\/library(\?.*)?|t\/selfstudy(\?.*)?|t\/student\/\w+|t\/tests|t\/tests\/\w+|t\/timeline|t\/hw\/\w+|t\/practice)$/;
+  const LIMIT = 80;
+  let y0 = null, dy = 0, ind = null, busy = false;
+  const bar = () => {
+    if (!ind) {
+      ind = document.createElement('div');
+      ind.style.cssText = 'position:fixed;left:50%;top:0;transform:translate(-50%,-60px);z-index:9999;background:#fff;color:#18264a;border:2px solid #d6ddee;border-radius:999px;padding:8px 16px;font:800 14px system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.15);pointer-events:none;transition:transform .15s';
+      document.body.appendChild(ind);
+    }
+    return ind;
+  };
+  document.addEventListener('touchstart', (e) => {
+    y0 = null; dy = 0;
+    if (busy || e.touches.length !== 1 || window.scrollY > 0 || document.querySelector('.overlay') || !OK.test(location.hash || '#/')) return;
+    if (e.target.closest && e.target.closest('input,textarea,select,[contenteditable],table')) return;
+    y0 = e.touches[0].clientY;
+  }, { passive: true });
+  document.addEventListener('touchmove', (e) => {
+    if (y0 == null) return;
+    dy = e.touches[0].clientY - y0;
+    if (dy <= 0) { bar().style.transform = 'translate(-50%,-60px)'; return; }
+    const b = bar(), pull = Math.min(dy * 0.5, 110);
+    b.textContent = dy >= LIMIT ? '↻ Release to refresh' : '↓ Pull to refresh';
+    b.style.transform = 'translate(-50%,' + (pull - 40) + 'px)';
+  }, { passive: true });
+  const end = async () => {
+    if (y0 == null) return;
+    const go2 = dy >= LIMIT; y0 = null;
+    if (!go2) { if (ind) ind.style.transform = 'translate(-50%,-60px)'; return; }
+    busy = true; ind.textContent = '↻ Refreshing…'; ind.style.transform = 'translate(-50%,16px)';
+    try { await route(); } catch (e) { /* the router shows its own message */ }
+    setTimeout(() => { if (ind) ind.style.transform = 'translate(-50%,-60px)'; busy = false; }, 400);
+  };
+  document.addEventListener('touchend', end, { passive: true });
+  document.addEventListener('touchcancel', () => { y0 = null; if (ind) ind.style.transform = 'translate(-50%,-60px)'; }, { passive: true });
+  try { document.documentElement.style.overscrollBehaviorY = 'contain'; } catch (e) { /* older browsers */ }
+})();
