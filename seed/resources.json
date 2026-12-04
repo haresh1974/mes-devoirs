@@ -1738,6 +1738,42 @@
     "access": "open"
   },
   {
+    "id": "sp-17",
+    "title": "Speaking 17: L’éducation",
+    "desc": "L’éducation · Où fais-tu tes devoirs d’habitude ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking17.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-18",
+    "title": "Speaking 18: L’éducation",
+    "desc": "L’éducation · À l’école, tes cours commencent à quelle heure ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking18.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-19",
+    "title": "Speaking 19: L’éducation",
+    "desc": "L’éducation · Le matin, l’école commence à quelle heure ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking19.html",
+    "access": "open"
+  },
+  {
     "id": "igr-m21-22",
     "title": "March 2021 · Paper 22",
     "desc": "Cambridge IGCSE French 0520 Paper 2 Reading. Tap words for meanings, 💡 for help, write your answers on the paper, then hand in. Answers unlock when your teacher releases them.",
