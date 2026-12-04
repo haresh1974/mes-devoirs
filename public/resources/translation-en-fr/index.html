@@ -663,7 +663,7 @@ function viewHome() {
   <section class="step"><h2><span class="stepn">1</span>Your name</h2>
     <label class="sr" for="name">Your name</label><input id="name" class="namebox" type="text" autocomplete="off" placeholder="Type your first name" value="${esc(st.name)}" maxlength="40"></section>
   <section class="step"><h2><span class="stepn">2</span>Choose a text</h2><div class="tgrid">${cards}</div></section>
-  <section class="step"><h2>📘 Studio GCSE booklet <span style="font-size:14px;font-weight:600;color:var(--muted)">· tap-a-word practice, no typing</span></h2>
+  <section class="step" id="booklet"><h2>📘 Studio GCSE booklet <span style="font-size:14px;font-weight:600;color:var(--muted)">· tap-a-word practice, no typing</span></h2>
     <p style="color:var(--muted)">Each sentence is shown in English only. Tap any word for its French meaning; the tense is in brackets; one button shows the words in French order.</p>
     <div class="tgrid">${BK.map((u, i) => `<button class="tcard" data-act="bku" data-i="${i}"><span class="em" aria-hidden="true">${['🎵','🏙️','🌍','🏫','💼'][i] || '📘'}</span><span class="no">Booklet ${i + 1}</span><span class="ti">${esc(u.name)}</span><span class="gl">${esc(u.sub)}</span><span class="meta">${u.items.length} items</span></button>`).join('')}</div></section>
   <section class="step"><h2><span class="stepn">3</span>Choose how to work</h2><div class="mgrid">${models}</div></section>
@@ -1044,7 +1044,7 @@ function copyResults() {
   const fallback = () => { slot.innerHTML = '<p class="hint-note" style="margin:8px 0 4px">Select and copy this text:</p><textarea class="copybox" readonly></textarea>'; const ta = slot.querySelector('textarea'); ta.value = text; ta.focus(); ta.select(); };
   try { navigator.clipboard.writeText(text).then(() => toast('Results copied'), fallback); } catch (e) { fallback(); }
 }
-if (st.pid === null) { /* nothing preselected */ }
+try { const h = decodeURIComponent((location.hash || '').slice(1)); const q = P.find(x => String(x.id) === h); if (q) st.pid = q.id; else if (h === 'booklet') setTimeout(() => { const e = document.getElementById('booklet'); if (e) e.scrollIntoView(); }, 50); } catch (e) { /* ignore */ }
 render();
 window.__st = st; window.__render = render;
 
