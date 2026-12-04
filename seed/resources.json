@@ -1534,18 +1534,6 @@
     "marks": "5"
   },
   {
-    "id": "sp-rp",
-    "title": "Role plays: practise the Cambridge role play",
-    "desc": "All the Cambridge role plays, one at a time or a mini test.",
-    "group": "IGCSE speaking",
-    "skill": "Speaking",
-    "boards": [
-      "IGCSE"
-    ],
-    "url": "/resources/igcse-speaking/roleplays.html",
-    "access": "open"
-  },
-  {
     "id": "sp-box",
     "title": "Practice Box: role plays and themes",
     "desc": "153 Cambridge role plays, every speaking theme, or a mini exam.",
@@ -1555,6 +1543,18 @@
       "IGCSE"
     ],
     "url": "/resources/igcse-speaking/practice.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-rp",
+    "title": "Role plays: practise the Cambridge role play",
+    "desc": "All the Cambridge role plays, one at a time or a mini test.",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/roleplays.html",
     "access": "open"
   },
   {
