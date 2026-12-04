@@ -1534,9 +1534,21 @@
     "marks": "5"
   },
   {
+    "id": "sp-rp",
+    "title": "Role plays: practise the Cambridge role play",
+    "desc": "All the Cambridge role plays, one at a time or a mini test.",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/roleplays.html",
+    "access": "open"
+  },
+  {
     "id": "sp-box",
     "title": "Practice Box: role plays and themes",
-    "desc": "117 Cambridge role plays, 16 themes, or a mini exam.",
+    "desc": "153 Cambridge role plays, every speaking theme, or a mini exam.",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -1867,6 +1879,354 @@
       "IGCSE"
     ],
     "url": "/resources/igcse-speaking/speaking33.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-43",
+    "title": "Speaking 43: Les pays et les langues",
+    "desc": "Les pays et les langues · Dans quel pays habite ta famille ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking43.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-44",
+    "title": "Speaking 44: Les pays et les langues",
+    "desc": "Les pays et les langues · Comment s’appelle ton pays ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking44.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-45",
+    "title": "Speaking 45: Les pays et les langues",
+    "desc": "Les pays et les langues · Tu es de quelle nationalité ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking45.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-46",
+    "title": "Speaking 46: Les pays et les langues",
+    "desc": "Les pays et les langues · Comment s’appelle le pays où tu habites ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking46.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-47",
+    "title": "Speaking 47: Les pays et les langues",
+    "desc": "Les pays et les langues · Avec qui est-ce que tu parles ta langue maternelle ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking47.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-48",
+    "title": "Speaking 48: Les pays et les langues",
+    "desc": "Les pays et les langues · Combien de langues parles-tu ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking48.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-49",
+    "title": "Speaking 49: Les pays et les langues",
+    "desc": "Les pays et les langues · Tu viens de quel pays ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking49.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-50",
+    "title": "Speaking 50: Les pays et les langues",
+    "desc": "Les pays et les langues · Quelle est ta nationalité ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking50.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-97",
+    "title": "Speaking 97: Les pays et les langues",
+    "desc": "Les pays et les langues · Tu es de quelle nationalité ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking97.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-98",
+    "title": "Speaking 98: Les pays et les langues",
+    "desc": "Les pays et les langues · Tu parles quelles langues ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking98.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-34",
+    "title": "Speaking 34: La santé",
+    "desc": "La santé · Qu’est-ce que tu prends d’habitude comme boisson ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking34.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-35",
+    "title": "Speaking 35: La santé",
+    "desc": "La santé · Qu’est-ce que tu manges comme fruits d’habitude ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking35.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-36",
+    "title": "Speaking 36: La santé et la forme",
+    "desc": "La santé et la forme · Qui prépare les repas chez toi ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking36.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-37",
+    "title": "Speaking 37: La santé et la forme",
+    "desc": "La santé et la forme · Combien d’heures est-ce que tu dors par nuit ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking37.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-38",
+    "title": "Speaking 38: La santé et la forme",
+    "desc": "La santé et la forme · D’habitude, qu’est-ce que tu manges pour le déjeuner ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking38.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-39",
+    "title": "Speaking 39: La santé et la forme",
+    "desc": "La santé et la forme · Qu’est-ce que tu manges au petit déjeuner ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking39.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-40",
+    "title": "Speaking 40: Manger et boire",
+    "desc": "Manger et boire · Qui prépare le dîner à la maison ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking40.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-41",
+    "title": "Speaking 41: Manger et boire",
+    "desc": "Manger et boire · Le matin, où est-ce que tu manges ton petit déjeuner ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking41.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-42",
+    "title": "Speaking 42: Manger et boire",
+    "desc": "Manger et boire · D’habitude, où prends-tu le déjeuner ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking42.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-95",
+    "title": "Speaking 95: Manger et boire",
+    "desc": "Manger et boire · Où se trouve ton restaurant préféré ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking95.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-96",
+    "title": "Speaking 96: Manger et boire",
+    "desc": "Manger et boire · Le matin, que manges-tu au petit déjeuner ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking96.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-27",
+    "title": "Speaking 27: Les vêtements",
+    "desc": "Les vêtements · Qu’est-ce que tu portes comme vêtements le week-end ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking27.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-28",
+    "title": "Speaking 28: Les courses",
+    "desc": "Les courses · Où vas-tu d’habitude pour acheter de la nourriture ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking28.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-29",
+    "title": "Speaking 29: Les courses",
+    "desc": "Les courses · Quand fais-tu des courses en ville ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking29.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-30",
+    "title": "Speaking 30: Les courses",
+    "desc": "Les courses · Dans ta famille, qui achète les provisions ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking30.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-31",
+    "title": "Speaking 31: La ville et les magasins",
+    "desc": "La ville et les magasins · Comment vas-tu en ville d’habitude ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking31.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-32",
+    "title": "Speaking 32: Les courses",
+    "desc": "Les courses · Où est-ce que ta famille achète des provisions ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking32.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-91",
+    "title": "Speaking 91: Les vêtements et la mode",
+    "desc": "Les vêtements et la mode · En général, tu aimes les vêtements de quelle couleur ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking91.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-92",
+    "title": "Speaking 92: Les courses",
+    "desc": "Les courses · Combien de magasins est-ce qu’il y a près de chez toi ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking92.html",
     "access": "open"
   },
   {

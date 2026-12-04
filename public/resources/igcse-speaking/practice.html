@@ -109,13 +109,31 @@ table.t { border-collapse: collapse; width: 100%; font-size: .92rem; margin-top:
 (function () {
 'use strict';
 var IDX = window.HUB_INDEX || [], FIX = window.HUB_FIXED || {}, TH = window.HUB_THEMES || [];
+var RPONLY = document.documentElement.getAttribute('data-only') === 'rp';
 var framed = false;
 try { framed = window.top !== window.self; } catch (e) { framed = true; }
 var RP_GOAL = 120, RP_CAP = 180, TH_GOAL = 240, TH_CAP = 260, EXTRA_BELOW = 210;
 var SIL_WARN = 10000, SIL_STOP = 16000;
 var WHYRE = /parce\s*qu|\bcar\b|puisque|à cause|c['’]est pour|pour que|grâce à/i;
 var IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-var TL = { 1: 'Voyages et transports', 2: 'Transports et voyages', 3: 'Voyages et transports (3)', 4: 'Les transports', 5: 'Communication et technologie (1)', 6: 'Communication et technologie (2)', 7: 'Communication et technologie (3)', 8: 'Communication et technologie (4)', 9: 'Le monde naturel et l’environnement', 10: 'L’éducation', 11: 'Le monde naturel (2)', 12: 'Environnement 1', 13: 'Environnement 2', 14: 'Environnement 3', 15: 'Environnement 4', 16: 'Environnement 5' };
+var TL = {}; TH.forEach(function (t) { TL[t.n] = t.label; });
+var TCAT = [];
+TH.forEach(function (t) { if (TCAT.indexOf(t.cat) < 0) TCAT.push(t.cat); });
+var CORD = ['Start here', 'Travel and transport', 'Communication and technology', 'Nature and environment', 'Education', 'Countries and languages', 'Culture and festivals', 'Health, food and drink', 'Home and daily routine', 'Leisure, sport and media', 'Shopping and clothes', 'My town and region', 'Family and friends', 'Work'];
+TCAT.sort(function (x, y) { return (CORD.indexOf(x) + 99) % 99 - (CORD.indexOf(y) + 99) % 99; });
+var themeLoaded = {};
+function loadTheme(n) {
+  window.HUB_TH = window.HUB_TH || {};
+  if (window.HUB_TH[n]) return Promise.resolve(window.HUB_TH[n]);
+  if (themeLoaded[n]) return themeLoaded[n];
+  themeLoaded[n] = new Promise(function (res, rej) {
+    var sc = document.createElement('script'); sc.src = 'hub_th_' + n + '.js';
+    sc.onload = function () { window.HUB_TH[n] ? res(window.HUB_TH[n]) : rej(new Error('missing data')); };
+    sc.onerror = function () { delete themeLoaded[n]; rej(new Error('could not load theme ' + n)); };
+    document.head.append(sc);
+  });
+  return themeLoaded[n];
+}
 
 function $(s) { return document.querySelector(s); }
 function E(tag, attrs) {
@@ -316,7 +334,7 @@ async function beginSegment() {
       G.pre = [FIX.greet, card.scenSrc];
       card.q.forEach(function (parts, qi) { parts.forEach(function (pt, pi) { G.items.push({ kind: 'rp', qn: qi + 1, part: pi, parts: parts.length, fr: pt.fr, en: '', src: pt.src, altSrc: '' }); }); });
     } else {
-      var th = themeObj(p.n); G.th = th; G.goal = TH_GOAL; G.cap = TH_CAP;
+      var th = await loadTheme(p.n); G.th = th; G.goal = TH_GOAL; G.cap = TH_CAP;
       G.pre = [];
       if (R.si > 0 && R.plan[R.si - 1].type === 'rp') G.pre.push(FIX.rpEnd);
       G.pre.push(p.which === 2 ? th.intro2 : th.intro1);
@@ -598,13 +616,13 @@ function rulesBlock() {
       E('li', {}, 'Topic marks: Communication out of 15 and Quality of Language out of 15, for both conversations together. Total = 10 + 15 + 15 = 40.')));
 }
 function drawHome(main) {
-  main.append(E('h2', {}, 'Speaking Practice Box'));
-  main.append(E('p', { class: 'lede' }, 'Practise exactly like the Cambridge IGCSE French speaking test (0520/03). Choose what you want to practise.'));
+  main.append(E('h2', {}, RPONLY ? 'Role Play Practice' : 'Speaking Practice Box'));
+  main.append(E('p', { class: 'lede' }, RPONLY ? 'Practise the role play part of the Cambridge IGCSE French speaking test (0520/03) with real exam cards. Each one takes about 2 minutes.' : 'Practise exactly like the Cambridge IGCSE French speaking test (0520/03). Choose what you want to practise.'));
   function mode(k, t, d) { return E('button', { class: 'mode', type: 'button', onclick: function () { S.mode = k; S.screen = 'pick'; S.showFr = k !== 'exam'; draw(); } }, E('b', {}, t), E('span', {}, d)); }
-  main.append(E('div', { class: 'modes' },
-    mode('rp', 'One role play', 'About 2 minutes. Choose from 117 real role-play cards (2021–2025).'),
-    mode('theme', 'One theme', 'A 4-minute topic conversation. Choose from your 16 speaking themes.'),
-    mode('exam', 'Mini exam', '1 role play, then 2 different themes of your choice. The full Cambridge order.')));
+  main.append(E('div', { class: 'modes' }, RPONLY ? mode('rp', 'Start a role play', 'About 2 minutes. Choose from 153 real role-play cards (2021–2026).') : [
+    mode('rp', 'One role play', 'About 2 minutes. Choose from 153 real role-play cards (2021–2026).'),
+    mode('theme', 'One theme', 'A 4-minute topic conversation. Choose from all ' + TH.length + ' speaking themes, sorted by topic.'),
+    mode('exam', 'Mini exam', '1 role play, then 2 different themes of your choice. The full Cambridge order.')]));
   main.append(rulesBlock());
 }
 function drawPick(main) {
@@ -628,8 +646,10 @@ function drawPick(main) {
   if (needTh) {
     var tc = E('section', { class: 'card' }, E('h3', {}, (m === 'exam' ? '2. ' : '') + (nTh === 2 ? 'Two different themes' : 'Theme')));
     tc.append(E('p', { class: 'small' }, nTh === 2 ? 'Tap two themes. The first is topic conversation 1, the second is topic conversation 2.' : 'Tap one theme.'));
-    tc.append(E('div', { class: 'actions' }, E('button', { class: 'btn ghost', type: 'button', onclick: function () { var a = []; while (a.length < nTh) { var n = 1 + Math.floor(Math.random() * TH.length); if (a.indexOf(n) < 0) a.push(n); } S.ths = a; draw(); } }, nTh === 2 ? 'Choose 2 at random' : 'Random theme'), S.ths.length ? E('span', { class: 'fb good' }, 'Selected: ' + S.ths.map(function (n) { return 'Speaking ' + n; }).join(' then ')) : null));
-    tc.append(E('div', { class: 'grid' }, TH.map(function (t) {
+    tc.append(E('div', { class: 'actions' }, E('button', { class: 'btn ghost', type: 'button', onclick: function () { var a = []; while (a.length < nTh) { var n = TH[Math.floor(Math.random() * TH.length)].n; if (a.indexOf(n) < 0) a.push(n); } S.ths = a; draw(); } }, nTh === 2 ? 'Choose 2 at random' : 'Random theme'), S.ths.length ? E('span', { class: 'fb good' }, 'Selected: ' + S.ths.map(function (n) { return 'Speaking ' + n; }).join(' then ')) : null));
+    if (!S.cat) S.cat = TCAT[0];
+    tc.append(E('div', { class: 'chips' }, TCAT.map(function (c) { return E('button', { class: 'toggle', type: 'button', 'aria-pressed': S.cat === c, onclick: function () { S.cat = c; draw(); } }, c); })));
+    tc.append(E('div', { class: 'grid' }, TH.filter(function (t) { return t.cat === S.cat; }).map(function (t) {
       var on = S.ths.indexOf(t.n) >= 0, pos = S.ths.indexOf(t.n);
       return E('button', { class: 'pick', type: 'button', 'aria-pressed': on, onclick: function () {
         var i = S.ths.indexOf(t.n);
