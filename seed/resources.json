@@ -2230,6 +2230,354 @@
     "access": "open"
   },
   {
+    "id": "sp-51",
+    "title": "Speaking 51: Les fêtes et la culture",
+    "desc": "Les fêtes et la culture · C’est quand ton anniversaire ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking51.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-52",
+    "title": "Speaking 52: Les fêtes et la culture",
+    "desc": "Les fêtes et la culture · Quelle est ta fête préférée ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking52.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-53",
+    "title": "Speaking 53: Les fêtes et la culture",
+    "desc": "Les fêtes et la culture · Quelle est la date de ton anniversaire ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking53.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-54",
+    "title": "Speaking 54: Les fêtes et la culture",
+    "desc": "Les fêtes et la culture · Combien de fêtes célèbres-tu chaque année ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking54.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-55",
+    "title": "Speaking 55: Les fêtes et la culture",
+    "desc": "Les fêtes et la culture · Quelle est ta fête préférée ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking55.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-56",
+    "title": "Speaking 56: Les fêtes et la culture",
+    "desc": "Les fêtes et la culture · C’est quand ton anniversaire ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking56.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-57",
+    "title": "Speaking 57: Les fêtes et la culture",
+    "desc": "Les fêtes et la culture · Quelles fêtes est-ce que tu célèbres en famille ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking57.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-99",
+    "title": "Speaking 99: Les fêtes et la culture",
+    "desc": "Les fêtes et la culture · Quelle(s) fête(s) célèbres-tu avec tes amis ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking99.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-100",
+    "title": "Speaking 100: Les fêtes et la culture",
+    "desc": "Les fêtes et la culture · Comment s’appelle la fête la plus importante de ton pays ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking100.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-115",
+    "title": "Speaking 115: L’éducation",
+    "desc": "L’éducation · Tu es en quelle classe à l’école ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking115.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-116",
+    "title": "Speaking 116: L’éducation",
+    "desc": "L’éducation · Le matin, comment vas-tu à l’école ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking116.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-117",
+    "title": "Speaking 117: L’éducation",
+    "desc": "L’éducation · Cette année, tu étudies quelles matières scolaires ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking117.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-118",
+    "title": "Speaking 118: L’éducation",
+    "desc": "L’éducation · Quand fais-tu tes devoirs ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking118.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-80",
+    "title": "Speaking 80: La famille et les amis",
+    "desc": "La famille et les amis · Combien de personnes y a-t-il dans ta famille ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking80.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-81",
+    "title": "Speaking 81: La famille et les amis",
+    "desc": "La famille et les amis · Comment s’appelle ton/ta meilleur(e) ami(e) ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking81.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-82",
+    "title": "Speaking 82: La famille et les amis",
+    "desc": "La famille et les amis · De quelle couleur sont tes yeux ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking82.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-83",
+    "title": "Speaking 83: La famille et les amis",
+    "desc": "La famille et les amis · Comment s’appelle ton meilleur ou ta meilleure ami(e) ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking83.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-106",
+    "title": "Speaking 106: La famille et les amis",
+    "desc": "La famille et les amis · Quel âge as-tu ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking106.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-107",
+    "title": "Speaking 107: La famille et les amis",
+    "desc": "La famille et les amis · Comment s’appelle ton meilleur ami / ta meilleure amie ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking107.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-58",
+    "title": "Speaking 58: La maison et la vie quotidienne",
+    "desc": "La maison et la vie quotidienne · Combien de personnes habitent chez toi ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking58.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-59",
+    "title": "Speaking 59: La maison et la vie quotidienne",
+    "desc": "La maison et la vie quotidienne · D’habitude, à quelle heure te lèves-tu ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking59.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-60",
+    "title": "Speaking 60: La maison et la vie quotidienne",
+    "desc": "La maison et la vie quotidienne · Qui habite chez toi ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking60.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-61",
+    "title": "Speaking 61: La maison et la vie quotidienne",
+    "desc": "La maison et la vie quotidienne · Il y a combien de pièces dans ta maison ou ton appartement ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking61.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-62",
+    "title": "Speaking 62: La maison et la vie quotidienne",
+    "desc": "La maison et la vie quotidienne · Que fais-tu quand tu te lèves le matin ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking62.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-63",
+    "title": "Speaking 63: La maison et la vie quotidienne",
+    "desc": "La maison et la vie quotidienne · Qui prépare le petit déjeuner chez toi ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking63.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-64",
+    "title": "Speaking 64: La maison et la vie quotidienne",
+    "desc": "La maison et la vie quotidienne · Qui fait la cuisine chez toi ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking64.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-93",
+    "title": "Speaking 93: Les vêtements",
+    "desc": "Les vêtements · Où achètes-tu tes vêtements ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking93.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-94",
+    "title": "Speaking 94: Les vêtements",
+    "desc": "Les vêtements · Quelle est ta couleur préférée ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking94.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-65",
+    "title": "Speaking 65: La maison et la vie quotidienne",
+    "desc": "La maison et la vie quotidienne · Combien de pièces y a-t-il chez toi ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking65.html",
+    "access": "open"
+  },
+  {
     "id": "igr-m21-22",
     "title": "March 2021 · Paper 22",
     "desc": "Cambridge IGCSE French 0520 Paper 2 Reading. Tap words for meanings, 💡 for help, write your answers on the paper, then hand in. Answers unlock when your teacher releases them.",
