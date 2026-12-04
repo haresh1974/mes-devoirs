@@ -1822,6 +1822,54 @@
     "access": "open"
   },
   {
+    "id": "sp-24",
+    "title": "Speaking 24: L’éducation",
+    "desc": "L’éducation · Le matin, comment vas-tu à l’école ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking24.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-25",
+    "title": "Speaking 25: L’éducation",
+    "desc": "L’éducation · À l’école, combien de cours y a-t-il chaque jour ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking25.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-26",
+    "title": "Speaking 26: L’éducation",
+    "desc": "L’éducation · Où se trouve ton école exactement ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking26.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-33",
+    "title": "Speaking 33: La santé",
+    "desc": "La santé · Combien de repas manges-tu par jour ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking33.html",
+    "access": "open"
+  },
+  {
     "id": "igr-m21-22",
     "title": "March 2021 · Paper 22",
     "desc": "Cambridge IGCSE French 0520 Paper 2 Reading. Tap words for meanings, 💡 for help, write your answers on the paper, then hand in. Answers unlock when your teacher releases them.",
