@@ -2578,6 +2578,402 @@
     "access": "open"
   },
   {
+    "id": "sp-66",
+    "title": "Speaking 66: La maison et la vie quotidienne",
+    "desc": "La maison et la vie quotidienne · Dans quelle pièce manges-tu ton petit déjeuner chez toi ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking66.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-101",
+    "title": "Speaking 101: La maison et la vie quotidienne",
+    "desc": "La maison et la vie quotidienne · De quelle couleur est ta chambre ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking101.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-67",
+    "title": "Speaking 67: Les loisirs et les médias",
+    "desc": "Les loisirs et les médias · Où se trouve le cinéma le plus proche de ta maison ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking67.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-68",
+    "title": "Speaking 68: Les loisirs et les médias",
+    "desc": "Les loisirs et les médias · Avec qui vas-tu au cinéma d’habitude ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking68.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-69",
+    "title": "Speaking 69: Les loisirs et les médias",
+    "desc": "Les loisirs et les médias · Combien de télévisions y a-t-il chez toi ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking69.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-70",
+    "title": "Speaking 70: Les loisirs et les médias",
+    "desc": "Les loisirs et les médias · Qu’est-ce que tu fais souvent comme passe-temps ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking70.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-71",
+    "title": "Speaking 71: Les loisirs et les médias",
+    "desc": "Les loisirs et les médias · Qu’est-ce que tu fais le soir pour te relaxer ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking71.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-72",
+    "title": "Speaking 72: Les loisirs et les médias",
+    "desc": "Les loisirs et les médias · Le soir, dans quelle pièce est-ce que tu te reposes ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking72.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-73",
+    "title": "Speaking 73: Les loisirs et les médias",
+    "desc": "Les loisirs et les médias · Quel est ton passe-temps préféré ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking73.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-74",
+    "title": "Speaking 74: Les loisirs et les médias",
+    "desc": "Les loisirs et les médias · Quels sports fais-tu régulièrement ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking74.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-75",
+    "title": "Speaking 75: Les loisirs et les médias",
+    "desc": "Les loisirs et les médias · D’habitude, où écoutes-tu de la musique ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking75.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-76",
+    "title": "Speaking 76: Les loisirs et les médias",
+    "desc": "Les loisirs et les médias · Où est-ce que tu fais du sport ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking76.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-102",
+    "title": "Speaking 102: Les loisirs et les médias",
+    "desc": "Les loisirs et les médias · D’habitude, quand écoutes-tu de la musique ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking102.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-103",
+    "title": "Speaking 103: Les loisirs et les médias",
+    "desc": "Les loisirs et les médias · Quand est-ce que tu fais du sport d’habitude ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking103.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-111",
+    "title": "Speaking 111: La communication et la technologie",
+    "desc": "La communication et la technologie · Quel est ton appareil électronique préféré ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking111.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-112",
+    "title": "Speaking 112: La nature et l’environnement",
+    "desc": "La nature et l’environnement · Quel temps fait-il aujourd’hui ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking112.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-113",
+    "title": "Speaking 113: La nature et l’environnement",
+    "desc": "La nature et l’environnement · Dans quel pays habites-tu ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking113.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-114",
+    "title": "Speaking 114: La nature et l’environnement",
+    "desc": "La nature et l’environnement · Dans quel pays habites-tu ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking114.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-77",
+    "title": "Speaking 77: Ma ville et ma région",
+    "desc": "Ma ville et ma région · Dans quel pays habites-tu ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking77.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-78",
+    "title": "Speaking 78: Ma ville et ma région",
+    "desc": "Ma ville et ma région · Où habites-tu? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking78.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-79",
+    "title": "Speaking 79: Ma ville et ma région",
+    "desc": "Ma ville et ma région · Où se trouve ta région ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking79.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-104",
+    "title": "Speaking 104: Ma ville et ma région",
+    "desc": "Ma ville et ma région · Où habites-tu ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking104.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-105",
+    "title": "Speaking 105: Ma ville et ma région",
+    "desc": "Ma ville et ma région · Comment s’appelle ta ville ou ton village ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking105.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-87",
+    "title": "Speaking 87: Les voyages et les vacances",
+    "desc": "Les voyages et les vacances · Quand est-ce que tes vacances scolaires commencent cette année ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking87.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-88",
+    "title": "Speaking 88: Les voyages et les vacances",
+    "desc": "Les voyages et les vacances · Quand pars-tu en vacances chaque année ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking88.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-89",
+    "title": "Speaking 89: Les voyages et les vacances",
+    "desc": "Les voyages et les vacances · D’habitude, quand pars-tu en vacances ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking89.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-90",
+    "title": "Speaking 90: Les voyages et les vacances",
+    "desc": "Les voyages et les vacances · Qui organise les vacances dans ta famille ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking90.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-108",
+    "title": "Speaking 108: Les voyages et les vacances",
+    "desc": "Les voyages et les vacances · Comment vas-tu au collège d’habitude ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking108.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-109",
+    "title": "Speaking 109: Les voyages et les vacances",
+    "desc": "Les voyages et les vacances · Qui conduit une voiture dans ta famille ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking109.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-110",
+    "title": "Speaking 110: Les voyages et les vacances",
+    "desc": "Les voyages et les vacances · Combien de semaines durent tes grandes vacances ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking110.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-84",
+    "title": "Speaking 84: Le travail et les projets d’avenir",
+    "desc": "Le travail et les projets d’avenir · Qui travaille dans ta famille ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking84.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-85",
+    "title": "Speaking 85: Le travail et les projets d’avenir",
+    "desc": "Le travail et les projets d’avenir · Qui travaille dans ta famille ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking85.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-86",
+    "title": "Speaking 86: Le travail et les projets d’avenir",
+    "desc": "Le travail et les projets d’avenir · Qui travaille dans ta famille ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking86.html",
+    "access": "open"
+  },
+  {
     "id": "igr-m21-22",
     "title": "March 2021 · Paper 22",
     "desc": "Cambridge IGCSE French 0520 Paper 2 Reading. Tap words for meanings, 💡 for help, write your answers on the paper, then hand in. Answers unlock when your teacher releases them.",
