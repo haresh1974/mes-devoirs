@@ -1774,6 +1774,54 @@
     "access": "open"
   },
   {
+    "id": "sp-20",
+    "title": "Speaking 20: L’éducation",
+    "desc": "L’éducation · Combien d’élèves y a-t-il dans ta classe ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking20.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-21",
+    "title": "Speaking 21: L’éducation",
+    "desc": "L’éducation · Combien d’heures passes-tu au collège chaque jour ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking21.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-22",
+    "title": "Speaking 22: L’éducation",
+    "desc": "L’éducation · Il y a combien de cours par jour dans ton collège ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking22.html",
+    "access": "open"
+  },
+  {
+    "id": "sp-23",
+    "title": "Speaking 23: L’éducation",
+    "desc": "L’éducation · Combien d’élèves y a-t-il dans ta classe ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking23.html",
+    "access": "open"
+  },
+  {
     "id": "igr-m21-22",
     "title": "March 2021 · Paper 22",
     "desc": "Cambridge IGCSE French 0520 Paper 2 Reading. Tap words for meanings, 💡 for help, write your answers on the paper, then hand in. Answers unlock when your teacher releases them.",
