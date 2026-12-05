@@ -3949,6 +3949,18 @@
     "access": "open"
   },
   {
+    "id": "gr-slip4",
+    "title": "Slip Test 4: Guided paper (online)",
+    "desc": "Step by step: read the notes, pass the 10-question check, then solve each section with marks. Translations with correction levels.",
+    "group": "Grammar tests: Slip tests",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/slip-test-4/",
+    "access": "open"
+  },
+  {
     "id": "gr-a",
     "title": "Set A: Slip test",
     "desc": "Tenses, pronouns, comparatives, relative pronouns, negation",
