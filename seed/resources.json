@@ -4127,7 +4127,8 @@
       "ICSE"
     ],
     "url": "/resources/teacher/grammar-tests/setA.html",
-    "access": "assigned"
+    "access": "assigned",
+    "added": "2026-11-16"
   },
   {
     "id": "gr-b",
@@ -4139,7 +4140,8 @@
       "ICSE"
     ],
     "url": "/resources/teacher/grammar-tests/setB.html",
-    "access": "assigned"
+    "access": "assigned",
+    "added": "2026-11-16"
   },
   {
     "id": "gr-c",
@@ -4151,7 +4153,8 @@
       "ICSE"
     ],
     "url": "/resources/teacher/grammar-tests/setC.html",
-    "access": "assigned"
+    "access": "assigned",
+    "added": "2026-11-16"
   },
   {
     "id": "gr-d",
@@ -4163,7 +4166,8 @@
       "ICSE"
     ],
     "url": "/resources/teacher/grammar-tests/setD.html",
-    "access": "assigned"
+    "access": "assigned",
+    "added": "2026-11-16"
   },
   {
     "id": "gr-e",
@@ -4175,7 +4179,8 @@
       "ICSE"
     ],
     "url": "/resources/teacher/grammar-tests/setE.html",
-    "access": "assigned"
+    "access": "assigned",
+    "added": "2026-11-16"
   },
   {
     "id": "gr-f",
@@ -4187,7 +4192,8 @@
       "ICSE"
     ],
     "url": "/resources/teacher/grammar-tests/setF.html",
-    "access": "assigned"
+    "access": "assigned",
+    "added": "2026-11-16"
   },
   {
     "id": "gr-g",
@@ -4199,7 +4205,8 @@
       "ICSE"
     ],
     "url": "/resources/teacher/grammar-tests/setG.html",
-    "access": "assigned"
+    "access": "assigned",
+    "added": "2026-11-16"
   },
   {
     "id": "gr-h",
@@ -4211,7 +4218,8 @@
       "ICSE"
     ],
     "url": "/resources/teacher/grammar-tests/setH.html",
-    "access": "assigned"
+    "access": "assigned",
+    "added": "2026-11-16"
   },
   {
     "id": "gr-i",
@@ -4223,7 +4231,8 @@
       "ICSE"
     ],
     "url": "/resources/teacher/grammar-tests/setI.html",
-    "access": "assigned"
+    "access": "assigned",
+    "added": "2026-11-16"
   },
   {
     "id": "gr-j",
@@ -4235,7 +4244,8 @@
       "ICSE"
     ],
     "url": "/resources/teacher/grammar-tests/setJ.html",
-    "access": "assigned"
+    "access": "assigned",
+    "added": "2026-11-16"
   },
   {
     "id": "gr-k",
@@ -4247,7 +4257,8 @@
       "ICSE"
     ],
     "url": "/resources/teacher/grammar-tests/setK.html",
-    "access": "assigned"
+    "access": "assigned",
+    "added": "2026-11-16"
   },
   {
     "id": "gr-l",
@@ -4259,7 +4270,8 @@
       "ICSE"
     ],
     "url": "/resources/teacher/grammar-tests/setL.html",
-    "access": "assigned"
+    "access": "assigned",
+    "added": "2026-11-16"
   },
   {
     "id": "gr-m",
@@ -4271,7 +4283,8 @@
       "ICSE"
     ],
     "url": "/resources/teacher/grammar-tests/setM.html",
-    "access": "assigned"
+    "access": "assigned",
+    "added": "2026-11-16"
   },
   {
     "id": "gr-n",
@@ -4283,7 +4296,8 @@
       "ICSE"
     ],
     "url": "/resources/teacher/grammar-tests/setN.html",
-    "access": "assigned"
+    "access": "assigned",
+    "added": "2026-11-16"
   },
   {
     "id": "gr-slip4",
@@ -4295,8 +4309,9 @@
       "ICSE",
       "IGCSE"
     ],
-    "url": "/resources/slip-test-4/",
-    "access": "open"
+    "url": "/resources/teacher/slip-test-4/index.html",
+    "access": "assigned",
+    "added": "2026-12-06"
   },
   {
     "id": "rc-01",
