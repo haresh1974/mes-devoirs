@@ -56,6 +56,7 @@ const SPM={"sp-box":"Start here","sp-rp":"Role plays","sp-1":"Travel and transpo
 const spSub=(r)=>SPM[r.id]||'Nature and environment';
 const strip=(r)=>r.group.replace(/^[^:]+: /,'');
 const COLLS=[
+ {k:'g9',ic:'📝',t:'Grade 9_Final_Revision',d:'Final revision packs and tests for Grade 9.',test:(r)=>r.group.indexOf('Grade 9_Final_Revision')===0,sub:strip},
  {k:'dial',ic:'💬',t:'Speaking dialogues',d:'Role-play dialogues sorted by topic.',test:(r)=>r.group.indexOf('ICSE dialogues')===0,sub:strip},
  {k:'wr',ic:'🧠',t:'Writing mind maps',d:'Full writing guides with vocabulary, models and toolboxes.',test:(r)=>r.group.indexOf('ICSE writing')===0,sub:strip},
  {k:'rc',ic:'📖',t:'Reading comprehension',d:'Passages with questions, from board and school papers.',test:(r)=>r.group==='Reading comprehension (ICSE)',sub:rcSub,order:['Board papers 1995 to 2026','Practice sets','School and preliminary papers']},

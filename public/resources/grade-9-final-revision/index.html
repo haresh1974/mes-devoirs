@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grade 9_Final_Revision · Un film que j'ai vu récemment</title>
+<style>
+:root{--navy:#1b4f72;--orange:#f59e42;--bg:#e3eef9;--card:#ffffff;--ink:#222a31;--mute:#5d6b76;--line:#c9d6e2;--ok:#d5e8c4;--okb:#3c8d40;--okt:#1e7b3a;--bad:#f9d5d9;--badb:#c0504d;--hint:#fff2b3;--chip:#d6e6f5}
+:root:not([data-theme="light"]){color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10202d;--card:#18303f;--ink:#e8eff5;--mute:#9db1c0;--line:#2f4a5c;--ok:#21452c;--okb:#5fbf6a;--okt:#a8e6b0;--bad:#4a2327;--badb:#e07a76;--hint:#4a4120;--chip:#24475f;--navy:#7fb6dd;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10202d;--card:#18303f;--ink:#e8eff5;--mute:#9db1c0;--line:#2f4a5c;--ok:#21452c;--okb:#5fbf6a;--okt:#a8e6b0;--bad:#4a2327;--badb:#e07a76;--hint:#4a4120;--chip:#24475f;--navy:#7fb6dd;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 "Trebuchet MS",Verdana,system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head><body>
+<style>
+header{background:var(--navy);color:#fff;padding:12px 16px}
+:root[data-theme="dark"] header{color:#10202d}
+.hin{max-width:1000px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.brand{font-weight:700;font-size:19px}.brand small{display:block;font-weight:400;font-size:13px;opacity:.85}
+.who{display:flex;gap:8px;align-items:center;font-size:14px}
+.who input{padding:6px 10px;border-radius:8px;border:2px solid var(--orange);font:inherit;width:170px;background:#fff;color:#222}
+.tabs{max-width:1000px;margin:14px auto 0;padding:0 16px;display:flex;gap:8px}
+.tab{flex:1;padding:12px;border:2px solid var(--navy);border-radius:12px;background:var(--card);color:var(--navy);font:700 17px inherit;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--navy);color:#fff}
+:root[data-theme="dark"] .tab[aria-selected="true"]{color:#10202d}
+main{max-width:1000px;margin:14px auto 60px;padding:0 16px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+h2{margin:0 0 4px;font-size:23px;color:var(--navy)}h3{margin:16px 0 6px;font-size:18px;color:var(--navy)}
+.sub{color:var(--mute);font-size:15px;margin:0 0 10px}
+.bar{height:12px;border-radius:8px;background:var(--line);overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--okb);width:0;transition:width .3s}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.chip{border:2px solid var(--line);border-radius:12px;background:var(--card);padding:8px 10px;text-align:left;cursor:pointer;font:inherit;color:var(--ink);display:flex;gap:8px;align-items:center}
+.chip b{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:8px;background:var(--chip);color:var(--navy)}
+.chip span{font-size:14px;line-height:1.2}.chip.cur{border-color:var(--orange);box-shadow:0 0 0 2px var(--orange)}.chip.done{background:var(--ok);border-color:var(--okb)}.chip.done b{background:var(--okb);color:#fff}
+.part{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:12px 0 6px}
+.btn{border:0;border-radius:10px;padding:10px 16px;background:var(--orange);color:#222;font:700 16px inherit;cursor:pointer}.btn.sec{background:var(--chip);color:var(--navy)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gtxt{line-height:2.5}.gtxt .p{margin:0 0 10px;padding:8px 12px;border-radius:10px}
+input.g,select.g{font:inherit;padding:2px 6px;border:2px solid var(--line);border-bottom-color:var(--navy);border-radius:6px;background:var(--card);color:var(--ink);text-align:center;min-width:60px}
+input.g.ok,select.g.ok,input.t.ok{background:var(--ok);border-color:var(--okb);color:var(--okt);font-weight:700}
+input.g.no,input.t.no,select.g.no{background:var(--bad);border-color:var(--badb)}
+.hint{font-size:13px;color:var(--mute);font-style:italic;margin:0 6px 0 3px}
+.n{font-size:12px;font-weight:700;color:var(--navy);vertical-align:super}
+input.t,textarea.t{font:inherit;width:100%;padding:8px 10px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+textarea.t{min-height:90px;resize:vertical}
+.q{display:grid;gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}.q:last-child{border:0}
+.q .lab{font-weight:700}.q .en{color:var(--mute);font-style:italic;font-size:15px}
+.opt{border:2px solid var(--line);background:var(--card);border-radius:10px;padding:6px 14px;font:inherit;cursor:pointer;color:var(--ink)}.opt.ok{background:var(--ok);border-color:var(--okb);color:var(--okt);font-weight:700}.opt.no{background:var(--bad);border-color:var(--badb)}
+.note{padding:10px 12px;border-radius:10px;background:var(--hint);font-size:15px}.note.ok{background:var(--ok);color:var(--okt)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:640px){.two{grid-template-columns:1fr}}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl td,.tbl th{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}.tbl th{background:var(--chip);color:var(--navy)}
+.flow{display:grid;grid-template-columns:150px 1fr;gap:8px;margin:6px 0;align-items:stretch}.flow .l{font-size:14px;text-align:right;padding-right:8px;border-right:5px solid var(--c);}.flow .l b{display:block;color:var(--c)}.flow .r{padding:8px 12px;border-radius:8px;background:var(--bgc)}
+@media(max-width:600px){.flow{grid-template-columns:1fr}.flow .l{text-align:left;border:0}}
+.cwwrap{overflow-x:auto;padding-bottom:6px}.cw{display:grid;gap:0;width:max-content}.cw div{width:36px;height:36px}.cw input{width:36px;height:36px;border:1.5px solid #333;text-align:center;font:700 19px inherit;text-transform:uppercase;padding:0;background:#fff;color:#111;border-radius:0}.cw input.ok{background:#bfe3b4}.cw input:focus{outline:3px solid var(--orange);z-index:2;position:relative}.cw .c{position:relative}.cw .c i{position:absolute;top:1px;left:3px;font:700 10px/1 inherit;color:#1b4f72;pointer-events:none;font-style:normal;z-index:3}
+.clues{columns:2;gap:20px;font-size:15px}@media(max-width:600px){.clues{columns:1}}.clues li{cursor:pointer;margin:2px 0}.clues li.ok{color:var(--okt);text-decoration:line-through}
+.errp{line-height:2.1;padding:10px 14px;border-left:5px solid var(--navy);margin:8px 0;background:var(--card)}.w{cursor:pointer;border-radius:5px;padding:1px 2px}.w:hover{background:var(--hint)}.w.found{background:var(--hint);outline:2px solid var(--orange)}.w.fix{background:var(--ok)}.w.miss{background:var(--bad)}
+.lock{opacity:.6}.big{font-size:30px;font-weight:700;color:var(--navy)}
+.badge{display:inline-block;padding:2px 10px;border-radius:20px;font-size:13px;font-weight:700;background:var(--chip);color:var(--navy)}.badge.t{background:var(--hint);color:#5a4a00}.badge.g{background:var(--ok);color:var(--okt)}
+.ladder div{padding:8px 12px;margin:3px 0;border-radius:8px;font-weight:700}
+.timer{font:700 34px inherit;color:var(--navy)}
+.mod{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;place-items:center;z-index:50;padding:16px}.mod.on{display:grid}.mod .card{max-width:440px;text-align:center}
+.pre{white-space:pre-wrap;font:14px/1.5 ui-monospace,Menlo,monospace;background:var(--card);border:2px dashed var(--line);border-radius:10px;padding:10px;max-height:260px;overflow:auto}
+</style>
+<header><div class="hin"><div class="brand"><a href="/resources/" style="color:#fff;text-decoration:none;font-size:13px;display:block;opacity:.85">← Resources</a>Learn French with Haresh Sir<small>Un e-mail à un ami : un film que j'ai vu récemment</small></div>
+<div class="who"><label for="nm">Name</label><input id="nm" autocomplete="off" placeholder="Your name"><label class="row" style="gap:4px"><input type="checkbox" id="prev"> teacher preview</label></div></div></header>
+<div class="tabs" role="tablist"><button class="tab" role="tab" id="tabP" aria-selected="true">Practice</button><button class="tab" role="tab" id="tabT" aria-selected="false">Tests</button></div>
+<main id="main"></main>
+<div class="mod" id="mod"><div class="card"><h2 id="modT"></h2><p id="modB"></p><button class="btn" id="modOk">OK</button></div></div>
+<script>
+// ======== helpers ========
+const $=(s,e=document)=>e.querySelector(s);
+function h(tag,a,...k){const e=document.createElement(tag);if(a)for(const[x,v]of Object.entries(a)){if(x==='class')e.className=v;else if(x==='html')e.innerHTML=v;else if(x.startsWith('on'))e.addEventListener(x.slice(2),v);else if(v!==false&&v!=null)e.setAttribute(x,v===true?'':v)}k.flat().forEach(c=>{if(c==null||c===false)return;e.append(c.nodeType?c:document.createTextNode(c))});return e}
+const norm=s=>String(s).toLowerCase().replace(/œ/g,'oe').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’‘`´]/g,"'").replace(/[^a-z0-9' ]/g,'').replace(/\s+/g,' ').trim();
+const rawn=s=>String(s).toLowerCase().replace(/[’‘`´]/g,"'").replace(/\s+/g,' ').trim();
+const curl=s=>s.replace(/'/g,'’');
+let AC;function beep(ok){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;(ok?[660,880]:[220]).forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(.12,t+i*.1);g.gain.exponentialRampToValueAtTime(.001,t+i*.1+.18);o.connect(g).connect(AC.destination);o.start(t+i*.1);o.stop(t+i*.1+.2)})}catch(e){}}
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuf(a,seed){const r=rng(seed),b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+// ======== state ========
+let S={name:'',solved:{},free:{},tests:{},text:{}};
+try{const x=localStorage.getItem('fwh_hp1');if(x)S=Object.assign(S,JSON.parse(x))}catch(e){}
+const save=()=>{try{localStorage.setItem('fwh_hp1',JSON.stringify(S))}catch(e){}};
+const isSolved=k=>!!S.solved[k];
+function solve(k,quiet){if(!S.solved[k]){S.solved[k]=1;save();if(!quiet)beep(true);refreshProgress()}}
+// ======== data: the essay ========
+const MK=/\[\[(\w+)\|([^|\]]+)\|([^|\]]+)(?:\|([^\]]+))?\]\]/g;
+const PARTS=[
+{label:'1. Greeting',flow:'Say hello, ask how your friend is and say that you are fine.',tip:'présent',
+fr:"Chère Sharvari, Bonjour ! Comment ça va ? J'[[V1|espère|to hope|présent]] que tes [[N1|parents|parents|plural]] et toi [[V2|allez|to go|présent]] bien. Je vais bien.",
+en:"Dear Sharvari, Hello! How are you? I hope that your parents and you are well. I am well."},
+{label:'2. Purpose of the e-mail',flow:'Say why you are writing and name the film.',tip:'présent, passé composé',
+fr:"J'[[V1|écris|to write|présent]] cet [[N1|e-mail|e-mail]] pour parler d'un [[N2|film|film]] que j'[[V1|ai vu|to see|passé composé]] récemment. Il s'appelle Harry Potter.",
+en:"I am writing this e-mail to talk about a film that I saw recently. It is called Harry Potter."},
+{label:'3. The film and its author',flow:'Give facts: how many parts there are, which one you saw, the director and the writer of the books.',tip:'présent, passé composé',
+fr:"Il y a huit [[N1|parties|parts|plural]] en tout. J'[[V2|ai vu|to see|passé composé]] la deuxième partie. Le [[N2|réalisateur|director]] s'appelle Chris et l'[[N1|écrivaine|writer (female)]] de ces livres s'appelle J.K. Rowling.",
+en:"There are eight parts in all. I saw the second part. The director is called Chris and the writer of these books is called J.K. Rowling."},
+{label:'4. The main characters',flow:'Name the main characters and describe what Harry looks like.',tip:'présent',
+fr:"Les [[N1|personnages|characters|plural]] principaux [[V1|sont|to be|présent]] Harry, Hermione et Ron. Harry [[V2|a|to have|présent]] les [[N1|cheveux|hair|plural]] bruns, il [[V1|porte|to wear|présent]] des [[N1|lunettes|glasses|plural]] rondes et un [[N2|pantalon|trousers]] noir, et il [[V1|a|to have|présent]] une [[N1|cicatrice|scar]] sur le [[N2|front|forehead]].",
+en:"The main characters are Harry, Hermione and Ron. Harry has brown hair, he wears round glasses and black trousers, and he has a scar on his forehead."},
+{label:'5. The story',flow:'Say what the villain tries to do and what happens to Harry.',tip:'présent',
+fr:"Voldemort [[V1|essaie|to try|présent]] de tuer Harry, mais ce n'est pas le cas et Harry [[V1|survit|to survive|présent]].",
+en:"Voldemort tries to kill Harry, but that is not what happens and Harry survives."},
+{label:'6. Your opinion',flow:'Say how well you know the books, then give your opinion of the film.',tip:'présent, imparfait, passé composé',
+fr:"Je [[V1|connais|to know|présent]] tous les [[N1|livres|books|plural]]. Les personnages dans le film [[V2|étaient|to be|imparfait]] meilleurs que dans le livre. J'[[V1|ai trouvé|to find|passé composé]] que le film Harry Potter [[V2|représente|to represent|présent]] un des meilleurs [[N1|films|films|plural]] de ce [[N2|genre|type, kind]].",
+en:"I know all the books. The characters in the film were better than in the book. I found that the film Harry Potter represents one of the best films of this kind."}
+];
+PARTS.forEach(p=>{p.fr=curl(p.fr);p.en=curl(p.en)});
+const STRONG=['#e76f51','#e8a33d','#52b788','#4a7fc1','#7b68ee','#f4845f'],PASTEL=['#fde9e7','#fff3d6','#e5f4e3','#e3eefa','#efe6f8','#ffe8d1'];
+const strip=s=>s.replace(MK,(m,g,t)=>t);
+function tokens(s){const out=[];let i=0;for(const m of s.matchAll(MK)){if(m.index>i)out.push({t:s.slice(i,m.index)});out.push({g:m[1],t:m[2],en:m[3],x:m[4]});i=m.index+m[0].length}if(i<s.length)out.push({t:s.slice(i)});return out}
+const PARA=[[0,1],[2,3],[4,5]];
+// ======== answer matching ========
+function judge(val,ans){ // returns 'ok' | 'acc' (accents differ) | ''
+  if(rawn(val)===rawn(ans))return 'ok';
+  if(norm(val)===norm(ans)&&norm(val)!=='')return 'acc';return ''}
+function typed(inp,ans,onok,accepted=[]){ // instant check for an <input>
+  const all=[ans,...accepted];
+  const run=()=>{if(inp.disabled)return;const v=inp.value;if(!v){inp.className=inp.className.replace(/ ?(ok|no)/g,'');return}
+    for(const a of all){const j=judge(v,a);if(j){inp.value=a;inp.classList.remove('no');inp.classList.add('ok');inp.disabled=true;onok&&onok(j==='acc');return}}
+    const long=norm(v).length>=norm(ans).length;inp.classList.toggle('no',long)};
+  inp.addEventListener('input',run);inp.addEventListener('keydown',e=>{if(e.key==='Enter'){run();if(!inp.classList.contains('ok')){inp.classList.add('no');beep(false)}}});
+  return run}
+function showAns(inp,ans){inp.value=ans;inp.classList.remove('no');inp.classList.add('ok');inp.disabled=true}
+// ======== SECTION REGISTRY ========
+const SECS=[];const add=s=>SECS.push(s);
+const dots=(n)=>'_'.repeat(n);
+// ---- read
+add({id:'read',part:1,letter:'0',title:'Read the essay',total:1,render(el,api){
+  el.append(h('p',{class:'sub'},'Read the e-mail on the left, check the English on the right, then look at the plan of the essay.'));
+  const t=h('table',{class:'tbl'},h('tr',null,h('th',null,'Français'),h('th',null,'English')),
+    h('tr',null,h('td',null,"De : [ton adresse e-mail]   À : [l’adresse de ton ami]   Objet : parler d’un film que j’ai vu récemment"),h('td',null,h('i',null,'From: [your e-mail address]   To: [your friend’s address]   Subject: talking about a film I saw recently'))),
+    ...PARA.map(g=>h('tr',null,h('td',null,g.map(i=>strip(PARTS[i].fr)).join(' ')),h('td',null,h('i',null,g.map(i=>PARTS[i].en).join(' '))))));
+  el.append(h('div',{style:'overflow-x:auto'},t),h('h3',null,'The plan of the essay'));
+  PARTS.forEach((p,i)=>el.append(h('div',{class:'flow',style:`--c:${STRONG[i]};--bgc:${PASTEL[i]}`},h('div',{class:'l'},h('b',null,p.label),p.flow,h('div',{class:'hint'},p.tip)),h('div',{class:'r'},strip(p.fr)))));
+  el.append(h('div',{class:'row',style:'margin-top:12px'},h('button',{class:'btn',onclick:()=>{solve('read:1');api.refresh()}},isSolved('read:1')?'✔ Read':'I have read it')))}});
+// ---- gap sections A B C
+function gapSection(id,letter,title,groups,desc,total){add({id,part:1,letter,title,total,render(el,api){
+  el.append(h('p',{class:'sub'},desc));let n=0;const inputs=[];
+  const box=h('div',{class:'gtxt'});
+  PARTS.forEach((p,pi)=>{const d=h('div',{class:'p',style:`background:${PASTEL[pi]}`});
+    tokens(p.fr).forEach(tk=>{if(tk.g&&groups.includes(tk.g)){n++;const k=`${id}:${n}`,a=tk.t;
+      const inp=h('input',{class:'g',size:Math.max(6,a.length+1),autocomplete:'off',autocapitalize:'off',spellcheck:'false','aria-label':'answer '+n});
+      d.append(h('span',{class:'n'},n),' ',inp,h('span',{class:'hint'},'('+(tk.g[0]==='V'?`${tk.en} – ${tk.x}`:`${tk.en}${tk.x==='plural'?', plural':''}`)+')'),' ');
+      inputs.push({inp,a,k});
+      typed(inp,a,acc=>{solve(k);if(acc)toast('Right! Check the accents: '+a)});
+      if(isSolved(k))showAns(inp,a)}
+      else d.append(tk.t)});box.append(d)});
+  el.append(box);
+  el.append(h('div',{class:'row'},h('button',{class:'btn sec',onclick:()=>{const x=inputs.find(i=>!i.inp.disabled);if(x){x.inp.placeholder=x.a[0]+'…';x.inp.focus()}}},'Hint: first letter'),
+   h('button',{class:'btn sec',onclick:()=>{inputs.forEach(x=>{if(!x.inp.disabled){showAns(x.inp,x.a)}});beep(true)}},'Show all answers')));
+  const bk=h('div',{class:'note',style:'margin-top:10px'},'Tip: the article before each blank tells you the gender. Answers turn green as soon as they are right; accents are checked kindly.');el.append(bk)}})}
+gapSection('A','A','Dix verbes',['V1'],'Type the 10 missing verbs. The English verb and the tense are in brackets; the subject is already in the text.',10);
+gapSection('B','B','Dix noms',['N1'],'Type the 10 missing nouns. “plural” means the noun is plural.',10);
+gapSection('C','C','Verbes et noms',['V2','N2'],'Now both together: 5 verbs and 5 nouns.',10);
+function toast(t){const x=$('#toast')||h('div',{id:'toast',style:'position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;z-index:60;display:none;max-width:90%'});if(!x.parentNode)document.body.append(x);x.textContent=t;x.style.display='block';clearTimeout(x._t);x._t=setTimeout(()=>x.style.display='none',2600)}
+// ---- D error hunt
+const ERRP=[
+"Chère Sharvari, Bonjour ! Comment ça va ? J'espère que tes parents et toi [[allons|allez]] bien. [[Je va|Je vais]] bien. J'écris [[cette e-mail|cet e-mail]] pour parler d'un film que [[j'ai vue|j'ai vu]] récemment. Il s'appelle Harry Potter.",
+"Il y a [[huit partie|huit parties]] en tout. J'ai vu [[le deuxième partie|la deuxième partie]]. [[Le réalisatrice|Le réalisateur]] s'appelle Chris et l'écrivaine de ces livres s'appelle J.K. Rowling. Les personnages [[principales|principaux]] sont Harry, Hermione et Ron.",
+"Harry a les cheveux [[brun|bruns]], il porte des lunettes rondes et un pantalon noir, et il a [[un cicatrice|une cicatrice]] sur le front. Voldemort essaie de tuer Harry, mais ce n'est pas le cas et Harry [[survivent|survit]]. J'ai trouvé que le film Harry Potter représente un des [[meilleurs film|meilleurs films]] de ce genre."];
+add({id:'D',part:1,letter:'D',title:'Chasse aux erreurs',total:12,render(el,api){
+  el.append(h('p',{class:'sub'},'Each paragraph has 4 mistakes. Tap a word you think is wrong. If you are right, type the correction.'));let n=0;
+  ERRP.forEach((p,pi)=>{const box=h('div',{class:'errp'});const fixes=h('div');
+    const parts=p.split(/(\[\[[^\]]+\]\])/).filter(Boolean);
+    parts.forEach(seg=>{const m=seg.match(/^\[\[([^|]+)\|([^\]]+)\]\]$/);
+      if(m){n++;const k=`D:${n}`;const sp=h('span',{class:'w'},m[1]);box.append(sp,' ');
+        const open=()=>{if(sp._o)return;sp._o=1;sp.classList.add('found');const inp=h('input',{class:'t',style:'max-width:260px',autocomplete:'off',autocapitalize:'off',spellcheck:'false','aria-label':'correction for '+m[1]});
+          typed(inp,m[2],()=>{solve(k);sp.classList.remove('found');sp.classList.add('fix')});
+          fixes.append(h('div',{class:'row',style:'margin:4px 0'},h('b',null,m[1]+'  →'),inp));
+          if(isSolved(k)){showAns(inp,m[2]);sp.classList.remove('found');sp.classList.add('fix')}else inp.focus()};
+        sp.addEventListener('click',open);if(isSolved(k))open()}
+      else seg.split(/(\s+)/).forEach(w=>{if(!w.trim()){box.append(w);return}const sp=h('span',{class:'w'},w);sp.addEventListener('click',()=>{sp.classList.add('miss');beep(false);setTimeout(()=>sp.classList.remove('miss'),700)});box.append(sp)})});
+    el.append(h('h3',null,'Paragraphe '+(pi+1)),box,fixes)})}});
+// ---- E crossword
+const CW={"w": 17, "h": 14, "grid": [["", "", "", "", "", "", "", "", "", "", "L", "I", "V", "R", "E", "S", ""], ["", "", "", "", "", "", "P", "", "", "", "", "", "", "O", "", "", ""], ["", "E", "", "", "", "", "O", "", "", "", "L", "", "", "N", "", "", ""], ["", "S", "", "P", "", "", "R", "", "F", "", "U", "", "", "D", "", "", ""], ["", "P", "", "R", "", "", "T", "", "I", "", "N", "", "", "E", "", "", ""], ["", "E", "", "I", "", "M", "E", "I", "L", "L", "E", "U", "R", "S", "", "", ""], ["B", "R", "U", "N", "S", "", "", "", "M", "", "T", "", "E", "", "", "", ""], ["", "E", "", "C", "", "P", "", "F", "", "", "T", "", "C", "", "", "", ""], ["", "", "C", "I", "C", "A", "T", "R", "I", "C", "E", "", "E", "", "", "", ""], ["", "", "", "P", "", "R", "", "O", "", "", "S", "", "M", "", "", "", ""], ["", "", "", "A", "", "T", "", "N", "", "", "", "", "M", "", "", "T", ""], ["", "", "", "U", "", "I", "", "T", "", "", "C", "H", "E", "V", "E", "U", "X"], ["", "", "", "X", "", "E", "", "", "", "", "", "", "N", "", "", "E", ""], ["", "", "", "", "", "S", "", "P", "A", "R", "E", "N", "T", "S", "", "R", ""]], "num": {"0,10": 1, "0,13": 2, "1,6": 3, "2,1": 4, "2,10": 5, "3,3": 6, "3,8": 7, "5,5": 8, "5,12": 9, "6,0": 10, "7,5": 11, "7,7": 12, "8,2": 13, "10,15": 14, "11,10": 15, "13,7": 16}, "words": [{"n": 1, "d": "A", "r": 0, "c": 10, "len": 6, "clue": "books", "a": "LIVRES"}, {"n": 8, "d": "A", "r": 5, "c": 5, "len": 9, "clue": "best (masculine plural)", "a": "MEILLEURS"}, {"n": 10, "d": "A", "r": 6, "c": 0, "len": 5, "clue": "brown (masculine plural)", "a": "BRUNS"}, {"n": 13, "d": "A", "r": 8, "c": 2, "len": 9, "clue": "scar", "a": "CICATRICE"}, {"n": 15, "d": "A", "r": 11, "c": 10, "len": 7, "clue": "hair (plural in French)", "a": "CHEVEUX"}, {"n": 16, "d": "A", "r": 13, "c": 7, "len": 7, "clue": "mother and father", "a": "PARENTS"}, {"n": 2, "d": "D", "r": 0, "c": 13, "len": 6, "clue": "round (feminine plural)", "a": "RONDES"}, {"n": 3, "d": "D", "r": 1, "c": 6, "len": 5, "clue": "wears (il / elle ...)", "a": "PORTE"}, {"n": 4, "d": "D", "r": 2, "c": 1, "len": 6, "clue": "hope (j'...)", "a": "ESPERE"}, {"n": 5, "d": "D", "r": 2, "c": 10, "len": 8, "clue": "glasses (spectacles)", "a": "LUNETTES"}, {"n": 6, "d": "D", "r": 3, "c": 3, "len": 10, "clue": "main (masculine plural)", "a": "PRINCIPAUX"}, {"n": 7, "d": "D", "r": 3, "c": 8, "len": 4, "clue": "movie", "a": "FILM"}, {"n": 9, "d": "D", "r": 5, "c": 12, "len": 9, "clue": "recently", "a": "RECEMMENT"}, {"n": 11, "d": "D", "r": 7, "c": 5, "len": 7, "clue": "parts (plural)", "a": "PARTIES"}, {"n": 12, "d": "D", "r": 7, "c": 7, "len": 5, "clue": "forehead", "a": "FRONT"}, {"n": 14, "d": "D", "r": 10, "c": 15, "len": 4, "clue": "to kill", "a": "TUER"}]};
+add({id:'E',part:1,letter:'E',title:'Mots croisés',total:CW.words.length,render(el,api){
+  el.append(h('p',{class:'sub'},'Read the English clues and type the French words. Ignore accents (é = E). A finished word turns green.'));
+  const wrap=h('div',{class:'cwwrap'}),grid=h('div',{class:'cw',style:`grid-template-columns:repeat(${CW.w},36px)`});const cells={};let dir='A';
+  for(let r=0;r<CW.h;r++)for(let c=0;c<CW.w;c++){const ch=CW.grid[r][c];if(!ch){grid.append(h('div'));continue}
+    const inp=h('input',{maxlength:1,autocomplete:'off',autocapitalize:'characters',spellcheck:'false','aria-label':`row ${r+1} column ${c+1}`});cells[r+','+c]=inp;
+    const nm=CW.num[r+','+c];const cell=h('div',{class:'c'},inp,nm?h('i',null,nm):null);grid.append(cell);
+    inp.addEventListener('focus',()=>{const hasA=cells[r+','+(c+1)]||CW.grid[r][c+1],hasD=CW.grid[r+1]&&CW.grid[r+1][c];if(dir==='A'&&!(CW.grid[r][c+1]||CW.grid[r][c-1]))dir='D';if(dir==='D'&&!((CW.grid[r+1]&&CW.grid[r+1][c])||(CW.grid[r-1]&&CW.grid[r-1][c])))dir='A'});
+    inp.addEventListener('click',()=>{const a=CW.grid[r][c+1]||CW.grid[r][c-1],d=(CW.grid[r+1]&&CW.grid[r+1][c])||(CW.grid[r-1]&&CW.grid[r-1][c]);if(a&&d)dir=dir==='A'?'D':'A';inp.select()});
+    inp.addEventListener('input',()=>{inp.value=norm(inp.value).toUpperCase().slice(-1);if(inp.value){const nr=dir==='A'?r:r+1,nc=dir==='A'?c+1:c;const nx=cells[nr+','+nc];if(nx)nx.focus()}check()});
+    inp.addEventListener('keydown',e=>{const mv={ArrowRight:[0,1],ArrowLeft:[0,-1],ArrowDown:[1,0],ArrowUp:[-1,0]}[e.key];if(mv){const nx=cells[(r+mv[0])+','+(c+mv[1])];if(nx){nx.focus();e.preventDefault()}}
+      if(e.key==='Backspace'&&!inp.value){const nx=cells[(dir==='A'?r:r-1)+','+(dir==='A'?c-1:c)];if(nx){nx.focus()}}})}
+  wrap.append(grid);el.append(wrap);
+  const ul={A:h('ul',{class:'clues'}),D:h('ul',{class:'clues'})};const li={};
+  CW.words.forEach((w,i)=>{const x=h('li',{onclick:()=>{dir=w.d;cells[w.r+','+w.c].focus()}},h('b',null,w.n+'. '),w.clue+' ',h('span',{class:'hint'},'('+w.len+')'));li[i]=x;ul[w.d].append(x)});
+  el.append(h('h3',null,'Across →'),ul.A,h('h3',null,'Down ↓'),ul.D);
+  function check(){CW.words.forEach((w,i)=>{let s='';const cs=[];for(let k=0;k<w.len;k++){const key=(w.r+(w.d==='D'?k:0))+','+(w.c+(w.d==='A'?k:0));cs.push(cells[key]);s+=cells[key].value}
+      if(s===w.a){cs.forEach(x=>x.classList.add('ok'));li[i].classList.add('ok');if(!isSolved('E:'+i)){solve('E:'+i)}}else{li[i].classList.remove('ok')}});
+    CW.words.forEach((w,i)=>{if(!isSolved('E:'+i)){}});}
+  CW.words.forEach((w,i)=>{if(isSolved('E:'+i)){for(let k=0;k<w.len;k++){const key=(w.r+(w.d==='D'?k:0))+','+(w.c+(w.d==='A'?k:0));cells[key].value=w.a[k]}}});check();
+  el.append(h('div',{class:'row',style:'margin-top:10px'},h('button',{class:'btn sec',onclick:()=>{CW.words.forEach((w,i)=>{for(let k=0;k<w.len;k++){const key=(w.r+(w.d==='D'?k:0))+','+(w.c+(w.d==='A'?k:0));cells[key].value=w.a[k]}});check();beep(true)}},'Show the solution')))}});
+// ---- Vocabulary
+const VOC=[
+{t:'Greeting and purpose',c:[["comment ça va ?","how are you?"],["j'espère que","I hope that"],["tes parents et toi","your parents and you"],["allez bien","(you) are well"],["je vais bien","I am well"],["j'écris cet e-mail","I am writing this e-mail"],["pour parler d'un film","to talk about a film"],["un film que j'ai vu","a film that I saw"],["récemment","recently"],["il s'appelle","it is called"]],x:'scr'},
+{t:'The film and the characters',c:[["il y a huit parties","there are eight parts"],["en tout","in all"],["j'ai vu la deuxième partie","I saw the second part"],["le réalisateur","the director"],["l'écrivaine de ces livres","the writer of these books"],["les personnages principaux","the main characters"],["les cheveux bruns","brown hair"],["des lunettes rondes","round glasses"],["un pantalon noir","black trousers"],["une cicatrice sur le front","a scar on the forehead"]],x:'first'},
+{t:'The story and your opinion',c:[["Voldemort essaie de tuer Harry","Voldemort tries to kill Harry"],["ce n'est pas le cas","that is not the case"],["Harry survit","Harry survives"],["je connais tous les livres","I know all the books"],["les personnages dans le film","the characters in the film"],["étaient meilleurs que","were better than"],["dans le livre","in the book"],["j'ai trouvé que","I found that"],["un des meilleurs films","one of the best films"],["de ce genre","of this kind"]],x:'recall'}];
+const isV=ch=>'aeiouyàâäéèêëîïôöùûüœ'.includes(ch.toLowerCase());
+const maskV=s=>[...s].map(ch=>/\p{L}/u.test(ch)&&isV(ch)?'_':ch).join('');
+const maskC=s=>[...s].map(ch=>/\p{L}/u.test(ch)&&!isV(ch)?'_':ch).join('');
+const first=s=>s.replace(/\p{L}+/gu,w=>w[0]+'_'.repeat(w.length-1));
+function scr(s,seed){const r=rng(seed);const ws=s.split(' ');let out;for(let k=0;k<20;k++){let a=ws.length>1?ws.slice():[...s.replace(/ /g,'')];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}out=a.join(ws.length>1?'  /  ':' ');if(out!==(ws.length>1?ws.join('  /  '):[...s].join(' ')))break}return out}
+VOC.forEach((v,vi)=>add({id:'V'+(vi+1),part:1,letter:'V'+(vi+1),title:'Vocabulaire · '+v.t,total:30,render(el,api){
+  const id='V'+(vi+1);const q=(k,label,en,ans,extra)=>{const inp=h('input',{class:'t',autocomplete:'off',autocapitalize:'off',spellcheck:'false','aria-label':en});typed(inp,ans,acc=>{solve(k);if(acc)toast('Check the accents: '+ans)});if(isSolved(k))showAns(inp,ans);
+    return h('div',{class:'q'},h('div',null,h('span',{class:'lab'},label),h('span',{class:'en'},'  ('+en+')')),inp)};
+  el.append(h('p',{class:'sub'},'Three mini-exercises on 10 chunks. Answers turn green when right.'));
+  el.append(h('h3',null,'V1 · Match the pairs'));
+  const en=shuf(v.c.map(c=>c[1]),50+vi);
+  v.c.forEach((c,i)=>{const k=`${id}:${i+1}`;const sel=h('select',{class:'g','aria-label':'meaning of '+c[0]},h('option',{value:''},'…'),...en.map(e=>h('option',{value:e},e)));
+    sel.addEventListener('change',()=>{if(sel.value===c[1]){sel.className='g ok';sel.disabled=true;solve(k)}else{sel.className='g no';beep(false)}});if(isSolved(k)){sel.value=c[1];sel.className='g ok';sel.disabled=true}
+    el.append(h('div',{class:'row',style:'margin:5px 0'},h('b',{style:'min-width:210px'},(i+1)+'  '+curl(c[0])),sel))});
+  el.append(h('h3',null,'V2 · Missing letters (write the whole chunk)'));
+  v.c.forEach((c,i)=>{const k=`${id}:${i+11}`;el.append(q(k,(i+1)+'  '+(i<5?maskV(curl(c[0])):maskC(curl(c[0]))),c[1],curl(c[0])))});
+  const tt={scr:'V3 · Unscramble',first:'V3 · First letters given',recall:'V3 · From memory (English → French)'}[v.x];
+  el.append(h('h3',null,tt));
+  v.c.forEach((c,i)=>{const k=`${id}:${i+21}`;const lab=v.x==='scr'?scr(curl(c[0]),200+vi*10+i):v.x==='first'?first(curl(c[0])):c[1];
+    el.append(q(k,(i+1)+'  '+lab,v.x==='recall'?'starts with '+c[0][0]+'…':c[1],curl(c[0])))})}}));
+// ======== generic builders ========
+function qrow(k,label,en,ans,accepted){const inp=h('input',{class:'t',autocomplete:'off',autocapitalize:'off',spellcheck:'false','aria-label':en||label});
+  typed(inp,ans,acc=>{solve(k);if(acc)toast('Check the accents: '+ans)},accepted||[]);if(isSolved(k))showAns(inp,ans);
+  return h('div',{class:'q'},h('div',null,h('span',{class:'lab'},label),en?h('span',{class:'en'},'  ('+en+')'):null),inp)}
+function freeSec(id,letter,title,desc,fields,btn){add({id,part:2,letter,title,total:1,free:1,render(el,api){
+  el.append(h('p',{class:'sub'},desc));const tas=[];
+  fields.forEach((f,i)=>{const key=id+i;const ta=h('textarea',{class:'t',rows:f.rows||3,placeholder:f.ph||'','aria-label':f.l});ta.value=(S.text[key])||'';ta.addEventListener('input',()=>{S.text[key]=ta.value;save();if(wc)wc.textContent=count()});tas.push(ta);el.append(h('div',{class:'q'},h('span',{class:'lab'},f.l),f.hint?h('div',{class:'hint'},f.hint):null,ta))});
+  let wc=null;const count=()=>tas.map(t=>t.value.trim()).join(' ').split(/\s+/).filter(Boolean).length+' words';
+  if(id==='S'){wc=h('div',{class:'badge'},count());el.append(wc);
+    el.append(h('div',{class:'row',style:'margin:8px 0'},...['Chère …,','J’espère que tu vas bien.','J’écris cet e-mail pour parler d’un film que j’ai vu récemment.','Il y a … parties en tout.','Les personnages principaux sont …','Il/Elle a les cheveux … et il/elle porte …','J’ai trouvé que …','À bientôt !'].map(p=>h('button',{class:'opt',onclick:()=>{tas[0].value+=(tas[0].value&&!/\s$/.test(tas[0].value)?' ':'')+p;tas[0].dispatchEvent(new Event('input'))}},p))))}
+  el.append(h('div',{class:'note'},'This section is marked by your teacher, so there are no green ticks. Write your answer and press the button when you are done.'));
+  el.append(h('div',{class:'row',style:'margin-top:10px'},h('button',{class:'btn',onclick:()=>{solve(id+':1');api.refresh()}},isSolved(id+':1')?'✔ Saved. Tap to save again':(btn||'Save and mark done'))))}})}
+// ---- F sentence builder
+const SB={S:['Harry','Voldemort','Les personnages principaux','Il','J’','Le réalisateur'],V:['a','porte','essaie de','sont','y a','ai vu','s’appelle'],C:['les cheveux bruns','des lunettes rondes','une cicatrice sur le front','tuer Harry','Harry, Hermione et Ron','huit parties en tout','la deuxième partie','Chris']};
+const SBOK=[[0,0,0],[0,1,1],[0,0,2],[1,2,3],[2,3,4],[3,4,5],[4,5,6],[5,6,7]];
+add({id:'F',part:2,letter:'F',title:'Sentence builder',total:8,render(el){
+  el.append(h('p',{class:'sub'},'Pick one part from each box to build a correct sentence from the essay. There are 8 correct sentences to find.'));
+  const sel=['S','V','C'].map((c,i)=>h('select',{class:'g','aria-label':['subject','verb','ending'][i]},h('option',{value:''},['Subject…','Verb…','Ending…'][i]),...SB[c].map((t,j)=>h('option',{value:j},curl(t)))));
+  const out=h('div',{class:'note',style:'min-height:24px'},'');const list=h('ol');
+  const show=i=>list.append(h('li',null,SB.S[SBOK[i][0]]+' '+SB.V[SBOK[i][1]]+' '+SB.C[SBOK[i][2]]+'.'));
+  SBOK.forEach((s,i)=>{if(isSolved('F:'+(i+1)))show(i)});
+  const go=()=>{if(sel.some(s=>s.value===''))return;const v=sel.map(s=>+s.value);const i=SBOK.findIndex(o=>o.every((x,j)=>x===v[j]));
+    if(i<0){out.textContent='Not quite. Try another combination.';out.style.color='var(--badt,#b00020)';beep(false)}else if(isSolved('F:'+(i+1))){out.textContent='You already found that one.'}else{out.textContent='Yes!';out.style.color='';solve('F:'+(i+1));show(i)}};
+  sel.forEach(s=>s.addEventListener('change',go));
+  el.append(h('div',{class:'row'},...sel),out,h('h3',null,'Your sentences'),list)}});
+freeSec('G','G','Describe people','Write 2 to 3 sentences about each person. Use avoir, porter, être and the colours or hair words from the essay.',
+ [{l:'Hermione',ph:'Hermione a les cheveux …',hint:'brown hair, long, a brown/black robe'},{l:'Ron',ph:'Ron a …',hint:'red hair, a lot of freckles'},{l:'Me',ph:'J’ai …',hint:'my hair, my eyes, what I wear'}]);
+// ---- H tenses
+function choiceSec(id,letter,title,desc,items,opts,total){add({id,part:2,letter,title,total:items.length,render(el){
+  el.append(h('p',{class:'sub'},desc));
+  items.forEach((it,i)=>{const k=id+':'+(i+1);const row=h('div',{class:'q'},h('div',null,h('span',{class:'lab'},(i+1)+'  '+it[0])),h('div',{class:'row'}));const r=row.lastChild;
+    opts.forEach(([v,lab])=>{const b=h('button',{class:'opt'},lab);b.addEventListener('click',()=>{if(isSolved(k))return;if(v===it[1]){b.classList.add('ok');r.querySelectorAll('.opt').forEach(x=>x.disabled=true);solve(k)}else{b.classList.add('no');beep(false);setTimeout(()=>b.classList.remove('no'),600)}});r.append(b);if(isSolved(k)&&v===it[1]){b.classList.add('ok');r.querySelectorAll('.opt').forEach(x=>x.disabled=true)}});
+    if(isSolved(k))r.querySelectorAll('.opt').forEach(x=>x.disabled=true);el.append(row)})}})}
+choiceSec('H','H','Which tense?','Is the verb in the présent (P), the passé composé (PC) or the imparfait (I)?',
+ [["J’écris cet e-mail.",'P'],["J’ai vu la deuxième partie.",'PC'],["Les personnages étaient meilleurs.",'I'],["Harry porte des lunettes rondes.",'P'],["J’ai trouvé que le film était bon.",'PC'],["Il y avait huit parties.",'I'],["Voldemort essaie de tuer Harry.",'P'],["Nous avons regardé le film hier.",'PC'],["Quand j’étais petit, je lisais les livres.",'I'],["Harry survit.",'P']].map(a=>[curl(a[0]),a[1]]),
+ [['P','P  présent'],['PC','PC  passé composé'],['I','I  imparfait']]);
+// ---- I ladder
+add({id:'I',part:2,letter:'I',title:'L’échelle d’opinion',total:12,render(el){
+  el.append(h('p',{class:'sub'},'Put each opinion on the ladder: 1 = very negative, 4 = very positive. Then complete the comparisons.'));
+  const L=[['Je déteste ce film.',1],['Ce film est nul.',1],['Ce n’est pas terrible.',2],['C’est moyen.',2],['J’aime bien ce film.',3],['C’est très bien.',3],['J’adore ce film !',4],['C’est le meilleur film du monde !',4]];
+  el.append(h('div',{class:'ladder'},...[4,3,2,1].map(n=>h('div',{style:`background:var(--chip)`},n+(n===4?'  Love it':n===1?'  Hate it':''))) ));
+  L.forEach((it,i)=>{const k='I:'+(i+1);const row=h('div',{class:'q'},h('div',null,h('span',{class:'lab'},curl(it[0]))),h('div',{class:'row'}));const r=row.lastChild;
+    [1,2,3,4].forEach(n=>{const b=h('button',{class:'opt'},String(n));b.addEventListener('click',()=>{if(isSolved(k))return;if(n===it[1]){b.classList.add('ok');r.querySelectorAll('.opt').forEach(x=>x.disabled=true);solve(k)}else{b.classList.add('no');beep(false);setTimeout(()=>b.classList.remove('no'),600)}});r.append(b);if(isSolved(k)&&n===it[1]){b.classList.add('ok');r.querySelectorAll('.opt').forEach(x=>x.disabled=true)}});
+    if(isSolved(k))r.querySelectorAll('.opt').forEach(x=>x.disabled=true);el.append(row)});
+  el.append(h('h3',null,'Comparisons'));
+  [["Le film est ___ que le livre.","better",'meilleur'],["Les livres sont ___ que les films.","better, plural",'meilleurs'],["Ron est ___ grand que Harry.","as tall as",'aussi'],["Le film est ___ long que le livre.","less long",'moins']].forEach((c,i)=>el.append(qrow('I:'+(i+9),(i+1)+'  '+c[0],c[1],c[2])));
+  el.append(h('h3',null,'Your own opinion (optional)'));const ta=h('textarea',{class:'t',rows:2,placeholder:'J’ai trouvé que le film …'});ta.value=S.text.Iop||'';ta.addEventListener('input',()=>{S.text.Iop=ta.value;save()});el.append(ta)}});
+freeSec('J','J','Fact file','Fill in the fact file for a film you know well. Write short answers in French.',
+ [{l:'Titre du film / Title',rows:1},{l:'Réalisateur / Director',rows:1},{l:'Nombre de parties',rows:1},{l:'Personnages principaux',rows:2},{l:'Description d’un personnage',rows:2},{l:'Mon opinion',rows:2}]);
+// ---- K phrases
+const PH=[["Cher Paul,","Dear Paul,",'A'],["Comment ça va ?","How are you?",'A'],["Madame, Monsieur,","Dear Sir or Madam,",'F'],["Salut !","Hi!",'A'],["Veuillez agréer mes salutations distinguées.","Yours faithfully.",'F'],["Bisous","Love (kisses)",'A'],["À bientôt","See you soon",'A'],["Je vous écris pour demander…","I am writing to ask…",'F'],["Écris-moi vite !","Write to me soon!",'A'],["Je vous prie de…","I kindly ask you to…",'F']];
+add({id:'K',part:2,letter:'K',title:'E-mail phrases',total:20,render(el){
+  el.append(h('p',{class:'sub'},'Part 1: match each phrase to its English meaning. Part 2: is it for a friend (A = ami) or formal (F)?'));
+  const en=shuf(PH.map(p=>p[1]),77);
+  PH.forEach((p,i)=>{const k='K:'+(i+1);const sel=h('select',{class:'g','aria-label':p[0]},h('option',{value:''},'…'),...en.map(e=>h('option',{value:e},e)));
+    sel.addEventListener('change',()=>{if(sel.value===p[1]){sel.className='g ok';sel.disabled=true;solve(k)}else{sel.className='g no';beep(false)}});if(isSolved(k)){sel.value=p[1];sel.className='g ok';sel.disabled=true}
+    el.append(h('div',{class:'row',style:'margin:5px 0'},h('b',{style:'min-width:240px'},(i+1)+'  '+p[0]),sel))});
+  el.append(h('h3',null,'Friend or formal?'));
+  PH.forEach((p,i)=>{const k='K:'+(i+11);const row=h('div',{class:'q'},h('div',null,h('span',{class:'lab'},(i+1)+'  '+p[0])),h('div',{class:'row'}));const r=row.lastChild;
+    [['A','A  ami (friend)'],['F','F  formel']].forEach(([v,lab])=>{const b=h('button',{class:'opt'},lab);b.addEventListener('click',()=>{if(isSolved(k))return;if(v===p[2]){b.classList.add('ok');r.querySelectorAll('.opt').forEach(x=>x.disabled=true);solve(k)}else{b.classList.add('no');beep(false);setTimeout(()=>b.classList.remove('no'),600)}});r.append(b);if(isSolved(k)&&v===p[2]){b.classList.add('ok');r.querySelectorAll('.opt').forEach(x=>x.disabled=true)}});
+    if(isSolved(k))r.querySelectorAll('.opt').forEach(x=>x.disabled=true);el.append(row)})}});
+// ---- L reorder
+const RO=[['E',"Chère Sharvari, bonjour !"],['C',"Comment ça va ? J’espère que tes parents et toi allez bien."],['H',"J’écris cet e-mail pour parler d’un film que j’ai vu récemment."],['F',"Il y a huit parties en tout. J’ai vu la deuxième partie."],['A',"Les personnages principaux sont Harry, Hermione et Ron."],['G',"Harry a les cheveux bruns et il porte des lunettes rondes."],['D',"Voldemort essaie de tuer Harry, mais Harry survit."],['B',"J’ai trouvé que le film représente un des meilleurs films de ce genre."]];
+add({id:'L',part:2,letter:'L',title:'Reorder the e-mail',total:1,render(el){
+  el.append(h('p',{class:'sub'},'The sentences of the e-mail are mixed up. Use ▲ ▼ to put them in the right order. The e-mail starts with the greeting.'));
+  let order=shuf(RO,31);const box=h('div'),msg=h('div',{class:'note'});
+  const draw=()=>{box.textContent='';order.forEach((o,i)=>box.append(h('div',{class:'row',style:'margin:5px 0;align-items:flex-start'},
+    h('button',{class:'opt',disabled:i===0||isSolved('L:1'),'aria-label':'move up',onclick:()=>{[order[i-1],order[i]]=[order[i],order[i-1]];draw();chk()}},'▲'),
+    h('button',{class:'opt',disabled:i===order.length-1||isSolved('L:1'),'aria-label':'move down',onclick:()=>{[order[i+1],order[i]]=[order[i],order[i+1]];draw();chk()}},'▼'),
+    h('div',{class:'card',style:'flex:1;padding:8px 12px;margin:0'},h('b',null,o[0]+'  '),o[1]))))};
+  const chk=()=>{if(order.map(o=>o[0]).join('')==='ECHFAGDB'){msg.textContent='Perfect order! ✔';solve('L:1');draw()}};
+  if(isSolved('L:1'))order=RO.slice();draw();chk();el.append(box,msg)}});
+// ---- M translate
+const TR=[["I hope that you are well.","J’espère que tu vas bien.",["J’espère que vous allez bien."]],["I am writing this e-mail.","J’écris cet e-mail.",[]],["There are eight parts.","Il y a huit parties.",[]],["Harry has brown hair.","Harry a les cheveux bruns.",["Harry a des cheveux bruns."]],["He wears round glasses.","Il porte des lunettes rondes.",[]],["Voldemort tries to kill Harry.","Voldemort essaie de tuer Harry.",[]],["I found that the film was good.","J’ai trouvé que le film était bon.",["J’ai trouvé que le film était bien."]],["I know all the books.","Je connais tous les livres.",[]]];
+add({id:'M',part:2,letter:'M',title:'Translate',total:8,render(el){el.append(h('p',{class:'sub'},'Translate each sentence into French. It turns green when it is right. Accents are checked kindly.'));
+  TR.forEach((t,i)=>el.append(qrow('M:'+(i+1),(i+1)+'  '+t[0],null,t[1],t[2])))}});
+// ---- N Frozen
+add({id:'N',part:2,letter:'N',title:'La Reine des neiges',total:8,render(el){
+  el.append(h('p',{class:'sub'},'Choose the right word from the list to complete the text about the film Frozen.'));
+  const ANS=['parties','réalisateurs','sont','a','porte','bonhomme de neige','ai trouvé','est'];const bank=shuf(ANS,9);
+  el.append(h('div',{class:'note'},'Word bank: '+bank.join('  ·  ')));
+  const T=["La Reine des neiges est un film d’animation. Il y a deux {1}. Les {2} s’appellent Chris Buck et Jennifer Lee.","Les personnages principaux {3} Elsa, Anna et Olaf. Elsa {4} les cheveux blonds et elle {5} une robe bleue.","Olaf est un {6}. J’{7} que ce film est super. Olaf {8} très drôle."];
+  T.forEach(t=>{const d=h('div',{class:'gtxt'},h('div',{class:'p'}));t.split(/(\{\d\})/).forEach(s=>{const m=s.match(/\{(\d)\}/);if(!m){d.firstChild.append(s);return}const n=+m[1],k='N:'+n;
+    const sel=h('select',{class:'g','aria-label':'gap '+n},h('option',{value:''},n+' …'),...bank.map(b=>h('option',{value:b},b)));
+    sel.addEventListener('change',()=>{if(sel.value===ANS[n-1]){sel.className='g ok';sel.disabled=true;solve(k)}else{sel.className='g no';beep(false)}});if(isSolved(k)){sel.value=ANS[n-1];sel.className='g ok';sel.disabled=true}d.firstChild.append(sel)});el.append(d)});
+  el.append(h('div',{class:'note'},'Film facts (directors, characters) are given from general knowledge: your teacher can check them.'))}});
+// ---- O true/false
+const TF=[["Harry Potter est un film.",true,''],["L’écrivaine a vu la première partie.",false,'deuxieme partie'],["Harry a les cheveux blonds.",false,'cheveux bruns'],["Harry porte des lunettes rondes.",true,''],["Voldemort tue Harry.",false,'harry survit'],["L’écrivaine s’appelle J.K. Rowling.",true,''],["Il y a dix parties dans Harry Potter.",false,'huit parties'],["Les personnages principaux sont Harry, Hermione et Ron.",true,'']];
+add({id:'O',part:2,letter:'O',title:'Vrai ou faux ?',total:8,render(el){
+  el.append(h('p',{class:'sub'},'Is the sentence true (vrai) or false (faux)? If it is false, write a correct sentence. Use the essay to help.'));
+  TF.forEach((t,i)=>{const k='O:'+(i+1);const row=h('div',{class:'q'},h('div',null,h('span',{class:'lab'},(i+1)+'  '+curl(t[0]))),h('div',{class:'row'}));const r=row.lastChild;const fix=h('div');
+    const bV=h('button',{class:'opt'},'Vrai'),bF=h('button',{class:'opt'},'Faux');r.append(bV,bF);
+    const lock=()=>{bV.disabled=bF.disabled=true};
+    const mkfix=()=>{const inp=h('input',{class:'t',placeholder:'Write the correct sentence…',autocomplete:'off',spellcheck:'false'});const m=h('div',{class:'hint'},'Correct it:');
+      const run=()=>{if(norm(inp.value).includes(t[2])){inp.classList.add('ok');inp.disabled=true;solve(k);}};inp.addEventListener('input',run);fix.append(m,inp);if(isSolved(k)){inp.value='✔';inp.classList.add('ok');inp.disabled=true}};
+    bV.addEventListener('click',()=>{if(isSolved(k)||fix.firstChild)return;if(t[1]){bV.classList.add('ok');lock();solve(k)}else{bV.classList.add('no');beep(false)}});
+    bF.addEventListener('click',()=>{if(isSolved(k)||fix.firstChild)return;if(!t[1]){bF.classList.add('ok');lock();mkfix()}else{bF.classList.add('no');beep(false)}});
+    if(isSolved(k)){(t[1]?bV:bF).classList.add('ok');lock();if(!t[1])mkfix()}
+    el.append(row,fix)})}});
+// ---- P dictation
+const DI=["Chère Sharvari, bonjour !","J’écris cet e-mail pour parler d’un film.","Il y a huit parties en tout.","Harry a les cheveux bruns.","Voldemort essaie de tuer Harry.","J’ai trouvé que le film était super."];
+add({id:'P',part:2,letter:'P',title:'Dictée',total:6,render(el){
+  el.append(h('p',{class:'sub'},'Press Listen, then type what you hear. You can listen as many times as you like. Accents are checked kindly.'));
+  const ok=!!window.speechSynthesis;if(!ok)el.append(h('div',{class:'note'},'Your browser has no voice. Ask your teacher to read the sentences, or use the text below each line.'));
+  DI.forEach((s,i)=>{const q=qrow('P:'+(i+1),'Sentence '+(i+1),null,curl(s));const lb=h('button',{class:'btn sec',style:'margin-right:8px',onclick:()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang='fr-FR';u.rate=.8;speechSynthesis.speak(u)}catch(e){}}},'Listen');q.insertBefore(lb,q.lastChild);el.append(q)})}});
+// ---- Q speed race
+const RACE=[[['parents','parents'],['film','film'],['books','livres'],['hair','cheveux'],['glasses','lunettes'],['forehead','front'],['kind, type','genre'],['scar','cicatrice'],['characters','personnages'],['director','réalisateur']],[['I hope','espère'],['I write','écris'],['he wears','porte'],['he survives','survit'],['he tries','essaie'],['I know','connais'],['they were','étaient'],['I found','ai trouvé'],['I saw','ai vu'],['it represents','représente']]];
+add({id:'Q',part:2,letter:'Q',title:'Speed race',total:20,render(el){
+  el.append(h('p',{class:'sub'},'Two rounds, 10 words each, 120 seconds per round. Press Start, then type the French word for each English word.'));
+  RACE.forEach((rd,ri)=>{const tm=h('div',{class:'timer'},'120');const box=h('div');const inps=[];let t=null,left=120;
+    const items=rd.map((w,i)=>{const k='Q:'+(ri*10+i+1);const q=qrow(k,(i+1)+'  '+w[0],null,w[1]);const inp=q.querySelector('input');if(!inp.disabled){inp.disabled=true;inp._wasOff=1}inps.push(inp);return q});
+    const st=h('button',{class:'btn',onclick:()=>{if(t)return;inps.forEach(x=>{if(x._wasOff)x.disabled=false});inps[0].focus();t=setInterval(()=>{left--;tm.textContent=left;if(left<=0||inps.every(x=>x.classList.contains('ok'))){clearInterval(t);inps.forEach(x=>x.disabled=true);tm.textContent=left<=0?'Time!':'Done in '+(120-left)+' s'}},1000)}},'Start round '+(ri+1));
+    el.append(h('h3',null,'Round '+(ri+1)),h('div',{class:'row'},st,tm),...items)})}});
+freeSec('R','R','Plan your e-mail','Write one idea in French for each paragraph of your own e-mail about a film you saw.',
+ PARTS.map(p=>({l:p.label,rows:2,hint:p.flow})));
+freeSec('S','S','Write your e-mail','Write your own e-mail to a friend about a film you saw recently (at least 60 words). Tap the phrases to start. Use your plan from R.',[{l:'My e-mail',rows:12,ph:'Cher / Chère …'}],'Save and mark done');
+add({id:'T',part:2,letter:'T',title:'Checklist',total:1,free:1,render(el,api){
+  el.append(h('p',{class:'sub'},'Check your e-mail before you hand it in. Tick every box that is true.'));
+  const L=['I started with Cher / Chère and finished with À bientôt.','Every verb agrees with its subject.','I used avoir / être correctly in the passé composé.','Nouns and adjectives agree (masculine / feminine, singular / plural).','I used cet e-mail (not cette).','I wrote the film title, director and number of parts.','I described at least one character.','I gave my opinion (J’ai trouvé que …).','I checked the accents and capital letters.'];
+  const cbs=L.map((t,i)=>{const c=h('input',{type:'checkbox'});c.checked=!!S.text['T'+i];c.addEventListener('change',()=>{S.text['T'+i]=c.checked?1:0;save()});el.append(h('label',{class:'q row',style:'gap:8px'},c,t));return c});
+  el.append(h('div',{class:'row'},h('button',{class:'btn',onclick:()=>{if(cbs.every(c=>c.checked)){solve('T:1');api.refresh()}else toast('Tick all the boxes first.')}},isSolved('T:1')?'✔ Done':'Mark done')))}});
+// ======== TESTS ========
+const SP="Chère Léa, Je t’écris pour parler du film Spider-Man que j’{1} récemment. Il y a trois {2} en tout. Les personnages {3} sont Peter, Mary Jane et le Bouffon vert. Peter a les {4} bruns et il {5} un costume rouge et bleu. Le Bouffon vert {6} de tuer Spider-Man, mais Peter {7}. Les acteurs {8} très bons. J’{9} que c’est un des {10} films de ce genre.";
+const SPA=['ai vu','parties','principaux','cheveux','porte','essaie','survit','étaient','ai trouvé','meilleurs'];
+const T=[
+{id:'T1',title:'Test 1 · Vocabulaire et verbes',mins:12,items:[
+ ...[["I hope that","j’espère que"],["the director","le réalisateur"],["the main characters","les personnages principaux"],["brown hair","les cheveux bruns",["des cheveux bruns"]],["round glasses","des lunettes rondes",["les lunettes rondes"]],["a scar on the forehead","une cicatrice sur le front"],["Harry survives","Harry survit"],["I found that","j’ai trouvé que"],["of this kind","de ce genre"],["in all","en tout"]].map(x=>({k:'type',q:x[0],a:x[1],acc:x[2]||[],h:'Translate into French'})),
+ ...[["Harry ___ des lunettes rondes.","porter","porte"],["J’___ le film hier.","voir, passé composé","ai vu"],["Les personnages ___ Harry et Ron.","être","sont"],["Les acteurs ___ très bons.","être, imparfait","étaient"],["Voldemort ___ de tuer Harry.","essayer","essaie"]].map(x=>({k:'type',q:x[0],a:x[2],acc:[],h:'Verb: '+x[1]})),
+ ...[["Harry a ___ cicatrice.",['un','une','le'],'une'],["Il a les cheveux ___.",['brun','bruns','brune'],'bruns'],["J’écris ___ e-mail.",['cette','cet','ce'],'cet'],["Il porte des lunettes ___.",['rond','rondes','ronds'],'rondes'],["C’est un des meilleurs ___.",['film','films','filme'],'films']].map(x=>({k:'mc',q:x[0],o:x[1],a:x[2],h:'Choose'}))]},
+{id:'T2',title:'Test 2 · Phrases et temps',mins:15,items:[
+ ...[["Je regarde le film.",'P'],["J’ai lu les livres.",'PC'],["Il était gentil.",'I'],["Nous avons vu la deuxième partie.",'PC'],["Elle porte une robe.",'P']].map(x=>({k:'mc',q:x[0],o:['P','PC','I'],a:x[1],h:'Tense: P présent, PC passé composé, I imparfait'})),
+ ...[["Il y a huit partie.","parties"],["Harry a un cicatrice.","une"],["Les personnages principales.","principaux"],["J’ai vue le film.","vu"],["Il porte des lunettes ronde.","rondes"]].map(x=>({k:'type',q:x[0],a:x[1],acc:[],h:'Type the corrected word'})),
+ ...[["huit parties il y a en tout","Il y a huit parties en tout."],["Harry les a cheveux bruns","Harry a les cheveux bruns."],["e-mail j’écris cet","J’écris cet e-mail."],["essaie Voldemort tuer de Harry","Voldemort essaie de tuer Harry."],["film j’ai trouvé que le super était","J’ai trouvé que le film était super."]].map((x,i)=>({k:'type',q:shuf(x[0].split(' '),90+i).join('  /  '),a:x[1],acc:[],h:'Put the words in order'})),
+ ...[["She wears black trousers.","Elle porte un pantalon noir."],["The writer is called J.K. Rowling.","L’écrivaine s’appelle J.K. Rowling.",["L’écrivain s’appelle J.K. Rowling."]],["I saw the first part.","J’ai vu la première partie."],["The characters were good.","Les personnages étaient bons."],["Harry has a scar.","Harry a une cicatrice."]].map(x=>({k:'type',q:x[0],a:x[1],acc:x[2]||[],h:'Translate into French'}))]},
+{id:'T3',title:'Test 3 · Mon e-mail',mins:25,passage:SP,items:[...SPA.map((a,i)=>({k:'gap',n:i+1,a,acc:[]})),{k:'free',marks:10,q:'Write your own e-mail (about 60 words) to a friend about a film you saw recently. Include: greeting, why you write, title, number of parts, two characters (hair, glasses or clothes) and your opinion.'}]}
+];
+T.forEach(t=>{t.items.forEach(i=>{if(i.a){i.a=curl(i.a);i.acc=(i.acc||[]).map(curl);if(i.q&&i.k!=='mc')i.q=curl(i.q)}else if(i.q)i.q=curl(i.q)});t.max=t.items.reduce((s,i)=>s+(i.marks||1),0)});
+const TA={},TS={};let strikes=0,runT=null,timerI=null;
+const practiceTotal=()=>SECS.reduce((s,x)=>s+x.total,0);
+const secCount=s=>Object.keys(S.solved).filter(k=>k.startsWith(s.id+':')).length;
+const secDone=s=>secCount(s)>=s.total;
+const practiceDone=()=>SECS.every(secDone);
+const preview=()=>$('#prev').checked;
+const testUnlocked=i=>preview()||(i===0?practiceDone():!!(S.tests[T[i-1].id]&&S.tests[T[i-1].id].submitted));
+function mark(t,ans){let sc=0;const det=t.items.map((it,i)=>{const v=(ans[i]||'').trim();if(it.k==='free')return{ok:null,v};
+  let ok=false,acc=false;if(it.k==='mc')ok=v===it.a;else for(const a of [it.a,...it.acc]){const j=judge(v,a);if(j){ok=true;acc=j==='acc';break}}if(ok)sc++;return{ok,acc,v}});return{sc,det}}
+function submitTest(t,why){if(S.tests[t.id]&&S.tests[t.id].submitted)return;clearInterval(timerI);runT=null;const ans=TA[t.id]||S.tests[t.id]?.ans||{};const m=mark(t,ans);
+  S.tests[t.id]={submitted:1,score:m.sc,max:t.max,auto:t.items.some(i=>i.k==='free')?t.max-t.items.filter(i=>i.k==='free').reduce((s,i)=>s+i.marks,0):t.max,ans,det:m.det,why:why||'',strikes,at:new Date().toLocaleString()};save();renderMain()}
+function fmt(sec){return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')}
+function renderTests(el){
+  el.append(h('div',{class:'card'},h('h2',null,'Tests'),h('p',{class:'sub'},'Each test has 20 marks, one attempt, no hints and no green ticks while you write. Test 1 opens when the whole Practice is finished. Each next test opens after you submit the one before.')));
+  T.forEach((t,i)=>{const r=S.tests[t.id],open=testUnlocked(i);const b=h('div',{class:'card'+(open?'':' lock')});
+    b.append(h('div',{class:'row'},h('h2',{style:'margin:0;flex:1'},t.title),r&&r.submitted?h('span',{class:'badge g'},'Done · '+r.score+'/'+r.auto+(r.auto<r.max?' + teacher':'')):open?h('span',{class:'badge t'},'Open'):h('span',{class:'badge'},'Locked')));
+    b.append(h('p',{class:'sub'},t.max+' marks · about '+t.mins+' minutes'+(open||r?'':' · '+(i===0?'finish the Practice to unlock':'submit '+T[i-1].title.split(' · ')[0]+' to unlock'))));
+    if(open||r)b.append(h('button',{class:'btn',onclick:()=>{S.view='T:'+t.id;save();renderMain()}},r&&r.submitted?'See my result':'Open'));el.append(b)})}
+function renderTest(el,t){
+  const r=S.tests[t.id];el.append(h('button',{class:'btn sec',onclick:()=>{S.view='';save();renderMain()}},'← All tests'));
+  if(r&&r.submitted)return renderResult(el,t,r);
+  if(!runT||runT.id!==t.id){
+    if(r&&r.started){submitTest(t,'The page was closed during the test');return}
+    el.append(h('div',{class:'card'},h('h2',null,t.title),h('ul',null,h('li',null,t.max+' marks, about '+t.mins+' minutes.'),h('li',null,'One attempt. No hints, no green ticks while you work.'),h('li',null,'Stay on this page. If you leave it twice the test is submitted automatically.'),h('li',null,'When you submit you see your marks and the right answers, then a correction round.')),
+      h('button',{class:'btn',onclick:()=>{if(!testUnlocked(T.indexOf(t)))return;S.tests[t.id]={started:1,ans:{}};save();TA[t.id]={};strikes=0;runT=t;const t0=Date.now();timerI=setInterval(()=>{const e=$('#tm');if(e)e.textContent=fmt(Math.floor((Date.now()-t0)/1000))},1000);renderMain()}},'Start the test')));return}
+  const ans=TA[t.id];const sv=(i,v)=>{ans[i]=v;S.tests[t.id].ans=ans;save()};
+  el.append(h('div',{class:'row'},h('h2',{style:'flex:1;margin:0'},t.title),h('div',{class:'badge t',id:'tm'},'0:00')));
+  let n=0;
+  if(t.passage){const d=h('div',{class:'gtxt'},h('div',{class:'p'}));t.passage.split(/(\{\d+\})/).forEach(s=>{const m=s.match(/\{(\d+)\}/);if(!m){d.firstChild.append(s);return}const i=+m[1]-1;const inp=h('input',{class:'g',size:10,autocomplete:'off',autocapitalize:'off',spellcheck:'false','aria-label':'gap '+(i+1),value:ans[i]||''});inp.addEventListener('input',()=>sv(i,inp.value));d.firstChild.append(h('span',{class:'n'},i+1),' ',inp)});el.append(d)}
+  t.items.forEach((it,i)=>{if(it.k==='gap')return;n++;const row=h('div',{class:'q'},h('div',null,h('span',{class:'lab'},n+'  '+it.q),h('span',{class:'hint'},it.h?'  ('+it.h+')':'')));
+    if(it.k==='type'){const inp=h('input',{class:'t',autocomplete:'off',autocapitalize:'off',spellcheck:'false',value:ans[i]||'','aria-label':'answer '+n});inp.addEventListener('input',()=>sv(i,inp.value));row.append(inp)}
+    if(it.k==='mc'){const r=h('div',{class:'row'});it.o.forEach(o=>{const b=h('button',{class:'opt'+(ans[i]===o?' sel':''),style:ans[i]===o?'border-color:var(--orange);box-shadow:0 0 0 2px var(--orange)':''},o);b.addEventListener('click',()=>{sv(i,o);r.querySelectorAll('.opt').forEach(x=>{x.style.cssText='';});b.style.cssText='border-color:var(--orange);box-shadow:0 0 0 2px var(--orange)'});r.append(b)});row.append(r)}
+    if(it.k==='free'){const ta=h('textarea',{class:'t',rows:8,value:ans[i]||''});ta.value=ans[i]||'';const wc=h('div',{class:'badge'},'0 words');const cnt=()=>wc.textContent=ta.value.trim().split(/\s+/).filter(Boolean).length+' words';ta.addEventListener('input',()=>{sv(i,ta.value);cnt()});cnt();row.append(ta,wc,h('div',{class:'hint'},'Marked by your teacher ('+it.marks+' marks).'))}
+    el.append(row)});
+  el.append(h('div',{class:'row',style:'margin:14px 0'},h('button',{class:'btn',onclick:()=>{$('#modT').textContent='Submit the test?';$('#modB').textContent='You cannot change your answers after this.';$('#mod').classList.add('on');$('#modOk').onclick=()=>{$('#mod').classList.remove('on');submitTest(t)}}},'Submit my test')))}
+function renderResult(el,t,r){
+  el.append(h('div',{class:'card'},h('h2',null,t.title),h('div',{class:'big'},r.score+' / '+r.auto),h('p',{class:'sub'},(r.auto<r.max?'Automatic marks. Your written e-mail ('+(r.max-r.auto)+' marks) will be marked by your teacher. ':'')+(r.why?'Note: '+r.why+'. ':'')+'Now study the red items and do the correction round.')));
+  const wrong=[];let n=0;t.items.forEach((it,i)=>{if(it.k==='gap'&&!t.passage)return;const d=r.det[i];n++;
+    if(it.k==='free'){el.append(h('div',{class:'q'},h('span',{class:'lab'},'Your e-mail'),h('div',{class:'pre'},d.v||'(empty)')));return}
+    if(d.ok){el.append(h('div',{class:'q'},h('span',{class:'badge g'},'✔'),' '+(it.q||'Gap '+it.n)+'  →  '+d.v+(d.acc?'   (check the accents: '+it.a+')':'')));}
+    else{wrong.push(it);el.append(h('div',{class:'q',style:'border-left:5px solid var(--badb,#c0392b);padding-left:8px'},h('b',null,(it.q||'Gap '+it.n)),h('div',null,'You wrote: '+(d.v||'(nothing)')),h('div',{class:'hint'},'Right answer: '+it.a)))}});
+  if(wrong.length){el.append(h('h3',null,'Correction round'),h('p',{class:'sub'},'Retype each right answer from memory (not marked).'));wrong.forEach((it,i)=>{const inp=h('input',{class:'t',autocomplete:'off',autocapitalize:'off',spellcheck:'false','aria-label':'correction '+(i+1)});typed(inp,it.a,()=>{},it.acc);el.append(h('div',{class:'q'},h('span',{class:'lab'},(it.q||'Gap '+it.n)),inp))})}
+  const T2=T[T.indexOf(t)+1];if(T2)el.append(h('div',{class:'note',style:'margin-top:12px'},T2.title+' is now open.'),h('button',{class:'btn',onclick:()=>{S.view='T:'+T2.id;save();renderMain()}},'Go to '+T2.title.split(' · ')[0]))}
+// leaving the page during a test
+function strike(){if(!runT)return;strikes++;if(strikes>=2){submitTest(runT,'You left the page twice, so the test was submitted');return}
+  $('#modT').textContent='Stay on the test page';$('#modB').textContent='You left the page. If it happens again the test is submitted automatically.';$('#mod').classList.add('on');$('#modOk').onclick=()=>$('#mod').classList.remove('on')}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)strike()});
+// ======== ENGINE ========
+let tab='P';
+function pct(){let d=0;SECS.forEach(s=>d+=Math.min(secCount(s),s.total));return Math.round(100*d/practiceTotal())}
+function refreshProgress(){const b=$('#pbar');if(b){b.style.width=pct()+'%';$('#ptxt').textContent=pct()+'% of the practice done'}document.querySelectorAll('.chip[data-i]').forEach(c=>c.classList.toggle('done',secDone(SECS[+c.dataset.i])))}
+function renderPractice(el){
+  el.append(h('div',{class:'card'},h('h2',null,'Un film que j’ai vu récemment'),h('p',{class:'sub'},'Write an e-mail to a friend about a film. Practise step by step. Green means correct. When every section is done, the tests open.'),h('div',{class:'bar'},h('i',{id:'pbar'})),h('div',{id:'ptxt',class:'hint'})));
+  const g=h('div',{class:'grid'});let last=0;
+  SECS.forEach((s,i)=>{if(s.part!==last){last=s.part;g.append(h('div',{class:'part',style:'grid-column:1/-1'},s.part===1?'Part 1 · The essay (A–E and vocabulary)':'Part 2 · Going further (F–T)'))}
+    g.append(h('button',{class:'chip'+(S.cur===i?' cur':'')+(secDone(s)?' done':''),'data-i':i,onclick:()=>{S.cur=i;save();renderMain();window.scrollTo(0,0)}},h('b',null,s.letter),h('span',null,s.title)))});
+  el.append(h('details',{class:'card',open:S.open?true:null,ontoggle:e=>{S.open=e.target.open;save()}},h('summary',{style:'cursor:pointer;font-weight:700;color:var(--navy)'},'All sections (tap to choose)'),g));
+  const i=Math.min(S.cur||0,SECS.length-1),s=SECS[i];const box=h('div',{class:'card',style:'margin-top:12px'});
+  box.append(h('div',{class:'row'},h('h2',{style:'flex:1;margin:0'},s.letter+' · '+s.title),h('span',{class:'badge'},Math.min(secCount(s),s.total)+' / '+s.total)));
+  const api={refresh:()=>renderMain()};s.render(box,api);
+  box.append(h('div',{class:'row',style:'margin-top:16px;justify-content:space-between'},h('button',{class:'btn sec',disabled:i===0,onclick:()=>{S.cur=i-1;save();renderMain();window.scrollTo(0,0)}},'← Previous'),h('button',{class:'btn',disabled:i===SECS.length-1,onclick:()=>{S.cur=i+1;save();renderMain();window.scrollTo(0,0)}},'Next →')));
+  el.append(box);
+  if(practiceDone())el.append(h('div',{class:'card'},h('h2',null,'Practice finished!'),h('p',null,'Test 1 is now open.'),h('button',{class:'btn',onclick:()=>{tab='T';renderMain()}},'Go to the tests')));
+  el.append(reportCard());refreshProgress()}
+function reportText(){const L=['Un film que j’ai vu récemment · report','Name: '+(S.name||'(no name)'),'Practice: '+pct()+'%'];SECS.forEach(s=>L.push('  '+s.letter+' '+s.title+': '+Math.min(secCount(s),s.total)+'/'+s.total));
+  T.forEach(t=>{const r=S.tests[t.id];L.push(t.title+': '+(r&&r.submitted?r.score+'/'+r.auto+(r.auto<r.max?' (+ written e-mail to mark)':'')+(r.why?' ['+r.why+']':''):'not done'))});
+  const em=S.text.S0;if(em)L.push('','My e-mail (section S):',em);const t3=S.tests.T3;if(t3&&t3.ans&&t3.ans[10])L.push('','Test 3 e-mail:',t3.ans[10]);return L.join('\n')}
+function reportCard(){const pre=h('div',{class:'pre',style:'display:none'});return h('div',{class:'card'},h('h2',null,'Send to your teacher'),h('p',{class:'sub'},'Press Copy, then paste the report into WhatsApp or e-mail. (On the real site your teacher would see this automatically.)'),
+  h('div',{class:'row'},h('button',{class:'btn',onclick:()=>{const txt=reportText();pre.textContent=txt;pre.style.display='block';let ok=false;try{navigator.clipboard.writeText(txt).then(()=>toast('Copied!'),()=>fallback())}catch(e){fallback()}function fallback(){try{const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Select and copy the text below')}catch(e){}}}},'Copy report')),pre)}
+function renderMain(){const el=$('#main');el.textContent='';$('#tabP').setAttribute('aria-selected',tab==='P');$('#tabT').setAttribute('aria-selected',tab==='T');
+  if(tab==='P')renderPractice(el);else{const v=S.view||'';const t=v.startsWith('T:')&&T.find(x=>x.id===v.slice(2));if(t&&testUnlocked(T.indexOf(t)))renderTest(el,t);else renderTests(el)}}
+$('#tabP').onclick=()=>{if(runT)return;tab='P';renderMain()};$('#tabT').onclick=()=>{tab='T';renderMain()};
+$('#prev').addEventListener('change',renderMain);
+$('#nm').value=S.name||'';$('#nm').addEventListener('input',e=>{S.name=e.target.value;save()});
+renderMain();
+</script>
+</body></html>

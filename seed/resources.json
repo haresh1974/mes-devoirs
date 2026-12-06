@@ -7707,5 +7707,17 @@
     "url": "/resources/go/igl-m25-12",
     "access": "open",
     "guided": "igcse-listening-m25-12"
+  },
+  {
+    "id": "g9fr-film-recent",
+    "title": "Un film que j'ai vu récemment (Harry Potter e-mail)",
+    "desc": "Write an e-mail to a friend about a film you saw. Full practice pack (A–T, vocabulary, crossword, dictation) and three short tests that unlock in order.",
+    "group": "Grade 9_Final_Revision: Un film que j'ai vu récemment",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/grade-9-final-revision/",
+    "access": "open"
   }
 ]
