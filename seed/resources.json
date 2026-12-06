@@ -4886,6 +4886,2310 @@
     "access": "open"
   },
   {
+    "id": "wr-t01-cest-dans-le-besoin-quon-reconnait-ses-vrais-amis-racontez-u-v",
+    "title": "« C’est dans le besoin qu’on reconnaît ses vrais amis » — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 1. Family, Friends & Relationships",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t01-family-friends-relationships/cest-dans-le-besoin-quon-reconnait-ses-vrais-amis-racontez-u/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t01-cest-dans-le-besoin-quon-reconnait-ses-vrais-amis-racontez-u-f",
+    "title": "« C’est dans le besoin qu’on reconnaît ses vrais amis » — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 1. Family, Friends & Relationships",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t01-family-friends-relationships/cest-dans-le-besoin-quon-reconnait-ses-vrais-amis-racontez-u/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t01-cest-la-fin-de-vos-etudes-scolaires-ecrivez-une-lettre-a-vot-v",
+    "title": "C’est la fin de vos études scolaires… — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 1. Family, Friends & Relationships",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t01-family-friends-relationships/cest-la-fin-de-vos-etudes-scolaires-ecrivez-une-lettre-a-vot/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t01-cest-la-fin-de-vos-etudes-scolaires-ecrivez-une-lettre-a-vot-f",
+    "title": "C’est la fin de vos études scolaires… — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 1. Family, Friends & Relationships",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t01-family-friends-relationships/cest-la-fin-de-vos-etudes-scolaires-ecrivez-une-lettre-a-vot/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t01-le-role-des-grands-parents-dans-notre-vie-limportance-des-gr-v",
+    "title": "Le rôle des grands-parents dans notre vie — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 1. Family, Friends & Relationships",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t01-family-friends-relationships/le-role-des-grands-parents-dans-notre-vie-limportance-des-gr/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t01-le-role-des-grands-parents-dans-notre-vie-limportance-des-gr-f",
+    "title": "Le rôle des grands-parents dans notre vie — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 1. Family, Friends & Relationships",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t01-family-friends-relationships/le-role-des-grands-parents-dans-notre-vie-limportance-des-gr/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t01-les-amis-jouent-un-role-important-dans-la-vie-v",
+    "title": "Les amis jouent un rôle important dans la vie — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 1. Family, Friends & Relationships",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t01-family-friends-relationships/les-amis-jouent-un-role-important-dans-la-vie/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t01-les-amis-jouent-un-role-important-dans-la-vie-f",
+    "title": "Les amis jouent un rôle important dans la vie — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 1. Family, Friends & Relationships",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t01-family-friends-relationships/les-amis-jouent-un-role-important-dans-la-vie/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t01-les-bons-comptes-font-les-bons-amis-ecrivez-une-composition-v",
+    "title": "Les bons comptes font les bons amis — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 1. Family, Friends & Relationships",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t01-family-friends-relationships/les-bons-comptes-font-les-bons-amis-ecrivez-une-composition/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t01-les-bons-comptes-font-les-bons-amis-ecrivez-une-composition-f",
+    "title": "Les bons comptes font les bons amis — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 1. Family, Friends & Relationships",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t01-family-friends-relationships/les-bons-comptes-font-les-bons-amis-ecrivez-une-composition/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t01-ma-tante-mon-oncle-prefere-e-dites-pourquoi-vous-ladmirez-be-v",
+    "title": "Ma tante / mon oncle préféré(e). Dites pourquoi vous l’admirez beaucoup — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 1. Family, Friends & Relationships",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t01-family-friends-relationships/ma-tante-mon-oncle-prefere-e-dites-pourquoi-vous-ladmirez-be/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t01-ma-tante-mon-oncle-prefere-e-dites-pourquoi-vous-ladmirez-be-f",
+    "title": "Ma tante / mon oncle préféré(e). Dites pourquoi vous l’admirez beaucoup — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 1. Family, Friends & Relationships",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t01-family-friends-relationships/ma-tante-mon-oncle-prefere-e-dites-pourquoi-vous-ladmirez-be/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t01-necessite-dun-e-veritable-ami-e-dans-le-monde-daujourdhui-v",
+    "title": "Nécessité d’un(e) véritable ami(e) dans le monde d’aujourd’hui — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 1. Family, Friends & Relationships",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t01-family-friends-relationships/necessite-dun-e-veritable-ami-e-dans-le-monde-daujourdhui/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t01-necessite-dun-e-veritable-ami-e-dans-le-monde-daujourdhui-f",
+    "title": "Nécessité d’un(e) véritable ami(e) dans le monde d’aujourd’hui — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 1. Family, Friends & Relationships",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t01-family-friends-relationships/necessite-dun-e-veritable-ami-e-dans-le-monde-daujourdhui/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t01-quelques-souvenirs-de-mon-enfance-v",
+    "title": "Quelques souvenirs de mon enfance — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 1. Family, Friends & Relationships",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t01-family-friends-relationships/quelques-souvenirs-de-mon-enfance/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t01-quelques-souvenirs-de-mon-enfance-f",
+    "title": "Quelques souvenirs de mon enfance — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 1. Family, Friends & Relationships",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t01-family-friends-relationships/quelques-souvenirs-de-mon-enfance/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t01-racontez-un-incident-qui-vous-a-fait-prendre-conscience-de-l-v",
+    "title": "Racontez un incident qui vous a fait prendre conscience de l’importance de… — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 1. Family, Friends & Relationships",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t01-family-friends-relationships/racontez-un-incident-qui-vous-a-fait-prendre-conscience-de-l/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t01-racontez-un-incident-qui-vous-a-fait-prendre-conscience-de-l-f",
+    "title": "Racontez un incident qui vous a fait prendre conscience de l’importance de… — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 1. Family, Friends & Relationships",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t01-family-friends-relationships/racontez-un-incident-qui-vous-a-fait-prendre-conscience-de-l/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t01-un-heros-indien-que-jaime-v",
+    "title": "Un héros indien que j’aime — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 1. Family, Friends & Relationships",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t01-family-friends-relationships/un-heros-indien-que-jaime/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t01-un-heros-indien-que-jaime-f",
+    "title": "Un héros indien que j’aime — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 1. Family, Friends & Relationships",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t01-family-friends-relationships/un-heros-indien-que-jaime/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t01-un-personnage-que-jadmire-v",
+    "title": "Un personnage que j’admire — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 1. Family, Friends & Relationships",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t01-family-friends-relationships/un-personnage-que-jadmire/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t01-un-personnage-que-jadmire-f",
+    "title": "Un personnage que j’admire — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 1. Family, Friends & Relationships",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t01-family-friends-relationships/un-personnage-que-jadmire/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t01-une-famille-nucleaire-ou-une-famille-elargie-laquelle-choisi-v",
+    "title": "Une famille nucléaire ou une famille élargie… — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 1. Family, Friends & Relationships",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t01-family-friends-relationships/une-famille-nucleaire-ou-une-famille-elargie-laquelle-choisi/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t01-une-famille-nucleaire-ou-une-famille-elargie-laquelle-choisi-f",
+    "title": "Une famille nucléaire ou une famille élargie… — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 1. Family, Friends & Relationships",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t01-family-friends-relationships/une-famille-nucleaire-ou-une-famille-elargie-laquelle-choisi/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t01-ecrivez-une-lettre-a-un-ami-au-sujet-dun-instituteur-qui-vou-v",
+    "title": "Écrivez une lettre à un ami [au sujet] d’un instituteur qui vous a beaucoup… — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 1. Family, Friends & Relationships",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t01-family-friends-relationships/ecrivez-une-lettre-a-un-ami-au-sujet-dun-instituteur-qui-vou/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t01-ecrivez-une-lettre-a-un-ami-au-sujet-dun-instituteur-qui-vou-f",
+    "title": "Écrivez une lettre à un ami [au sujet] d’un instituteur qui vous a beaucoup… — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 1. Family, Friends & Relationships",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t01-family-friends-relationships/ecrivez-une-lettre-a-un-ami-au-sujet-dun-instituteur-qui-vou/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t01-ecrivez-une-lettre-a-votre-cousin-et-parlez-lui-dun-personna-v",
+    "title": "Écrivez une lettre à votre cousin et parlez-lui d’un personnage que vous… — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 1. Family, Friends & Relationships",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t01-family-friends-relationships/ecrivez-une-lettre-a-votre-cousin-et-parlez-lui-dun-personna/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t01-ecrivez-une-lettre-a-votre-cousin-et-parlez-lui-dun-personna-f",
+    "title": "Écrivez une lettre à votre cousin et parlez-lui d’un personnage que vous… — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 1. Family, Friends & Relationships",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t01-family-friends-relationships/ecrivez-une-lettre-a-votre-cousin-et-parlez-lui-dun-personna/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t01-ecrivez-une-lettre-a-votre-pere-qui-travaille-dans-une-autre-v",
+    "title": "Écrivez une lettre à votre père qui travaille dans une autre ville… — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 1. Family, Friends & Relationships",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t01-family-friends-relationships/ecrivez-une-lettre-a-votre-pere-qui-travaille-dans-une-autre/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t01-ecrivez-une-lettre-a-votre-pere-qui-travaille-dans-une-autre-f",
+    "title": "Écrivez une lettre à votre père qui travaille dans une autre ville… — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 1. Family, Friends & Relationships",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t01-family-friends-relationships/ecrivez-une-lettre-a-votre-pere-qui-travaille-dans-une-autre/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t02-cest-la-fin-de-vos-etudes-scolaires-ecrivez-une-lettre-a-vot-v",
+    "title": "C’est la fin de vos études scolaires… — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 2. School & Education",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t02-school-education/cest-la-fin-de-vos-etudes-scolaires-ecrivez-une-lettre-a-vot/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t02-cest-la-fin-de-vos-etudes-scolaires-ecrivez-une-lettre-a-vot-f",
+    "title": "C’est la fin de vos études scolaires… — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 2. School & Education",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t02-school-education/cest-la-fin-de-vos-etudes-scolaires-ecrivez-une-lettre-a-vot/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t02-decrivez-lun-des-meilleurs-moments-de-votre-vie-scolaire-qui-v",
+    "title": "Décrivez l’un des meilleurs moments de votre vie scolaire qui vous a le plus… — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 2. School & Education",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t02-school-education/decrivez-lun-des-meilleurs-moments-de-votre-vie-scolaire-qui/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t02-decrivez-lun-des-meilleurs-moments-de-votre-vie-scolaire-qui-f",
+    "title": "Décrivez l’un des meilleurs moments de votre vie scolaire qui vous a le plus… — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 2. School & Education",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t02-school-education/decrivez-lun-des-meilleurs-moments-de-votre-vie-scolaire-qui/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t02-leducation-doit-etre-gratuite-v",
+    "title": "L’éducation doit être gratuite — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 2. School & Education",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t02-school-education/leducation-doit-etre-gratuite/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t02-leducation-doit-etre-gratuite-f",
+    "title": "L’éducation doit être gratuite — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 2. School & Education",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t02-school-education/leducation-doit-etre-gratuite/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t02-leducation-en-ligne-les-avantages-et-les-inconvenients-v",
+    "title": "L’éducation en ligne : les avantages et les inconvénients — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 2. School & Education",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t02-school-education/leducation-en-ligne-les-avantages-et-les-inconvenients/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t02-leducation-en-ligne-les-avantages-et-les-inconvenients-f",
+    "title": "L’éducation en ligne : les avantages et les inconvénients — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 2. School & Education",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t02-school-education/leducation-en-ligne-les-avantages-et-les-inconvenients/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t02-leducation-est-la-seule-facon-dacceder-a-une-vie-meilleure-q-v",
+    "title": "L’éducation est la seule façon d’accéder à une vie meilleure — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 2. School & Education",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t02-school-education/leducation-est-la-seule-facon-dacceder-a-une-vie-meilleure-q/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t02-leducation-est-la-seule-facon-dacceder-a-une-vie-meilleure-q-f",
+    "title": "L’éducation est la seule façon d’accéder à une vie meilleure — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 2. School & Education",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t02-school-education/leducation-est-la-seule-facon-dacceder-a-une-vie-meilleure-q/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t02-la-globalisation-et-leducation-v",
+    "title": "La globalisation et l’éducation — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 2. School & Education",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t02-school-education/la-globalisation-et-leducation/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t02-la-globalisation-et-leducation-f",
+    "title": "La globalisation et l’éducation — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 2. School & Education",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t02-school-education/la-globalisation-et-leducation/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t02-les-reglements-a-lecole-nous-preparent-pour-la-vie-que-pense-v",
+    "title": "Les règlements à l’école nous préparent pour la vie — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 2. School & Education",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t02-school-education/les-reglements-a-lecole-nous-preparent-pour-la-vie-que-pense/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t02-les-reglements-a-lecole-nous-preparent-pour-la-vie-que-pense-f",
+    "title": "Les règlements à l’école nous préparent pour la vie — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 2. School & Education",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t02-school-education/les-reglements-a-lecole-nous-preparent-pour-la-vie-que-pense/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t02-les-vacances-scolaires-sont-necessaires-pour-les-etudiants-e-v",
+    "title": "Les vacances scolaires sont nécessaires pour les étudiants. Êtes-vous d’accord ? — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 2. School & Education",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t02-school-education/les-vacances-scolaires-sont-necessaires-pour-les-etudiants-e/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t02-les-vacances-scolaires-sont-necessaires-pour-les-etudiants-e-f",
+    "title": "Les vacances scolaires sont nécessaires pour les étudiants. Êtes-vous d’accord ? — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 2. School & Education",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t02-school-education/les-vacances-scolaires-sont-necessaires-pour-les-etudiants-e/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t02-recemment-vous-avez-aide-votre-meilleur-e-ami-e-a-faire-mieu-v",
+    "title": "Récemment vous avez aidé votre meilleur(e) ami(e) à faire mieux dans son examen… — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 2. School & Education",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t02-school-education/recemment-vous-avez-aide-votre-meilleur-e-ami-e-a-faire-mieu/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t02-recemment-vous-avez-aide-votre-meilleur-e-ami-e-a-faire-mieu-f",
+    "title": "Récemment vous avez aidé votre meilleur(e) ami(e) à faire mieux dans son examen… — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 2. School & Education",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t02-school-education/recemment-vous-avez-aide-votre-meilleur-e-ami-e-a-faire-mieu/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t02-si-jetais-le-ministre-de-leducation-v",
+    "title": "Si j’étais le ministre de l’Éducation — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 2. School & Education",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t02-school-education/si-jetais-le-ministre-de-leducation/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t02-si-jetais-le-ministre-de-leducation-f",
+    "title": "Si j’étais le ministre de l’Éducation — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 2. School & Education",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t02-school-education/si-jetais-le-ministre-de-leducation/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t02-si-vous-etiez-le-premier-ministre-dun-pays-que-feriez-vous-d-v",
+    "title": "Si vous étiez le Premier Ministre d’un pays… — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 2. School & Education",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t02-school-education/si-vous-etiez-le-premier-ministre-dun-pays-que-feriez-vous-d/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t02-si-vous-etiez-le-premier-ministre-dun-pays-que-feriez-vous-d-f",
+    "title": "Si vous étiez le Premier Ministre d’un pays… — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 2. School & Education",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t02-school-education/si-vous-etiez-le-premier-ministre-dun-pays-que-feriez-vous-d/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t02-votre-ami-francais-veut-en-savoir-plus-sur-les-ecoles-indien-v",
+    "title": "Votre ami français veut en savoir plus sur les écoles indiennes — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 2. School & Education",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t02-school-education/votre-ami-francais-veut-en-savoir-plus-sur-les-ecoles-indien/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t02-votre-ami-francais-veut-en-savoir-plus-sur-les-ecoles-indien-f",
+    "title": "Votre ami français veut en savoir plus sur les écoles indiennes — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 2. School & Education",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t02-school-education/votre-ami-francais-veut-en-savoir-plus-sur-les-ecoles-indien/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t02-vous-vous-etes-installe-dans-une-nouvelle-ecole-ecrivez-une-v",
+    "title": "Vous vous êtes installé dans une nouvelle école — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 2. School & Education",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t02-school-education/vous-vous-etes-installe-dans-une-nouvelle-ecole-ecrivez-une/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t02-vous-vous-etes-installe-dans-une-nouvelle-ecole-ecrivez-une-f",
+    "title": "Vous vous êtes installé dans une nouvelle école — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 2. School & Education",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t02-school-education/vous-vous-etes-installe-dans-une-nouvelle-ecole-ecrivez-une/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t02-ecrivez-une-lettre-a-votre-correspondant-e-francais-e-decriv-v",
+    "title": "Écrivez une lettre à votre correspondant/e français/e décrivant le système scolaire… — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 2. School & Education",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t02-school-education/ecrivez-une-lettre-a-votre-correspondant-e-francais-e-decriv/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t02-ecrivez-une-lettre-a-votre-correspondant-e-francais-e-decriv-f",
+    "title": "Écrivez une lettre à votre correspondant/e français/e décrivant le système scolaire… — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 2. School & Education",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t02-school-education/ecrivez-une-lettre-a-votre-correspondant-e-francais-e-decriv/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t02-ecrivez-une-lettre-a-votre-frere-pour-lui-parler-des-changem-v",
+    "title": "Écrivez une lettre à votre frère pour lui parler des changements qui ont eu… — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 2. School & Education",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t02-school-education/ecrivez-une-lettre-a-votre-frere-pour-lui-parler-des-changem/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t02-ecrivez-une-lettre-a-votre-frere-pour-lui-parler-des-changem-f",
+    "title": "Écrivez une lettre à votre frère pour lui parler des changements qui ont eu… — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 2. School & Education",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t02-school-education/ecrivez-une-lettre-a-votre-frere-pour-lui-parler-des-changem/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t02-ecrivez-une-lettre-a-votre-frere-sur-parlant-de-la-vie-stres-v",
+    "title": "Écrivez une lettre à votre frère/sœur parlant de la vie stressée à l’école — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 2. School & Education",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t02-school-education/ecrivez-une-lettre-a-votre-frere-sur-parlant-de-la-vie-stres/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t02-ecrivez-une-lettre-a-votre-frere-sur-parlant-de-la-vie-stres-f",
+    "title": "Écrivez une lettre à votre frère/sœur parlant de la vie stressée à l’école — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 2. School & Education",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t02-school-education/ecrivez-une-lettre-a-votre-frere-sur-parlant-de-la-vie-stres/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-decrivez-vos-vacances-dete-v",
+    "title": "Décrivez vos vacances d’été — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/decrivez-vos-vacances-dete/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-decrivez-vos-vacances-dete-f",
+    "title": "Décrivez vos vacances d’été — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/decrivez-vos-vacances-dete/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-imaginez-que-vous-avez-30-ans-vous-allez-sur-un-site-interne-v",
+    "title": "Imaginez que vous avez 30 ans — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/imaginez-que-vous-avez-30-ans-vous-allez-sur-un-site-interne/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-imaginez-que-vous-avez-30-ans-vous-allez-sur-un-site-interne-f",
+    "title": "Imaginez que vous avez 30 ans — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/imaginez-que-vous-avez-30-ans-vous-allez-sur-un-site-interne/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-lhistoire-les-personnages-principaux-et-vos-impressions-dun-v",
+    "title": "L’histoire… — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/lhistoire-les-personnages-principaux-et-vos-impressions-dun/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-lhistoire-les-personnages-principaux-et-vos-impressions-dun-f",
+    "title": "L’histoire… — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/lhistoire-les-personnages-principaux-et-vos-impressions-dun/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-limportance-des-sports-dans-notre-vie-v",
+    "title": "L’importance des sports dans notre vie — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/limportance-des-sports-dans-notre-vie/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-limportance-des-sports-dans-notre-vie-f",
+    "title": "L’importance des sports dans notre vie — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/limportance-des-sports-dans-notre-vie/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-la-lecture-nourrit-limagination-et-la-creativite-quen-pensez-v",
+    "title": "« La lecture nourrit l’imagination et la créativité » Qu’en pensez-vous ? — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/la-lecture-nourrit-limagination-et-la-creativite-quen-pensez/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-la-lecture-nourrit-limagination-et-la-creativite-quen-pensez-f",
+    "title": "« La lecture nourrit l’imagination et la créativité » Qu’en pensez-vous ? — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/la-lecture-nourrit-limagination-et-la-creativite-quen-pensez/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-le-plaisir-de-la-lecture-ou-du-cinema-lequel-preferez-vous-v",
+    "title": "Le plaisir de la lecture ou du cinéma. Lequel préférez-vous ? — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/le-plaisir-de-la-lecture-ou-du-cinema-lequel-preferez-vous/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-le-plaisir-de-la-lecture-ou-du-cinema-lequel-preferez-vous-f",
+    "title": "Le plaisir de la lecture ou du cinéma. Lequel préférez-vous ? — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/le-plaisir-de-la-lecture-ou-du-cinema-lequel-preferez-vous/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-le-samedi-dernier-vous-avez-visite-un-marche-de-votre-quarti-v",
+    "title": "Le samedi dernier, vous avez visité un marché de votre quartier — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/le-samedi-dernier-vous-avez-visite-un-marche-de-votre-quarti/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-le-samedi-dernier-vous-avez-visite-un-marche-de-votre-quarti-f",
+    "title": "Le samedi dernier, vous avez visité un marché de votre quartier — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/le-samedi-dernier-vous-avez-visite-un-marche-de-votre-quarti/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-les-avantages-des-livres-la-lecture-v",
+    "title": "Les avantages des livres. / La lecture — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/les-avantages-des-livres-la-lecture/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-les-avantages-des-livres-la-lecture-f",
+    "title": "Les avantages des livres. / La lecture — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/les-avantages-des-livres-la-lecture/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-les-films-indiens-daujourdhui-refletent-les-problemes-des-en-v",
+    "title": "Les films indiens d’aujourd’hui reflètent les problèmes des enfants — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/les-films-indiens-daujourdhui-refletent-les-problemes-des-en/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-les-films-indiens-daujourdhui-refletent-les-problemes-des-en-f",
+    "title": "Les films indiens d’aujourd’hui reflètent les problèmes des enfants — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/les-films-indiens-daujourdhui-refletent-les-problemes-des-en/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-les-livres-ou-les-films-lesquels-preferez-vous-v",
+    "title": "Les livres ou les films. Lesquels préférez-vous ? — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/les-livres-ou-les-films-lesquels-preferez-vous/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-les-livres-ou-les-films-lesquels-preferez-vous-f",
+    "title": "Les livres ou les films. Lesquels préférez-vous ? — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/les-livres-ou-les-films-lesquels-preferez-vous/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-les-loisirs-des-jeunes-en-inde-limportance-des-passe-temps-d-v",
+    "title": "Les loisirs des jeunes en Inde. / L’importance des passe-temps dans notre vie — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/les-loisirs-des-jeunes-en-inde-limportance-des-passe-temps-d/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-les-loisirs-des-jeunes-en-inde-limportance-des-passe-temps-d-f",
+    "title": "Les loisirs des jeunes en Inde. / L’importance des passe-temps dans notre vie — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/les-loisirs-des-jeunes-en-inde-limportance-des-passe-temps-d/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-les-loisirs-et-les-sports-v",
+    "title": "Les loisirs et les sports — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/les-loisirs-et-les-sports/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-les-loisirs-et-les-sports-f",
+    "title": "Les loisirs et les sports — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/les-loisirs-et-les-sports/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-les-sports-de-linde-v",
+    "title": "Les sports de l’Inde — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/les-sports-de-linde/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-les-sports-de-linde-f",
+    "title": "Les sports de l’Inde — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/les-sports-de-linde/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-les-sports-sont-aussi-importants-que-les-etudes-parlez-pour-v",
+    "title": "Les sports sont aussi importants que les études. Parlez pour ou contre — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/les-sports-sont-aussi-importants-que-les-etudes-parlez-pour/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-les-sports-sont-aussi-importants-que-les-etudes-parlez-pour-f",
+    "title": "Les sports sont aussi importants que les études. Parlez pour ou contre — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/les-sports-sont-aussi-importants-que-les-etudes-parlez-pour/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-mes-vacances-inoubliables-passees-au-bord-de-la-mer-v",
+    "title": "Mes vacances inoubliables passées au bord de la mer — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/mes-vacances-inoubliables-passees-au-bord-de-la-mer/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-mes-vacances-inoubliables-passees-au-bord-de-la-mer-f",
+    "title": "Mes vacances inoubliables passées au bord de la mer — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/mes-vacances-inoubliables-passees-au-bord-de-la-mer/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-parlez-dun-film-qui-vous-a-impressionne-et-expliquez-ce-que-v",
+    "title": "Parlez d’un film qui vous a impressionné et expliquez ce que vous avez aimé en… — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/parlez-dun-film-qui-vous-a-impressionne-et-expliquez-ce-que/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-parlez-dun-film-qui-vous-a-impressionne-et-expliquez-ce-que-f",
+    "title": "Parlez d’un film qui vous a impressionné et expliquez ce que vous avez aimé en… — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/parlez-dun-film-qui-vous-a-impressionne-et-expliquez-ce-que/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-racontez-lhistoire-dun-roman-v",
+    "title": "Racontez l’histoire d’un roman — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/racontez-lhistoire-dun-roman/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-racontez-lhistoire-dun-roman-f",
+    "title": "Racontez l’histoire d’un roman — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/racontez-lhistoire-dun-roman/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-un-pique-nique-gate-par-la-pluie-v",
+    "title": "Un pique-nique gâté par la pluie — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/un-pique-nique-gate-par-la-pluie/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-un-pique-nique-gate-par-la-pluie-f",
+    "title": "Un pique-nique gâté par la pluie — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/un-pique-nique-gate-par-la-pluie/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-une-aventure-gatee-par-la-pluie-v",
+    "title": "Une aventure gâtée par la pluie — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/une-aventure-gatee-par-la-pluie/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-une-aventure-gatee-par-la-pluie-f",
+    "title": "Une aventure gâtée par la pluie — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/une-aventure-gatee-par-la-pluie/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-une-soiree-avec-des-amis-v",
+    "title": "Une soirée avec des amis — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/une-soiree-avec-des-amis/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-une-soiree-avec-des-amis-f",
+    "title": "Une soirée avec des amis — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/une-soiree-avec-des-amis/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-une-sortie-avec-des-amies-v",
+    "title": "Une sortie avec des amies — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/une-sortie-avec-des-amies/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-une-sortie-avec-des-amies-f",
+    "title": "Une sortie avec des amies — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/une-sortie-avec-des-amies/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-une-visite-a-la-plage-v",
+    "title": "Une visite à la plage — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/une-visite-a-la-plage/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-une-visite-a-la-plage-f",
+    "title": "Une visite à la plage — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/une-visite-a-la-plage/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-vous-avez-passe-une-journee-tres-agreable-avec-des-amis-que-v",
+    "title": "Vous avez passé une journée très agréable avec des amis que vous n’avez pas… — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/vous-avez-passe-une-journee-tres-agreable-avec-des-amis-que/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-vous-avez-passe-une-journee-tres-agreable-avec-des-amis-que-f",
+    "title": "Vous avez passé une journée très agréable avec des amis que vous n’avez pas… — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/vous-avez-passe-une-journee-tres-agreable-avec-des-amis-que/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-vous-habitez-avec-une-famille-francaise-pour-un-mois-ecrivez-v",
+    "title": "Vous habitez avec une famille française pour un mois — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/vous-habitez-avec-une-famille-francaise-pour-un-mois-ecrivez/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-vous-habitez-avec-une-famille-francaise-pour-un-mois-ecrivez-f",
+    "title": "Vous habitez avec une famille française pour un mois — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/vous-habitez-avec-une-famille-francaise-pour-un-mois-ecrivez/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-vous-etes-le-la-president-e-du-club-de-loisirs-dans-votre-ec-v",
+    "title": "Vous êtes le/la président(e) du club de loisirs dans votre école — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/vous-etes-le-la-president-e-du-club-de-loisirs-dans-votre-ec/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-vous-etes-le-la-president-e-du-club-de-loisirs-dans-votre-ec-f",
+    "title": "Vous êtes le/la président(e) du club de loisirs dans votre école — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/vous-etes-le-la-president-e-du-club-de-loisirs-dans-votre-ec/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-ecrivez-une-lettre-a-un-ami-amie-francais-e-pour-lui-parler-v",
+    "title": "Écrivez une lettre à un ami/amie français(e) pour lui parler d’une sortie au… — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/ecrivez-une-lettre-a-un-ami-amie-francais-e-pour-lui-parler/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-ecrivez-une-lettre-a-un-ami-amie-francais-e-pour-lui-parler-f",
+    "title": "Écrivez une lettre à un ami/amie français(e) pour lui parler d’une sortie au… — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/ecrivez-une-lettre-a-un-ami-amie-francais-e-pour-lui-parler/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-ecrivez-une-lettre-a-votre-ami-decrivant-ce-que-vous-avez-fa-v",
+    "title": "Écrivez une lettre à votre ami décrivant ce que vous avez fait pendant le… — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/ecrivez-une-lettre-a-votre-ami-decrivant-ce-que-vous-avez-fa/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-ecrivez-une-lettre-a-votre-ami-decrivant-ce-que-vous-avez-fa-f",
+    "title": "Écrivez une lettre à votre ami décrivant ce que vous avez fait pendant le… — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/ecrivez-une-lettre-a-votre-ami-decrivant-ce-que-vous-avez-fa/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-ecrivez-une-lettre-a-votre-ami-francais-et-parlez-lui-dun-bo-v",
+    "title": "Écrivez une lettre à votre ami français et parlez-lui d’un bon livre que vous… — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/ecrivez-une-lettre-a-votre-ami-francais-et-parlez-lui-dun-bo/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t03-ecrivez-une-lettre-a-votre-ami-francais-et-parlez-lui-dun-bo-f",
+    "title": "Écrivez une lettre à votre ami français et parlez-lui d’un bon livre que vous… — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/ecrivez-une-lettre-a-votre-ami-francais-et-parlez-lui-dun-bo/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-des-amis-viennent-vous-voir-dans-votre-pays-pendant-quatre-j-v",
+    "title": "Des amis viennent vous voir dans votre pays pendant quatre jours — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/des-amis-viennent-vous-voir-dans-votre-pays-pendant-quatre-j/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-des-amis-viennent-vous-voir-dans-votre-pays-pendant-quatre-j-f",
+    "title": "Des amis viennent vous voir dans votre pays pendant quatre jours — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/des-amis-viennent-vous-voir-dans-votre-pays-pendant-quatre-j/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-des-sept-merveilles-du-monde-lequel-vous-semble-le-plus-beau-v",
+    "title": "Des sept merveilles du monde, lequel vous semble le plus beau — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/des-sept-merveilles-du-monde-lequel-vous-semble-le-plus-beau/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-des-sept-merveilles-du-monde-lequel-vous-semble-le-plus-beau-f",
+    "title": "Des sept merveilles du monde, lequel vous semble le plus beau — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/des-sept-merveilles-du-monde-lequel-vous-semble-le-plus-beau/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-linde-pays-de-tourisme-parlez-des-lieux-et-des-sites-tourist-v",
+    "title": "L’Inde - pays de tourisme — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/linde-pays-de-tourisme-parlez-des-lieux-et-des-sites-tourist/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-linde-pays-de-tourisme-parlez-des-lieux-et-des-sites-tourist-f",
+    "title": "L’Inde - pays de tourisme — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/linde-pays-de-tourisme-parlez-des-lieux-et-des-sites-tourist/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-lavion-ou-le-train-lequel-preferez-vous-v",
+    "title": "L’avion ou le train ? Lequel préférez-vous ? — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/lavion-ou-le-train-lequel-preferez-vous/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-lavion-ou-le-train-lequel-preferez-vous-f",
+    "title": "L’avion ou le train ? Lequel préférez-vous ? — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/lavion-ou-le-train-lequel-preferez-vous/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-les-avantages-de-vivre-a-la-campagne-v",
+    "title": "Les avantages de vivre à la campagne — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/les-avantages-de-vivre-a-la-campagne/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-les-avantages-de-vivre-a-la-campagne-f",
+    "title": "Les avantages de vivre à la campagne — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/les-avantages-de-vivre-a-la-campagne/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-les-avantages-de-voyager-v",
+    "title": "Les avantages de voyager — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/les-avantages-de-voyager/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-les-avantages-de-voyager-f",
+    "title": "Les avantages de voyager — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/les-avantages-de-voyager/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-les-inconvenients-de-vivre-en-ville-v",
+    "title": "Les inconvénients de vivre en ville — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/les-inconvenients-de-vivre-en-ville/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-les-inconvenients-de-vivre-en-ville-f",
+    "title": "Les inconvénients de vivre en ville — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/les-inconvenients-de-vivre-en-ville/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-les-problemes-dune-grande-ville-v",
+    "title": "Les problèmes d’une grande ville — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/les-problemes-dune-grande-ville/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-les-problemes-dune-grande-ville-f",
+    "title": "Les problèmes d’une grande ville — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/les-problemes-dune-grande-ville/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-ma-ville-dans-dix-ans-decrivez-comment-vous-imaginez-votre-v-v",
+    "title": "Ma ville dans dix ans. / Décrivez comment vous imaginez votre ville dans 50 ans — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/ma-ville-dans-dix-ans-decrivez-comment-vous-imaginez-votre-v/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-ma-ville-dans-dix-ans-decrivez-comment-vous-imaginez-votre-v-f",
+    "title": "Ma ville dans dix ans. / Décrivez comment vous imaginez votre ville dans 50 ans — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/ma-ville-dans-dix-ans-decrivez-comment-vous-imaginez-votre-v/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-mon-pays-dans-dix-ans-linde-en-2050-v",
+    "title": "Mon pays dans dix ans. / L’Inde en 2050 — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/mon-pays-dans-dix-ans-linde-en-2050/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-mon-pays-dans-dix-ans-linde-en-2050-f",
+    "title": "Mon pays dans dix ans. / L’Inde en 2050 — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/mon-pays-dans-dix-ans-linde-en-2050/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-on-apprend-beaucoup-quand-on-voyage-racontez-un-tel-voyage-q-v",
+    "title": "On apprend beaucoup quand on voyage — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/on-apprend-beaucoup-quand-on-voyage-racontez-un-tel-voyage-q/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-on-apprend-beaucoup-quand-on-voyage-racontez-un-tel-voyage-q-f",
+    "title": "On apprend beaucoup quand on voyage — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/on-apprend-beaucoup-quand-on-voyage-racontez-un-tel-voyage-q/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-si-vous-avez-le-choix-dexplorer-une-ville-ou-un-lieu-en-inde-v",
+    "title": "Si vous avez le choix d’explorer une ville ou un lieu en Inde, où irez-vous — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/si-vous-avez-le-choix-dexplorer-une-ville-ou-un-lieu-en-inde/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-si-vous-avez-le-choix-dexplorer-une-ville-ou-un-lieu-en-inde-f",
+    "title": "Si vous avez le choix d’explorer une ville ou un lieu en Inde, où irez-vous — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/si-vous-avez-le-choix-dexplorer-une-ville-ou-un-lieu-en-inde/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-un-pays-francophone-que-jaimerais-visiter-v",
+    "title": "Un pays francophone que j’aimerais visiter — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/un-pays-francophone-que-jaimerais-visiter/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-un-pays-francophone-que-jaimerais-visiter-f",
+    "title": "Un pays francophone que j’aimerais visiter — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/un-pays-francophone-que-jaimerais-visiter/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-un-pays-que-jaimerais-visiter-v",
+    "title": "Un pays que j’aimerais visiter — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/un-pays-que-jaimerais-visiter/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-un-pays-que-jaimerais-visiter-f",
+    "title": "Un pays que j’aimerais visiter — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/un-pays-que-jaimerais-visiter/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-un-sejour-a-la-campagne-v",
+    "title": "Un séjour à la campagne — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/un-sejour-a-la-campagne/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-un-sejour-a-la-campagne-f",
+    "title": "Un séjour à la campagne — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/un-sejour-a-la-campagne/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-un-voyage-inoubliable-en-bateau-v",
+    "title": "Un voyage inoubliable en bateau — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/un-voyage-inoubliable-en-bateau/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-un-voyage-inoubliable-en-bateau-f",
+    "title": "Un voyage inoubliable en bateau — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/un-voyage-inoubliable-en-bateau/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-un-voyage-inoubliable-que-jai-fait-v",
+    "title": "Un voyage inoubliable que j’ai fait — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/un-voyage-inoubliable-que-jai-fait/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-un-voyage-inoubliable-que-jai-fait-f",
+    "title": "Un voyage inoubliable que j’ai fait — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/un-voyage-inoubliable-que-jai-fait/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-une-aventure-dans-les-montagnes-v",
+    "title": "Une aventure dans les montagnes — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/une-aventure-dans-les-montagnes/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-une-aventure-dans-les-montagnes-f",
+    "title": "Une aventure dans les montagnes — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/une-aventure-dans-les-montagnes/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-une-journee-extraordinaire-que-vous-avez-passee-a-la-campagn-v",
+    "title": "Une journée extraordinaire que vous avez passée à la campagne — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/une-journee-extraordinaire-que-vous-avez-passee-a-la-campagn/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-une-journee-extraordinaire-que-vous-avez-passee-a-la-campagn-f",
+    "title": "Une journée extraordinaire que vous avez passée à la campagne — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/une-journee-extraordinaire-que-vous-avez-passee-a-la-campagn/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-une-visite-a-un-monument-historique-v",
+    "title": "Une visite à un monument historique — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/une-visite-a-un-monument-historique/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-une-visite-a-un-monument-historique-f",
+    "title": "Une visite à un monument historique — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/une-visite-a-un-monument-historique/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-vivre-a-la-campagne-ou-en-ville-v",
+    "title": "Vivre à la campagne ou en ville — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/vivre-a-la-campagne-ou-en-ville/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-vivre-a-la-campagne-ou-en-ville-f",
+    "title": "Vivre à la campagne ou en ville — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/vivre-a-la-campagne-ou-en-ville/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-votre-ami-vous-a-ecrit-quil-ne-veut-pas-venir-en-inde-parce-v",
+    "title": "Votre ami vous a écrit qu’il ne veut pas venir en Inde parce que c’est un pays… — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/votre-ami-vous-a-ecrit-quil-ne-veut-pas-venir-en-inde-parce/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-votre-ami-vous-a-ecrit-quil-ne-veut-pas-venir-en-inde-parce-f",
+    "title": "Votre ami vous a écrit qu’il ne veut pas venir en Inde parce que c’est un pays… — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/votre-ami-vous-a-ecrit-quil-ne-veut-pas-venir-en-inde-parce/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-votre-ami-amie-francais-e-veut-passer-ses-vacances-en-inde-d-v",
+    "title": "Votre ami/amie français(e) veut passer ses vacances en Inde — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/votre-ami-amie-francais-e-veut-passer-ses-vacances-en-inde-d/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-votre-ami-amie-francais-e-veut-passer-ses-vacances-en-inde-d-f",
+    "title": "Votre ami/amie français(e) veut passer ses vacances en Inde — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/votre-ami-amie-francais-e-veut-passer-ses-vacances-en-inde-d/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-vous-arrivez-chez-vous-apres-des-vacances-chez-une-famille-f-v",
+    "title": "Vous arrivez chez vous après des vacances chez une famille française — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/vous-arrivez-chez-vous-apres-des-vacances-chez-une-famille-f/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-vous-arrivez-chez-vous-apres-des-vacances-chez-une-famille-f-f",
+    "title": "Vous arrivez chez vous après des vacances chez une famille française — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/vous-arrivez-chez-vous-apres-des-vacances-chez-une-famille-f/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-vous-avez-fait-un-long-voyage-en-train-bus-decrivez-le-voyag-v",
+    "title": "Vous avez fait un long voyage en train/bus — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/vous-avez-fait-un-long-voyage-en-train-bus-decrivez-le-voyag/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-vous-avez-fait-un-long-voyage-en-train-bus-decrivez-le-voyag-f",
+    "title": "Vous avez fait un long voyage en train/bus — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/vous-avez-fait-un-long-voyage-en-train-bus-decrivez-le-voyag/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-vous-avez-passe-quelques-jours-chez-un-e-ami-e-ecrivez-lui-u-v",
+    "title": "Vous avez passé quelques jours chez un/e ami/e — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/vous-avez-passe-quelques-jours-chez-un-e-ami-e-ecrivez-lui-u/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-vous-avez-passe-quelques-jours-chez-un-e-ami-e-ecrivez-lui-u-f",
+    "title": "Vous avez passé quelques jours chez un/e ami/e — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/vous-avez-passe-quelques-jours-chez-un-e-ami-e-ecrivez-lui-u/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-vous-habitez-avec-une-famille-francaise-pour-un-mois-ecrivez-v",
+    "title": "Vous habitez avec une famille française pour un mois — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/vous-habitez-avec-une-famille-francaise-pour-un-mois-ecrivez/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-vous-habitez-avec-une-famille-francaise-pour-un-mois-ecrivez-f",
+    "title": "Vous habitez avec une famille française pour un mois — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/vous-habitez-avec-une-famille-francaise-pour-un-mois-ecrivez/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-vous-voulez-inviter-un-ami-francais-a-passer-des-vacances-ch-v",
+    "title": "Vous voulez inviter un ami français à passer des vacances chez vous — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/vous-voulez-inviter-un-ami-francais-a-passer-des-vacances-ch/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-vous-voulez-inviter-un-ami-francais-a-passer-des-vacances-ch-f",
+    "title": "Vous voulez inviter un ami français à passer des vacances chez vous — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/vous-voulez-inviter-un-ami-francais-a-passer-des-vacances-ch/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-vous-etes-revenu-e-dune-excursion-scolaire-ecrivez-une-lettr-v",
+    "title": "Vous êtes revenu/e d’une excursion scolaire — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/vous-etes-revenu-e-dune-excursion-scolaire-ecrivez-une-lettr/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-vous-etes-revenu-e-dune-excursion-scolaire-ecrivez-une-lettr-f",
+    "title": "Vous êtes revenu/e d’une excursion scolaire — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/vous-etes-revenu-e-dune-excursion-scolaire-ecrivez-une-lettr/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-ecrivez-une-lettre-a-des-amis-francais-pour-les-persuader-de-v",
+    "title": "Écrivez une lettre à des amis français pour les persuader de venir habiter dans… — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/ecrivez-une-lettre-a-des-amis-francais-pour-les-persuader-de/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-ecrivez-une-lettre-a-des-amis-francais-pour-les-persuader-de-f",
+    "title": "Écrivez une lettre à des amis français pour les persuader de venir habiter dans… — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/ecrivez-une-lettre-a-des-amis-francais-pour-les-persuader-de/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-ecrivez-une-lettre-a-un-ami-pour-aller-ensemble-a-goa-v",
+    "title": "Écrivez une lettre à un ami pour aller ensemble à Goa — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/ecrivez-une-lettre-a-un-ami-pour-aller-ensemble-a-goa/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-ecrivez-une-lettre-a-un-ami-pour-aller-ensemble-a-goa-f",
+    "title": "Écrivez une lettre à un ami pour aller ensemble à Goa — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/ecrivez-une-lettre-a-un-ami-pour-aller-ensemble-a-goa/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-ecrivez-une-lettre-a-un-correspondant-francais-decrivant-le-v",
+    "title": "Écrivez une lettre à un correspondant français décrivant le voyage scolaire que… — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/ecrivez-une-lettre-a-un-correspondant-francais-decrivant-le/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-ecrivez-une-lettre-a-un-correspondant-francais-decrivant-le-f",
+    "title": "Écrivez une lettre à un correspondant français décrivant le voyage scolaire que… — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/ecrivez-une-lettre-a-un-correspondant-francais-decrivant-le/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-ecrivez-une-lettre-a-vos-parents-decrivant-la-france-v",
+    "title": "Écrivez une lettre à vos parents décrivant la France — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/ecrivez-une-lettre-a-vos-parents-decrivant-la-france/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-ecrivez-une-lettre-a-vos-parents-decrivant-la-france-f",
+    "title": "Écrivez une lettre à vos parents décrivant la France — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/ecrivez-une-lettre-a-vos-parents-decrivant-la-france/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-ecrivez-une-lettre-a-votre-ami-decrivant-une-ville-indienne-v",
+    "title": "Écrivez une lettre à votre ami décrivant une ville indienne — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/ecrivez-une-lettre-a-votre-ami-decrivant-une-ville-indienne/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-ecrivez-une-lettre-a-votre-ami-decrivant-une-ville-indienne-f",
+    "title": "Écrivez une lettre à votre ami décrivant une ville indienne — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/ecrivez-une-lettre-a-votre-ami-decrivant-une-ville-indienne/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-ecrivez-une-lettre-a-votre-correspondant-francais-pour-parle-v",
+    "title": "Écrivez une lettre à votre correspondant français pour parler de votre ville et… — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/ecrivez-une-lettre-a-votre-correspondant-francais-pour-parle/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-ecrivez-une-lettre-a-votre-correspondant-francais-pour-parle-f",
+    "title": "Écrivez une lettre à votre correspondant français pour parler de votre ville et… — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/ecrivez-une-lettre-a-votre-correspondant-francais-pour-parle/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-ecrivez-une-lettre-a-votre-cousin-e-linvitant-a-passer-une-s-v",
+    "title": "Écrivez une lettre à votre cousin(e) l’invitant à passer une semaine chez vous… — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/ecrivez-une-lettre-a-votre-cousin-e-linvitant-a-passer-une-s/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-ecrivez-une-lettre-a-votre-cousin-e-linvitant-a-passer-une-s-f",
+    "title": "Écrivez une lettre à votre cousin(e) l’invitant à passer une semaine chez vous… — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/ecrivez-une-lettre-a-votre-cousin-e-linvitant-a-passer-une-s/full-guide-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-ecrivez-une-lettre-a-votre-grand-mere-linvitant-a-vous-accom-v",
+    "title": "Écrivez une lettre à votre grand-mère l’invitant à vous accompagner pour un… — Vocab Map",
+    "desc": "Key words for each paragraph with example sentences, plus connectives, boosters and idioms.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/ecrivez-une-lettre-a-votre-grand-mere-linvitant-a-vous-accom/vocab-map/",
+    "access": "open"
+  },
+  {
+    "id": "wr-t04-ecrivez-une-lettre-a-votre-grand-mere-linvitant-a-vous-accom-f",
+    "title": "Écrivez une lettre à votre grand-mère l’invitant à vous accompagner pour un… — Full guide map",
+    "desc": "The whole Word guide as a mind map: plan, vocabulary, WAGOLLs, toolboxes, full model and glossary.",
+    "group": "ICSE writing: 4. Travel & Tourism",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t04-travel-tourism/ecrivez-une-lettre-a-votre-grand-mere-linvitant-a-vous-accom/full-guide-map/",
+    "access": "open"
+  },
+  {
     "id": "igl-index",
     "title": "All papers · index",
     "desc": "One page listing all 39 IGCSE Listening papers (2021 to 2026), newest first. Pick a paper and open it.",
