@@ -4878,30 +4878,6 @@
     "access": "assigned"
   },
   {
-    "id": "wr-un-stage-vocab",
-    "title": "Vocabulary map",
-    "desc": "Words and verbs by idea, with a sentence for every word. Quick revision.",
-    "group": "ICSE writing: Un stage en entreprise",
-    "skill": "Writing",
-    "boards": [
-      "ICSE"
-    ],
-    "url": "/resources/icse-writing/un-stage-vocab/",
-    "access": "open"
-  },
-  {
-    "id": "wr-un-stage",
-    "title": "Full guide map",
-    "desc": "The whole worksheet as a mind map: rules, WAGOLLs, toolboxes and the model essay.",
-    "group": "ICSE writing: Un stage en entreprise",
-    "skill": "Writing",
-    "boards": [
-      "ICSE"
-    ],
-    "url": "/resources/icse-writing/un-stage/",
-    "access": "open"
-  },
-  {
     "id": "wr-t01-cest-dans-le-besoin-quon-reconnait-ses-vrais-amis-racontez-u-v",
     "title": "Vocabulary map",
     "desc": "Words and verbs by idea, with a sentence for every word. Quick revision.",
@@ -8462,6 +8438,32 @@
     "url": "/resources/icse-writing/t07-future-aspirations-world-of-wo/si-vous-etiez-le-roi-du-monde-quest-ce-que-vous-feriez-pour/full-guide-map/",
     "access": "open",
     "topic": "Si vous étiez le roi du monde, qu’est-ce que vous feriez pour tout le monde."
+  },
+  {
+    "id": "wr-un-stage-vocab",
+    "title": "Vocabulary map",
+    "desc": "Words and verbs by idea, with a sentence for every word. Quick revision.",
+    "group": "ICSE writing: 7. Future Aspirations & World of Work",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/un-stage-vocab/",
+    "access": "open",
+    "topic": "Un stage en entreprise"
+  },
+  {
+    "id": "wr-un-stage",
+    "title": "Full guide map",
+    "desc": "The whole worksheet as a mind map: rules, WAGOLLs, toolboxes and the model essay.",
+    "group": "ICSE writing: 7. Future Aspirations & World of Work",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/un-stage/",
+    "access": "open",
+    "topic": "Un stage en entreprise"
   },
   {
     "id": "wr-t07-vouloir-cest-pouvoir-racontez-une-histoire-qui-se-termine-av-v",
