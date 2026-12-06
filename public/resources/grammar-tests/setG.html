@@ -139,6 +139,7 @@ body.mean .opt:hover:not([disabled]){transform:none}
     <div><b>Grammaire avec Haresh Sir</b><small>ICSE Grade 10 · Grammar Practice · Set G</small></div>
   </div>
   <span class="sp"></span>
+  <a class="icon-btn" href="/resources/" style="text-decoration:none">← Back</a>
   <button class="icon-btn" id="mute" aria-pressed="false" title="Sound on or off">🔊 Sound on</button>
 </div></header>
 
@@ -342,5 +343,29 @@ function sendBox(){return `<div class="sendbox"><h3 style="text-align:center">Se
  <button class="btn ghost" id="ml">Send an email</button>
  <p id="smsg" class="ok-msg" role="status" aria-live="polite"></p></div>`}
 function wireSend(){$('#shr').onclick=onShare;$('#dl').onclick=onDownload;$('#wa').onclick=onWhatsApp;$('#ml').onclick=onMail;const a=$('#auto');if(a)a.onclick=onAuto}
+</script>
+
+<script>
+/* Teacher view + back link (added) */
+(function(){
+ function view(){
+  var g=document.getElementById('gate'),a=document.getElementById('app');if(g)g.hidden=true;if(a)a.hidden=false;
+  var rb=document.getElementById('ribbon');if(rb)rb.style.display='none';
+  var h='<div class="card" style="border-left:6px solid var(--blue)"><b>Teacher view</b> · '+SET.label+' · all questions with the correct answer marked ✔ and the reason. Nothing is recorded. <a href="#" id="tvx" style="font-weight:700">← Back to the student page</a></div>';
+  h+='<div class="card passage"><b>The text</b><p>'+SET.passage.replace(/\{(\d)\}/g,'<b>($1)</b>')+'</p></div>';
+  SET.sections.forEach(function(s,si){
+   h+='<div class="card sec"><header><h3>'+s.h+'</h3><span>['+s.items.length+']</span></header>';
+   s.items.forEach(function(q,n){
+    var lab=si===0&&typeof VERBS!=='undefined'?'<b>('+(n+1)+')</b> Choose the verb: <span class="verb">'+VERBS[n]+'</span>':'<b>'+(n+1)+'.</b> '+q.q;
+    h+='<div class="wq"><div class="qtext">'+lab+'</div><div class="opts">';
+    q.o.forEach(function(t,i){h+='<div class="opt'+(i===q.a?' right':'')+'" style="cursor:default"><span class="k">'+LET[i]+'</span><span>'+t+(i===q.a?' ✔':'')+'</span></div>'});
+    h+='</div><div class="fb good"><p style="margin:0"><span class="lbl">Why</span>'+String(q.why[q.a]).replace(/^Correct\.\s*/,'')+'</p></div></div>'});
+   h+='</div>'});
+  document.getElementById('paper').innerHTML=h;document.getElementById('end').innerHTML='';window.scrollTo(0,0);
+  var x=document.getElementById('tvx');if(x)x.onclick=function(e){e.preventDefault();location.hash='';location.reload()}}
+ var g=document.getElementById('gate');
+ if(g){var p=document.createElement('p');p.style.margin='14px 0 0';p.innerHTML='<a href="#view" id="tv" style="font-weight:700">👩‍🏫 Teacher: view the whole paper with answers</a>';g.appendChild(p);document.getElementById('tv').onclick=function(){setTimeout(view,0)}}
+ if(location.hash==='#view')view();
+})();
 </script>
 </body></html>

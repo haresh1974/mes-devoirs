@@ -193,6 +193,7 @@ function show(h,keep){var y=window.scrollY;app.innerHTML=h;window.onscroll=null;
 function go(step,phase){V={view:'step',step:step,phase:phase};render()}
 function render(keep){
  if(location.hash==='#teacher')return teacher();
+ if(location.hash==='#view')return teacherView();
  if(!S.user)return login();
  if(V.view==='home')return home(keep);
  var st=STEPS.filter(function(x){return x.id===V.step})[0];
@@ -201,8 +202,10 @@ window.addEventListener('hashchange',function(){render()});
 function val(i){return document.getElementById(i).value.trim()}
 
 /* ---------- login & home ---------- */
+function backBtn(){return'<button class="btn ghost sm" id="bk">← Back to Resources</button>'}
+function wireBack(){var b=document.getElementById('bk');if(b)b.onclick=function(){if(document.referrer&&history.length>1){history.back()}else{location.href='/resources/'}}}
 function login(){
- show('<div class="card"><h1>Slip Test 4 – Guided paper</h1><p>You will solve the whole paper <b>online</b>, step by step, in the same order as the paper: <b>Question 1 → Question 2 → Question 3 (i) to (vi) → Question 4</b>.</p><p>In each part of Question 3: <b>read the notes → answer the 10-question check quiz (pass mark '+PASS+'/10) → then solve Set A and Set B.</b> The next part opens only when you have finished the one before.</p><label>Full name</label><input id="n" autocomplete="name"><div class="row"><div><label>Division</label><input id="d" placeholder="e.g. D"></div><div><label>Roll no.</label><input id="r" inputmode="numeric"></div></div><p class="mut" id="e"></p><button class="btn" id="go">Start</button></div>');
+ show('<div class="top">'+backBtn()+'</div><div class="card"><h1>Slip Test 4 – Guided paper</h1><p>You will solve the whole paper <b>online</b>, step by step, in the same order as the paper: <b>Question 1 → Question 2 → Question 3 (i) to (vi) → Question 4</b>.</p><p>In each part of Question 3: <b>read the notes → answer the 10-question check quiz (pass mark '+PASS+'/10) → then solve Set A and Set B.</b> The next part opens only when you have finished the one before.</p><label>Full name</label><input id="n" autocomplete="name"><div class="row"><div><label>Division</label><input id="d" placeholder="e.g. D"></div><div><label>Roll no.</label><input id="r" inputmode="numeric"></div></div><p class="mut" id="e"></p><button class="btn" id="go">Start</button><p class="mut" style="margin:14px 0 0"><a href="#view" style="font-weight:700">👩‍🏫 Teacher: view the whole paper with answers</a></p></div>');wireBack();
  document.getElementById('go').onclick=function(){var n=val('n'),d=val('d'),r=val('r');if(!n||!d||!r){document.getElementById('e').textContent='Please fill in your name, division and roll number.';return}S={user:{name:n,div:d,roll:r},p:{}};save();V={view:'home'};render()}}
 function status(st,i){
  if(!stepOpen(i))return'<span class="tag">🔒 Locked</span>';
@@ -217,13 +220,13 @@ function reportText(){
   else t+=st.title+': completed · code '+stepCode(st)+'\n'});
  return t}
 function home(keep){
- var h='<div class="top"><div><b>'+esc(S.user.name)+'</b> · Div '+esc(S.user.div)+' · Roll '+esc(S.user.roll)+'</div><button class="btn ghost sm" id="out">Not you?</button></div><h2>The paper, step by step</h2>';
+ var h='<div class="top">'+backBtn()+'</div><div class="top"><div><b>'+esc(S.user.name)+'</b> · Div '+esc(S.user.div)+' · Roll '+esc(S.user.roll)+'</div><button class="btn ghost sm" id="out">Not you?</button></div><h2>The paper, step by step</h2>';
  STEPS.forEach(function(st,i){var o=stepOpen(i);
   h+='<div class="card topic'+(o?'':' locked')+'"><span class="n">'+esc(st.title)+'</span><div style="flex:1;min-width:200px"><b>'+esc(st.sub)+'</b></div>'+status(st,i)+(o?'<button class="btn'+(stepDone(st)?' ghost':'')+'" data-s="'+st.id+'">'+(stepDone(st)?'Review':'Open')+'</button>':'')+'</div>'});
  h+='<div class="card"><h2>My marks – section by section</h2>'+marksTable()+'</div>';
  var done=STEPS.filter(stepDone);
  if(done.length){h+='<div class="card"><h2>My report</h2><p class="mut">Send this to your teacher (copy it and paste it in WhatsApp). The codes prove your scores.</p><pre id="rep" style="white-space:pre-wrap;font:14px/1.5 ui-monospace,Menlo,monospace;background:var(--soft);padding:10px;border-radius:8px;overflow-wrap:anywhere">'+esc(reportText())+'</pre><button class="btn" id="cp">Copy report</button> <span class="mut" id="cpm"></span></div>'}
- show(h,keep);
+ show(h,keep);wireBack();
  document.getElementById('out').onclick=function(){S={user:null,p:{}};save();V={view:'home'};render()};
  document.querySelectorAll('button[data-s]').forEach(function(b){b.onclick=function(){var st=STEPS.filter(function(x){return x.id===b.dataset.s})[0];go(st.id,stepDone(st)?phases(st)[0].k:firstOpen(st))}});
  var cp=document.getElementById('cp');
@@ -233,8 +236,8 @@ function home(keep){
 function chips(st,cur){
  return'<div class="chips">'+phases(st).map(function(p){var d=phaseDone(st,p.k),o=phaseOpen(st,p.k);return'<button class="chip'+(p.k===cur?' cur':'')+(d?' done':'')+'" data-p="'+p.k+'"'+(o?'':' disabled')+'>'+(d?'✓ ':'')+p.t+'</button>'}).join('')+'</div>'}
 function shell(st,cur,body){
- return'<div class="top"><button class="btn ghost sm" id="hm">← All parts</button><span class="tag">'+esc(st.title)+'</span></div><h2>'+esc(st.sub)+'</h2>'+chips(st,cur)+body}
-function wireShell(st){
+ return'<div class="top"><button class="btn ghost sm" id="hm">← All parts</button>'+backBtn()+'<span class="tag">'+esc(st.title)+'</span></div><h2>'+esc(st.sub)+'</h2>'+chips(st,cur)+body}
+function wireShell(st){wireBack();
  document.getElementById('hm').onclick=function(){V={view:'home'};render()};
  document.querySelectorAll('.chip').forEach(function(c){c.onclick=function(){go(st.id,c.dataset.p)}})}
 function nextPhase(st,k){var ps=phases(st);for(var i=0;i<ps.length;i++)if(ps[i].k===k)return ps[i+1]?ps[i+1].k:null;return null}
@@ -386,6 +389,30 @@ function dialogueView(st,k){
  show(shell(st,k,h),true);wireShell(st);wireFoot(st,k);
  document.querySelectorAll('textarea[data-tx]').forEach(function(e){e.oninput=function(){d.t[+e.dataset.tx]=e.value;save();var b=document.querySelector('button[data-sh="'+e.dataset.tx+'"]');b.disabled=e.value.trim().length<=2;refreshFoot(st,k)}});
  document.querySelectorAll('button[data-sh]').forEach(function(b){b.onclick=function(){d.s[+b.dataset.sh]=1;save();dialogueView(st,k)}})}
+
+/* ---------- teacher: whole paper with answers, nothing recorded ---------- */
+function teacherView(){
+ var h='<div class="top">'+backBtn()+'<button class="btn ghost sm" id="b">← Student view</button><span class="tag">Teacher view</span></div><div class="card"><h2>Slip Test 4 – the whole paper with answers</h2><p class="mut">Nothing here is recorded. Correct answers are marked ✔. Each part: guide / notes, check quiz, then Set A and Set B.</p></div>';
+ function opts(o,c){return o.map(function(x,i){return'<div style="padding:3px 0'+(i===c?';font-weight:800;color:#0a7a4b':'')+'">'+'abcd'.charAt(i)+') '+x+(i===c?' ✔':'')+'</div>'}).join('')}
+ STEPS.forEach(function(st){
+  h+='<div class="card"><h2>'+esc(st.title)+'</h2><p class="mut">'+esc(st.sub)+'</p><details><summary><b>Guide / notes</b></summary>'+notesHtml(st)+'</details>';
+  if(st.kind==='q3'){
+   h+='<details><summary><b>Check quiz (10 questions)</b></summary>'+st.check.map(function(q,i){var c=q[2][0],o=q[2];return'<div style="margin:10px 0"><b>'+(i+1)+'. ['+esc(q[0])+']</b> '+q[1]+'<div>'+opts(o,0)+'</div><div class="mut">'+q[3]+'</div></div>'}).join('')+'</details>';
+   ['A','B'].forEach(function(s){var S2=st.sets[s];
+    h+='<details><summary><b>Set '+s+'</b></summary>';
+    if(S2.para)h+='<div class="notes" style="margin:8px 0">'+md(S2.para)+'</div>';
+    if(S2.step1)h+='<div class="tw"><table>'+S2.step1.map(function(r){return'<tr>'+r.map(function(c,k){return'<td'+(k===r.length-1?' style="font-weight:800;color:#0a7a4b"':'')+'>'+md(String(c))+'</td>'}).join('')+'</tr>'}).join('')+'</table></div>';
+    h+=S2.items.map(function(it,i){return'<div style="margin:10px 0"><b>'+(i+1)+'.</b> '+md(it[0])+'<div>'+opts(it[1].map(esc),it[2])+'</div></div>'}).join('')+'</details>'})}
+  else if(st.kind==='dialogue'){
+   st.dialogues.forEach(function(d){h+='<details><summary><b>'+esc(d.t)+'</b></summary><p>'+esc(d.en)+'</p><p><i>'+esc(d.fr)+'</i></p><p class="mut">'+esc(d.guide)+'</p>'+d.turns.map(function(r){return'<div style="margin:8px 0"><b>'+esc(d.who)+':</b> '+esc(r[0])+'<br><span class="mut">'+esc(r[1])+'</span><br><span style="font-weight:800;color:#0a7a4b">→ '+esc(r[2])+'</span></div>'}).join('')+'</details>'})}
+  else{
+   ['A','B'].forEach(function(s){var S2=st.sets[s];
+    h+='<details><summary><b>Set '+s+'</b></summary><p>'+esc(S2.text)+'</p>';
+    if(S2.step1)h+='<div class="tw"><table>'+S2.step1.map(function(r){return'<tr>'+r.map(function(c){return'<td>'+esc(c)+'</td>'}).join('')+'</tr>'}).join('')+'</table></div>';
+    h+='<p><b>Model answer:</b> <span style="color:#0a7a4b;font-weight:700">'+esc(S2.key)+'</span></p></details>'})}
+  h+='</div>'});
+ show(h);wireBack();
+ document.getElementById('b').onclick=function(){location.hash='';render()}}
 
 /* ---------- teacher ---------- */
 function teacher(){
