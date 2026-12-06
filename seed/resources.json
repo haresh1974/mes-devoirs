@@ -4124,7 +4124,8 @@
     "group": "Grammar tests: Slip tests",
     "skill": "Grammar",
     "boards": [
-      "ICSE"
+      "ICSE",
+      "IGCSE"
     ],
     "url": "/resources/slip-test-4/",
     "access": "open"
