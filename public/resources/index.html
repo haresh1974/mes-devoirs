@@ -12,6 +12,7 @@ h1{font-size:1.7rem;margin:8px 0 4px}p.lead{margin:0 0 16px;color:var(--mute)}
 .pill{display:inline-block;font-size:.72rem;font-weight:800;border-radius:999px;padding:2px 9px}.p-both{background:#e1f5ea;color:#17804f}.p-ICSE{background:#e4ebff;color:#2e4fc4}.p-IGCSE{background:#fde8d8;color:#b4570d}.p-priv{background:#f1e6ff;color:#6b3fc4}
 details{background:var(--card);border:2px solid var(--line);border-radius:16px;margin:10px 0;overflow:hidden}
 summary{cursor:pointer;padding:14px 16px;font-weight:800;display:flex;align-items:center;gap:10px;list-style:none}summary::-webkit-details-marker{display:none}
+details.sub2{margin:8px 12px;border-radius:12px;border-width:1.5px}details.sub2 summary{padding:10px 14px;font-weight:700}
 summary .n{margin-left:auto;color:var(--mute);font-weight:600;font-size:.9rem}
 summary:before{content:"▸";transition:.15s}details[open] summary:before{transform:rotate(90deg)}
 .row{display:flex;align-items:center;gap:10px;padding:11px 16px;border-top:1px solid var(--line)}
@@ -67,6 +68,9 @@ const COLLS=[
  {k:'iwr',ic:'✍️',t:'Writing past papers',d:'Cambridge 0520 Paper 4 (Q1 form, Q2 12 marks, Q3 28 marks), newest first.',test:(r)=>r.group==='IGCSE Writing',sub:yr,desc:true},
  {k:'tr',ic:'🔁',t:'Translation',d:'French to English and English to French passages.',test:(r)=>r.group.indexOf('Translation')===0,sub:strip,order:['French to English','English to French']}
 ];
+const rowF=(T)=>(r)=>'<div class="row">'+(T?'<input type="checkbox" data-r="'+esc(r.id)+'" '+(sel.has(r.id)?'checked':'')+'>':'')+'<div class="t"><b>'+esc(r.title)+'</b><span>'+esc(r.desc||'')+'</span></div>'+(r.access==='assigned'&&!T?'':(r.guided?(T?'<button class="btn" style="padding:6px 12px" data-a="'+esc(r.id)+'">➕ Assign</button><button class="btn ghost" style="padding:6px 10px" data-k="'+esc(r.id)+'">🔑 Students &amp; answers</button><a class="go" target="_blank" href="/tests/preview/'+esc(r.guided)+'">Preview ↗</a>':'<a class="go" href="'+esc(r.url)+'">Open ↗</a>'):'<a class="go" href="'+esc(r.url)+'">Open ↗</a>'))+(r.access==='assigned'?'<span class="pill p-priv">given by teacher</span>':'')+'</div>';
+function topicHtml(items,T){const tp={},ord=[];items.forEach((r)=>{const k=r.topic||r.title;if(!tp[k]){tp[k]=[];ord.push(k)}tp[k].push(r)});
+  return ord.map((k)=>{const it=tp[k],gi=it.map((r)=>r.id),allc=gi.every((i2)=>sel.has(i2));return '<details class="sub2"><summary>'+(T?'<input type="checkbox" data-g="'+esc(gi.join(','))+'" '+(allc?'checked':'')+' title="Select all in this group">':'')+esc(k)+'<span class="n">'+it.length+'</span></summary>'+it.map(rowF(T)).join('')+'</details>'}).join('')}
 function collHtml(x,all,open0){
   const c=x.c,subs={};x.items.forEach((r)=>{const n=c.sub(r);(subs[n]=subs[n]||[]).push(r)});
   let names=Object.keys(subs);
@@ -77,8 +81,8 @@ function collHtml(x,all,open0){
   if(all)h+='<div class="cname">'+c.ic+' '+esc(c.t)+' '+pill(x.kind)+'<span class="mute" style="color:var(--mute);font-weight:600;font-size:.9rem">'+x.items.length+'</span></div>';
   names.forEach((g,i)=>{
     const items=subs[g],gi=items.map((r)=>r.id),allc=gi.every((i2)=>sel.has(i2));
-    h+='<details'+((all||i===0)?' open':'')+'><summary>'+(T?'<input type="checkbox" data-g="'+esc(gi.join(','))+'" '+(allc?'checked':'')+' title="Select all in this group">':'')+esc(g)+'<span class="n">'+items.length+'</span></summary>'+
-    items.map((r)=>'<div class="row">'+(T?'<input type="checkbox" data-r="'+esc(r.id)+'" '+(sel.has(r.id)?'checked':'')+'>':'')+'<div class="t"><b>'+esc(r.title)+'</b><span>'+esc(r.desc||'')+'</span></div>'+(r.access==='assigned'&&!T?'':(r.guided?(T?'<button class="btn" style="padding:6px 12px" data-a="'+esc(r.id)+'">➕ Assign</button><button class="btn ghost" style="padding:6px 10px" data-k="'+esc(r.id)+'">🔑 Students &amp; answers</button><a class="go" target="_blank" href="/tests/preview/'+esc(r.guided)+'">Preview ↗</a>':'<a class="go" href="'+esc(r.url)+'">Open ↗</a>'):'<a class="go" href="'+esc(r.url)+'">Open ↗</a>'))+(r.access==='assigned'?'<span class="pill p-priv">given by teacher</span>':'')+'</div>').join('')+'</details>';
+    h+='<details'+((all||i===0)?' open':'')+'><summary>'+(T?'<input type="checkbox" data-g="'+esc(gi.join(','))+'" '+(allc?'checked':'')+' title="Select all in this group">':'')+esc(g)+'<span class="n">'+(items.some((r)=>r.topic)?new Set(items.map((r)=>r.topic)).size+' topics':items.length)+'</span></summary>'+
+    (items.some((r)=>r.topic)?topicHtml(items,T):items.map(rowF(T)).join(''))+'</details>';
   });
   return h;
 }
