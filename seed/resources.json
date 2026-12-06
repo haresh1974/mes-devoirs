@@ -4126,8 +4126,8 @@
     "boards": [
       "ICSE"
     ],
-    "url": "/resources/teacher/grammar-tests/setA.html",
-    "access": "assigned",
+    "url": "/resources/grammar-tests/setA.html",
+    "access": "open",
     "added": "2026-11-16"
   },
   {
@@ -4139,8 +4139,8 @@
     "boards": [
       "ICSE"
     ],
-    "url": "/resources/teacher/grammar-tests/setB.html",
-    "access": "assigned",
+    "url": "/resources/grammar-tests/setB.html",
+    "access": "open",
     "added": "2026-11-16"
   },
   {
@@ -4152,8 +4152,8 @@
     "boards": [
       "ICSE"
     ],
-    "url": "/resources/teacher/grammar-tests/setC.html",
-    "access": "assigned",
+    "url": "/resources/grammar-tests/setC.html",
+    "access": "open",
     "added": "2026-11-16"
   },
   {
@@ -4165,8 +4165,8 @@
     "boards": [
       "ICSE"
     ],
-    "url": "/resources/teacher/grammar-tests/setD.html",
-    "access": "assigned",
+    "url": "/resources/grammar-tests/setD.html",
+    "access": "open",
     "added": "2026-11-16"
   },
   {
@@ -4178,8 +4178,8 @@
     "boards": [
       "ICSE"
     ],
-    "url": "/resources/teacher/grammar-tests/setE.html",
-    "access": "assigned",
+    "url": "/resources/grammar-tests/setE.html",
+    "access": "open",
     "added": "2026-11-16"
   },
   {
@@ -4191,8 +4191,8 @@
     "boards": [
       "ICSE"
     ],
-    "url": "/resources/teacher/grammar-tests/setF.html",
-    "access": "assigned",
+    "url": "/resources/grammar-tests/setF.html",
+    "access": "open",
     "added": "2026-11-16"
   },
   {
@@ -4204,8 +4204,8 @@
     "boards": [
       "ICSE"
     ],
-    "url": "/resources/teacher/grammar-tests/setG.html",
-    "access": "assigned",
+    "url": "/resources/grammar-tests/setG.html",
+    "access": "open",
     "added": "2026-11-16"
   },
   {
@@ -4217,8 +4217,8 @@
     "boards": [
       "ICSE"
     ],
-    "url": "/resources/teacher/grammar-tests/setH.html",
-    "access": "assigned",
+    "url": "/resources/grammar-tests/setH.html",
+    "access": "open",
     "added": "2026-11-16"
   },
   {
@@ -4230,8 +4230,8 @@
     "boards": [
       "ICSE"
     ],
-    "url": "/resources/teacher/grammar-tests/setI.html",
-    "access": "assigned",
+    "url": "/resources/grammar-tests/setI.html",
+    "access": "open",
     "added": "2026-11-16"
   },
   {
@@ -4243,8 +4243,8 @@
     "boards": [
       "ICSE"
     ],
-    "url": "/resources/teacher/grammar-tests/setJ.html",
-    "access": "assigned",
+    "url": "/resources/grammar-tests/setJ.html",
+    "access": "open",
     "added": "2026-11-16"
   },
   {
@@ -4256,8 +4256,8 @@
     "boards": [
       "ICSE"
     ],
-    "url": "/resources/teacher/grammar-tests/setK.html",
-    "access": "assigned",
+    "url": "/resources/grammar-tests/setK.html",
+    "access": "open",
     "added": "2026-11-16"
   },
   {
@@ -4269,8 +4269,8 @@
     "boards": [
       "ICSE"
     ],
-    "url": "/resources/teacher/grammar-tests/setL.html",
-    "access": "assigned",
+    "url": "/resources/grammar-tests/setL.html",
+    "access": "open",
     "added": "2026-11-16"
   },
   {
@@ -4282,8 +4282,8 @@
     "boards": [
       "ICSE"
     ],
-    "url": "/resources/teacher/grammar-tests/setM.html",
-    "access": "assigned",
+    "url": "/resources/grammar-tests/setM.html",
+    "access": "open",
     "added": "2026-11-16"
   },
   {
@@ -4295,8 +4295,8 @@
     "boards": [
       "ICSE"
     ],
-    "url": "/resources/teacher/grammar-tests/setN.html",
-    "access": "assigned",
+    "url": "/resources/grammar-tests/setN.html",
+    "access": "open",
     "added": "2026-11-16"
   },
   {
@@ -4309,8 +4309,8 @@
       "ICSE",
       "IGCSE"
     ],
-    "url": "/resources/teacher/slip-test-4/index.html",
-    "access": "assigned",
+    "url": "/resources/slip-test-4/",
+    "access": "open",
     "added": "2026-12-06"
   },
   {

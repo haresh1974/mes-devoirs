@@ -1328,6 +1328,7 @@ app.use('/resources', async (req, res, next) => {
   } catch (e) { console.error('resource visit', e.message); }
   next();
 });
+app.use(/^\/resources\/teacher\/(grammar-tests|slip-test-4)\//, (req, res) => res.redirect(301, req.originalUrl.replace('/resources/teacher/', '/resources/')));
 app.use('/resources/teacher', (req, res, next) => {
   (async () => {
     if (await auth(req, 'teacher')) return true;
