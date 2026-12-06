@@ -4118,23 +4118,10 @@
     "access": "open"
   },
   {
-    "id": "gr-slip4",
-    "title": "Slip Test 4: Guided paper (online)",
-    "desc": "Step by step: read the notes, pass the 10-question check, then solve each section with marks. Translations with correction levels.",
-    "group": "Grammar tests: Slip tests",
-    "skill": "Grammar",
-    "boards": [
-      "ICSE",
-      "IGCSE"
-    ],
-    "url": "/resources/slip-test-4/",
-    "access": "open"
-  },
-  {
     "id": "gr-a",
-    "title": "Set A: Slip test",
+    "title": "Grammar Test 1",
     "desc": "Tenses, pronouns, comparatives, relative pronouns, negation",
-    "group": "Grammar tests: Slip tests",
+    "group": "Grammar tests",
     "skill": "Grammar",
     "boards": [
       "ICSE"
@@ -4144,9 +4131,9 @@
   },
   {
     "id": "gr-b",
-    "title": "Set B: Slip test",
+    "title": "Grammar Test 2",
     "desc": "Tenses, finding the question, prepositions, adjectives and adverbs, vocabulary",
-    "group": "Grammar tests: Slip tests",
+    "group": "Grammar tests",
     "skill": "Grammar",
     "boards": [
       "ICSE"
@@ -4156,9 +4143,9 @@
   },
   {
     "id": "gr-c",
-    "title": "Set C: Slip test",
+    "title": "Grammar Test 3",
     "desc": "Tenses, pronouns, comparatives, relative pronouns, negation",
-    "group": "Grammar tests: Slip tests",
+    "group": "Grammar tests",
     "skill": "Grammar",
     "boards": [
       "ICSE"
@@ -4168,9 +4155,9 @@
   },
   {
     "id": "gr-d",
-    "title": "Set D: Practice sheet",
+    "title": "Grammar Test 4",
     "desc": "Tenses, pronouns, comparatives, relative pronouns, negation",
-    "group": "Grammar tests: Practice sheets",
+    "group": "Grammar tests",
     "skill": "Grammar",
     "boards": [
       "ICSE"
@@ -4180,9 +4167,9 @@
   },
   {
     "id": "gr-e",
-    "title": "Set E: Practice sheet",
+    "title": "Grammar Test 5",
     "desc": "Future tenses, pronouns, comparatives, relative pronouns, negation",
-    "group": "Grammar tests: Practice sheets",
+    "group": "Grammar tests",
     "skill": "Grammar",
     "boards": [
       "ICSE"
@@ -4192,9 +4179,9 @@
   },
   {
     "id": "gr-f",
-    "title": "Set F: Practice sheet",
+    "title": "Grammar Test 6",
     "desc": "Tenses, pronouns, comparatives, relative pronouns, negation",
-    "group": "Grammar tests: Practice sheets",
+    "group": "Grammar tests",
     "skill": "Grammar",
     "boards": [
       "ICSE"
@@ -4204,9 +4191,9 @@
   },
   {
     "id": "gr-g",
-    "title": "Set G: Full grammar test",
+    "title": "Grammar Test 7",
     "desc": "40 marks · tenses, pronouns, comparatives, relative pronouns, negation, questions, prepositions, demonstratives, possessives and imperative",
-    "group": "Grammar tests: Full grammar tests (40 marks)",
+    "group": "Grammar tests",
     "skill": "Grammar",
     "boards": [
       "ICSE"
@@ -4216,9 +4203,9 @@
   },
   {
     "id": "gr-h",
-    "title": "Set H: Full grammar test",
+    "title": "Grammar Test 8",
     "desc": "40 marks · tenses, pronouns, comparatives, relative pronouns, negation, questions, prepositions, demonstratives, possessives and imperative",
-    "group": "Grammar tests: Full grammar tests (40 marks)",
+    "group": "Grammar tests",
     "skill": "Grammar",
     "boards": [
       "ICSE"
@@ -4228,9 +4215,9 @@
   },
   {
     "id": "gr-i",
-    "title": "Set I: Full grammar test",
+    "title": "Grammar Test 9",
     "desc": "40 marks · tenses, pronouns, comparatives, relative pronouns, negation, questions, prepositions, demonstratives, possessives and imperative",
-    "group": "Grammar tests: Full grammar tests (40 marks)",
+    "group": "Grammar tests",
     "skill": "Grammar",
     "boards": [
       "ICSE"
@@ -4240,9 +4227,9 @@
   },
   {
     "id": "gr-j",
-    "title": "Set J: Full grammar test",
+    "title": "Grammar Test 10",
     "desc": "40 marks · tenses, pronouns, comparatives, relative pronouns, negation, questions, prepositions, demonstratives, possessives and imperative",
-    "group": "Grammar tests: Full grammar tests (40 marks)",
+    "group": "Grammar tests",
     "skill": "Grammar",
     "boards": [
       "ICSE"
@@ -4252,9 +4239,9 @@
   },
   {
     "id": "gr-k",
-    "title": "Set K: Full grammar test",
+    "title": "Grammar Test 11",
     "desc": "40 marks · tenses, pronouns, comparatives, relative pronouns, negation, questions, prepositions, demonstratives, possessives and imperative",
-    "group": "Grammar tests: Full grammar tests (40 marks)",
+    "group": "Grammar tests",
     "skill": "Grammar",
     "boards": [
       "ICSE"
@@ -4264,9 +4251,9 @@
   },
   {
     "id": "gr-l",
-    "title": "Set L: Full grammar test",
+    "title": "Grammar Test 12",
     "desc": "40 marks · tenses, pronouns, comparatives, relative pronouns, negation, questions, prepositions, demonstratives, possessives and imperative",
-    "group": "Grammar tests: Full grammar tests (40 marks)",
+    "group": "Grammar tests",
     "skill": "Grammar",
     "boards": [
       "ICSE"
@@ -4276,9 +4263,9 @@
   },
   {
     "id": "gr-m",
-    "title": "Set M: Full grammar test",
+    "title": "Grammar Test 13",
     "desc": "40 marks · tenses, pronouns, comparatives, relative pronouns, negation, questions, prepositions, demonstratives, possessives and imperative",
-    "group": "Grammar tests: Full grammar tests (40 marks)",
+    "group": "Grammar tests",
     "skill": "Grammar",
     "boards": [
       "ICSE"
@@ -4288,15 +4275,28 @@
   },
   {
     "id": "gr-n",
-    "title": "Set N: Full grammar test",
+    "title": "Grammar Test 14",
     "desc": "40 marks · tenses, pronouns, comparatives, relative pronouns, negation, questions, prepositions, demonstratives, possessives and imperative",
-    "group": "Grammar tests: Full grammar tests (40 marks)",
+    "group": "Grammar tests",
     "skill": "Grammar",
     "boards": [
       "ICSE"
     ],
     "url": "/resources/teacher/grammar-tests/setN.html",
     "access": "assigned"
+  },
+  {
+    "id": "gr-slip4",
+    "title": "Grammar Test 15: Guided paper (online)",
+    "desc": "Step by step: read the notes, pass the 10-question check, then solve each section with marks. Translations with correction levels.",
+    "group": "Grammar tests",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/slip-test-4/",
+    "access": "open"
   },
   {
     "id": "rc-01",

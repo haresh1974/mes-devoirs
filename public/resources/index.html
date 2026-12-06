@@ -62,7 +62,7 @@ const COLLS=[
  {k:'dial',ic:'💬',t:'Speaking dialogues',d:'Role-play dialogues sorted by topic.',test:(r)=>r.group.indexOf('ICSE dialogues')===0,sub:strip},
  {k:'wr',ic:'🧠',t:'Writing mind maps',d:'Full writing guides with vocabulary, models and toolboxes.',test:(r)=>r.group.indexOf('ICSE writing')===0,sub:strip},
  {k:'rc',ic:'📖',t:'Reading comprehension',d:'Passages with questions, from board and school papers.',test:(r)=>r.group==='Reading comprehension (ICSE)',sub:rcSub,order:['Board papers 1995 to 2026','Practice sets','School and preliminary papers']},
- {k:'gr',ic:'✏️',t:'Grammar tests',d:'Slip tests, practice sheets and full 40-mark tests.',test:(r)=>r.group.indexOf('Grammar tests')===0,sub:strip,order:['Slip tests','Practice sheets','Full grammar tests (40 marks)']},
+ {k:'gr',ic:'✏️',t:'Grammar tests',d:'Grammar Tests 1 to 15, in the order they were made.',test:(r)=>r.group.indexOf('Grammar tests')===0,sub:strip,flat:1},
  {k:'isp',ic:'🎤',t:'Speaking practice',d:'Role plays, themes and timed speaking tests.',test:(r)=>r.group==='IGCSE speaking',sub:spSub,order:["Start here","Role plays","Travel and transport","Communication and technology","Nature and environment","Education","Countries and languages","Culture and festivals","Health, food and drink","Home and daily routine","Leisure, sport and media","Shopping and clothes","My town and region","Family and friends","Work"]},
  {k:'ilr',ic:'🎧',t:'Listening past papers',d:'Cambridge 0520 Paper 1 with the original recordings, newest first.',test:(r)=>r.group==='IGCSE Listening',sub:yr,desc:true},
  {k:'irr',ic:'📄',t:'Reading past papers',d:'Cambridge 0520 Paper 2, newest first.',test:(r)=>r.group==='IGCSE Reading',sub:yr,desc:true},
@@ -80,6 +80,7 @@ function collHtml(x,all,open0){
   const T=D.role==='teacher',ids=x.items.map((r)=>r.id);
   let h='';
   if(all)h+='<div class="cname">'+c.ic+' '+esc(c.t)+' '+pill(x.kind)+'<span class="mute" style="color:var(--mute);font-weight:600;font-size:.9rem">'+x.items.length+'</span></div>';
+  if(c.flat)return h+x.items.map(rowF(T)).join('');
   names.forEach((g,i)=>{
     const items=subs[g],gi=items.map((r)=>r.id),allc=gi.every((i2)=>sel.has(i2));
     h+='<details'+((all||i===0)?' open':'')+'><summary>'+(T?'<input type="checkbox" data-g="'+esc(gi.join(','))+'" '+(allc?'checked':'')+' title="Select all in this group">':'')+esc(g)+'<span class="n">'+(items.some((r)=>r.topic)?new Set(items.map((r)=>r.topic)).size+' topics':items.length)+'</span></summary>'+
