@@ -75,9 +75,9 @@ table.wt p{margin:0;line-height:1.25}
  .pcard .zoom,.note .zoom,.panel .zoom{zoom:1}
 }
 @media (prefers-reduced-motion:reduce){.idea{animation:none}.ln{animation:none;stroke-dashoffset:0}}
-</style></head><body>
+@media (max-width:1000px){.pcard .zoom,.note .zoom,.panel .zoom{zoom:1!important;min-width:0!important}.pcard{padding:10px}.panel,.note{max-width:100%}.brand{font-size:17px}table.wt td{padding:2pt 3pt!important}}@media (max-height:500px){.brand{font-size:15px;line-height:1.15}.brand small{font-size:10px}.top{margin-bottom:6px}.btns button{padding:5px 11px;font-size:13px}}#bOut{background:var(--ink);color:#fff}</style></head><body>
 <div class="top"><div class="brand" id="brand">Les loisirs et les sports. · Full guide map<small>Learn French with Haresh Sir · ICSE Grade 10 · Mind map</small></div>
-<div class="btns"><button id="bSheet">📋 Study sheet</button><button id="bBack">← Back</button><button id="bHome">🏠 Home</button><button id="bEn">🇬🇧 Hide English</button></div></div>
+<div class="btns"><button id="bOut" title="Back to the list of mind maps">📚 All mind maps</button><button id="bSheet">📋 Study sheet</button><button id="bBack">← Back</button><button id="bHome">🏠 Home</button><button id="bEn">🇬🇧 Hide English</button></div></div>
 <div class="hint" id="hint"></div>
 <div id="fit"><div id="stage"></div></div>
 <div class="mlist" id="mlist"></div>
@@ -99,7 +99,7 @@ function render(){
   const n=cur;
   if(n.id==='sheet'){drawSheet();return}
   const isMap=!!n.children;
-  $('#bBack').disabled=!n.parent;$('#bHome').disabled=!n.parent;
+  $('#bBack').disabled=false;$('#bHome').disabled=false;
   
   $('#fit').style.display='';$('#panel').hidden=true;$('#note').hidden=true;$('#sheet').hidden=true;$('#legend').hidden=true;$('#bSheet').classList.toggle('on',n.id==='sheet');
   if(isMap){
@@ -151,11 +151,11 @@ function drawMap(n){
   $('#mlist').innerHTML=kids.map(c=>'<button class="mitem" data-g="'+c.id+'" style="background:'+c.color+'"><span class="em">'+(c.emo||'')+'</span><span>'+esc(c.label)+(c.children?'<small>'+c.children.length+' branches</small>':'')+'</span>'+(c.badge?'<span class="bd">'+esc(c.badge)+'</span>':'')+'</button>').join('');
   $('#mlist').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>go(b.dataset.g));
 }
-$('#bBack').onclick=()=>cur.parent&&go(cur.parent.id);
-$('#bHome').onclick=()=>go('home');
+$('#bBack').onclick=()=>cur.parent?go(cur.parent.id):goOut();
+$('#bHome').onclick=()=>cur===T?goOut():go('home');
 $('#bSheet').onclick=()=>{if(cur.id==='sheet')go('home');else go('sheet')};
 $('#bEn').onclick=function(){const on=document.body.classList.toggle('hideen');this.classList.toggle('on',on);this.textContent=on?'🇬🇧 Show English':'🇬🇧 Hide English'};
 document.addEventListener('click',e=>{const x=e.target.closest('.en');if(x&&document.body.classList.contains('hideen'))x.classList.toggle('rev')});
 addEventListener('hashchange',()=>{const id=location.hash.slice(1);const n=byId[id]||T;if(n!==cur){cur=n;render()}});
 cur=byId[location.hash.slice(1)]||T;render();
-</script></body></html>
+function goOut(){try{var r=document.referrer;if(r&&new URL(r).host===location.host&&history.length>1){history.back();return}}catch(e){}location.href=location.pathname.indexOf('/resources/')===0?'/resources/#wr':(/(vocab-map|full-guide-map)\/(index\.html)?$/.test(location.pathname)?'../../':'../')};document.getElementById('bOut').onclick=goOut;</script></body></html>

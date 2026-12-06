@@ -48,7 +48,8 @@ summary:before{content:"▸";transition:.15s}details[open] summary:before{transf
 <script>
 const $=(s)=>document.querySelector(s),esc=(s)=>String(s==null?'':s).replace(/[&<>"]/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const APPX=(()=>{try{return sessionStorage.getItem('app')}catch(e){return null}})();
-let D=null,cur=null,q='',sel=new Set();
+let D=null,cur=(location.hash.slice(1)||null),q='',sel=new Set();
+const SS={get:(k)=>{try{return JSON.parse(sessionStorage.getItem(k))}catch(e){return null}},set:(k,v)=>{try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const kind=(r)=>r.boards.length>1?'both':r.boards[0];
 const pill=(k)=>'<span class="pill p-'+k+'">'+(k==='both'?'ICSE + IGCSE':k)+'</span>';
 const yr=(r)=>{const m=r.title.match(/(\d{4})/);return m?m[1]:'Other'};
@@ -108,6 +109,8 @@ function draw(){
   const keep=[...document.querySelectorAll('details')].map((d)=>d.open);
   $('#list').innerHTML=h;
   if(keep.length===document.querySelectorAll('details').length)[...document.querySelectorAll('details')].forEach((d,i)=>{d.open=keep[i]});
+  const op=SS.get('resOpen')||[];if(op.length)document.querySelectorAll('details').forEach((d)=>{const k=d.querySelector('summary').textContent;if(op.indexOf(k)>-1)d.open=true});
+  const sc=SS.get('resScroll');if(sc&&sc[0]===cur&&D){SS.set('resScroll',null);setTimeout(()=>scrollTo(0,sc[1]),30)}
   const n=sel.size;$('#bar').classList.toggle('on',n>0&&T);$('#cnt').textContent=n+' selected';
 }
 document.addEventListener('click',(e)=>{
@@ -118,14 +121,16 @@ document.addEventListener('click',(e)=>{
     $('#mod2t').textContent=r?r.title:'';
     $('#mod2l').innerHTML=l.length?l.map((c)=>'<a class="btn" style="display:block;text-decoration:none;text-align:center;margin:8px 0" href="/#/t/tests/'+esc(c.aid)+'">🔑 '+esc(c.class_name)+': students &amp; answers</a>').join(''):'<p style="color:var(--mute)">Not assigned to any class yet. Press “➕ Assign” beside this paper, and it will appear here with a switch in front of each student’s name.</p>';
     $('#mod2').classList.add('on');return}
-  const tl=e.target.closest('[data-c]');if(tl){cur=tl.dataset.c;draw();scrollTo(0,0);return}
-  if(e.target.closest('[data-back]')){cur=null;draw();return}
+  const tl=e.target.closest('[data-c]');if(tl){cur=tl.dataset.c;try{history.replaceState(null,'','#'+cur)}catch(_){}draw();scrollTo(0,0);return}
+  const go=e.target.closest('a.go');if(go){SS.set('resScroll',[cur,scrollY])}
+  if(e.target.closest('[data-back]')){cur=null;try{history.replaceState(null,'',location.pathname)}catch(_){}draw();return}
 });
 document.addEventListener('change',(e)=>{
   const g=e.target.dataset&&e.target.dataset.g,r=e.target.dataset&&e.target.dataset.r;
   if(g){g.split(',').forEach((i)=>e.target.checked?sel.add(i):sel.delete(i));draw()}
   if(r){e.target.checked?sel.add(r):sel.delete(r);$('#bar').classList.toggle('on',sel.size>0);$('#cnt').textContent=sel.size+' selected'}
 });
+document.addEventListener('toggle',(e)=>{if(e.target.tagName!=='DETAILS')return;const op=new Set(SS.get('resOpen')||[]),k=e.target.querySelector('summary').textContent;if(e.target.open)op.add(k);else op.delete(k);SS.set('resOpen',[...op].slice(-60))},true);
 $('#q').oninput=(e)=>{q=e.target.value;draw()};
 $('#clr').onclick=()=>{sel.clear();draw()};
 const loc=(ms)=>{const d=new Date(ms-new Date(ms).getTimezoneOffset()*60000);return d.toISOString().slice(0,16)};
