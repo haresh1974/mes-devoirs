@@ -360,6 +360,8 @@ const secCount=s=>Object.keys(S.solved).filter(k=>k.startsWith(s.id+':')).length
 const secDone=s=>secCount(s)>=s.total;
 const practiceDone=()=>SECS.every(secDone);
 const preview=()=>$('#prev').checked;
+const canOpen=i=>preview()||SECS.slice(0,i).every(secDone);
+const firstOpen=()=>{const j=SECS.findIndex(x=>!secDone(x));return j<0?SECS.length-1:j};
 const testUnlocked=i=>preview()||(i===0?practiceDone():!!(S.tests[T[i-1].id]&&S.tests[T[i-1].id].submitted));
 function mark(t,ans){let sc=0;const det=t.items.map((it,i)=>{const v=(ans[i]||'').trim();if(it.k==='free')return{ok:null,v};
   let ok=false,acc=false;if(it.k==='mc')ok=v===it.a;else for(const a of [it.a,...it.acc]){const j=judge(v,a);if(j){ok=true;acc=j==='acc';break}}if(ok)sc++;return{ok,acc,v}});return{sc,det}}
@@ -404,17 +406,20 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)strike()});
 // ======== ENGINE ========
 let tab='P';
 function pct(){let d=0;SECS.forEach(s=>d+=Math.min(secCount(s),s.total));return Math.round(100*d/practiceTotal())}
-function refreshProgress(){const b=$('#pbar');if(b){b.style.width=pct()+'%';$('#ptxt').textContent=pct()+'% of the practice done'}document.querySelectorAll('.chip[data-i]').forEach(c=>c.classList.toggle('done',secDone(SECS[+c.dataset.i])))}
+function refreshProgress(){const nb=$('#nextBtn');if(nb){const i=Math.min(S.cur||0,SECS.length-1);nb.disabled=i===SECS.length-1||!(preview()||secDone(SECS[i]));}
+  document.querySelectorAll('.chip[data-i]').forEach(c=>{const i=+c.dataset.i,lk=!canOpen(i);c.classList.toggle('lock',lk);c.setAttribute('aria-disabled',lk)});const b=$('#pbar');if(b){b.style.width=pct()+'%';$('#ptxt').textContent=pct()+'% of the practice done'}document.querySelectorAll('.chip[data-i]').forEach(c=>c.classList.toggle('done',secDone(SECS[+c.dataset.i])))}
 function renderPractice(el){
   el.append(h('div',{class:'card'},h('h2',null,'Un film que j’ai vu récemment'),h('p',{class:'sub'},'Write an e-mail to a friend about a film. Practise step by step. Green means correct. When every section is done, the tests open.'),h('div',{class:'bar'},h('i',{id:'pbar'})),h('div',{id:'ptxt',class:'hint'})));
   const g=h('div',{class:'grid'});let last=0;
   SECS.forEach((s,i)=>{if(s.part!==last){last=s.part;g.append(h('div',{class:'part',style:'grid-column:1/-1'},s.part===1?'Part 1 · The essay (A–E and vocabulary)':'Part 2 · Going further (F–T)'))}
-    g.append(h('button',{class:'chip'+(S.cur===i?' cur':'')+(secDone(s)?' done':''),'data-i':i,onclick:()=>{S.cur=i;save();renderMain();window.scrollTo(0,0)}},h('b',null,s.letter),h('span',null,s.title)))});
+    g.append(h('button',{class:'chip'+(S.cur===i?' cur':'')+(secDone(s)?' done':''),'data-i':i,onclick:()=>{if(!canOpen(i)){toast('Finish the earlier exercises first. Next one: '+SECS[firstOpen()].letter+' · '+SECS[firstOpen()].title);beep(false);return}S.cur=i;save();renderMain();window.scrollTo(0,0)}},h('b',null,s.letter),h('span',null,s.title)))});
   el.append(h('details',{class:'card',open:S.open?true:null,ontoggle:e=>{S.open=e.target.open;save()}},h('summary',{style:'cursor:pointer;font-weight:700;color:var(--navy)'},'All sections (tap to choose)'),g));
+  if(!canOpen(Math.min(S.cur||0,SECS.length-1)))S.cur=firstOpen();
   const i=Math.min(S.cur||0,SECS.length-1),s=SECS[i];const box=h('div',{class:'card',style:'margin-top:12px'});
   box.append(h('div',{class:'row'},h('h2',{style:'flex:1;margin:0'},s.letter+' · '+s.title),h('span',{class:'badge'},Math.min(secCount(s),s.total)+' / '+s.total)));
   const api={refresh:()=>renderMain()};s.render(box,api);
-  box.append(h('div',{class:'row',style:'margin-top:16px;justify-content:space-between'},h('button',{class:'btn sec',disabled:i===0,onclick:()=>{S.cur=i-1;save();renderMain();window.scrollTo(0,0)}},'← Previous'),h('button',{class:'btn',disabled:i===SECS.length-1,onclick:()=>{S.cur=i+1;save();renderMain();window.scrollTo(0,0)}},'Next →')));
+  if(!secDone(s)&&!preview())box.append(h('div',{class:'note',style:'margin-top:12px'},'Finish every item in this exercise to unlock the next one.'));
+  box.append(h('div',{class:'row',style:'margin-top:16px;justify-content:space-between'},h('button',{class:'btn sec',disabled:i===0,onclick:()=>{S.cur=i-1;save();renderMain();window.scrollTo(0,0)}},'← Previous'),h('button',{class:'btn',id:'nextBtn',disabled:i===SECS.length-1||!(preview()||secDone(s)),onclick:()=>{S.cur=i+1;save();renderMain();window.scrollTo(0,0)}},'Next →')));
   el.append(box);
   if(practiceDone())el.append(h('div',{class:'card'},h('h2',null,'Practice finished!'),h('p',null,'Test 1 is now open.'),h('button',{class:'btn',onclick:()=>{tab='T';renderMain()}},'Go to the tests')));
   el.append(reportCard());refreshProgress()}
