@@ -223,7 +223,7 @@ function qrow(k,label,en,ans,accepted){const inp=h('input',{class:'t',autocomple
   typed(inp,ans,acc=>{solve(k);if(acc)toast('Check the accents: '+ans)},accepted||[]);if(isSolved(k))showAns(inp,ans);
   return h('div',{class:'q'},h('div',null,h('span',{class:'lab'},label),en?h('span',{class:'en'},'  ('+en+')'):null),inp)}
 const RID='g9fr-film-recent';
-function handInBlock(api,wcount){
+function handInBlock(api,gate){
   const msg=h('div',{class:'note',style:'margin-top:10px'}),btn=h('button',{class:'btn',style:'background:#17804f'},'📤 Hand in to Sir');
   const show=(at)=>{msg.textContent=at?'✔ Handed in on '+new Date(at).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'. You can change your e-mail and hand it in again.':'When your e-mail is ready, press the green button. Your teacher will see it.';btn.textContent=at?'📤 Hand in again':'📤 Hand in to Sir'};
   show(0);
@@ -232,6 +232,7 @@ function handInBlock(api,wcount){
   btn.addEventListener('click',async()=>{
     const email=(S.text['S0']||'').trim();
     if(email.split(/\s+/).filter(Boolean).length<30){toast('Write your e-mail first (at least 30 words).');beep(false);return}
+    if(gate&&!gate()){toast('Tick every box in the checklist first.');beep(false);return}
     if(!armed){armed=1;btn.textContent='Press again to hand in';setTimeout(()=>{armed=0;btn.textContent=msg.textContent.startsWith('✔')?'📤 Hand in again':'📤 Hand in to Sir'},4000);return}
     armed=0;btn.disabled=true;
     try{
@@ -239,7 +240,7 @@ function handInBlock(api,wcount){
       const r=await fetch('/api/student/resource-submit',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({rid:RID,email,plan:PARTS.map((p,i)=>({l:p.label,t:S.text['R'+i]||''})),practice:pct(),tests})});
       if(r.status===401){toast('Please sign in with your student login to hand in.');beep(false)}
       else if(!r.ok){const j=await r.json().catch(()=>({}));toast(j.error||'Could not hand in. Try again.');beep(false)}
-      else{const j=await r.json();solve('S:1');show(j.at);beep(true);toast('Handed in. Well done!');api.refresh()}
+      else{const j=await r.json();solve('S:1');solve('T:1');show(j.at);beep(true);toast('Handed in. Well done!');api.refresh()}
     }catch(e){toast('No connection. Try again in a moment.');beep(false)}
     btn.disabled=false});
   return h('div',{style:'margin-top:16px;padding-top:12px;border-top:2px dashed var(--line)'},h('h3',{style:'margin:0 0 6px'},'Hand in'),btn,msg)}
@@ -253,7 +254,7 @@ function freeSec(id,letter,title,desc,fields,btn){add({id,part:2,letter,title,to
     el.append(h('div',{class:'row',style:'margin:8px 0'},...['Chère …,','J’espère que tu vas bien.','J’écris cet e-mail pour parler d’un film que j’ai vu récemment.','Il y a … parties en tout.','Les personnages principaux sont …','Il/Elle a les cheveux … et il/elle porte …','J’ai trouvé que …','À bientôt !'].map(p=>h('button',{class:'opt',onclick:()=>{tas[0].value+=(tas[0].value&&!/\s$/.test(tas[0].value)?' ':'')+p;tas[0].dispatchEvent(new Event('input'))}},p))))}
   el.append(h('div',{class:'note'},'This section is marked by your teacher, so there are no green ticks. Write your answer and press the button when you are done.'));
   el.append(h('div',{class:'row',style:'margin-top:10px'},h('button',{class:'btn',onclick:()=>{solve(id+':1');api.refresh()}},isSolved(id+':1')?'✔ Saved. Tap to save again':(btn||'Save and mark done'))));
-  if(id==='S')el.append(handInBlock(api))}})}
+  if(id==='S')el.append(h('div',{class:'note'},'Finished? Go to the next exercise, T (Checklist). Check your e-mail there, then hand it in.'))}})}
 // ---- F sentence builder
 const SB={S:['Harry','Voldemort','Les personnages principaux','Il','J’','Le réalisateur'],V:['a','porte','essaie de','sont','y a','ai vu','s’appelle'],C:['les cheveux bruns','des lunettes rondes','une cicatrice sur le front','tuer Harry','Harry, Hermione et Ron','huit parties en tout','la deuxième partie','Chris']};
 const SBOK=[[0,0,0],[0,1,1],[0,0,2],[1,2,3],[2,3,4],[3,4,5],[4,5,6],[5,6,7]];
@@ -363,7 +364,8 @@ add({id:'T',part:2,letter:'T',title:'Checklist',total:1,free:1,render(el,api){
   el.append(h('p',{class:'sub'},'Check your e-mail before you hand it in. Tick every box that is true.'));
   const L=['I started with Cher / Chère and finished with À bientôt.','Every verb agrees with its subject.','I used avoir / être correctly in the passé composé.','Nouns and adjectives agree (masculine / feminine, singular / plural).','I used cet e-mail (not cette).','I wrote the film title, director and number of parts.','I described at least one character.','I gave my opinion (J’ai trouvé que …).','I checked the accents and capital letters.'];
   const cbs=L.map((t,i)=>{const c=h('input',{type:'checkbox'});c.checked=!!S.text['T'+i];c.addEventListener('change',()=>{S.text['T'+i]=c.checked?1:0;save()});el.append(h('label',{class:'q row',style:'gap:8px'},c,t));return c});
-  el.append(h('div',{class:'row'},h('button',{class:'btn',onclick:()=>{if(cbs.every(c=>c.checked)){solve('T:1');api.refresh()}else toast('Tick all the boxes first.')}},isSolved('T:1')?'✔ Done':'Mark done')))}});
+  el.append(h('div',{class:'row'},h('button',{class:'btn',onclick:()=>{if(cbs.every(c=>c.checked)){solve('T:1');api.refresh()}else toast('Tick all the boxes first.')}},isSolved('T:1')?'✔ Done':'Mark done')));
+  el.append(handInBlock(api,()=>cbs.every(c=>c.checked)))}});
 // ======== TESTS ========
 const SP="Chère Léa, Je t’écris pour parler du film Spider-Man que j’{1} récemment. Il y a trois {2} en tout. Les personnages {3} sont Peter, Mary Jane et le Bouffon vert. Peter a les {4} bruns et il {5} un costume rouge et bleu. Le Bouffon vert {6} de tuer Spider-Man, mais Peter {7}. Les acteurs {8} très bons. J’{9} que c’est un des {10} films de ce genre.";
 const SPA=['ai vu','parties','principaux','cheveux','porte','essaie','survit','étaient','ai trouvé','meilleurs'];
