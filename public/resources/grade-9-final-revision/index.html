@@ -56,6 +56,7 @@ textarea.t{min-height:90px;resize:vertical}
 .lock{opacity:.6}.big{font-size:30px;font-weight:700;color:var(--navy)}
 .badge{display:inline-block;padding:2px 10px;border-radius:20px;font-size:13px;font-weight:700;background:var(--chip);color:var(--navy)}.badge.t{background:var(--hint);color:#5a4a00}.badge.g{background:var(--ok);color:var(--okt)}
 .ladder div{padding:8px 12px;margin:3px 0;border-radius:8px;font-weight:700}
+#vov{position:fixed;inset:0;background:rgba(15,30,50,.88);z-index:80;display:none;flex-direction:column}#vov .bar2{display:flex;gap:10px;align-items:center;padding:10px 14px;color:#fff;font-weight:700}#vov .sc{flex:1;overflow:auto;padding:0 10px 14px}#vov img{display:block;max-width:100%;background:#fff;border-radius:8px;cursor:zoom-in}#vov img.big{max-width:none;width:1371px;cursor:zoom-out}
 .timer{font:700 34px inherit;color:var(--navy)}
 .mod{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;place-items:center;z-index:50;padding:16px}.mod.on{display:grid}.mod .card{max-width:440px;text-align:center}
 .pre{white-space:pre-wrap;font:14px/1.5 ui-monospace,Menlo,monospace;background:var(--card);border:2px dashed var(--line);border-radius:10px;padding:10px;max-height:260px;overflow:auto}
@@ -221,8 +222,10 @@ VOC.forEach((v,vi)=>add({id:'V'+(vi+1),part:1,letter:'V'+(vi+1),title:'Vocabulai
 function qrow(k,label,en,ans,accepted){const inp=h('input',{class:'t',autocomplete:'off',autocapitalize:'off',spellcheck:'false','aria-label':en||label});
   typed(inp,ans,acc=>{solve(k);if(acc)toast('Check the accents: '+ans)},accepted||[]);if(isSolved(k))showAns(inp,ans);
   return h('div',{class:'q'},h('div',null,h('span',{class:'lab'},label),en?h('span',{class:'en'},'  ('+en+')'):null),inp)}
+function vocabBtn(){let o=$('#vov');if(!o){o=h('div',{id:'vov'},h('div',{class:'bar2'},h('span',{style:'flex:1'},'Vocabulary: Un film que j’ai vu récemment'),h('span',{style:'font-weight:400;font-size:13px'},'Tap the picture to zoom'),h('button',{class:'btn',style:'min-height:36px;padding:6px 14px',onclick:()=>o.style.display='none'},'Close ✕')),h('div',{class:'sc'},h('img',{src:'vocab.png',alt:'Vocabulary reference table',onclick:e=>e.target.classList.toggle('big')})));o.addEventListener('click',e=>{if(e.target===o)o.style.display='none'});document.body.append(o)}
+  return h('button',{class:'btn sec',style:'margin:6px 0 10px',onclick:()=>{o.style.display='flex'}},'📖 Vocabulary help')}
 function freeSec(id,letter,title,desc,fields,btn){add({id,part:2,letter,title,total:1,free:1,render(el,api){
-  el.append(h('p',{class:'sub'},desc));const tas=[];
+  el.append(h('p',{class:'sub'},desc));if(id==='R'||id==='S')el.append(vocabBtn());const tas=[];
   fields.forEach((f,i)=>{const key=id+i;const ta=h('textarea',{class:'t',rows:f.rows||3,placeholder:f.ph||'','aria-label':f.l});ta.value=(S.text[key])||'';ta.addEventListener('input',()=>{S.text[key]=ta.value;save();if(wc)wc.textContent=count()});tas.push(ta);el.append(h('div',{class:'q'},h('span',{class:'lab'},f.l),f.hint?h('div',{class:'hint'},f.hint):null,ta))});
   let wc=null;const count=()=>tas.map(t=>t.value.trim()).join(' ').split(/\s+/).filter(Boolean).length+' words';
   if(id==='S'){wc=h('div',{class:'badge'},count());el.append(wc);
@@ -324,11 +327,12 @@ add({id:'P',part:2,letter:'P',title:'Dictée',total:6,render(el){
   DI.forEach((s,i)=>{const q=qrow('P:'+(i+1),'Sentence '+(i+1),null,curl(s));const lb=h('button',{class:'btn sec',style:'margin-right:8px',onclick:()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang='fr-FR';u.rate=.8;speechSynthesis.speak(u)}catch(e){}}},'Listen');q.insertBefore(lb,q.lastChild);el.append(q)})}});
 // ---- Q speed race
 const RACE=[[['parents','parents'],['film','film'],['books','livres'],['hair','cheveux'],['glasses','lunettes'],['forehead','front'],['kind, type','genre'],['scar','cicatrice'],['characters','personnages'],['director','réalisateur']],[['I hope','espère'],['I write','écris'],['he wears','porte'],['he survives','survit'],['he tries','essaie'],['I know','connais'],['they were','étaient'],['I found','ai trouvé'],['I saw','ai vu'],['it represents','représente']]];
-add({id:'Q',part:2,letter:'Q',title:'Speed race',total:20,render(el){
-  el.append(h('p',{class:'sub'},'Two rounds, 10 words each, 120 seconds per round. Press Start, then type the French word for each English word.'));
+add({id:'Q',part:2,letter:'Q',title:'Speed race',total:20,optional:1,render(el){
+  el.append(h('p',{class:'sub'},'Two rounds, 10 words each. Type the French word for each English word. You can also try to beat the 120-second timer, but the timer never locks you out. This exercise does not block the next one.'));
   RACE.forEach((rd,ri)=>{const tm=h('div',{class:'timer'},'120');const box=h('div');const inps=[];let t=null,left=120;
-    const items=rd.map((w,i)=>{const k='Q:'+(ri*10+i+1);const q=qrow(k,(i+1)+'  '+w[0],null,w[1]);const inp=q.querySelector('input');if(!inp.disabled){inp.disabled=true;inp._wasOff=1}inps.push(inp);return q});
-    const st=h('button',{class:'btn',onclick:()=>{if(t)return;inps.forEach(x=>{if(x._wasOff)x.disabled=false});inps[0].focus();t=setInterval(()=>{left--;tm.textContent=left;if(left<=0||inps.every(x=>x.classList.contains('ok'))){clearInterval(t);inps.forEach(x=>x.disabled=true);tm.textContent=left<=0?'Time!':'Done in '+(120-left)+' s'}},1000)}},'Start round '+(ri+1));
+    const PRE=['le ','la ','les ','l\u2019','un ','une ','des ','j\u2019','je ','il ','elle ','ils ','elles ','on ','tu ','nous ','vous ','c\u2019est '];
+    const items=rd.map((w,i)=>{const k='Q:'+(ri*10+i+1);const q=qrow(k,(i+1)+'  '+w[0],null,w[1],PRE.map(p=>p+w[1]));inps.push(q.querySelector('input'));return q});
+    const st=h('button',{class:'btn sec',onclick:()=>{if(t)return;inps[0].focus();left=120;tm.textContent=left;t=setInterval(()=>{left--;tm.textContent=left;if(left<=0||inps.every(x=>x.classList.contains('ok'))){clearInterval(t);t=null;tm.textContent=left<=0?'Time! Keep going, no rush':'Done in '+(120-left)+' s'}},1000)}},'Start the timer (optional)');
     el.append(h('h3',null,'Round '+(ri+1)),h('div',{class:'row'},st,tm),...items)})}});
 freeSec('R','R','Plan your e-mail','Write one idea in French for each paragraph of your own e-mail about a film you saw.',
  PARTS.map(p=>({l:p.label,rows:2,hint:p.flow})));
@@ -355,9 +359,9 @@ const T=[
 ];
 T.forEach(t=>{t.items.forEach(i=>{if(i.a){i.a=curl(i.a);i.acc=(i.acc||[]).map(curl);if(i.q&&i.k!=='mc')i.q=curl(i.q)}else if(i.q)i.q=curl(i.q)});t.max=t.items.reduce((s,i)=>s+(i.marks||1),0)});
 const TA={},TS={};let strikes=0,runT=null,timerI=null;
-const practiceTotal=()=>SECS.reduce((s,x)=>s+x.total,0);
+const practiceTotal=()=>SECS.reduce((s,x)=>s+(x.optional?0:x.total),0);
 const secCount=s=>Object.keys(S.solved).filter(k=>k.startsWith(s.id+':')).length;
-const secDone=s=>secCount(s)>=s.total;
+const secDone=s=>!!s.optional||secCount(s)>=s.total;
 const practiceDone=()=>SECS.every(secDone);
 const preview=()=>$('#prev').checked;
 const canOpen=i=>preview()||SECS.slice(0,i).every(secDone);
@@ -405,7 +409,7 @@ function strike(){if(!runT)return;strikes++;if(strikes>=2){submitTest(runT,'You 
 document.addEventListener('visibilitychange',()=>{if(document.hidden)strike()});
 // ======== ENGINE ========
 let tab='P';
-function pct(){let d=0;SECS.forEach(s=>d+=Math.min(secCount(s),s.total));return Math.round(100*d/practiceTotal())}
+function pct(){let d=0;SECS.forEach(s=>{if(!s.optional)d+=Math.min(secCount(s),s.total)});return Math.round(100*d/practiceTotal())}
 function refreshProgress(){const nb=$('#nextBtn');if(nb){const i=Math.min(S.cur||0,SECS.length-1);nb.disabled=i===SECS.length-1||!(preview()||secDone(SECS[i]));}
   document.querySelectorAll('.chip[data-i]').forEach(c=>{const i=+c.dataset.i,lk=!canOpen(i);c.classList.toggle('lock',lk);c.setAttribute('aria-disabled',lk)});const b=$('#pbar');if(b){b.style.width=pct()+'%';$('#ptxt').textContent=pct()+'% of the practice done'}document.querySelectorAll('.chip[data-i]').forEach(c=>c.classList.toggle('done',secDone(SECS[+c.dataset.i])))}
 function renderPractice(el){
