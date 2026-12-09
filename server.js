@@ -1236,6 +1236,58 @@ async function sendTest(res, t, site) {
   res.set({ 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex', 'Content-Type': 'text/html; charset=utf-8' });
   res.send(html);
 }
+/* ---------- resource hand-in (written work from a resource page) ---------- */
+const keepNl = (s, n) => String(s == null ? '' : s).replace(/\r/g, '').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim().slice(0, n);
+const subResource = (rid) => RESOURCES.find((r) => r.id === rid && r.handin);
+app.get('/api/student/resource-submit', studentOnly(async (req, res) => {
+  const r = subResource(String(req.query.rid || ''));
+  if (!r) return res.status(404).json({ error: 'Unknown resource.' });
+  const row = await db.get('SELECT submitted_at, updated_at FROM resource_subs WHERE student_id = ? AND rid = ?', [req.student.id, r.id]);
+  res.json({ submitted: !!row, at: row ? row.updated_at : null });
+}));
+app.post('/api/student/resource-submit', studentOnly(async (req, res) => {
+  const r = subResource(String((req.body || {}).rid || ''));
+  if (!r) return res.status(404).json({ error: 'Unknown resource.' });
+  const b = req.body || {};
+  const data = {
+    email: keepNl(b.email, 6000),
+    plan: (Array.isArray(b.plan) ? b.plan : []).slice(0, 12).map((p) => ({ l: clean(p && p.l, 80), t: keepNl(p && p.t, 1500) })),
+    practice: Math.max(0, Math.min(100, parseInt(b.practice, 10) || 0)),
+    tests: (Array.isArray(b.tests) ? b.tests : []).slice(0, 6).map((t) => ({ l: clean(t && t.l, 60), s: clean(t && t.s, 30) }))
+  };
+  if (data.email.split(/\s+/).filter(Boolean).length < 10) return res.status(400).json({ error: 'Write your e-mail first.' });
+  const t = now();
+  const had = await db.get('SELECT submitted_at FROM resource_subs WHERE student_id = ? AND rid = ?', [req.student.id, r.id]);
+  if (had) await db.run('UPDATE resource_subs SET data = ?, updated_at = ? WHERE student_id = ? AND rid = ?', [JSON.stringify(data), t, req.student.id, r.id]);
+  else await db.run('INSERT INTO resource_subs (student_id,rid,data,submitted_at,updated_at) VALUES (?,?,?,?,?)', [req.student.id, r.id, JSON.stringify(data), t, t]);
+  // mark the assigned homework as done, so it shows as complete in the teacher's homework view
+  const hw = await db.get('SELECT id FROM homework WHERE class_id = ? AND extra LIKE ?', [req.student.class_id, '%"rid":"' + r.id + '"%']);
+  if (hw) {
+    const a = await db.get('SELECT id FROM attempts WHERE homework_id = ? AND student_id = ? AND lesson = ?', [hw.id, req.student.id, 'RES']);
+    if (!a) await db.run('INSERT INTO attempts (id,student_id,homework_id,lesson,score,total,secs,coins,ts) VALUES (?,?,?,?,?,?,?,?,?)', [uid(), req.student.id, hw.id, 'RES', 1, 1, 0, 0, t]);
+  }
+  await db.run('UPDATE students SET last_active = ? WHERE id = ?', [t, req.student.id]);
+  res.json({ ok: true, at: t });
+}));
+app.get('/api/teacher/resource-subs', teacherOnly(async (req, res) => {
+  const r = subResource(String(req.query.rid || ''));
+  if (!r) return res.status(404).json({ error: 'Unknown resource.' });
+  const classes = await db.all('SELECT id,name FROM classes WHERE teacher_id = ? ORDER BY created', [req.teacher.id]);
+  const out = [];
+  for (const c of classes) {
+    const students = await db.all('SELECT id,name FROM students WHERE class_id = ? ORDER BY name', [c.id]);
+    if (!students.length) continue;
+    const rows = await db.all('SELECT rs.* FROM resource_subs rs JOIN students s ON s.id = rs.student_id WHERE s.class_id = ? AND rs.rid = ?', [c.id, r.id]);
+    const by = {}; rows.forEach((x) => { by[x.student_id] = x; });
+    const hw = await db.get('SELECT id FROM homework WHERE class_id = ? AND extra LIKE ?', [c.id, '%"rid":"' + r.id + '"%']);
+    if (!hw && !rows.length) continue;
+    out.push({ id: c.id, name: c.name, students: students.map((s) => {
+      const x = by[s.id]; let d = null; if (x) { try { d = JSON.parse(x.data); } catch (e) { d = null; } }
+      return { id: s.id, name: s.name, at: x ? x.updated_at : null, first: x ? x.submitted_at : null, data: d };
+    }) });
+  }
+  res.json({ title: r.title, classes: out });
+}));
 app.get('/resources/go/:rid', wrap(async (req, res) => {
   const st = await auth(req, 'student');
   if (!st) return res.redirect('/');

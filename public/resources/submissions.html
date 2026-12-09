@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Student work · French with Haresh</title>
+<style>
+:root{--bg:#f3f5fb;--card:#fff;--ink:#18264a;--blue:#2e4fc4;--mute:#56627f;--line:#d6ddee;--green:#17804f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(94vw,900px);margin:0 auto;padding:20px 0 60px}a.back{color:var(--blue);text-decoration:none;font-weight:800}
+h1{font-size:1.5rem;margin:8px 0 4px}.mute{color:var(--mute)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tab{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;font:inherit;font-weight:800;cursor:pointer;color:var(--ink)}.tab.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.st{background:var(--card);border:2px solid var(--line);border-radius:14px;margin:8px 0;overflow:hidden}
+.st summary{cursor:pointer;padding:12px 16px;display:flex;gap:10px;align-items:center;list-style:none;font-weight:800}.st summary::-webkit-details-marker{display:none}
+.st .when{margin-left:auto;font-weight:600;font-size:.9rem}.in{color:var(--green)}.out{color:#b8741a}
+.body{padding:4px 18px 16px;border-top:1px solid var(--line)}.body h3{margin:14px 0 4px;font-size:1rem;color:var(--blue)}
+.mail{white-space:pre-wrap;background:#fbfcff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;line-height:1.55}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:800;cursor:pointer;margin-right:8px}
+.sum{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0}.badge{background:#e4e9fb;border-radius:999px;padding:3px 12px;font-weight:700;font-size:.9rem}
+@media print{.tabs,.btn,a.back{display:none}.st{break-inside:avoid}.st:not([open]) .body{display:block}}
+</style></head><body><main>
+<a class="back" id="back" href="/resources/">← Resources</a>
+<h1 id="ttl">Student work</h1><p class="mute" id="sub">Loading…</p>
+<div class="tabs" id="tabs"></div><div id="list"></div>
+</main><script>
+const $=(s)=>document.querySelector(s);const esc=(s)=>String(s==null?'':s).replace(/[&<>"]/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rid=new URLSearchParams(location.search).get('rid')||'';let D=null,cur=0;
+const fd=(t)=>new Date(t).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const words=(t)=>(String(t||'').trim().match(/\S+/g)||[]).length;
+async function load(){
+  const r=await fetch('/api/teacher/resource-subs?rid='+encodeURIComponent(rid));
+  if(r.status===401){$('#sub').innerHTML='Please sign in as a teacher first, then reopen this page.';return}
+  if(!r.ok){$('#sub').textContent='Could not load.';return}
+  D=await r.json();$('#ttl').textContent='Student work: '+D.title;draw()}
+function draw(){
+  if(!D.classes.length){$('#sub').textContent='This is not assigned to any class yet. Assign it from Resources and the hand-ins will appear here.';$('#tabs').innerHTML='';$('#list').innerHTML='';return}
+  const c=D.classes[cur],n=c.students.filter((s)=>s.at).length;
+  $('#sub').textContent=n+' of '+c.students.length+' have handed in ('+c.name+')';
+  $('#tabs').innerHTML=D.classes.map((x,i)=>'<button class="tab'+(i===cur?' on':'')+'" data-i="'+i+'">'+esc(x.name)+' · '+x.students.filter((s)=>s.at).length+'/'+x.students.length+'</button>').join('')+'<span style="flex:1"></span><button class="btn" id="cp">Copy all</button><button class="btn" id="pr">Print</button>';
+  document.querySelectorAll('.tab').forEach((b)=>b.onclick=()=>{cur=+b.dataset.i;draw()});
+  $('#pr').onclick=()=>print();
+  $('#cp').onclick=()=>{const t=c.students.filter((s)=>s.at).map((s)=>s.name+' ('+fd(s.at)+')\n\n'+(s.data.plan||[]).map((p)=>p.l+': '+p.t).join('\n')+'\n\n'+s.data.email).join('\n\n----------\n\n');navigator.clipboard.writeText(t).then(()=>{$('#cp').textContent='Copied!'},()=>{})};
+  const sorted=c.students.slice().sort((a,b)=>(b.at?1:0)-(a.at?1:0)||a.name.localeCompare(b.name));
+  $('#list').innerHTML=sorted.map((s)=>{
+    if(!s.at)return '<div class="st"><summary style="padding:12px 16px;display:flex;gap:10px;font-weight:800">'+esc(s.name)+'<span class="when out">Not handed in yet</span></summary></div>';
+    const d=s.data||{plan:[],email:''};
+    return '<details class="st"><summary>'+esc(s.name)+'<span class="badge">'+words(d.email)+' words</span><span class="when in">✔ Handed in '+fd(s.at)+'</span></summary><div class="body">'
+     +'<div class="sum"><span class="badge">Practice '+(d.practice||0)+'%</span>'+(d.tests||[]).map((t)=>'<span class="badge">'+esc(t.l)+': '+esc(t.s)+'</span>').join('')+'</div>'
+     +((d.plan||[]).some((p)=>p.t)?'<h3>Plan</h3>'+d.plan.filter((p)=>p.t).map((p)=>'<p><b>'+esc(p.l)+'</b><br>'+esc(p.t)+'</p>').join(''):'')
+     +'<h3>E-mail</h3><div class="mail">'+esc(d.email)+'</div></div></details>'}).join('')}
+load();
+</script></body></html>
