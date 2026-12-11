@@ -4878,6 +4878,32 @@
     "access": "assigned"
   },
   {
+    "id": "wr-t01-votre-sur-ainee-est-tombee-malade-et-elle-reste-a-la-maison-v",
+    "title": "Vocabulary map",
+    "desc": "Words and verbs by idea, with a sentence for every word. Quick revision.",
+    "group": "ICSE writing: 1. Family, Friends & Relationships",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t01-family-friends-relationships/votre-sur-ainee-est-tombee-malade-et-elle-reste-a-la-maison/vocab-map/",
+    "access": "open",
+    "topic": "Votre sœur aînée est tombée malade et elle reste à la maison. Écrivez une lettre à votre ami(e) et racontez comment vous l’aidez."
+  },
+  {
+    "id": "wr-t01-votre-sur-ainee-est-tombee-malade-et-elle-reste-a-la-maison-f",
+    "title": "Full guide map",
+    "desc": "The whole worksheet as a mind map: plan, rules, WAGOLLs, toolboxes, the model letter and the glossary.",
+    "group": "ICSE writing: 1. Family, Friends & Relationships",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t01-family-friends-relationships/votre-sur-ainee-est-tombee-malade-et-elle-reste-a-la-maison/full-guide-map/",
+    "access": "open",
+    "topic": "Votre sœur aînée est tombée malade et elle reste à la maison. Écrivez une lettre à votre ami(e) et racontez comment vous l’aidez."
+  },
+  {
     "id": "wr-t01-cest-dans-le-besoin-quon-reconnait-ses-vrais-amis-racontez-u-v",
     "title": "Vocabulary map",
     "desc": "Words and verbs by idea, with a sentence for every word. Quick revision.",
@@ -8830,6 +8856,32 @@
     "topic": "Écrivez une lettre à votre ami français pour lui parler de votre recette favorite indienne."
   },
   {
+    "id": "wr-t08-ecrivez-une-lettre-a-votre-ami-e-pour-lui-expliquer-pourquoi-v",
+    "title": "Vocabulary map",
+    "desc": "Words and verbs by idea, with a sentence for every word. Quick revision.",
+    "group": "ICSE writing: 8. Health, Food & Lifestyle",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t08-health-food-lifestyle/ecrivez-une-lettre-a-votre-ami-e-pour-lui-expliquer-pourquoi/vocab-map/",
+    "access": "open",
+    "topic": "Écrivez une lettre à votre ami(e) pour lui expliquer pourquoi il est important de bien manger et faire du sport."
+  },
+  {
+    "id": "wr-t08-ecrivez-une-lettre-a-votre-ami-e-pour-lui-expliquer-pourquoi-f",
+    "title": "Full guide map",
+    "desc": "The whole worksheet as a mind map: plan, rules, WAGOLLs, toolboxes, the model letter and the glossary.",
+    "group": "ICSE writing: 8. Health, Food & Lifestyle",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t08-health-food-lifestyle/ecrivez-une-lettre-a-votre-ami-e-pour-lui-expliquer-pourquoi/full-guide-map/",
+    "access": "open",
+    "topic": "Écrivez une lettre à votre ami(e) pour lui expliquer pourquoi il est important de bien manger et faire du sport."
+  },
+  {
     "id": "wr-t09-decrivez-une-fete-que-vous-avez-recemment-celebree-en-famill-v",
     "title": "Vocabulary map",
     "desc": "Words and verbs by idea, with a sentence for every word. Quick revision.",
@@ -9272,6 +9324,32 @@
     "topic": "Écrivez une lettre à votre correspondant français pour parler de votre ville et de votre pays. Dites où vous habitez, décrivez votre ville, dites ce que vous aimez et pourquoi."
   },
   {
+    "id": "wr-t10-ecrivez-une-lettre-a-votre-cousin-e-pour-raconter-pourquoi-v-v",
+    "title": "Vocabulary map",
+    "desc": "Words and verbs by idea, with a sentence for every word. Quick revision.",
+    "group": "ICSE writing: 10. Intercultural",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t10-intercultural/ecrivez-une-lettre-a-votre-cousin-e-pour-raconter-pourquoi-v/vocab-map/",
+    "access": "open",
+    "topic": "Écrivez une lettre à votre cousin(e) pour raconter pourquoi vous voudriez aller en France."
+  },
+  {
+    "id": "wr-t10-ecrivez-une-lettre-a-votre-cousin-e-pour-raconter-pourquoi-v-f",
+    "title": "Full guide map",
+    "desc": "The whole worksheet as a mind map: plan, rules, WAGOLLs, toolboxes, the model letter and the glossary.",
+    "group": "ICSE writing: 10. Intercultural",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t10-intercultural/ecrivez-une-lettre-a-votre-cousin-e-pour-raconter-pourquoi-v/full-guide-map/",
+    "access": "open",
+    "topic": "Écrivez une lettre à votre cousin(e) pour raconter pourquoi vous voudriez aller en France."
+  },
+  {
     "id": "wr-t11-ce-soir-la-jetais-tres-excite-e-commencez-une-histoire-avec-v",
     "title": "Vocabulary map",
     "desc": "Words and verbs by idea, with a sentence for every word. Quick revision.",
@@ -9452,6 +9530,32 @@
     "url": "/resources/icse-writing/t11-accidents-events-incidents/racontez-une-journee-extraordinaire-que-vous-avez-passee-a-l/full-guide-map/",
     "access": "open",
     "topic": "Racontez une journée extraordinaire que vous avez passée à la campagne."
+  },
+  {
+    "id": "wr-t11-vous-avez-eu-un-accident-de-velo-en-allant-a-lecole-et-vous-v",
+    "title": "Vocabulary map",
+    "desc": "Words and verbs by idea, with a sentence for every word. Quick revision.",
+    "group": "ICSE writing: 11. Accidents, Events & Incidents",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t11-accidents-events-incidents/vous-avez-eu-un-accident-de-velo-en-allant-a-lecole-et-vous/vocab-map/",
+    "access": "open",
+    "topic": "Vous avez eu un accident de vélo en allant à l’école et vous êtes maintenant chez vous avec une jambe cassée. Écrivez une lettre à un(e) ami(e) pour décrire ce qui s’est passé. Parlez aussi de vos projets pour les prochaines semaines."
+  },
+  {
+    "id": "wr-t11-vous-avez-eu-un-accident-de-velo-en-allant-a-lecole-et-vous-f",
+    "title": "Full guide map",
+    "desc": "The whole worksheet as a mind map: plan, rules, WAGOLLs, toolboxes, the model letter and the glossary.",
+    "group": "ICSE writing: 11. Accidents, Events & Incidents",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t11-accidents-events-incidents/vous-avez-eu-un-accident-de-velo-en-allant-a-lecole-et-vous/full-guide-map/",
+    "access": "open",
+    "topic": "Vous avez eu un accident de vélo en allant à l’école et vous êtes maintenant chez vous avec une jambe cassée. Écrivez une lettre à un(e) ami(e) pour décrire ce qui s’est passé. Parlez aussi de vos projets pour les prochaines semaines."
   },
   {
     "id": "wr-t11-tout-est-bien-qui-finit-bien-racontez-une-histoire-qui-se-te-v",
