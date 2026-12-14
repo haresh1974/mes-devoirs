@@ -10738,5 +10738,18 @@
     ],
     "url": "/resources/grade-9-final-revision/",
     "access": "open"
+  },
+  {
+    "id": "g6v-ma-maison",
+    "title": "Ma maison : des pièces d'une maison",
+    "desc": "Vocabulary revision for rooms and objects in a house: pictures, spelling (missing vowels and consonants), dictation, meanings in both directions, sentences and a label-the-room game, with French audio.",
+    "group": "Grade 6_Vocabulary: Ma maison",
+    "skill": "Reading",
+    "boards": [
+      "ICSE"
+    ],
+    "added": "2026-12-14",
+    "url": "/resources/grade-6-vocabulary/ma-maison/",
+    "access": "open"
   }
 ]

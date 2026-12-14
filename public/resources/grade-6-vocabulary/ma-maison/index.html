@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14284b">
+<title>Ma maison – Vocabulaire (Grade 6) · French with Haresh</title>
+<meta name="claude:search" content="A French vocabulary revision game for the rooms and objects of a house (la chambre, le canapé, la cuisine…). Students hear each word, type missing vowels or consonants, take dictation, match pictures and meanings, build sentences and label a room. Colourful flat illustrations, navy and amber, works on phones. Also known as Ma maison, house vocabulary quiz or French flashcards.">
+<style>:root{--navy:#14284b;--navy2:#1f3a6b;--amber:#f5a524;--teal:#13a39a;--bg:#f3f6fb;--card:#fff;--ink:#1d2b44;--mut:#6b7a93;--ok:#2e9e5b;--okbg:#e3f6ea;--ko:#d6453d;--kobg:#fdeae8;--line:#dbe3ef}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Trebuchet MS","Segoe UI",Roboto,Arial,sans-serif;font-size:17px}
+#app{max-width:780px;margin:0 auto;padding:0 14px 40px}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;background:var(--navy);color:#fff;padding:12px 18px;font-weight:700}
+button:active{transform:scale(.97)}
+button[disabled]{opacity:.45;cursor:default}
+.hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;margin:0 -14px 16px;padding:22px 18px 18px;border-radius:0 0 26px 26px;position:relative;overflow:hidden}
+.hero h1{margin:0;font-size:30px;letter-spacing:.3px}
+.hero p{margin:4px 0 0;opacity:.9;font-size:15px}
+.hero .badge{position:absolute;right:14px;top:12px;font-size:46px;opacity:.95}
+.hero .tag{display:inline-block;background:var(--amber);color:#3a2600;font-weight:800;font-size:12px;border-radius:20px;padding:3px 10px;margin-bottom:8px}
+h2{font-size:15px;color:var(--mut);text-transform:uppercase;letter-spacing:1px;margin:22px 2px 8px}
+.card{background:var(--card);border-radius:18px;padding:14px;box-shadow:0 2px 10px rgba(20,40,75,.07)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{background:#fff;color:var(--ink);border:2px solid var(--line);padding:8px 12px;font-size:15px;border-radius:999px}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+.seg button{background:#fff;color:var(--ink);border-radius:0;padding:8px 14px;font-size:15px}
+.seg button.on{background:var(--teal);color:#fff}
+input[type=text]{font:inherit;font-size:18px;padding:11px 14px;border:2px solid var(--line);border-radius:14px;width:100%;background:#fff;color:var(--ink)}
+input[type=text]:focus{outline:0;border-color:var(--teal)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.act{display:flex;gap:12px;align-items:center;text-align:left;background:#fff;color:var(--ink);padding:12px 14px;border-radius:16px;box-shadow:0 2px 8px rgba(20,40,75,.07);border-left:6px solid var(--c,var(--navy))}
+.act .em{font-size:30px}
+.act b{display:block;font-size:17px}
+.act small{color:var(--mut);font-weight:600;font-size:13px}
+.note{font-size:13px;color:var(--mut);margin:6px 2px}
+/* top bar in quiz */
+.top{display:flex;align-items:center;gap:10px;padding:12px 0}
+.back{background:#fff;color:var(--ink);padding:8px 12px;box-shadow:0 1px 5px rgba(0,0,0,.1)}
+.bar{flex:1;height:12px;background:#dfe6f2;border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--amber));border-radius:8px;transition:width .3s}
+.score{font-weight:800;color:var(--navy);white-space:nowrap}
+.q{padding:18px 16px}
+.qtitle{font-size:14px;color:var(--mut);font-weight:700;margin-bottom:10px}
+.prompt{text-align:center;margin-bottom:14px}
+.prompt .pic{width:150px;height:150px;background:#f6f9fd;border-radius:20px;padding:8px}
+.big{font-size:30px;font-weight:800;color:var(--navy);line-height:1.2}
+.sub{color:var(--mut);font-weight:700;margin-top:4px}
+.aud{background:var(--amber);color:#3a2600;padding:8px 14px;margin:6px 4px 0;font-size:18px}
+.aud.slow{background:#ffe3a3}
+.mask{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 3px;margin:12px 0;min-height:44px}
+.mask .ch,.mask .p{font-size:30px;font-weight:800;color:var(--navy);min-width:19px;text-align:center}
+.mask .bl{display:inline-block;width:19px;height:34px;border-bottom:4px solid var(--amber);margin:0 1px}
+.mask .sp{width:16px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts.one{grid-template-columns:1fr}
+.opt{background:#fff;color:var(--ink);border:3px solid var(--line);padding:14px 10px;font-size:18px;border-radius:16px;min-height:60px}
+.opt .pic{width:100%;max-width:130px;height:auto}
+.opt.ok{background:var(--okbg);border-color:var(--ok);color:#14693a}
+.opt.ko{background:var(--kobg);border-color:var(--ko);color:#992a24}
+.opt.dim{opacity:.55}
+.typebox{display:flex;gap:8px}
+.typebox button{white-space:nowrap}
+.acc{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:10px 0 2px}
+.acc button{background:#eef2f9;color:var(--navy);padding:7px 11px;font-size:18px;border-radius:10px;font-weight:700}
+.fb{min-height:26px;margin:12px 2px 4px;font-weight:700;text-align:center}
+.fb.ok{color:var(--ok)}.fb.ko{color:var(--ko)}
+.fb .tr{display:block;color:var(--mut);font-weight:600;font-size:15px;margin-top:2px}
+.next{display:block;margin:10px auto 0;background:var(--teal);font-size:18px;padding:13px 30px}
+.shake{animation:shake .35s}
+@keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.pop{animation:pop .4s}
+@keyframes pop{50%{transform:scale(1.07)}}
+.inok{border-color:var(--ok)!important;background:var(--okbg)!important}
+.inko{border-color:var(--ko)!important;background:var(--kobg)!important}
+/* order */
+.line{min-height:58px;border:3px dashed var(--line);border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;background:#fbfdff}
+.tok{background:#fff;color:var(--ink);border:2px solid var(--navy);padding:9px 12px;font-size:18px;border-radius:12px}
+.tok.in{background:var(--navy);color:#fff}
+.words{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:50px}
+/* learn list */
+.lrow{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid var(--line)}
+.lrow:last-child{border:0}
+.lrow .pic{width:54px;height:54px;flex:none;background:#f6f9fd;border-radius:12px;padding:3px}
+.lrow .t{flex:1}
+.lrow .t b{font-size:19px;color:var(--navy)}
+.lrow .t small{display:block;color:var(--mut);font-weight:700}
+.lrow.hide small{filter:blur(7px);cursor:pointer}
+.lrow .aud{padding:6px 10px;margin:0;font-size:16px}
+.gh{display:flex;align-items:center;gap:8px;margin:18px 0 4px;font-weight:800;color:var(--navy)}
+/* flashcards */
+.flash{perspective:900px}
+.fc{background:#fff;border-radius:22px;padding:22px 14px;text-align:center;box-shadow:0 4px 16px rgba(20,40,75,.12);min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer}
+.fc .pic{width:170px;height:170px}
+.fc .en{font-size:30px;font-weight:800;color:var(--teal)}
+.say{background:#fff7e0;border-radius:12px;padding:8px 12px;font-weight:700;color:#8a5a00;margin-top:10px;font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.two .good{background:var(--ok)}.two .bad{background:var(--ko)}
+/* board */
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin:10px 0}
+.tile{background:#fff;border:3px solid var(--line);border-radius:16px;padding:8px 6px;text-align:center;color:var(--ink);position:relative;min-height:128px}
+.tile .pic{width:78px;height:78px}
+.tile .n{position:absolute;left:6px;top:4px;background:var(--navy);color:#fff;border-radius:50%;width:24px;height:24px;font-size:13px;line-height:24px;font-weight:800}
+.tile.sel{border-color:var(--amber);background:#fff8e6}
+.tile.done{border-color:var(--ok);background:var(--okbg)}
+.tile .lab{display:block;font-weight:800;color:#14693a;font-size:14px;margin-top:2px}
+.bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.bank .tok.used{opacity:.3}
+/* results */
+.big-score{font-size:54px;font-weight:900;color:var(--navy);text-align:center}
+.stars{text-align:center;font-size:34px;letter-spacing:4px}
+.miss .lrow .pic{width:44px;height:44px}
+.btns{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.btns .alt{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.btns .wa{background:#25a244}
+.diff span{padding:1px 3px;border-radius:5px;margin:0 1px}
+.diff .g{background:var(--okbg);color:#14693a}.diff .r{background:var(--kobg);color:#992a24;text-decoration:line-through}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:14px;z-index:9;font-weight:700}
+@media (max-width:420px){.hero h1{font-size:25px}.opts{gap:8px}.opt{font-size:16px}.mask .ch,.mask .p{font-size:25px;min-width:16px}.mask .bl{width:16px}}
+</style></head>
+<body><div id="app"></div>
+<script>const AUDIO_IDS=["assiette", "bureau", "canape", "chaise", "chambre", "couverts", "cuisine", "etagere", "garage", "nappe", "salle_a_manger", "salle_de_bains", "salon", "serviette", "table_a_manger", "verre"];</script>
+<script>// Flat illustrations, 64x64 viewBox. Original drawings for "Ma maison" vocabulary revision.
+const ROOM = (wall, floor, inner) =>
+  `<rect x="4" y="8" width="56" height="48" rx="6" fill="${wall}"/>` +
+  `<path d="M4 44h56v6a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="${floor}"/>` + inner;
+
+const comb = (() => {
+  let t = '';
+  for (let i = 0; i < 12; i++) t += `<rect x="${8 + i * 4.3}" y="26" width="2.6" height="${i % 2 ? 17 : 17}" rx="1.3" fill="#e4572e"/>`;
+  return `<rect x="5" y="16" width="54" height="12" rx="6" fill="#e4572e"/><rect x="9" y="19" width="46" height="3" rx="1.5" fill="#f58a6b"/>` + t;
+})();
+
+const ICONS = {
+  // ---------- ROOMS ----------
+  chambre: ROOM('#dcebfa', '#e2b77f',
+    `<rect x="40" y="14" width="14" height="16" rx="2" fill="#fff" stroke="#8fb8e0" stroke-width="2"/><path d="M47 14v16M40 22h14" stroke="#8fb8e0" stroke-width="1.5"/>` +
+    `<rect x="8" y="26" width="6" height="22" rx="2" fill="#a8683a"/><rect x="12" y="36" width="34" height="12" rx="3" fill="#fff"/><rect x="14" y="30" width="12" height="8" rx="4" fill="#f4a3b8"/><rect x="12" y="40" width="34" height="8" rx="2" fill="#5b9bd5"/>`),
+  salon: ROOM('#fde8d3', '#c9a27a',
+    `<rect x="20" y="12" width="22" height="14" rx="1" fill="#a8683a"/><rect x="22" y="14" width="18" height="10" fill="#cfe6fb"/><path d="M22 24l6-6 5 4 3-3 4 5z" fill="#5fb985"/>` +
+    `<rect x="12" y="32" width="34" height="14" rx="5" fill="#7aa5d8"/><rect x="8" y="36" width="8" height="12" rx="3" fill="#5b8cc4"/><rect x="42" y="36" width="8" height="12" rx="3" fill="#5b8cc4"/><path d="M54 48v-10M54 38q-5-2-4-8M54 40q5-2 4-8" stroke="#5fb985" stroke-width="2.5" fill="none" stroke-linecap="round"/>`),
+  salle_de_bains: ROOM('#d6f0ee', '#b8d8d4',
+    `<ellipse cx="32" cy="22" rx="9" ry="11" fill="#a8683a"/><ellipse cx="32" cy="22" rx="7" ry="9" fill="#e8f6ff"/>` +
+    `<path d="M9 34h46v6q0 9-9 9H18q-9 0-9-9z" fill="#fff" stroke="#aab4be" stroke-width="2"/><rect x="7" y="32" width="50" height="4" rx="2" fill="#cfd8e0"/><circle cx="18" cy="28" r="3" fill="#cfe6fb"/><circle cx="25" cy="25" r="2" fill="#cfe6fb"/>`),
+  bureau: ROOM('#eef0d8', '#d2b48c',
+    `<rect x="40" y="14" width="14" height="3" fill="#a8683a"/><rect x="42" y="8" width="3" height="6" fill="#e4572e"/><rect x="46" y="10" width="3" height="4" fill="#5b9bd5"/><rect x="10" y="12" width="10" height="10" rx="5" fill="#fff" stroke="#8fb8e0" stroke-width="2"/>` +
+    `<rect x="9" y="36" width="40" height="4" rx="1" fill="#a8683a"/><rect x="12" y="40" width="4" height="12" fill="#a8683a"/><rect x="42" y="40" width="4" height="12" fill="#a8683a"/><rect x="18" y="26" width="18" height="11" rx="1.500" fill="#33475b"/><rect x="20" y="28" width="14" height="7" fill="#7fc4f0"/><path d="M42 36v-8l6-4" stroke="#6b7885" stroke-width="2.5" fill="none" stroke-linecap="round"/>`),
+  salle_a_manger: ROOM('#fbe9e0', '#d9a877',
+    `<path d="M32 8v8" stroke="#6b7885" stroke-width="2"/><path d="M24 24q8-12 16 0z" fill="#ffd34d" stroke="#e0a800" stroke-width="1.500"/>` +
+    `<rect x="12" y="34" width="40" height="5" rx="1.500" fill="#a8683a"/><rect x="15" y="39" width="4" height="12" fill="#a8683a"/><rect x="45" y="39" width="4" height="12" fill="#a8683a"/><ellipse cx="26" cy="32" rx="5" ry="1.800" fill="#fff"/><ellipse cx="38" cy="32" rx="5" ry="1.800" fill="#fff"/><rect x="5" y="28" width="4" height="22" rx="2" fill="#d9955b"/>`),
+  cuisine: ROOM('#fff3d6', '#d8c4a0',
+    `<rect x="8" y="14" width="14" height="36" rx="2" fill="#e4e9ee" stroke="#6b7885" stroke-width="1.5"/><rect x="18" y="22" width="2" height="8" fill="#6b7885"/>` +
+    `<rect x="26" y="14" width="30" height="11" rx="1.500" fill="#f4f7fa" stroke="#aab4be" stroke-width="1.500"/><rect x="26" y="36" width="30" height="14" fill="#d9955b"/><rect x="26" y="34" width="30" height="3" fill="#cfd8e0"/><rect x="34" y="27" width="14" height="7" rx="2" fill="#7a8794"/>`),
+  garage: ROOM('#e3e8ed', '#aab4be',
+    `<path d="M8 16h48M8 24h48M8 32h48" stroke="#cfd8e0" stroke-width="2"/>` +
+    `<path d="M9 44l5-11h20l8 8h8v8H9z" fill="#e4572e"/><path d="M17 34h8v7h-12zM28 34h6l5 7H28z" fill="#cfe6fb"/><circle cx="19" cy="50" r="5" fill="#33475b"/><circle cx="19" cy="50" r="2" fill="#aab4be"/><circle cx="43" cy="50" r="5" fill="#33475b"/><circle cx="43" cy="50" r="2" fill="#aab4be"/>`),
+
+  // ---------- LIVING ROOM ----------
+  climatiseur: `<rect x="6" y="12" width="52" height="20" rx="5" fill="#f4f7fa" stroke="#6b7885" stroke-width="2"/><rect x="10" y="26" width="44" height="3" rx="1.5" fill="#aab4be"/><circle cx="48" cy="19" r="2" fill="#5fb985"/><rect x="12" y="17" width="20" height="2" rx="1" fill="#cfd8e0"/><path d="M16 38q3 3 0 6t0 6M32 38q3 3 0 6t0 6M48 38q3 3 0 6t0 6" stroke="#5b9bd5" stroke-width="2.5" fill="none" stroke-linecap="round"/>`,
+  peinture: `<rect x="8" y="10" width="48" height="44" rx="3" fill="#a8683a"/><rect x="13" y="15" width="38" height="34" fill="#cfe6fb"/><circle cx="42" cy="25" r="5" fill="#ffd34d"/><path d="M13 49l12-16 9 11 6-7 11 12z" fill="#5fb985"/>`,
+  television: `<rect x="6" y="12" width="52" height="34" rx="3" fill="#33475b"/><rect x="10" y="16" width="44" height="26" rx="1" fill="#7fc4f0"/><path d="M10 36l12-9 10 8 8-5 14 10v2H10z" fill="#5fb985"/><circle cx="44" cy="23" r="3.5" fill="#ffd34d"/><rect x="26" y="46" width="12" height="5" fill="#6b7885"/><rect x="18" y="51" width="28" height="4" rx="2" fill="#33475b"/>`,
+  systeme_de_son: `<rect x="10" y="6" width="30" height="52" rx="5" fill="#33475b"/><circle cx="25" cy="21" r="6" fill="#6b7885"/><circle cx="25" cy="21" r="2.5" fill="#33475b"/><circle cx="25" cy="42" r="10" fill="#6b7885"/><circle cx="25" cy="42" r="4.5" fill="#33475b"/><path d="M46 26q5 6 0 12M52 21q9 11 0 22" stroke="#5b9bd5" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+  tapis: `<path d="M12 18h40l8 24H4z" fill="#e4572e"/><path d="M16 22h32l5.500 16h-43z" fill="#ffd34d"/><path d="M21 25h22l3 9H18z" fill="#e4572e"/><path d="M4 42v6M11 42v6M18 42v6M25 42v6M32 42v6M39 42v6M46 42v6M53 42v6M60 42v6" stroke="#f3c9a0" stroke-width="2" stroke-linecap="round"/>`,
+  table_basse: `<rect x="6" y="28" width="52" height="7" rx="2" fill="#d9955b"/><rect x="10" y="35" width="4" height="18" fill="#a8683a"/><rect x="50" y="35" width="4" height="18" fill="#a8683a"/><rect x="14" y="44" width="36" height="3" fill="#a8683a"/><rect x="20" y="18" width="10" height="10" rx="1.500" fill="#fff" stroke="#6b7885" stroke-width="1.500"/><path d="M30 20h3a2.500 2.500 0 010 6h-3" fill="none" stroke="#6b7885" stroke-width="1.500"/><rect x="40" y="23" width="13" height="5" rx="1" fill="#5b9bd5"/>`,
+  canape: `<rect x="8" y="14" width="48" height="24" rx="8" fill="#7aa5d8"/><rect x="2" y="28" width="13" height="22" rx="5" fill="#5b8cc4"/><rect x="49" y="28" width="13" height="22" rx="5" fill="#5b8cc4"/><rect x="12" y="32" width="40" height="15" rx="4" fill="#8db5e3"/><rect x="12" y="49" width="4" height="7" fill="#a8683a"/><rect x="48" y="49" width="4" height="7" fill="#a8683a"/>`,
+  coussin: `<path d="M9 14q23-7 46 0 5 18 0 36-23 7-46 0-5-18 0-36z" fill="#f08aa8"/><path d="M16 21l16 11 16-11M16 43l16-11 16 11" stroke="#fff" stroke-width="2" fill="none" opacity=".55"/><circle cx="32" cy="32" r="3.500" fill="#c9577a"/>`,
+  rideau: `<rect x="4" y="8" width="56" height="4" rx="2" fill="#a8683a"/><rect x="24" y="12" width="16" height="40" fill="#cfe6fb"/><path d="M8 12h18v40q-8-2-11-12-3-12-7-14z" fill="#9b7fd0"/><path d="M56 12H38v40q8-2 11-12 3-12 7-14z" fill="#9b7fd0"/><path d="M15 14v34M21 14v36M43 14v36M49 14v34" stroke="#7b5fb5" stroke-width="2"/>`,
+
+  // ---------- KITCHEN ----------
+  grille_pain: `<rect x="14" y="6" width="15" height="19" rx="6" fill="#e2b77f"/><rect x="35" y="6" width="15" height="19" rx="6" fill="#e2b77f"/><rect x="6" y="22" width="52" height="30" rx="9" fill="#c0c8d0"/><rect x="6" y="22" width="52" height="9" rx="4.500" fill="#33475b"/><rect x="47" y="38" width="7" height="3.500" rx="1.700" fill="#33475b"/><circle cx="14" cy="44" r="3" fill="#e4572e"/>`,
+  micro_ondes: `<rect x="4" y="14" width="56" height="36" rx="4" fill="#e4e9ee" stroke="#6b7885" stroke-width="2"/><rect x="9" y="19" width="34" height="26" rx="2" fill="#33475b"/><rect x="12" y="22" width="28" height="20" rx="1" fill="#7a8794"/><circle cx="26" cy="32" r="5.500" fill="#ffd34d" opacity=".85"/><rect x="47" y="19" width="9" height="6" rx="1" fill="#5fb985"/><circle cx="51.500" cy="33" r="3" fill="#aab4be"/><circle cx="51.500" cy="41" r="3" fill="#aab4be"/>`,
+  refrigerateur: `<rect x="14" y="4" width="36" height="56" rx="5" fill="#e4e9ee" stroke="#6b7885" stroke-width="2"/><path d="M14 22h36" stroke="#6b7885" stroke-width="2"/><rect x="42" y="10" width="3" height="8" rx="1.500" fill="#6b7885"/><rect x="42" y="28" width="3" height="14" rx="1.500" fill="#6b7885"/><rect x="20" y="9" width="12" height="3" rx="1.500" fill="#aab4be"/>`,
+  cuisiniere_a_gaz: `<rect x="10" y="36" width="44" height="22" rx="4" fill="#e4e9ee" stroke="#6b7885" stroke-width="2"/><circle cx="18" cy="43" r="2.500" fill="#6b7885"/><circle cx="27" cy="43" r="2.500" fill="#6b7885"/><circle cx="37" cy="43" r="2.500" fill="#6b7885"/><circle cx="46" cy="43" r="2.500" fill="#6b7885"/><rect x="16" y="48" width="32" height="7" rx="2" fill="#aab4be"/><path d="M10 36h44" stroke="#33475b" stroke-width="3"/><rect x="18" y="16" width="28" height="13" rx="3" fill="#7a8794"/><rect x="13" y="19" width="5" height="3" rx="1" fill="#33475b"/><rect x="46" y="19" width="5" height="3" rx="1" fill="#33475b"/><path d="M22 35c-3-3 0-6 2-8 1 3 4 4 2 8zM30 35c-3-3 0-6 2-8 1 3 4 4 2 8zM38 35c-3-3 0-6 2-8 1 3 4 4 2 8z" fill="#f39c3d"/><path d="M26 12q3-3 0-6M36 12q3-3 0-6" stroke="#aab4be" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+  four: `<rect x="6" y="6" width="52" height="52" rx="5" fill="#e4e9ee" stroke="#6b7885" stroke-width="2"/><rect x="6" y="6" width="52" height="13" rx="5" fill="#cfd8e0"/><circle cx="16" cy="12.500" r="3" fill="#6b7885"/><circle cx="28" cy="12.500" r="3" fill="#6b7885"/><circle cx="40" cy="12.500" r="3" fill="#6b7885"/><rect x="12" y="24" width="40" height="28" rx="3" fill="#33475b"/><rect x="15" y="27" width="34" height="22" rx="1" fill="#f39c3d"/><path d="M22 45q10-14 20 0z" fill="#e2b77f"/><rect x="16" y="21" width="32" height="2.500" rx="1.200" fill="#6b7885"/>`,
+  placards: `<rect x="5" y="8" width="54" height="48" rx="3" fill="#f4f7fa" stroke="#aab4be" stroke-width="2"/><rect x="9" y="12" width="21" height="18" rx="2" fill="#fff" stroke="#cfd8e0" stroke-width="2"/><rect x="34" y="12" width="21" height="18" rx="2" fill="#fff" stroke="#cfd8e0" stroke-width="2"/><rect x="9" y="34" width="21" height="18" rx="2" fill="#fff" stroke="#cfd8e0" stroke-width="2"/><rect x="34" y="34" width="21" height="18" rx="2" fill="#fff" stroke="#cfd8e0" stroke-width="2"/><circle cx="26" cy="28" r="1.800" fill="#6b7885"/><circle cx="38" cy="28" r="1.800" fill="#6b7885"/><circle cx="26" cy="38" r="1.800" fill="#6b7885"/><circle cx="38" cy="38" r="1.800" fill="#6b7885"/>`,
+  evier: `<rect x="4" y="34" width="56" height="22" rx="3" fill="#d9955b"/><rect x="4" y="28" width="56" height="8" rx="2" fill="#cfd8e0"/><rect x="9" y="29" width="20" height="5" rx="2" fill="#7a8794"/><rect x="35" y="29" width="20" height="5" rx="2" fill="#7a8794"/><path d="M32 28V18Q32 11 39 11h2v4" stroke="#6b7885" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M41 20q-2.500 3.500 0 5 2.500-1.500 0-5z" fill="#5b9bd5"/><rect x="26" y="40" width="12" height="3" rx="1.500" fill="#a8683a"/>`,
+  robinet: `<rect x="8" y="12" width="20" height="5" rx="2.500" fill="#e4572e"/><rect x="16" y="16" width="4" height="9" fill="#6b7885"/><path d="M8 25h40a4 4 0 014 4v8h-8v-4H8z" fill="#aab4be" stroke="#6b7885" stroke-width="2" stroke-linejoin="round"/><path d="M48 42q-3.500 5 0 8 3.500-3 0-8zM48 52q-2.500 4 0 6 2.500-2 0-6z" fill="#5b9bd5"/>`,
+  mixeur: `<path d="M18 8h28l-4 30H22z" fill="#cfe6fb" stroke="#6b7885" stroke-width="2" stroke-linejoin="round"/><path d="M20 22h24l-2 16H22z" fill="#f08aa8" opacity=".85"/><rect x="16" y="5" width="32" height="5" rx="2.500" fill="#33475b"/><rect x="22" y="38" width="20" height="5" fill="#6b7885"/><rect x="14" y="43" width="36" height="14" rx="4" fill="#33475b"/><circle cx="32" cy="50" r="3" fill="#e4572e"/>`,
+
+  // ---------- DINING ROOM ----------
+  serviette: `<rect x="8" y="14" width="48" height="38" rx="2" fill="#fff" stroke="#8fb8e0" stroke-width="2"/><path d="M8 28h48M8 38h48" stroke="#8fb8e0" stroke-width="2"/><path d="M56 14H40l16 16z" fill="#cfe6fb" stroke="#8fb8e0" stroke-width="2" stroke-linejoin="round"/>`,
+  nappe: `<path d="M14 16h36l8 12H6z" fill="#e4572e"/><path d="M6 28h52v16q-6.500 6-13 0q-6.500 6-13 0q-6.500 6-13 0q-6.500 6-13 0z" fill="#f06a45"/><path d="M14 28v10M26 28v14M38 28v14M50 28v10" stroke="#c84520" stroke-width="2"/><rect x="12" y="46" width="4" height="12" fill="#a8683a"/><rect x="48" y="46" width="4" height="12" fill="#a8683a"/>`,
+  couverts: `<g stroke="#6b7885" stroke-width="3" stroke-linecap="round" fill="none"><path d="M10 6v14q0 6 5 6t5-6V6M15 6v20M15 26v30"/><path d="M32 24v32"/><path d="M48 32v24"/></g><ellipse cx="32" cy="15" rx="5.500" ry="9" fill="#aab4be"/><path d="M48 6q10 6 6 26h-6z" fill="#aab4be"/>`,
+  table_a_manger: `<rect x="6" y="26" width="52" height="7" rx="2" fill="#d9955b"/><rect x="10" y="33" width="4" height="23" fill="#a8683a"/><rect x="50" y="33" width="4" height="23" fill="#a8683a"/><rect x="14" y="33" width="36" height="4" fill="#c27c45"/><ellipse cx="18" cy="24" rx="7" ry="2.500" fill="#fff" stroke="#aab4be" stroke-width="1.500"/><ellipse cx="46" cy="24" rx="7" ry="2.500" fill="#fff" stroke="#aab4be" stroke-width="1.500"/><path d="M28 26v-8h8v8z" fill="#5b9bd5"/><path d="M32 18q-4-5-1-8M32 18q4-5 1-8" stroke="#5fb985" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+  chaise: `<rect x="14" y="6" width="26" height="26" rx="4" fill="#d9955b"/><rect x="19" y="11" width="16" height="6" rx="1" fill="#c27c45"/><rect x="19" y="20" width="16" height="6" rx="1" fill="#c27c45"/><rect x="10" y="32" width="40" height="7" rx="2" fill="#e6ac76"/><rect x="14" y="39" width="5" height="19" fill="#a8683a"/><rect x="41" y="39" width="5" height="19" fill="#a8683a"/>`,
+  etagere: `<rect x="6" y="26" width="52" height="5" rx="1.500" fill="#d9955b"/><rect x="6" y="50" width="52" height="5" rx="1.500" fill="#d9955b"/><rect x="10" y="10" width="6" height="16" fill="#e4572e"/><rect x="17" y="13" width="6" height="13" fill="#5b9bd5"/><rect x="24" y="8" width="6" height="18" fill="#5fb985"/><path d="M40 26v-9h13v9z" fill="#ffd34d"/><path d="M14 50l2-8h9l2 8z" fill="#e4572e"/><circle cx="17" cy="38" r="4" fill="#5fb985"/><circle cx="24" cy="36" r="4.500" fill="#4aa371"/><rect x="40" y="43" width="12" height="7" rx="1.500" fill="#fff" stroke="#aab4be" stroke-width="1.500"/>`,
+  assiette: `<circle cx="32" cy="32" r="27" fill="#fff" stroke="#aab4be" stroke-width="3"/><circle cx="32" cy="32" r="22" fill="none" stroke="#8fb8e0" stroke-width="2.500"/><circle cx="32" cy="32" r="16" fill="#f4f7fa" stroke="#cfd8e0" stroke-width="2"/>`,
+  verre: `<path d="M16 8h32l-4 48H20z" fill="#e8f4fd" stroke="#6b7885" stroke-width="2" stroke-linejoin="round"/><path d="M17.700 24h28.600l-2.300 32H20z" fill="#8fc7ef" opacity=".85"/><path d="M23 12l2.500 40" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>`,
+
+  // ---------- BEDROOM ----------
+  armoire: `<rect x="10" y="4" width="44" height="52" rx="3" fill="#d9955b"/><rect x="10" y="4" width="44" height="6" rx="3" fill="#c27c45"/><rect x="14" y="13" width="17" height="30" rx="2" fill="#e6ac76" stroke="#a8683a" stroke-width="2"/><rect x="33" y="13" width="17" height="30" rx="2" fill="#e6ac76" stroke="#a8683a" stroke-width="2"/><rect x="14" y="46" width="36" height="7" rx="2" fill="#e6ac76" stroke="#a8683a" stroke-width="2"/><circle cx="28" cy="28" r="2" fill="#a8683a"/><circle cx="36" cy="28" r="2" fill="#a8683a"/><rect x="12" y="56" width="6" height="5" fill="#a8683a"/><rect x="46" y="56" width="6" height="5" fill="#a8683a"/>`,
+  oreillers: `<path d="M24 10q18-6 34 2 3 10-1 20-16 6-32 0-3-12-1-22z" fill="#cfe6fb" stroke="#8fb8e0" stroke-width="2"/><path d="M6 28q18-8 34 0 3 10-1 20-16 8-32 0-3-10-1-20z" fill="#fff" stroke="#aab4be" stroke-width="2"/><path d="M12 33q14-4 24 0" stroke="#cfd8e0" stroke-width="2" fill="none"/>`,
+  table_de_chevet: `<rect x="12" y="24" width="40" height="30" rx="3" fill="#d9955b"/><rect x="10" y="20" width="44" height="6" rx="2" fill="#e6ac76"/><rect x="16" y="29" width="32" height="10" rx="2" fill="#e6ac76" stroke="#a8683a" stroke-width="1.500"/><rect x="16" y="41" width="32" height="10" rx="2" fill="#e6ac76" stroke="#a8683a" stroke-width="1.500"/><circle cx="32" cy="34" r="1.800" fill="#a8683a"/><circle cx="32" cy="46" r="1.800" fill="#a8683a"/><rect x="14" y="54" width="4" height="7" fill="#a8683a"/><rect x="46" y="54" width="4" height="7" fill="#a8683a"/><rect x="18" y="14" width="16" height="6" fill="#5b9bd5"/><rect x="18" y="9" width="16" height="5" fill="#e4572e"/>`,
+  lit: `<rect x="4" y="12" width="8" height="42" rx="2" fill="#a8683a"/><rect x="54" y="32" width="6" height="22" rx="2" fill="#a8683a"/><rect x="10" y="34" width="46" height="12" rx="3" fill="#fff" stroke="#aab4be" stroke-width="1.500"/><rect x="13" y="26" width="16" height="10" rx="5" fill="#f4a3b8"/><rect x="10" y="39" width="46" height="9" rx="2" fill="#5b9bd5"/><rect x="10" y="48" width="46" height="4" fill="#d9955b"/>`,
+  couvertures: `<rect x="8" y="38" width="48" height="15" rx="4" fill="#5b9bd5"/><rect x="12" y="24" width="44" height="15" rx="4" fill="#f4a3b8"/><rect x="8" y="10" width="46" height="15" rx="4" fill="#ffd34d"/><path d="M8 18v-3M8 45v-3M12 32v-3" stroke="#fff" stroke-width="2" opacity="0"/><path d="M16 14v7M24 14v7M32 14v7M40 14v7" stroke="#e0a800" stroke-width="2" stroke-linecap="round"/><path d="M20 29v7M28 29v7M36 29v7M44 29v7" stroke="#d9778f" stroke-width="2" stroke-linecap="round"/>`,
+  drap_de_lit: `<rect x="4" y="38" width="56" height="13" rx="3" fill="#aab4be"/><path d="M4 38l8-18h46l2 18z" fill="#fff" stroke="#8fb8e0" stroke-width="2" stroke-linejoin="round"/><path d="M10 26h46M8 32h50" stroke="#8fb8e0" stroke-width="2"/><path d="M4 38h56" stroke="#8fb8e0" stroke-width="2"/><rect x="6" y="51" width="6" height="7" fill="#a8683a"/><rect x="52" y="51" width="6" height="7" fill="#a8683a"/>`,
+  lampe: `<path d="M20 8h24l8 22H12z" fill="#ffd34d" stroke="#e0a800" stroke-width="2" stroke-linejoin="round"/><rect x="30" y="30" width="4" height="22" fill="#6b7885"/><ellipse cx="32" cy="54" rx="13" ry="4" fill="#6b7885"/><path d="M8 12l-4-3M56 12l4-3M6 26H2M58 26h4" stroke="#ffd34d" stroke-width="2.500" stroke-linecap="round"/>`,
+  miroir: `<ellipse cx="32" cy="29" rx="19" ry="25" fill="#a8683a"/><ellipse cx="32" cy="29" rx="15.500" ry="21.500" fill="#dff1fb"/><path d="M23 18q-4 9-1 18" stroke="#fff" stroke-width="3.500" stroke-linecap="round" fill="none"/><path d="M26 54l-4 8h20l-4-8z" fill="#a8683a"/>`,
+  coiffeuse: `<ellipse cx="27" cy="17" rx="13" ry="15" fill="#a8683a"/><ellipse cx="27" cy="17" rx="10" ry="12" fill="#dff1fb"/><path d="M21 11q-2 5 0 9" stroke="#fff" stroke-width="2.500" stroke-linecap="round" fill="none"/><rect x="4" y="32" width="46" height="6" rx="2" fill="#e6ac76"/><rect x="8" y="38" width="38" height="10" rx="2" fill="#d9955b"/><rect x="8" y="48" width="4" height="11" fill="#a8683a"/><rect x="42" y="48" width="4" height="11" fill="#a8683a"/><circle cx="27" cy="43" r="1.800" fill="#a8683a"/><rect x="50" y="46" width="12" height="6" rx="3" fill="#9b7fd0"/><rect x="54" y="52" width="3" height="8" fill="#6b4fa0"/>`,
+
+  // ---------- BATHROOM ----------
+  douche: `<path d="M10 60V14Q10 7 17 7h21v4" stroke="#6b7885" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 20a12 8 0 0124 0z" fill="#aab4be" stroke="#6b7885" stroke-width="2"/><path d="M29 26v8M38 26v12M47 26v8M33 40v8M43 42v8" stroke="#5b9bd5" stroke-width="2.800" stroke-linecap="round"/>`,
+  serviette_bain: `<rect x="6" y="8" width="52" height="4" rx="2" fill="#6b7885"/><path d="M14 10h36v42H14z" fill="#4fb8b0"/><rect x="14" y="10" width="36" height="9" fill="#3a9b94"/><rect x="14" y="36" width="36" height="4" fill="#fff"/><rect x="14" y="43" width="36" height="3" fill="#fff"/><path d="M17 52v5M23 52v5M29 52v5M35 52v5M41 52v5M47 52v5" stroke="#4fb8b0" stroke-width="2" stroke-linecap="round"/>`,
+  baignoire: `<path d="M4 30h56v9q0 12-12 12H16Q4 51 4 39z" fill="#fff" stroke="#aab4be" stroke-width="2"/><rect x="2" y="27" width="60" height="5" rx="2.500" fill="#cfd8e0"/><rect x="12" y="52" width="5" height="6" fill="#aab4be"/><rect x="47" y="52" width="5" height="6" fill="#aab4be"/><path d="M52 27V15q0-4-6-4" stroke="#6b7885" stroke-width="3.500" fill="none" stroke-linecap="round"/><circle cx="14" cy="21" r="5" fill="#cfe6fb" stroke="#8fb8e0" stroke-width="1.500"/><circle cx="25" cy="15" r="4" fill="#cfe6fb" stroke="#8fb8e0" stroke-width="1.500"/><circle cx="24" cy="23" r="3" fill="#cfe6fb" stroke="#8fb8e0" stroke-width="1.500"/>`,
+  tapis_de_bain: `<rect x="5" y="20" width="54" height="26" rx="11" fill="#4fb8b0"/><rect x="10" y="25" width="44" height="16" rx="7" fill="none" stroke="#fff" stroke-width="2" opacity=".8"/><ellipse cx="26" cy="33" rx="3.500" ry="6" fill="#fff" opacity=".85"/><ellipse cx="38" cy="33" rx="3.500" ry="6" fill="#fff" opacity=".85"/>`,
+  lavabo: `<path d="M6 24h52v5q0 14-26 14T6 29z" fill="#fff" stroke="#aab4be" stroke-width="2"/><ellipse cx="32" cy="24" rx="26" ry="4.500" fill="#dce3ea" stroke="#aab4be" stroke-width="1.500"/><path d="M25 43h14l4 15H21z" fill="#fff" stroke="#aab4be" stroke-width="2" stroke-linejoin="round"/><path d="M32 24V13q0-5 6-5h3" stroke="#6b7885" stroke-width="3.500" fill="none" stroke-linecap="round"/><rect x="13" y="8" width="12" height="4" rx="2" fill="#e4572e"/><rect x="17" y="11" width="3" height="8" fill="#6b7885"/>`,
+  wc: `<rect x="10" y="6" width="26" height="20" rx="3" fill="#fff" stroke="#aab4be" stroke-width="2"/><circle cx="23" cy="12" r="3" fill="#aab4be"/><path d="M10 29h42q0 10-9 14l-2 4v11H19V43q-9-5-9-14z" fill="#fff" stroke="#aab4be" stroke-width="2" stroke-linejoin="round"/><rect x="8" y="25" width="42" height="5" rx="2.500" fill="#dce3ea" stroke="#aab4be" stroke-width="1.500"/>`,
+  brosse_a_dents: `<g transform="rotate(-35 32 32)"><rect x="4" y="28" width="38" height="8" rx="4" fill="#5fb985"/><rect x="38" y="26" width="20" height="12" rx="3" fill="#4aa371"/><path d="M42 26v-7M47 26v-7M52 26v-7M57 26v-7" stroke="#5b9bd5" stroke-width="3" stroke-linecap="round"/></g>`,
+  dentifrice: `<path d="M16 20h32l-2 28H18z" fill="#fff" stroke="#5b9bd5" stroke-width="2" stroke-linejoin="round"/><rect x="25" y="9" width="14" height="11" rx="2" fill="#e4572e"/><rect x="16" y="31" width="32" height="8" fill="#5b9bd5"/><rect x="18" y="48" width="28" height="7" rx="1" fill="#5b9bd5"/><path d="M22 51h20" stroke="#fff" stroke-width="1.500" stroke-linecap="round"/>`,
+  peigne: comb,
+  savon: `<rect x="6" y="30" width="40" height="22" rx="9" fill="#f4a3b8"/><rect x="11" y="34" width="30" height="7" rx="3.500" fill="#f8c1d0"/><circle cx="46" cy="17" r="9" fill="#e8f4fd" stroke="#8fb8e0" stroke-width="2"/><circle cx="33" cy="15" r="5.500" fill="#e8f4fd" stroke="#8fb8e0" stroke-width="2"/><circle cx="55" cy="35" r="4.500" fill="#e8f4fd" stroke="#8fb8e0" stroke-width="2"/><path d="M42 13q2-3 5-2" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+  shampoing: `<rect x="17" y="20" width="30" height="38" rx="8" fill="#5fb985"/><rect x="17" y="32" width="30" height="15" fill="#fff" opacity=".9"/><path d="M24 40h16" stroke="#5fb985" stroke-width="2.500" stroke-linecap="round"/><rect x="29" y="12" width="6" height="8" fill="#6b7885"/><rect x="22" y="6" width="26" height="7" rx="3.500" fill="#6b7885"/>`,
+};
+</script>
+<script>// Vocabulary: "Des pièces d'une maison" (Grade 6). Spelling uses the correct forms.
+// g = group (section), room = room the object belongs to in the textbook
+const GROUPS = [
+  { id: 'pieces',   fr: 'Les pièces',          en: 'Rooms',        emoji: '🏠', color: '#14284b' },
+  { id: 'salon',    fr: 'Le salon',            en: 'Living room',  emoji: '🛋️', color: '#2f6fd6' },
+  { id: 'cuisine',  fr: 'La cuisine',          en: 'Kitchen',      emoji: '🍳', color: '#e8890c' },
+  { id: 'manger',   fr: 'La salle à manger',   en: 'Dining room',  emoji: '🍽️', color: '#c2453a' },
+  { id: 'chambre',  fr: 'La chambre',          en: 'Bedroom',      emoji: '🛏️', color: '#7b52c9' },
+  { id: 'bains',    fr: 'La salle de bains',   en: 'Bathroom',     emoji: '🛁', color: '#13a39a' },
+];
+
+// id, French (with article), English, group
+const W = [
+  // rooms
+  ['chambre','la chambre','room / bedroom','pieces'],
+  ['salon','le salon','living room','pieces'],
+  ['salle_de_bains','la salle de bains','bathroom','pieces'],
+  ['bureau','le bureau','office / study','pieces'],
+  ['salle_a_manger','la salle à manger','dining room','pieces'],
+  ['cuisine','la cuisine','kitchen','pieces'],
+  ['garage','le garage','garage','pieces'],
+  // living room
+  ['climatiseur','le climatiseur','air-conditioner','salon'],
+  ['peinture','la peinture','painting','salon'],
+  ['television','la télévision','television','salon'],
+  ['systeme_de_son','le système de son','sound system','salon'],
+  ['tapis','le tapis','rug','salon'],
+  ['table_basse','la table basse','coffee table','salon'],
+  ['canape','le canapé','sofa / couch','salon'],
+  ['coussin','le coussin','cushion','salon'],
+  ['rideau','le rideau','curtain','salon'],
+  // kitchen
+  ['grille_pain','le grille-pain','toaster','cuisine'],
+  ['micro_ondes','le micro-ondes','microwave','cuisine'],
+  ['refrigerateur','le réfrigérateur','refrigerator','cuisine'],
+  ['cuisiniere_a_gaz','la cuisinière à gaz','gas stove','cuisine'],
+  ['four','le four','oven','cuisine'],
+  ['placards','les placards','cupboards','cuisine'],
+  ['evier','l\'évier','sink (kitchen)','cuisine'],
+  ['robinet','le robinet','tap','cuisine'],
+  ['mixeur','le mixeur','blender','cuisine'],
+  // dining room
+  ['serviette','la serviette','napkin / towel','manger'],
+  ['nappe','la nappe','tablecloth','manger'],
+  ['couverts','les couverts','cutlery','manger'],
+  ['table_a_manger','la table à manger','dining table','manger'],
+  ['chaise','la chaise','chair','manger'],
+  ['etagere','l\'étagère','shelf','manger'],
+  ['assiette','l\'assiette','plate','manger'],
+  ['verre','le verre','glass','manger'],
+  // bedroom
+  ['armoire','l\'armoire','wardrobe / closet','chambre'],
+  ['oreillers','les oreillers','pillows','chambre'],
+  ['table_de_chevet','la table de chevet','bedside table','chambre'],
+  ['lit','le lit','bed','chambre'],
+  ['couvertures','les couvertures','blankets','chambre'],
+  ['drap_de_lit','le drap de lit','bedsheet','chambre'],
+  ['lampe','la lampe','lamp','chambre'],
+  ['miroir','le miroir','mirror','chambre'],
+  ['coiffeuse','la coiffeuse','dressing table','chambre'],
+  // bathroom
+  ['douche','la douche','shower','bains'],
+  ['serviette_bain','la serviette','towel','bains'],   // same word as napkin: picture activities only
+  ['baignoire','la baignoire','bathtub','bains'],
+  ['tapis_de_bain','le tapis de bain','bathmat','bains'],
+  ['lavabo','le lavabo','sink (bathroom)','bains'],
+  ['wc','le wc','toilet','bains'],
+  ['brosse_a_dents','la brosse à dents','toothbrush','bains'],
+  ['dentifrice','le dentifrice','toothpaste','bains'],
+  ['peigne','le peigne','comb','bains'],
+  ['savon','le savon','soap','bains'],
+  ['shampoing','le shampoing','shampoo','bains'],
+].map(([id, fr, en, g]) => ({ id, fr, en, g, dup: id === 'serviette_bain' }));
+
+// Which room an object belongs to (as in the textbook) for the "Dans quelle pièce ?" game
+const ROOM_OF = { salon: 'le salon', cuisine: 'la cuisine', manger: 'la salle à manger', chambre: 'la chambre', bains: 'la salle de bains' };
+const ROOM_SKIP = new Set(['lampe', 'miroir', 'serviette', 'serviette_bain', 'tapis', 'table_basse', 'etagere', 'rideau', 'peinture']);
+
+// Sentences: fr, en, gap (the word hidden in "fill the gap"), options (gap + 3 distractors, same gender)
+const SENTENCES = [
+  { id: 's1', fr: 'Il y a un lit dans la chambre.', en: 'There is a bed in the bedroom.', gap: 'lit', opts: ['lit', 'four', 'tapis', 'savon'] },
+  { id: 's2', fr: 'La télévision est dans le salon.', en: 'The television is in the living room.', gap: 'télévision', opts: ['télévision', 'douche', 'baignoire', 'cuisinière'] },
+  { id: 's3', fr: 'Le réfrigérateur est dans la cuisine.', en: 'The refrigerator is in the kitchen.', gap: 'réfrigérateur', opts: ['réfrigérateur', 'canapé', 'miroir', 'lit'] },
+  { id: 's4', fr: 'Il y a une table et quatre chaises dans la salle à manger.', en: 'There is a table and four chairs in the dining room.', gap: 'table', opts: ['table', 'armoire', 'baignoire', 'douche'] },
+  { id: 's5', fr: 'La brosse à dents est dans la salle de bains.', en: 'The toothbrush is in the bathroom.', gap: 'brosse à dents', opts: ['brosse à dents', 'cuisinière', 'armoire', 'nappe'] },
+  { id: 's6', fr: 'Il y a une voiture dans le garage.', en: 'There is a car in the garage.', gap: 'garage', opts: ['garage', 'bureau', 'salon', 'lavabo'] },
+  { id: 's7', fr: 'Il y a un coussin sur le canapé.', en: 'There is a cushion on the sofa.', gap: 'coussin', opts: ['coussin', 'peigne', 'robinet', 'mixeur'] },
+  { id: 's8', fr: 'Il y a un miroir et une lampe dans la chambre.', en: 'There is a mirror and a lamp in the bedroom.', gap: 'miroir', opts: ['miroir', 'évier', 'four', 'savon'] },
+];
+</script>
+<script>(function () {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+const state = {
+  name: store.get('hv6_name', ''),
+  sel: new Set(store.get('hv6_sel', GROUPS.map(g => g.id))),
+  len: store.get('hv6_len', 10),
+  mode: store.get('hv6_mode', 'choose'),
+  weakOnly: false,
+  miss: new Set(store.get('hv6_miss', [])),
+  hideEn: false
+};
+const save = () => { store.set('hv6_name', state.name); store.set('hv6_sel', [...state.sel]); store.set('hv6_len', state.len); store.set('hv6_mode', state.mode); store.set('hv6_miss', [...state.miss]); };
+const byId = Object.fromEntries(W.map(w => [w.id, w]));
+const GROUP = Object.fromEntries(GROUPS.map(g => [g.id, g]));
+const AUD = new Set(typeof AUDIO_IDS !== 'undefined' ? AUDIO_IDS : []);
+const app = $('#app');
+
+/* ---------- pictures ---------- */
+const pic = (id, cls = 'pic') => `<svg class="${cls}" viewBox="0 0 64 64" role="img" aria-label="${esc(byId[id] ? byId[id].en : id)}">${ICONS[id] || ''}</svg>`;
+
+/* ---------- audio: ElevenLabs mp3 when available, device French voice as fallback ---------- */
+let curAudio = null, frVoice = null;
+function loadVoice() { const v = window.speechSynthesis ? speechSynthesis.getVoices() : []; frVoice = v.find(x => /^fr[-_]FR/i.test(x.lang)) || v.find(x => /^fr/i.test(x.lang)) || null; }
+if ('speechSynthesis' in window) { loadVoice(); speechSynthesis.onvoiceschanged = loadVoice; }
+function tts(text, slow) {
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text.replace(/\bwc\b/i, 'vé cé'));
+  u.lang = 'fr-FR'; if (frVoice) u.voice = frVoice; u.rate = slow ? 0.55 : 0.85;
+  speechSynthesis.speak(u);
+}
+function play(key, text, slow) {
+  try { if (curAudio) { curAudio.pause(); curAudio = null; } if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) {}
+  if (AUD.has(key)) {
+    const a = new Audio('audio/' + key + '.mp3');
+    a.playbackRate = slow ? 0.62 : 1; a.preservesPitch = true; a.mozPreservesPitch = true; a.webkitPreservesPitch = true;
+    a.onerror = () => tts(text, slow);
+    curAudio = a;
+    const p = a.play(); if (p && p.catch) p.catch(() => tts(text, slow));
+  } else tts(text, slow);
+}
+const akey = w => w.dup ? 'serviette' : w.id;
+const audBtns = (key, text) => `<span class="ab"><button class="aud" data-play="${esc(key)}" data-text="${esc(text)}" aria-label="Écouter">🔊</button><button class="aud slow" data-play="${esc(key)}" data-text="${esc(text)}" data-slow="1" aria-label="Écouter lentement">🐢</button></span>`;
+let ac;
+function beep(ok) {
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const o = ac.createOscillator(), g = ac.createGain(); o.connect(g); g.connect(ac.destination); const t = ac.currentTime;
+    if (ok) { o.frequency.setValueAtTime(660, t); o.frequency.setValueAtTime(880, t + .1); g.gain.setValueAtTime(.14, t); g.gain.exponentialRampToValueAtTime(.001, t + .3); o.start(t); o.stop(t + .32); }
+    else { o.type = 'sawtooth'; o.frequency.setValueAtTime(170, t); g.gain.setValueAtTime(.08, t); g.gain.exponentialRampToValueAtTime(.001, t + .25); o.start(t); o.stop(t + .27); }
+  } catch (e) {}
+}
+function toast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2200); }
+
+/* ---------- text helpers ---------- */
+const clean = s => s.toLowerCase().replace(/[’‘`´]/g, "'").replace(/\s+/g, ' ').trim();
+const loose = s => clean(s).replace(/-/g, ' ').replace(/[.!?,]/g, '').replace(/\s+/g, ' ').trim();
+const deacc = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '');
+const noArt = s => s.replace(/^(le|la|les|l') ?/, '');
+const VOW = /[aeiouyàâäéèêëîïôöùûüœæ]/i, LET = /[a-zàâäéèêëîïôöùûüœæç]/i;
+function mask(s, mode) {
+  return [...s].map(ch => {
+    if (ch === ' ') return '<span class="sp"></span>';
+    if (!LET.test(ch)) return `<span class="p">${esc(ch)}</span>`;
+    const hide = mode === 'vow' ? VOW.test(ch) : !VOW.test(ch);
+    return hide ? '<span class="bl"></span>' : `<span class="ch">${esc(ch)}</span>`;
+  }).join('');
+}
+function judge(input, q) {
+  const answers = [q.answer, ...(q.alts || [])];
+  const v = loose(input);
+  if (answers.some(a => loose(a) === v)) return 'ok';
+  if (answers.some(a => deacc(loose(a)) === deacc(v))) return 'accent';
+  if (!q.sentence && answers.some(a => noArt(loose(a)) === v || deacc(noArt(loose(a))) === deacc(v))) return 'article';
+  return 'wrong';
+}
+const altsOf = w => w.id === 'wc' ? ['le w.c.', 'le WC'] : [];
+
+/* ---------- pools ---------- */
+function pool(textOnly) {
+  let p = W.filter(w => state.sel.has(w.g));
+  if (state.weakOnly) p = p.filter(w => state.miss.has(w.id));
+  if (textOnly) p = p.filter(w => !w.dup);
+  return p;
+}
+function pick(p) { const n = state.len === 'all' ? p.length : Math.min(state.len, p.length); return shuffle(p).slice(0, n); }
+function distract(w, n, textOnly) {
+  const others = W.filter(x => x.id !== w.id && x.fr !== w.fr && x.en !== w.en && (!textOnly || !x.dup));
+  const same = shuffle(others.filter(x => x.g === w.g)), rest = shuffle(others.filter(x => x.g !== w.g));
+  const out = [];
+  for (const x of same.concat(rest)) { if (out.every(o => o.fr !== x.fr)) out.push(x); if (out.length === n) break; }
+  return out;
+}
+
+/* ---------- question builders ---------- */
+const mcqWords = (w, ok, others) => shuffle([{ w: ok, ok: true }, ...others.map(o => ({ w: o, ok: false }))]);
+const ACT = [
+  { id: 'vowels', grp: 'Orthographe', em: '🔤', c: '#2f6fd6', fr: 'Voyelles manquantes', en: 'Missing vowels — type the whole word', words: true, text: true,
+    q: w => ({ kind: 'type', wid: w.id, key: akey(w), text: w.fr, answer: w.fr, alts: altsOf(w), instr: 'Les voyelles ont disparu ! Écris le mot complet.',
+      prompt: `${pic(w.id)}<div class="mask">${mask(w.fr, 'vow')}</div><div class="sub">${esc(w.en)}</div>${audBtns(akey(w), w.fr)}` }) },
+  { id: 'consonants', grp: 'Orthographe', em: '🔡', c: '#2f6fd6', fr: 'Consonnes manquantes', en: 'Missing consonants — type the whole word', words: true, text: true,
+    q: w => ({ kind: 'type', wid: w.id, key: akey(w), text: w.fr, answer: w.fr, alts: altsOf(w), instr: 'Les consonnes ont disparu ! Écris le mot complet.',
+      prompt: `${pic(w.id)}<div class="mask">${mask(w.fr, 'con')}</div><div class="sub">${esc(w.en)}</div>${audBtns(akey(w), w.fr)}` }) },
+  { id: 'dictee', grp: 'Orthographe', em: '👂', c: '#2f6fd6', fr: 'Dictée de mots', en: 'Dictation — listen and write', words: true, text: true,
+    q: w => ({ kind: 'type', wid: w.id, key: akey(w), text: w.fr, answer: w.fr, alts: altsOf(w), instr: 'Écoute et écris le mot (avec l\'article).', after: pic(w.id),
+      prompt: `<div class="big">🎧</div>${audBtns(akey(w), w.fr)}<div class="note">Tu peux écouter plusieurs fois. 🐢 = lent</div>` }) },
+  { id: 'listen', grp: 'Prononciation', em: '🎧', c: '#e8890c', fr: 'Écoute et choisis', en: 'Listen and pick the picture', words: true, text: false,
+    q: w => ({ kind: 'mcq', wid: w.id, key: akey(w), text: w.fr, instr: 'Écoute. Quelle image correspond ?', autoplay: true, grid: true,
+      prompt: `<div class="big">🎧</div>${audBtns(akey(w), w.fr)}`,
+      opts: mcqWords(w, w, distract(w, 3, false)).map(o => ({ ok: o.ok, html: pic(o.w.id) })) }) },
+  { id: 'fr2pic', grp: 'Prononciation', em: '🖼️', c: '#e8890c', fr: 'Trouve l\'image', en: 'Read / hear the word — pick the picture', words: true, text: false,
+    q: w => ({ kind: 'mcq', wid: w.id, key: akey(w), text: w.fr, instr: 'Quelle image correspond à ce mot ?', grid: true,
+      prompt: `<div class="big">${esc(w.fr)}</div>${audBtns(akey(w), w.fr)}`,
+      opts: mcqWords(w, w, distract(w, 3, false)).map(o => ({ ok: o.ok, html: pic(o.w.id) })) }) },
+  { id: 'pic2fr', grp: 'Images', em: '❓', c: '#7b52c9', fr: 'Quel est ce mot ?', en: 'Picture → French word', words: true, text: false,
+    q: w => state.mode === 'type'
+      ? ({ kind: 'type', wid: w.id, key: akey(w), text: w.fr, answer: w.fr, alts: altsOf(w), instr: 'Écris le mot en français (avec l\'article).', prompt: `${pic(w.id)}` })
+      : ({ kind: 'mcq', wid: w.id, key: akey(w), text: w.fr, instr: 'Quel est ce mot ?', prompt: pic(w.id),
+          opts: mcqWords(w, w, distract(w, 3, false)).map(o => ({ ok: o.ok, html: esc(o.w.fr) })) }) },
+  { id: 'fr2en', grp: 'Sens', em: '🇫🇷➡️🇬🇧', c: '#13a39a', fr: 'Français → Anglais', en: 'What does it mean?', words: true, text: true,
+    q: w => ({ kind: 'mcq', wid: w.id, key: akey(w), text: w.fr, instr: 'Que veut dire ce mot en anglais ?',
+      prompt: `<div class="big">${esc(w.fr)}</div>${audBtns(akey(w), w.fr)}`,
+      opts: mcqWords(w, w, distract(w, 3, true)).map(o => ({ ok: o.ok, html: esc(o.w.en) })) }) },
+  { id: 'en2fr', grp: 'Sens', em: '🇬🇧➡️🇫🇷', c: '#13a39a', fr: 'Anglais → Français', en: 'How do you say it in French?', words: true, text: true,
+    q: w => state.mode === 'type'
+      ? ({ kind: 'type', wid: w.id, key: akey(w), text: w.fr, answer: w.fr, alts: altsOf(w), instr: 'Écris en français (avec l\'article).', prompt: `<div class="big">${esc(w.en)}</div>` })
+      : ({ kind: 'mcq', wid: w.id, key: akey(w), text: w.fr, instr: 'Comment dit-on en français ?', prompt: `<div class="big">${esc(w.en)}</div>`,
+          opts: mcqWords(w, w, distract(w, 3, true)).map(o => ({ ok: o.ok, html: esc(o.w.fr) })) }) },
+  { id: 'where', grp: 'Sens', em: '📍', c: '#13a39a', fr: 'Dans quelle pièce ?', en: 'Which room is it in? (as in your book)', words: true, text: true, where: true,
+    q: w => {
+      const right = ROOM_OF[w.g]; const rooms = shuffle(Object.values(ROOM_OF).filter(r => r !== right)).slice(0, 3);
+      return { kind: 'mcq', wid: w.id, key: akey(w), text: w.fr, instr: 'Dans quelle pièce trouve-t-on cet objet ?',
+        prompt: `${pic(w.id)}<div class="big">${esc(w.fr)}</div>${audBtns(akey(w), w.fr)}`,
+        opts: shuffle([right, ...rooms]).map(r => ({ ok: r === right, html: esc(r) })) };
+    } },
+  { id: 'order', grp: 'Phrases', em: '🧩', c: '#c2453a', fr: 'Remets dans l\'ordre', en: 'Unscramble the sentence', sent: true,
+    q: s => ({ kind: 'order', sid: s.id, key: s.id, text: s.fr, answer: s.fr, tr: s.en, instr: 'Touche les mots pour refaire la phrase.',
+      prompt: `<div class="sub">${esc(s.en)}</div>${audBtns(s.id, s.fr)}`, tokens: s.fr.replace(/[.]$/, '').split(' ') }) },
+  { id: 'gap', grp: 'Phrases', em: '✏️', c: '#c2453a', fr: 'Complète la phrase', en: 'Fill the gap', sent: true,
+    q: s => {
+      const parts = s.fr.split(s.gap);
+      const sentence = esc(parts[0]) + '<span style="border-bottom:4px solid var(--amber);padding:0 28px">&nbsp;</span>' + esc(parts.slice(1).join(s.gap));
+      return { kind: 'mcq', sid: s.id, key: s.id, text: s.fr, tr: s.en, instr: 'Choisis le mot qui manque.',
+        prompt: `<div class="big" style="font-size:24px">${sentence}</div><div class="sub">${esc(s.en)}</div>${audBtns(s.id, s.fr)}`,
+        opts: shuffle(s.opts).map(o => ({ ok: o === s.gap, html: esc(o) })) };
+    } },
+  { id: 'dictsent', grp: 'Phrases', em: '📝', c: '#c2453a', fr: 'Dictée de phrases', en: 'Sentence dictation', sent: true,
+    q: s => ({ kind: 'type', sid: s.id, key: s.id, text: s.fr, answer: s.fr, tr: s.en, sentence: true, instr: 'Écoute la phrase et écris-la en entier.',
+      prompt: `<div class="big">🎧</div>${audBtns(s.id, s.fr)}<div class="note">Majuscule et point ne comptent pas. Les accents, oui !</div>` }) },
+];
+const actById = Object.fromEntries(ACT.map(a => [a.id, a]));
+
+/* ---------- screens ---------- */
+function home() {
+  const selWords = W.filter(w => state.sel.has(w.g)).length;
+  const groups = ['Apprendre', 'Orthographe', 'Prononciation', 'Images', 'Sens', 'Phrases', 'Jeu'];
+  const sub = { Apprendre: 'Learn', Orthographe: 'Spelling', Prononciation: 'Pronunciation', Images: 'Pictures', Sens: 'Meanings', Phrases: 'Sentences', Jeu: 'Game' };
+  const learnCards = [
+    { id: 'learn', em: '📖', c: '#14284b', fr: 'La liste des mots', en: 'Word list with pictures and sound' },
+    { id: 'flash', em: '🃏', c: '#14284b', fr: 'Flashcards', en: 'Listen, repeat aloud, flip, self-check' },
+  ];
+  const gameCards = [{ id: 'board', em: '🏠', c: '#13a39a', fr: 'Étiquette la pièce', en: 'Label the objects in a room' }];
+  const card = a => `<button class="act" style="--c:${a.c}" data-act="${a.id}"><span class="em">${a.em}</span><span><b>${a.fr}</b><small>${a.en}</small></span></button>`;
+  const sections = groups.map(g => {
+    let list = g === 'Apprendre' ? learnCards : g === 'Jeu' ? gameCards : ACT.filter(a => a.grp === g);
+    return `<h2>${g} <span style="text-transform:none;letter-spacing:0;font-weight:600">· ${sub[g]}</span></h2><div class="grid">${list.map(card).join('')}</div>`;
+  }).join('');
+  app.innerHTML = `
+  <div class="hero"><div class="badge">🏠</div>${/^\/resources\//.test(location.pathname) ? '<a href="/resources/#g6" style="color:#fff;font-size:13px;font-weight:700;text-decoration:none;display:inline-block;margin-bottom:8px;opacity:.9">← Resources</a><br>' : ''}<span class="tag">GRADE 6 · RÉVISION</span><h1>Ma maison</h1><p>Vocabulaire : Des pièces d'une maison<br>French with Haresh</p></div>
+  <div class="card"><b>Ton prénom · Your name</b><div style="margin-top:8px"><input type="text" id="nm" placeholder="Écris ton prénom…" value="${esc(state.name)}" autocomplete="off"></div></div>
+  <h2>Choisis tes sections · Choose sections</h2>
+  <div class="row">${GROUPS.map(g => `<button class="chip ${state.sel.has(g.id) ? 'on' : ''}" data-grp="${g.id}">${g.emoji} ${g.fr}</button>`).join('')}</div>
+  <div class="row" style="margin-top:8px"><button class="chip" data-all="1">Tout sélectionner</button>${state.miss.size ? `<button class="chip ${state.weakOnly ? 'on' : ''}" data-weak="1">🔁 Mes mots à revoir (${state.miss.size})</button>` : ''}</div>
+  <p class="note">${state.weakOnly ? 'Seulement tes mots à revoir.' : selWords + ' mots dans les sections choisies.'}</p>
+  <div class="row" style="justify-content:space-between;margin-top:6px">
+    <div><div class="note" style="margin:0 0 4px">Nombre de questions</div><div class="seg" id="len">${[10, 15, 'all'].map(n => `<button data-len="${n}" class="${state.len == n ? 'on' : ''}">${n === 'all' ? 'Tous' : n}</button>`).join('')}</div></div>
+    <div><div class="note" style="margin:0 0 4px">Réponses · Answers</div><div class="seg" id="mode"><button data-mode="choose" class="${state.mode === 'choose' ? 'on' : ''}">Choisir</button><button data-mode="type" class="${state.mode === 'type' ? 'on' : ''}">Écrire ✍️</button></div></div>
+  </div>
+  ${sections}
+  <p class="note" style="text-align:center;margin-top:28px">🔊 normal · 🐢 lent</p>`;
+}
+
+function needSel(words) {
+  const p = pool(words);
+  if (!p.length) { toast(state.weakOnly ? 'Pas de mots à revoir !' : 'Choisis au moins une section.'); return null; }
+  return p;
+}
+
+/* ---------- word list ---------- */
+function learn() {
+  const p = pool(false);
+  if (!p.length) return needSel(false);
+  const html = GROUPS.filter(g => p.some(w => w.g === g.id)).map(g => {
+    const rows = p.filter(w => w.g === g.id).map(w => `<div class="lrow ${state.hideEn ? 'hide' : ''}"><div class="pic">${pic(w.id)}</div><div class="t"><b>${esc(w.fr)}</b><small>${esc(w.en)}</small></div>${audBtns(akey(w), w.fr)}</div>`).join('');
+    return `<div class="gh"><span style="font-size:24px">${g.emoji}</span>${g.fr} <small style="color:var(--mut);font-weight:600">· ${g.en}</small></div><div class="card">${rows}</div>`;
+  }).join('');
+  app.innerHTML = `<div class="top"><button class="back" data-home="1">←</button><b style="flex:1">La liste des mots</b><button class="chip ${state.hideEn ? 'on' : ''}" data-hide="1">Cacher l'anglais</button></div>${html}`;
+}
+
+/* ---------- flashcards ---------- */
+function flash(items, from) {
+  const deck = items || pick(needSel(false) || []);
+  if (!deck.length) return;
+  let i = 0, known = [], again = [];
+  const step = () => {
+    if (i >= deck.length) return finish({ title: 'Flashcards', total: deck.length, score: known.length, rows: deck.map(w => ({ w, ok: known.includes(w) })), again: () => flash(), redo: ws => flash(ws) });
+    const w = deck[i];
+    app.innerHTML = `<div class="top"><button class="back" data-home="1">←</button><div class="bar"><i style="width:${i / deck.length * 100}%"></i></div><div class="score">${i + 1}/${deck.length}</div></div>
+    <div class="fc" id="fc"><div class="pic-wrap">${pic(w.id, 'pic')}</div><div class="big" style="margin-top:8px">${esc(w.fr)}</div><div id="back" style="margin-top:6px"></div>${audBtns(akey(w), w.fr)}<div class="say">🗣️ Écoute, puis répète à voix haute !<br>Listen, then say it aloud!</div><div class="note">Touche la carte pour voir l'anglais · Tap the card for English</div></div>
+    <div class="two" id="two" hidden><button class="good" id="yes">✓ Je sais</button><button class="bad" id="no">↻ À revoir</button></div>`;
+    setTimeout(() => play(akey(w), w.fr), 250);
+    $('#fc').addEventListener('click', e => { if (e.target.closest('[data-play]')) return; $('#back').innerHTML = `<div class="en">${esc(w.en)}</div>`; $('#two').hidden = false; });
+    $('#yes').onclick = () => { known.push(w); state.miss.delete(w.id); save(); i++; step(); };
+    $('#no').onclick = () => { again.push(w); state.miss.add(w.id); save(); i++; step(); };
+  };
+  step();
+}
+
+/* ---------- quiz engine ---------- */
+function startAct(id, items) {
+  const a = actById[id];
+  let list;
+  if (items) list = items;
+  else if (a.sent) list = shuffle(SENTENCES).slice(0, state.len === 'all' ? SENTENCES.length : Math.min(state.len, SENTENCES.length));
+  else {
+    const p = needSel(a.text); if (!p) return;
+    let src = p;
+    if (a.where) src = p.filter(w => ROOM_OF[w.g] && !ROOM_SKIP.has(w.id));
+    if (!src.length) { toast('Choisis une section d\'objets (pas « Les pièces »).'); return; }
+    list = pick(src);
+  }
+  const qs = list.map(x => ({ ...a.q(x), item: x }));
+  runQuiz(a, qs, list);
+}
+
+function runQuiz(a, qs, list) {
+  let i = 0, score = 0, streak = 0; const res = [];
+  const next = () => {
+    if (i >= qs.length) {
+      return finish({ title: a.fr, total: qs.length, score, rows: qs.map((q, k) => ({ w: q.item.fr && q.item.id && byId[q.item.id] ? q.item : null, s: q.sid ? q.item : null, ok: res[k] })),
+        again: () => startAct(a.id), redo: items => startAct(a.id, items) });
+    }
+    const q = qs[i]; window.__cur = q;
+    app.innerHTML = `<div class="top"><button class="back" data-home="1">←</button><div class="bar"><i style="width:${i / qs.length * 100}%"></i></div><div class="score">⭐ ${score}${streak >= 3 ? ' 🔥' + streak : ''}</div></div>
+    <div class="card q"><div class="qtitle">${i + 1}/${qs.length} · ${esc(q.instr || '')}</div><div class="prompt" id="prompt">${q.prompt}</div><div id="ans"></div><div class="fb" id="fb"></div><button class="next" id="nx" hidden>Suivant →</button></div>`;
+    if (q.autoplay) setTimeout(() => play(q.key, q.text), 300);
+    if (q.kind === 'mcq') mcq(q); else if (q.kind === 'type') typeQ(q); else order(q);
+  };
+  const done = (q, ok, extra) => {
+    res[i] = ok; if (ok) { score++; streak++; } else streak = 0;
+    const id = q.wid; if (id) { if (ok) state.miss.delete(id); else state.miss.add(id); save(); }
+    beep(ok);
+    const fb = $('#fb');
+    fb.className = 'fb ' + (ok ? 'ok' : 'ko');
+    const ans = q.kind === 'mcq' ? '' : esc(q.answer);
+    let tr = q.tr ? `<span class="tr">${esc(q.tr)}</span>` : (q.wid ? `<span class="tr">${esc(byId[q.wid].en)}</span>` : '');
+    fb.innerHTML = (ok ? '✔ Bravo !' : '✘ ' + (q.kind === 'mcq' ? 'Pas tout à fait.' : 'La bonne réponse : <b>' + ans + '</b>')) + (extra || '') + tr;
+    if (q.after) $('#prompt').insertAdjacentHTML('beforeend', q.after);
+    if (q.key) setTimeout(() => play(q.key, q.text), 150);
+    const nx = $('#nx'); nx.hidden = false; nx.focus();
+    nx.onclick = () => { i++; next(); };
+  };
+  function mcq(q) {
+    const html = q.opts.map((o, k) => `<button class="opt" data-k="${k}">${o.html}</button>`).join('');
+    $('#ans').innerHTML = `<div class="opts ${q.grid ? '' : (q.opts.some(o => o.html.length > 24) ? 'one' : '')}">${html}</div>`;
+    $$('.opt').forEach(b => b.onclick = () => {
+      const o = q.opts[+b.dataset.k]; $$('.opt').forEach(x => x.disabled = true);
+      $$('.opt').forEach((x, k) => { if (q.opts[k].ok) x.classList.add('ok'); else if (x !== b) x.classList.add('dim'); });
+      if (!o.ok) { b.classList.add('ko', 'shake'); }
+      else b.classList.add('pop');
+      done(q, o.ok);
+    });
+  }
+  function typeQ(q) {
+    let tries = 0;
+    $('#ans').innerHTML = `<div class="typebox"><input type="text" id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${q.sentence ? 'Écris la phrase…' : 'Écris ici…'}"><button id="chk">Vérifier</button></div>
+    <div class="acc">${['é', 'è', 'ê', 'à', 'â', 'ç', 'î', 'ô', 'û', 'ù', 'ï', 'ë', 'œ'].map(c => `<button data-ch="${c}">${c}</button>`).join('')}</div>`;
+    const inp = $('#inp'); if (!/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) inp.focus();
+    $$('.acc button').forEach(b => b.onclick = () => { const s = inp.selectionStart == null ? inp.value.length : inp.selectionStart; inp.value = inp.value.slice(0, s) + b.dataset.ch + inp.value.slice(inp.selectionEnd == null ? s : inp.selectionEnd); inp.focus(); inp.setSelectionRange(s + 1, s + 1); });
+    const submit = () => {
+      const v = inp.value; if (!v.trim()) return;
+      const r = judge(v, q);
+      if (r === 'ok') { inp.classList.add('inok'); inp.disabled = true; $('#chk').disabled = true; $$('.acc button').forEach(b => b.disabled = true); return done(q, true, tries ? ' <span class="tr">(à la 2e essai)</span>' : ''); }
+      tries++;
+      inp.classList.add('inko', 'shake'); setTimeout(() => inp.classList.remove('shake', 'inko'), 450);
+      beep(false);
+      if (tries >= 2) {
+        inp.disabled = true; $('#chk').disabled = true; $$('.acc button').forEach(b => b.disabled = true);
+        let extra = '';
+        if (q.sentence) extra = '<div class="diff" style="margin-top:6px">' + diffSent(v, q.answer) + '</div>';
+        return done(q, false, extra);
+      }
+      const fb = $('#fb'); fb.className = 'fb ko';
+      fb.textContent = r === 'accent' ? '🧐 Presque ! Vérifie les accents (é è ê à ç …).' : r === 'article' ? '🧐 N\'oublie pas l\'article : le / la / les / l\'.' : '🤔 Pas tout à fait. Essaie encore !' + (q.sentence ? '' : ' Commence par « ' + q.answer.slice(0, 2) + '… »');
+    };
+    $('#chk').onclick = submit; inp.onkeydown = e => { if (e.key === 'Enter') submit(); };
+  }
+  function order(q) {
+    const toks = shuffle(q.tokens.map((t, k) => ({ t, k })));
+    let line = [];
+    $('#ans').innerHTML = `<div class="line" id="line"></div><div class="words" id="pool"></div><button id="chk" style="display:block;margin:14px auto 0">Vérifier</button>`;
+    const draw = () => {
+      $('#line').innerHTML = line.map(o => `<button class="tok in" data-k="${o.k}">${esc(o.t)}</button>`).join('');
+      $('#pool').innerHTML = toks.filter(o => !line.includes(o)).map(o => `<button class="tok" data-k="${o.k}">${esc(o.t)}</button>`).join('');
+      $$('#line .tok').forEach(b => b.onclick = () => { line = line.filter(o => o.k !== +b.dataset.k); draw(); });
+      $$('#pool .tok').forEach(b => b.onclick = () => { line.push(toks.find(o => o.k === +b.dataset.k)); draw(); });
+    };
+    draw();
+    let tries = 0;
+    $('#chk').onclick = () => {
+      if (line.length < toks.length) { const fb = $('#fb'); fb.className = 'fb ko'; fb.textContent = 'Utilise tous les mots !'; return; }
+      const ok = line.map(o => o.t).join(' ') === q.tokens.join(' ');
+      if (ok) { $('#chk').hidden = true; $('#line').classList.add('inok'); $('#pool').innerHTML = ''; return done(q, true); }
+      tries++; beep(false); $('#line').classList.add('shake'); setTimeout(() => $('#line').classList.remove('shake'), 400);
+      if (tries >= 2) { $('#chk').hidden = true; $('#pool').innerHTML = ''; $('#line').innerHTML = q.tokens.map(t => `<button class="tok in" disabled>${esc(t)}</button>`).join(''); return done(q, false); }
+      const fb = $('#fb'); fb.className = 'fb ko'; fb.textContent = '🤔 Pas encore. Essaie encore !';
+    };
+  }
+  next();
+}
+function diffSent(input, answer) {
+  const A = loose(answer).split(' '), I = loose(input).split(' ');
+  const orig = answer.replace(/[.]$/, '').split(' ');
+  return orig.map((w, k) => `<span class="${I[k] === A[k] ? 'g' : 'r'}">${esc(w)}</span>`).join(' ') + '<div class="note">Vert = bien · Rouge = à corriger</div>';
+}
+
+/* ---------- label the room ---------- */
+function board(gid, again) {
+  if (!gid) {
+    const rooms = GROUPS.filter(g => g.id !== 'pieces' && state.sel.has(g.id));
+    const options = [GROUPS[0], ...rooms];
+    const list = (state.sel.size ? options : GROUPS);
+    app.innerHTML = `<div class="top"><button class="back" data-home="1">←</button><b>Étiquette la pièce</b></div><div class="card"><p>Choisis une pièce :</p><div class="grid">${list.map(g => `<button class="act" style="--c:${g.color}" data-board="${g.id}"><span class="em">${g.emoji}</span><span><b>${g.fr}</b><small>${g.en}</small></span></button>`).join('')}</div></div>`;
+    return;
+  }
+  const g = GROUP[gid];
+  const items = W.filter(w => w.g === gid);
+  const order = shuffle(items);
+  const labels = [...new Set(items.map(w => w.fr))];
+  let sel = null, wrong = 0, firstTry = new Set(), tried = new Set(), done = new Set();
+  const draw = () => {
+    app.innerHTML = `<div class="top"><button class="back" data-board="">←</button><div class="bar"><i style="width:${done.size / order.length * 100}%"></i></div><div class="score">${done.size}/${order.length}</div></div>
+    <div class="card"><b>${g.emoji} ${g.fr}</b><div class="note">1) Touche une image · 2) Touche le bon mot. Tap a picture, then its word.</div>
+    <div class="board">${order.map((w, k) => `<button class="tile ${sel === w.id ? 'sel' : ''} ${done.has(w.id) ? 'done' : ''}" data-t="${w.id}"><span class="n">${k + 1}</span>${pic(w.id)}${done.has(w.id) ? `<span class="lab">${esc(w.fr)}</span>` : ''}</button>`).join('')}</div>
+    <div class="bank">${labels.map(l => { const used = items.filter(w => w.fr === l).every(w => done.has(w.id)); return `<button class="tok ${used ? 'used' : ''}" data-l="${esc(l)}" ${used ? 'disabled' : ''}>${esc(l)}</button>`; }).join('')}</div><div class="fb" id="fb"></div></div>`;
+    $$('.tile').forEach(b => b.onclick = () => { if (done.has(b.dataset.t)) return; sel = b.dataset.t; const w = byId[sel]; play(akey(w), w.fr); draw(); });
+    $$('.bank .tok').forEach(b => b.onclick = () => {
+      if (!sel) { const fb = $('#fb'); fb.className = 'fb ko'; fb.textContent = 'Touche d\'abord une image.'; return; }
+      const w = byId[sel];
+      if (w.fr === b.dataset.l) { beep(true); if (!tried.has(w.id)) firstTry.add(w.id); done.add(w.id); sel = null; play(akey(w), w.fr); if (done.size === order.length) return setTimeout(end, 700); draw(); }
+      else { beep(false); tried.add(w.id); wrong++; b.classList.add('shake'); const fb = $('#fb'); fb.className = 'fb ko'; fb.textContent = '✘ Essaie encore !'; }
+    });
+  };
+  const end = () => finish({ title: 'Étiquette : ' + g.fr, total: order.length, score: firstTry.size, rows: order.map(w => ({ w, ok: firstTry.has(w.id) })), again: () => board(gid), redo: null });
+  draw();
+}
+
+/* ---------- results ---------- */
+function finish(r) {
+  const pct = r.total ? r.score / r.total : 0;
+  const stars = pct >= .9 ? '⭐⭐⭐' : pct >= .7 ? '⭐⭐' : pct >= .4 ? '⭐' : '💪';
+  const msg = pct >= .9 ? 'Excellent !' : pct >= .7 ? 'Très bien !' : pct >= .4 ? 'Bien, continue !' : 'Courage, révise encore !';
+  const missed = r.rows.filter(x => !x.ok);
+  const nm = x => x.w ? x.w.fr + ' (' + x.w.en + ')' : x.s ? x.s.fr : '';
+  const rowHtml = missed.map(x => x.w
+    ? `<div class="lrow"><div class="pic">${pic(x.w.id)}</div><div class="t"><b>${esc(x.w.fr)}</b><small>${esc(x.w.en)}</small></div>${audBtns(akey(x.w), x.w.fr)}</div>`
+    : `<div class="lrow"><div class="t"><b style="font-size:16px">${esc(x.s.fr)}</b><small>${esc(x.s.en)}</small></div>${audBtns(x.s.id, x.s.fr)}</div>`).join('');
+  app.innerHTML = `<div class="top"><button class="back" data-home="1">←</button><b>Résultat · ${esc(r.title)}</b></div>
+  <div class="card"><div class="stars">${stars}</div><div class="big-score">${r.score}/${r.total}</div><div class="sub" style="text-align:center">${msg}</div></div>
+  ${missed.length ? `<h2>À revoir · Words to practise</h2><div class="card miss">${rowHtml}</div>` : '<p style="text-align:center;font-size:22px">🎉 Aucune erreur !</p>'}
+  <div class="card" style="margin-top:14px"><b>Envoyer à Haresh Sir · Send to your teacher</b><div style="margin-top:8px"><input type="text" id="nm2" placeholder="Ton prénom…" value="${esc(state.name)}"></div></div>
+  <div class="btns"><button id="again">▶ Rejouer</button>${missed.length && r.redo ? '<button class="alt" id="redo">↻ Refaire mes erreurs</button>' : ''}<button class="wa" id="wa">📲 Envoyer mon résultat (WhatsApp)</button><button class="alt" id="cp">Copier le résultat</button><button class="alt" data-home="1">Menu</button></div>`;
+  const text = () => {
+    state.name = $('#nm2').value.trim(); save();
+    return `Bonjour Haresh Sir !\nMa maison — Vocabulaire (Grade 6)\nÉlève : ${state.name || '(nom ?)'}\nActivité : ${r.title}\nScore : ${r.score}/${r.total}\nÀ revoir : ${missed.length ? missed.map(nm).join('; ') : 'rien 🎉'}\nDate : ${new Date().toLocaleDateString('fr-FR')}`;
+  };
+  $('#again').onclick = r.again;
+  if ($('#redo')) $('#redo').onclick = () => r.redo(missed.map(x => x.w || x.s));
+  $('#wa').onclick = () => { if (!$('#nm2').value.trim()) return toast('Écris ton prénom d\'abord !'); window.open('https://wa.me/?text=' + encodeURIComponent(text()), '_blank'); };
+  $('#cp').onclick = () => { const t = text(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Copié ✔'), () => { prompt('Copie ce texte :', t); }); };
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.play) { play(t.dataset.play, t.dataset.text, !!t.dataset.slow); return; }
+  if (t.dataset.home) { try { speechSynthesis.cancel(); } catch (x) {} return home(); }
+  if (t.dataset.grp) { const g = t.dataset.grp; state.sel.has(g) ? state.sel.delete(g) : state.sel.add(g); state.weakOnly = false; save(); return home(); }
+  if (t.dataset.all) { GROUPS.forEach(g => state.sel.add(g.id)); state.weakOnly = false; save(); return home(); }
+  if (t.dataset.weak) { state.weakOnly = !state.weakOnly; return home(); }
+  if (t.dataset.len) { state.len = t.dataset.len === 'all' ? 'all' : +t.dataset.len; save(); return home(); }
+  if (t.dataset.mode) { state.mode = t.dataset.mode; save(); return home(); }
+  if (t.dataset.hide) { state.hideEn = !state.hideEn; return learn(); }
+  if (t.dataset.board !== undefined) return board(t.dataset.board || null);
+  if (t.dataset.act) {
+    const id = t.dataset.act;
+    if (id === 'learn') return learn(); if (id === 'flash') return flash(); if (id === 'board') return board();
+    return startAct(id);
+  }
+});
+document.addEventListener('input', e => { if (e.target.id === 'nm') { state.name = e.target.value; save(); } });
+document.addEventListener('click', e => { const r = e.target.closest('.lrow.hide'); if (r) r.classList.remove('hide'); });
+home();
+})();
+</script>
+</body></html>
