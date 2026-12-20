@@ -10751,5 +10751,18 @@
     "added": "2026-12-14",
     "url": "/resources/grade-6-vocabulary/ma-maison/",
     "access": "open"
+  },
+  {
+    "id": "g9fr-ma-vie-scolaire",
+    "handin": true,
+    "title": "Ma vie scolaire (e-mail à un ami)",
+    "desc": "Write an e-mail to a friend about your school life. Full practice pack (A–T, vocabulary, crossword, dictation) and three short tests that unlock in order. Hand in your e-mail to Sir at the end.",
+    "group": "Grade 9_Final_Revision: Ma vie scolaire",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/grade-9-ma-vie-scolaire/",
+    "access": "open"
   }
 ]
