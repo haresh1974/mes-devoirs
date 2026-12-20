@@ -10777,5 +10777,18 @@
     ],
     "url": "/resources/grade-9-cinq-matieres/",
     "access": "open"
+  },
+  {
+    "id": "g9fr-ma-semaine",
+    "handin": true,
+    "title": "Ma semaine prochaine (e-mail à un ami)",
+    "desc": "Write an e-mail to a friend about your agenda for next week, using aller + infinitive. Full practice pack (A–T, vocabulary, crossword, dictation) and three short tests that unlock in order. Hand in your e-mail to Sir at the end.",
+    "group": "Grade 9_Final_Revision: Ma semaine prochaine",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/grade-9-ma-semaine/",
+    "access": "open"
   }
 ]
