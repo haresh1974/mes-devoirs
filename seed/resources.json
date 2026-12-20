@@ -10764,5 +10764,18 @@
     ],
     "url": "/resources/grade-9-ma-vie-scolaire/",
     "access": "open"
+  },
+  {
+    "id": "g9fr-cinq-matieres",
+    "handin": true,
+    "title": "Mes cinq matières (un blog sur l’école)",
+    "desc": "Write a blog post about five subjects at school. Full practice pack (A–T, vocabulary, crossword, dictation) and three short tests that unlock in order. Hand in your blog to Sir at the end.",
+    "group": "Grade 9_Final_Revision: Mes cinq matières",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/grade-9-cinq-matieres/",
+    "access": "open"
   }
 ]
