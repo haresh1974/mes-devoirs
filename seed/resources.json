@@ -10790,5 +10790,18 @@
     ],
     "url": "/resources/grade-9-ma-semaine/",
     "access": "open"
+  },
+  {
+    "id": "g6v-bibliotheque",
+    "title": "Une visite à la bibliothèque",
+    "desc": "Chapter 8 revision: library vocabulary, common questions and est-ce que. Flashcards, spelling, dictation, matching, unscrambling and picture quizzes.",
+    "group": "Grade 6_Final_Revision: Une visite à la bibliothèque",
+    "skill": "Reading",
+    "boards": [
+      "ICSE"
+    ],
+    "added": "2026-12-21",
+    "url": "/resources/grade-6-vocabulary/une-visite-bibliotheque/",
+    "access": "open"
   }
 ]

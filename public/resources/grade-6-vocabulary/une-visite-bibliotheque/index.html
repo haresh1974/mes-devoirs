@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14284b">
+<title>Une visite à la bibliothèque (Grade 6) · French with Haresh</title>
+<meta name="claude:search" content="A French revision game for Grade 6, chapter 'Une visite à la bibliothèque': library vocabulary (la bibliothèque, emprunter, rendre…), common questions (Qui est-ce ? Où habitez-vous ?) and turning statements into questions with est-ce que. Flashcards, missing vowels and consonants, dictation, matching, unscrambling, picture quizzes. Navy and amber, phone friendly.">
+<style>:root{--navy:#14284b;--navy2:#1f3a6b;--amber:#f5a524;--teal:#13a39a;--bg:#f3f6fb;--card:#fff;--ink:#1d2b44;--mut:#6b7a93;--ok:#2e9e5b;--okbg:#e3f6ea;--ko:#d6453d;--kobg:#fdeae8;--line:#dbe3ef}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Trebuchet MS","Segoe UI",Roboto,Arial,sans-serif;font-size:17px}
+#app{max-width:780px;margin:0 auto;padding:0 14px 40px}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;background:var(--navy);color:#fff;padding:12px 18px;font-weight:700}
+button:active{transform:scale(.97)}
+button[disabled]{opacity:.45;cursor:default}
+.hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;margin:0 -14px 16px;padding:22px 18px 18px;border-radius:0 0 26px 26px;position:relative;overflow:hidden}
+.hero h1{margin:0;font-size:30px;letter-spacing:.3px}
+.hero p{margin:4px 0 0;opacity:.9;font-size:15px}
+.hero .badge{position:absolute;right:14px;top:12px;font-size:46px;opacity:.95}
+.hero .tag{display:inline-block;background:var(--amber);color:#3a2600;font-weight:800;font-size:12px;border-radius:20px;padding:3px 10px;margin-bottom:8px}
+h2{font-size:15px;color:var(--mut);text-transform:uppercase;letter-spacing:1px;margin:22px 2px 8px}
+.card{background:var(--card);border-radius:18px;padding:14px;box-shadow:0 2px 10px rgba(20,40,75,.07)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{background:#fff;color:var(--ink);border:2px solid var(--line);padding:8px 12px;font-size:15px;border-radius:999px}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+.seg button{background:#fff;color:var(--ink);border-radius:0;padding:8px 14px;font-size:15px}
+.seg button.on{background:var(--teal);color:#fff}
+input[type=text]{font:inherit;font-size:18px;padding:11px 14px;border:2px solid var(--line);border-radius:14px;width:100%;background:#fff;color:var(--ink)}
+input[type=text]:focus{outline:0;border-color:var(--teal)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.act{display:flex;gap:12px;align-items:center;text-align:left;background:#fff;color:var(--ink);padding:12px 14px;border-radius:16px;box-shadow:0 2px 8px rgba(20,40,75,.07);border-left:6px solid var(--c,var(--navy))}
+.act .em{font-size:30px}
+.act b{display:block;font-size:17px}
+.act small{color:var(--mut);font-weight:600;font-size:13px}
+.note{font-size:13px;color:var(--mut);margin:6px 2px}
+/* top bar in quiz */
+.top{display:flex;align-items:center;gap:10px;padding:12px 0}
+.back{background:#fff;color:var(--ink);padding:8px 12px;box-shadow:0 1px 5px rgba(0,0,0,.1)}
+.bar{flex:1;height:12px;background:#dfe6f2;border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--amber));border-radius:8px;transition:width .3s}
+.score{font-weight:800;color:var(--navy);white-space:nowrap}
+.q{padding:18px 16px}
+.qtitle{font-size:14px;color:var(--mut);font-weight:700;margin-bottom:10px}
+.prompt{text-align:center;margin-bottom:14px}
+.prompt .pic{width:150px;height:150px;background:#f6f9fd;border-radius:20px;padding:8px}
+.big{font-size:30px;font-weight:800;color:var(--navy);line-height:1.2}
+.sub{color:var(--mut);font-weight:700;margin-top:4px}
+.aud{background:var(--amber);color:#3a2600;padding:8px 14px;margin:6px 4px 0;font-size:18px}
+.aud.slow{background:#ffe3a3}
+.mask{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 3px;margin:12px 0;min-height:44px}
+.mask .ch,.mask .p{font-size:30px;font-weight:800;color:var(--navy);min-width:19px;text-align:center}
+.mask .bl{display:inline-block;width:19px;height:34px;border-bottom:4px solid var(--amber);margin:0 1px}
+.mask .sp{width:16px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts.one{grid-template-columns:1fr}
+.opt{background:#fff;color:var(--ink);border:3px solid var(--line);padding:14px 10px;font-size:18px;border-radius:16px;min-height:60px}
+.opt .pic{width:100%;max-width:130px;height:auto}
+.opt.ok{background:var(--okbg);border-color:var(--ok);color:#14693a}
+.opt.ko{background:var(--kobg);border-color:var(--ko);color:#992a24}
+.opt.dim{opacity:.55}
+.typebox{display:flex;gap:8px}
+.typebox button{white-space:nowrap}
+.acc{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:10px 0 2px}
+.acc button{background:#eef2f9;color:var(--navy);padding:7px 11px;font-size:18px;border-radius:10px;font-weight:700}
+.fb{min-height:26px;margin:12px 2px 4px;font-weight:700;text-align:center}
+.fb.ok{color:var(--ok)}.fb.ko{color:var(--ko)}
+.fb .tr{display:block;color:var(--mut);font-weight:600;font-size:15px;margin-top:2px}
+.next{display:block;margin:10px auto 0;background:var(--teal);font-size:18px;padding:13px 30px}
+.shake{animation:shake .35s}
+@keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.pop{animation:pop .4s}
+@keyframes pop{50%{transform:scale(1.07)}}
+.inok{border-color:var(--ok)!important;background:var(--okbg)!important}
+.inko{border-color:var(--ko)!important;background:var(--kobg)!important}
+/* order */
+.line{min-height:58px;border:3px dashed var(--line);border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;background:#fbfdff}
+.tok{background:#fff;color:var(--ink);border:2px solid var(--navy);padding:9px 12px;font-size:18px;border-radius:12px}
+.tok.in{background:var(--navy);color:#fff}
+.words{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:50px}
+/* learn list */
+.lrow{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid var(--line)}
+.lrow:last-child{border:0}
+.lrow .pic{width:54px;height:54px;flex:none;background:#f6f9fd;border-radius:12px;padding:3px}
+.lrow .t{flex:1}
+.lrow .t b{font-size:19px;color:var(--navy)}
+.lrow .t small{display:block;color:var(--mut);font-weight:700}
+.lrow.hide small{filter:blur(7px);cursor:pointer}
+.lrow .aud{padding:6px 10px;margin:0;font-size:16px}
+.gh{display:flex;align-items:center;gap:8px;margin:18px 0 4px;font-weight:800;color:var(--navy)}
+/* flashcards */
+.flash{perspective:900px}
+.fc{background:#fff;border-radius:22px;padding:22px 14px;text-align:center;box-shadow:0 4px 16px rgba(20,40,75,.12);min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer}
+.fc .pic{width:170px;height:170px}
+.fc .en{font-size:30px;font-weight:800;color:var(--teal)}
+.say{background:#fff7e0;border-radius:12px;padding:8px 12px;font-weight:700;color:#8a5a00;margin-top:10px;font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.two .good{background:var(--ok)}.two .bad{background:var(--ko)}
+/* board */
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin:10px 0}
+.tile{background:#fff;border:3px solid var(--line);border-radius:16px;padding:8px 6px;text-align:center;color:var(--ink);position:relative;min-height:128px}
+.tile .pic{width:78px;height:78px}
+.tile .n{position:absolute;left:6px;top:4px;background:var(--navy);color:#fff;border-radius:50%;width:24px;height:24px;font-size:13px;line-height:24px;font-weight:800}
+.tile.sel{border-color:var(--amber);background:#fff8e6}
+.tile.done{border-color:var(--ok);background:var(--okbg)}
+.tile .lab{display:block;font-weight:800;color:#14693a;font-size:14px;margin-top:2px}
+.bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.bank .tok.used{opacity:.3}
+/* results */
+.big-score{font-size:54px;font-weight:900;color:var(--navy);text-align:center}
+.stars{text-align:center;font-size:34px;letter-spacing:4px}
+.miss .lrow .pic{width:44px;height:44px}
+.btns{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.btns .alt{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.btns .wa{background:#25a244}
+.diff span{padding:1px 3px;border-radius:5px;margin:0 1px}
+.diff .g{background:var(--okbg);color:#14693a}.diff .r{background:var(--kobg);color:#992a24;text-decoration:line-through}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:14px;z-index:9;font-weight:700}
+@media (max-width:420px){.hero h1{font-size:25px}.opts{gap:8px}.opt{font-size:16px}.mask .ch,.mask .p{font-size:25px;min-width:16px}.mask .bl{width:16px}}
+.pr{color:var(--teal)!important;font-weight:700}
+.mut{color:var(--mut)}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.mt>div{display:flex;flex-direction:column;gap:8px}
+.mt button{background:#fff;color:var(--ink);border:2px solid var(--line);text-align:left;font-weight:600;padding:10px;font-size:15px;line-height:1.25}
+.mt button b{color:var(--navy2)}
+.mt .sel{border-color:var(--amber);background:#fff6e0}
+.mt .done{background:var(--okbg);border-color:var(--ok);opacity:1}
+.mt .lk{color:var(--ok);font-weight:800}
+.rule{line-height:1.45}
+</style></head>
+<body><div id="app"></div>
+<script>const AUDIO_IDS=[];</script>
+<script>// Flat illustrations, 64x64 viewBox. Original drawings for "Une visite à la bibliothèque" revision.
+const books = (x0, yb, list) => { let x = x0, t = ''; list.forEach(([w, h, c]) => { t += `<rect x="${x}" y="${yb - h}" width="${w}" height="${h}" rx="1" fill="${c}"/><rect x="${x + 1}" y="${yb - h + 3}" width="${w - 2}" height="1.6" fill="#ffffff55"/>`; x += w + 1; }); return t; };
+const ICONS = {
+  bibliotheque:
+    `<rect x="5" y="6" width="54" height="52" rx="4" fill="#a8683a"/><rect x="9" y="10" width="46" height="21" fill="#f2dcc0"/><rect x="9" y="34" width="46" height="20" fill="#f2dcc0"/>` +
+    books(11, 31, [[5, 16, '#e4572e'], [4, 18, '#5b9bd5'], [6, 14, '#5fb985'], [4, 17, '#ffd34d'], [5, 19, '#7b52c9'], [6, 15, '#e4572e'], [4, 18, '#33475b']]) +
+    books(11, 54, [[4, 15, '#5fb985'], [6, 17, '#ffd34d'], [5, 13, '#e4572e'], [5, 18, '#5b9bd5'], [4, 16, '#7b52c9'], [6, 14, '#f4a3b8'], [5, 17, '#33475b']]),
+  bibliothecaire:
+    `<rect x="4" y="8" width="56" height="48" rx="6" fill="#e6efe2"/><rect x="8" y="12" width="14" height="22" fill="#f2dcc0"/>` + books(9, 34, [[3, 14, '#e4572e'], [3, 17, '#5b9bd5'], [3, 12, '#5fb985'], [3, 16, '#ffd34d']]) +
+    `<path d="M16 52q0-14 14-14t14 14z" fill="#3a6fb0"/><circle cx="30" cy="26" r="9" fill="#f3c7a0"/><path d="M21 24q1-11 10-10t9 10q-5-5-19 0z" fill="#4a3426"/>` +
+    `<circle cx="26.500" cy="27" r="3" fill="none" stroke="#33475b" stroke-width="1.500"/><circle cx="33.500" cy="27" r="3" fill="none" stroke="#33475b" stroke-width="1.500"/><path d="M29.500 27h1" stroke="#33475b" stroke-width="1.500"/><path d="M27 32q3 2 6 0" stroke="#a24a3a" stroke-width="1.500" fill="none" stroke-linecap="round"/>` +
+    `<rect x="4" y="46" width="56" height="12" rx="3" fill="#a8683a"/><rect x="40" y="40" width="14" height="6" rx="1" fill="#e4572e"/><rect x="42" y="37" width="12" height="4" rx="1" fill="#5b9bd5"/>`,
+  emprunter:
+    `<rect x="4" y="12" width="22" height="40" rx="3" fill="#a8683a"/><rect x="7" y="16" width="16" height="32" fill="#f2dcc0"/>` + books(8, 48, [[3, 22, '#5fb985'], [3, 26, '#ffd34d'], [3, 20, '#5b9bd5']]) +
+    `<rect x="20" y="22" width="9" height="26" rx="1" fill="#e4572e"/>` +
+    `<path d="M30 33h14" stroke="#2e9e5b" stroke-width="5" stroke-linecap="round"/><path d="M42 24l12 9-12 9z" fill="#2e9e5b"/>` +
+    `<rect x="46" y="44" width="14" height="10" rx="2" fill="#e4572e"/><path d="M46 49h14" stroke="#fff" stroke-width="1.500"/>`,
+  rendre:
+    `<rect x="38" y="12" width="22" height="40" rx="3" fill="#a8683a"/><rect x="41" y="16" width="16" height="32" fill="#f2dcc0"/>` + books(42, 48, [[3, 22, '#5fb985'], [3, 26, '#ffd34d'], [3, 20, '#5b9bd5']]) +
+    `<path d="M36 33H20" stroke="#e8890c" stroke-width="5" stroke-linecap="round"/><path d="M22 24l-12 9 12 9z" fill="#e8890c"/>` +
+    `<rect x="4" y="44" width="14" height="10" rx="2" fill="#e4572e"/><path d="M4 49h14" stroke="#fff" stroke-width="1.500"/>`,
+  date_echeance:
+    `<rect x="7" y="10" width="50" height="46" rx="5" fill="#fff" stroke="#b9c6d6" stroke-width="2"/><path d="M7 15a5 5 0 0 1 5-5h40a5 5 0 0 1 5 5v9H7z" fill="#e4572e"/><rect x="18" y="5" width="4" height="10" rx="2" fill="#33475b"/><rect x="42" y="5" width="4" height="10" rx="2" fill="#33475b"/>` +
+    [0, 1, 2, 3].map(r => [0, 1, 2, 3].map(c => `<rect x="${13 + c * 11}" y="${29 + r * 6.500}" width="7" height="3.500" rx="1" fill="#cfd8e0"/>`).join('')).join('') +
+    `<circle cx="46.500" cy="42" r="8.500" fill="none" stroke="#e4572e" stroke-width="3"/><rect x="42.500" y="38.500" width="7" height="3.500" rx="1" fill="#e4572e"/>`,
+  journal:
+    `<path d="M10 8h38v44H12a6 6 0 0 1-6-6V12a4 4 0 0 1 4-4z" fill="#e9edf1" stroke="#b9c6d6" stroke-width="2"/><path d="M48 14h10v32a6 6 0 0 1-6 6h-4z" fill="#d4dbe3" stroke="#b9c6d6" stroke-width="2"/>` +
+    `<rect x="12" y="13" width="30" height="7" rx="1" fill="#33475b"/><rect x="12" y="24" width="15" height="12" fill="#7fc4f0"/><path d="M12 36l5-5 4 3 3-3 3 5z" fill="#5fb985"/>` +
+    `<path d="M30 25h12M30 29h12M30 33h12M12 40h30M12 44h30M12 48h22" stroke="#9aa7b4" stroke-width="2" stroke-linecap="round"/>`,
+  livre:
+    `<rect x="12" y="6" width="40" height="52" rx="3" fill="#2f6fd6"/><rect x="12" y="6" width="7" height="52" rx="2" fill="#1f4fa0"/><rect x="24" y="14" width="22" height="14" rx="2" fill="#ffd34d"/><path d="M28 36h14M28 41h14M28 46h9" stroke="#cfe0fb" stroke-width="2.500" stroke-linecap="round"/><rect x="50" y="9" width="4" height="46" fill="#f7f2e6"/>`,
+  magazine:
+    `<rect x="12" y="5" width="40" height="54" rx="3" fill="#f4a3b8"/><rect x="12" y="5" width="40" height="12" rx="3" fill="#c2453a"/><rect x="17" y="8" width="26" height="5" rx="1" fill="#fff"/>` +
+    `<circle cx="32" cy="32" r="10" fill="#ffd34d"/><circle cx="29" cy="30" r="1.800" fill="#33475b"/><circle cx="35" cy="30" r="1.800" fill="#33475b"/><path d="M28 35q4 4 8 0" stroke="#33475b" stroke-width="1.800" fill="none" stroke-linecap="round"/>` +
+    `<rect x="17" y="48" width="14" height="3" rx="1.500" fill="#fff"/><rect x="17" y="53" width="22" height="2.500" rx="1.200" fill="#fff" opacity=".7"/>`,
+  frais_retard:
+    `<ellipse cx="22" cy="46" rx="16" ry="6" fill="#d9a400"/><ellipse cx="22" cy="42" rx="16" ry="6" fill="#ffd34d"/><ellipse cx="22" cy="38" rx="16" ry="6" fill="#d9a400"/><ellipse cx="22" cy="34" rx="16" ry="6" fill="#ffd34d" stroke="#d9a400" stroke-width="1.500"/><circle cx="22" cy="34" r="2" fill="#d9a400"/>` +
+    `<circle cx="43" cy="24" r="16" fill="#fff" stroke="#e4572e" stroke-width="4"/><path d="M43 24V14M43 24l7 4" stroke="#33475b" stroke-width="3" stroke-linecap="round"/><circle cx="43" cy="24" r="2" fill="#33475b"/>`,
+  stylo:
+    `<g transform="rotate(-45 32 32)"><rect x="26" y="4" width="12" height="40" rx="3" fill="#2f6fd6"/><rect x="26" y="4" width="12" height="9" rx="3" fill="#1f4fa0"/><path d="M26 44h12l-6 14z" fill="#f2dcc0"/><path d="M30 54h4l-2 4z" fill="#33475b"/><rect x="36" y="9" width="3" height="20" rx="1.500" fill="#b9c6d6"/></g>`,
+  gommes:
+    `<g transform="rotate(-18 24 30)"><rect x="5" y="22" width="34" height="16" rx="4" fill="#9aa7b4"/><rect x="5" y="22" width="12" height="16" rx="4" fill="#5b9bd5"/></g><g transform="rotate(10 42 46)"><rect x="26" y="40" width="34" height="16" rx="4" fill="#9aa7b4"/><rect x="26" y="40" width="12" height="16" rx="4" fill="#5b9bd5"/></g>`,
+  robe:
+    `<path d="M24 6h16l2 12-6 4h-8l-6-4z" fill="#c2453a"/><path d="M26 6q6 7 12 0" fill="#fff" opacity=".35"/><path d="M26 22h12l3 8 13 27H8L21 30z" fill="#c2453a"/><rect x="25" y="26" width="14" height="3.500" fill="#8f2d25"/>`,
+  tv:
+    `<rect x="8" y="8" width="48" height="30" rx="3" fill="#33475b"/><rect x="12" y="12" width="40" height="22" rx="1" fill="#7fc4f0"/><path d="M12 28l11-8 9 7 7-4 13 9v2H12z" fill="#5fb985"/><circle cx="42" cy="19" r="3" fill="#ffd34d"/><rect x="28" y="38" width="8" height="4" fill="#6b7885"/>` +
+    `<rect x="6" y="42" width="52" height="14" rx="2" fill="#a8683a"/><path d="M32 42v14" stroke="#7a4a24" stroke-width="2"/><circle cx="26" cy="49" r="1.500" fill="#f2dcc0"/><circle cx="38" cy="49" r="1.500" fill="#f2dcc0"/>`,
+  garcons:
+    `<g><circle cx="20" cy="16" r="8" fill="#f3c7a0"/><path d="M12 14q2-9 9-8t8 8q-8-4-17 0z" fill="#33231a"/><circle cx="17.500" cy="17" r="1.200" fill="#33231a"/><circle cx="22.500" cy="17" r="1.200" fill="#33231a"/><path d="M18 20.500q2 1.800 4 0" stroke="#a24a3a" stroke-width="1.200" fill="none"/><path d="M8 40q0-14 12-14t12 14z" fill="#5fb985"/><rect x="12" y="40" width="7" height="16" fill="#33475b"/><rect x="21" y="40" width="7" height="16" fill="#33475b"/></g>` +
+    `<g><circle cx="46" cy="16" r="8" fill="#f3c7a0"/><path d="M38 14q2-9 9-8t8 8q-8-4-17 0z" fill="#33231a"/><circle cx="43.500" cy="17" r="1.200" fill="#33231a"/><circle cx="48.500" cy="17" r="1.200" fill="#33231a"/><path d="M44 20.500q2 1.800 4 0" stroke="#a24a3a" stroke-width="1.200" fill="none"/><path d="M34 40q0-14 12-14t12 14z" fill="#e4572e"/><rect x="38" y="40" width="7" height="16" fill="#33475b"/><rect x="47" y="40" width="7" height="16" fill="#33475b"/></g>`,
+  chien:
+    `<path d="M14 58q-2-22 18-22t18 22z" fill="#d9a35c"/><path d="M52 52q8-2 6-12" stroke="#d9a35c" stroke-width="5" fill="none" stroke-linecap="round"/>` +
+    `<ellipse cx="32" cy="22" rx="14" ry="14" fill="#e6b573"/><path d="M16 12q-8 4-6 20q8-2 10-12z" fill="#b87a3a"/><path d="M48 12q8 4 6 20q-8-2-10-12z" fill="#b87a3a"/>` +
+    `<ellipse cx="32" cy="29" rx="8" ry="6" fill="#f6dfba"/><ellipse cx="32" cy="26" rx="3.500" ry="2.500" fill="#33231a"/><circle cx="26" cy="19" r="2.200" fill="#33231a"/><circle cx="38" cy="19" r="2.200" fill="#33231a"/><path d="M32 28.500v3M28 32q4 3 8 0" stroke="#33231a" stroke-width="1.500" fill="none" stroke-linecap="round"/><path d="M22 38l10 8 10-8z" fill="#c2453a"/>`,
+};
+</script>
+<script>// "Une visite à la bibliothèque" (Grade 6): content taken from the textbook pages and exercises B–E.
+// id, French, English, pronunciation (as printed in the book)
+const W = [
+  ['bibliotheque', 'la bibliothèque', 'library', 'la bib-lio-teck'],
+  ['bibliothecaire', 'le bibliothécaire', 'librarian', 'le bib-lio-teckair'],
+  ['emprunter', 'emprunter', 'to borrow', 'ohm-proon-tay'],
+  ['date_echeance', "la date d'échéance", 'due date', 'la daat the-shay-ohns'],
+  ['journal', 'le journal', 'newspaper', 'le jʰoor-naal'],
+  ['livre', 'le livre', 'book', 'le leevr'],
+  ['magazine', 'le magazine', 'magazine', 'le maga-zeen'],
+  ['frais_retard', 'les frais de retard', 'late fee', 'lay fray the ruh-taar'],
+  ['rendre', 'rendre', 'return', 'ron-druh'],
+].map(([id, fr, en, pr]) => ({ id, fr, en, pr }));
+
+const TITLES = [
+  { fr: 'une visite à la bibliothèque', en: 'a visit to the library', pr: 'eun vee-zeet aa la beeb-lyo-tek' },
+  { fr: 'quelques mots utilisés à la bibliothèque', en: 'some words used at the library', pr: 'kelk mo yu-tee-lee-zay aa la beeb-lyo-tek' },
+];
+
+// Commonly-used questions (book). gap = word hidden in "complete the question"
+const QS = [
+  { id: 'q1', fr: 'Qui est-ce ?', en: 'Who is this?', tokens: ['Qui', 'est-ce'], pre: '', post: ' est-ce ?', gap: 'Qui', opts: ['Qui', 'Quel', 'Comment', 'Où'] },
+  { id: 'q2', fr: "Qu'est-ce que c'est ?", en: 'What is this?', tokens: ["Qu'est-ce", 'que', "c'est"], pre: '', post: " c'est ?", gap: "Qu'est-ce que", opts: ["Qu'est-ce que", 'Quel', 'Où', 'Comment'] },
+  { id: 'q3', fr: 'Quel âge avez-vous ?', en: 'What is your age?', tokens: ['Quel', 'âge', 'avez-vous'], pre: '', post: ' âge avez-vous ?', gap: 'Quel', opts: ['Quel', 'Qui', 'Où', 'Comment'] },
+  { id: 'q4', fr: 'Où est le crayon ?', en: 'Where is the pencil?', tokens: ['Où', 'est', 'le', 'crayon'], pre: '', post: ' est le crayon ?', gap: 'Où', opts: ['Où', 'Qui', 'Quel', 'Comment'] },
+  { id: 'q5', fr: 'Où habitez-vous ?', en: 'Where do you live?', tokens: ['Où', 'habitez-vous'], pre: '', post: ' habitez-vous ?', gap: 'Où', opts: ['Où', 'Qui', 'Quel', 'Comment'] },
+  { id: 'q6', fr: "Comment elle s'appelle ?", en: 'What is her name?', tokens: ['Comment', 'elle', "s'appelle"], pre: '', post: " elle s'appelle ?", gap: 'Comment', opts: ['Comment', 'Qui', 'Quel', 'Où'] },
+  { id: 'q7', fr: 'De quelle couleur est la chemise ?', en: 'What color is the shirt?', tokens: ['De', 'quelle', 'couleur', 'est', 'la', 'chemise'], pre: 'De quelle ', post: ' est la chemise ?', gap: 'couleur', opts: ['couleur', 'âge', 'crayon', 'robe'] },
+];
+
+// Exercise B (match) — book order. answers a–f, question n → answer letter
+const B_Q = ['Où est le sac ?', 'Où habitez-vous ?', 'Quel temps fait-il ?', "Qu'est-ce que c'est ?", 'Quel âge avez-vous ?', 'De quelle couleur est la robe ?'];
+const B_A = ["J'ai 10 ans.", 'Il fait beau.', "J'habite à Paris.", 'La robe est rouge.', "C'est un canapé bleu.", "Le sac est dans l'armoire."];
+const B_KEY = [5, 2, 1, 4, 0, 3]; // question index -> answer index
+
+// Exercises B + C as (answer -> question) pairs
+const PAIRS = [
+  ["Le sac est dans l'armoire.", 'Où est le sac ?'], ["J'habite à Paris.", 'Où habitez-vous ?'], ['Il fait beau.', 'Quel temps fait-il ?'],
+  ["C'est un canapé bleu.", "Qu'est-ce que c'est ?"], ["J'ai 10 ans.", 'Quel âge avez-vous ?'], ['La robe est rouge.', 'De quelle couleur est la robe ?'],
+  ["J'ai 13 ans.", 'Quel âge avez-vous ?'], ["J'habite à Goa.", 'Où habitez-vous ?'], ["C'est un ballon.", "Qu'est-ce que c'est ?"], ['Le livre est noir.', 'De quelle couleur est le livre ?'],
+].map(([a, q], i) => ({ id: 'p' + (i + 1), a, q, fr: q, en: a }));
+
+// Exercise E: statement -> question with est-ce que / est-ce qu'
+const TRANS = [
+  ['Il aime la glace ?', "Est-ce qu'il aime la glace ?", ['Est-ce', "qu'", 'il', 'aime', 'la', 'glace'], "qu'"],
+  ['Sam a deux frères ?', 'Est-ce que Sam a deux frères ?', ['Est-ce', 'que', 'Sam', 'a', 'deux', 'frères'], 'que'],
+  ['Ils sortent la classe ?', "Est-ce qu'ils sortent la classe ?", ['Est-ce', "qu'", 'ils', 'sortent', 'la', 'classe'], "qu'"],
+  ['Vous allez au musée ?', 'Est-ce que vous allez au musée ?', ['Est-ce', 'que', 'vous', 'allez', 'au', 'musée'], 'que'],
+  ['Léa adore les crêpes ?', 'Est-ce que Léa adore les crêpes ?', ['Est-ce', 'que', 'Léa', 'adore', 'les', 'crêpes'], 'que'],
+  ["Elles viennent d'Inde ?", "Est-ce qu'elles viennent d'Inde ?", ['Est-ce', "qu'", 'elles', 'viennent', "d'Inde"], "qu'"],
+  ['Vous cherchez un livre ?', 'Est-ce que vous cherchez un livre ?', ['Est-ce', 'que', 'vous', 'cherchez', 'un', 'livre'], 'que'],
+  ['Sacha étudie le français ?', 'Est-ce que Sacha étudie le français ?', ['Est-ce', 'que', 'Sacha', 'étudie', 'le', 'français'], 'que'],
+].map(([st, fr, tokens, ans], i) => ({ id: 'e' + (i + 1), st, fr, en: st, tokens, ans }));
+
+// Exercise D: answer as in the example. Pictures: stylo (example), gommes, robe, tv, garcons, chien
+const DQ = [
+  { id: 'd1', ic: 'stylo', q: "Est-ce que c'est une règle ?", fr: "Non, ce n'est pas une règle. C'est un stylo.", bad: ["Oui, c'est une règle.", "Non, ce n'est pas un stylo. C'est une règle.", 'Oui, ce sont des stylos.'] },
+  { id: 'd2', ic: 'gommes', q: 'Est-ce que ce sont des gommes ?', fr: 'Oui, ce sont des gommes.', bad: ["Oui, c'est une gomme.", 'Non, ce ne sont pas des gommes.', "Non, ce n'est pas une gomme."] },
+  { id: 'd3', ic: 'robe', q: "Est-ce que c'est une robe ?", fr: "Oui, c'est une robe.", bad: ["Non, ce n'est pas une robe.", 'Oui, ce sont des robes.', 'Non, ce ne sont pas des robes.'] },
+  { id: 'd4', ic: 'tv', q: "Est-ce que c'est un ordinateur ?", fr: "Non, ce n'est pas un ordinateur. C'est une télévision.", bad: ["Oui, c'est un ordinateur.", "Non, ce n'est pas une télévision. C'est un ordinateur.", 'Non, ce ne sont pas des ordinateurs. Ce sont des télévisions.'] },
+  { id: 'd5', ic: 'garcons', q: 'Est-ce que ce sont des filles ?', fr: 'Non, ce ne sont pas des filles. Ce sont des garçons.', bad: ['Oui, ce sont des filles.', "Non, ce n'est pas une fille. C'est un garçon.", 'Non, ce ne sont pas des garçons. Ce sont des filles.'] },
+  { id: 'd6', ic: 'chien', q: "Est-ce que c'est un chat ?", fr: "Non, ce n'est pas un chat. C'est un chien.", bad: ["Oui, c'est un chat.", "Non, ce n'est pas un chien. C'est un chat.", 'Non, ce ne sont pas des chats. Ce sont des chiens.'] },
+];
+</script>
+<script>(function () {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])).replace(/ \?/g, '&nbsp;?');
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+const state = {
+  name: store.get('bib6_name', ''),
+  len: store.get('bib6_len', 'all'),
+  mode: store.get('bib6_mode', 'choose'),
+  weakOnly: false,
+  miss: new Set(store.get('bib6_miss', [])),
+  hideEn: false
+};
+const save = () => { store.set('bib6_name', state.name); store.set('bib6_len', state.len); store.set('bib6_mode', state.mode); store.set('bib6_miss', [...state.miss]); };
+const byId = Object.fromEntries(W.map(w => [w.id, w]));
+const AUD = new Set(typeof AUDIO_IDS !== 'undefined' ? AUDIO_IDS : []);
+const app = $('#app');
+
+/* ---------- pictures ---------- */
+const pic = (id, cls = 'pic') => `<svg class="${cls}" viewBox="0 0 64 64" role="img" aria-label="${esc(byId[id] ? byId[id].en : id)}">${ICONS[id] || ''}</svg>`;
+
+/* ---------- audio: ElevenLabs mp3 when available (audio/<id>.mp3), device French voice otherwise ---------- */
+let curAudio = null, frVoice = null;
+function loadVoice() { const v = window.speechSynthesis ? speechSynthesis.getVoices() : []; frVoice = v.find(x => /^fr[-_]FR/i.test(x.lang)) || v.find(x => /^fr/i.test(x.lang)) || null; }
+if ('speechSynthesis' in window) { loadVoice(); speechSynthesis.onvoiceschanged = loadVoice; }
+function tts(text, slow) {
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'fr-FR'; if (frVoice) u.voice = frVoice; u.rate = slow ? 0.55 : 0.85;
+  speechSynthesis.speak(u);
+}
+function play(key, text, slow) {
+  try { if (curAudio) { curAudio.pause(); curAudio = null; } if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) {}
+  if (AUD.has(key)) {
+    const a = new Audio('audio/' + key + '.mp3');
+    a.playbackRate = slow ? 0.62 : 1; a.preservesPitch = true; a.mozPreservesPitch = true; a.webkitPreservesPitch = true;
+    a.onerror = () => tts(text, slow);
+    curAudio = a;
+    const p = a.play(); if (p && p.catch) p.catch(() => tts(text, slow));
+  } else tts(text, slow);
+}
+const audBtns = (key, text) => `<span class="ab"><button class="aud" data-play="${esc(key)}" data-text="${esc(text)}" aria-label="Écouter">🔊</button><button class="aud slow" data-play="${esc(key)}" data-text="${esc(text)}" data-slow="1" aria-label="Écouter lentement">🐢</button></span>`;
+let ac;
+function beep(ok) {
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const o = ac.createOscillator(), g = ac.createGain(); o.connect(g); g.connect(ac.destination); const t = ac.currentTime;
+    if (ok) { o.frequency.setValueAtTime(660, t); o.frequency.setValueAtTime(880, t + .1); g.gain.setValueAtTime(.14, t); g.gain.exponentialRampToValueAtTime(.001, t + .3); o.start(t); o.stop(t + .32); }
+    else { o.type = 'sawtooth'; o.frequency.setValueAtTime(170, t); g.gain.setValueAtTime(.08, t); g.gain.exponentialRampToValueAtTime(.001, t + .25); o.start(t); o.stop(t + .27); }
+  } catch (e) {}
+}
+function toast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2200); }
+
+/* ---------- text helpers ---------- */
+const clean = s => s.toLowerCase().replace(/[’‘`´]/g, "'").replace(/\s+/g, ' ').trim();
+const loose = s => clean(s).replace(/-/g, ' ').replace(/[.!?,]/g, '').replace(/\s+/g, ' ').trim();
+const deacc = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '');
+const noArt = s => s.replace(/^(le|la|les|l') ?/, '');
+const VOW = /[aeiouyàâäéèêëîïôöùûüœæ]/i, LET = /[a-zàâäéèêëîïôöùûüœæç]/i;
+function mask(s, mode) {
+  return [...s].map(ch => {
+    if (ch === ' ') return '<span class="sp"></span>';
+    if (!LET.test(ch)) return `<span class="p">${esc(ch)}</span>`;
+    const hide = mode === 'vow' ? VOW.test(ch) : !VOW.test(ch);
+    return hide ? '<span class="bl"></span>' : `<span class="ch">${esc(ch)}</span>`;
+  }).join('');
+}
+function judge(input, q) {
+  const answers = [q.answer, ...(q.alts || [])];
+  const v = loose(input);
+  if (answers.some(a => loose(a) === v)) return 'ok';
+  if (answers.some(a => deacc(loose(a)) === deacc(v))) return 'accent';
+  if (!q.sentence && answers.some(a => noArt(loose(a)) === v || deacc(noArt(loose(a))) === deacc(v))) return 'article';
+  return 'wrong';
+}
+
+/* ---------- pools ---------- */
+function pickN(p) { const n = state.len === 'all' ? p.length : Math.min(state.len, p.length); return shuffle(p).slice(0, n); }
+function wordPool() { let p = W.slice(); if (state.weakOnly) p = p.filter(w => state.miss.has(w.id)); return p; }
+function distract(w, n) { return shuffle(W.filter(x => x.id !== w.id)).slice(0, n); }
+const mcqOpts = (okHtml, badHtml) => shuffle([{ ok: true, html: okHtml }, ...badHtml.map(h => ({ ok: false, html: h }))]);
+const sub = s => ({ id: s.id, fr: s.fr, en: s.en });
+
+/* ---------- activities ---------- */
+const ACT = [
+  /* — Vocabulaire — */
+  { id: 'vowels', sec: 'vocab', grp: 'Orthographe', em: '🔤', c: '#2f6fd6', fr: 'Voyelles manquantes', en: 'Missing vowels — type the whole word', src: wordPool,
+    q: w => ({ kind: 'type', wid: w.id, key: w.id, text: w.fr, answer: w.fr, instr: 'Les voyelles ont disparu ! Écris le mot complet.',
+      prompt: `${pic(w.id)}<div class="mask">${mask(w.fr, 'vow')}</div><div class="sub">${esc(w.en)}</div>${audBtns(w.id, w.fr)}` }) },
+  { id: 'consonants', sec: 'vocab', grp: 'Orthographe', em: '🔡', c: '#2f6fd6', fr: 'Consonnes manquantes', en: 'Missing consonants — type the whole word', src: wordPool,
+    q: w => ({ kind: 'type', wid: w.id, key: w.id, text: w.fr, answer: w.fr, instr: 'Les consonnes ont disparu ! Écris le mot complet.',
+      prompt: `${pic(w.id)}<div class="mask">${mask(w.fr, 'con')}</div><div class="sub">${esc(w.en)}</div>${audBtns(w.id, w.fr)}` }) },
+  { id: 'dictee', sec: 'vocab', grp: 'Orthographe', em: '👂', c: '#2f6fd6', fr: 'Dictée de mots', en: 'Dictation — listen and write', src: wordPool,
+    q: w => ({ kind: 'type', wid: w.id, key: w.id, text: w.fr, answer: w.fr, instr: "Écoute et écris le mot (avec l'article).", after: pic(w.id),
+      prompt: `<div class="big">🎧</div>${audBtns(w.id, w.fr)}<div class="note">Tu peux écouter plusieurs fois. 🐢 = lent</div>` }) },
+  { id: 'listen', sec: 'vocab', grp: 'Prononciation', em: '🎧', c: '#e8890c', fr: 'Écoute et choisis', en: 'Listen and pick the picture', src: wordPool,
+    q: w => ({ kind: 'mcq', wid: w.id, key: w.id, text: w.fr, instr: 'Écoute. Quelle image correspond ?', autoplay: true, grid: true,
+      prompt: `<div class="big">🎧</div>${audBtns(w.id, w.fr)}`, opts: mcqOpts(pic(w.id), distract(w, 3).map(o => pic(o.id))) }) },
+  { id: 'fr2pic', sec: 'vocab', grp: 'Prononciation', em: '🖼️', c: '#e8890c', fr: "Trouve l'image", en: 'Read / hear the word — pick the picture', src: wordPool,
+    q: w => ({ kind: 'mcq', wid: w.id, key: w.id, text: w.fr, instr: 'Quelle image correspond à ce mot ?', grid: true,
+      prompt: `<div class="big">${esc(w.fr)}</div>${audBtns(w.id, w.fr)}`, opts: mcqOpts(pic(w.id), distract(w, 3).map(o => pic(o.id))) }) },
+  { id: 'pic2fr', sec: 'vocab', grp: 'Images', em: '❓', c: '#7b52c9', fr: 'Quel est ce mot ?', en: 'Picture → French word', src: wordPool,
+    q: w => state.mode === 'type'
+      ? { kind: 'type', wid: w.id, key: w.id, text: w.fr, answer: w.fr, instr: "Écris le mot en français (avec l'article).", prompt: pic(w.id) }
+      : { kind: 'mcq', wid: w.id, key: w.id, text: w.fr, instr: 'Quel est ce mot ?', prompt: pic(w.id), opts: mcqOpts(esc(w.fr), distract(w, 3).map(o => esc(o.fr))) } },
+  { id: 'fr2en', sec: 'vocab', grp: 'Sens', em: '🇫🇷➡️🇬🇧', c: '#13a39a', fr: 'Français → Anglais', en: 'What does it mean?', src: wordPool,
+    q: w => ({ kind: 'mcq', wid: w.id, key: w.id, text: w.fr, instr: 'Que veut dire ce mot en anglais ?',
+      prompt: `<div class="big">${esc(w.fr)}</div>${audBtns(w.id, w.fr)}`, opts: mcqOpts(esc(w.en), distract(w, 3).map(o => esc(o.en))) }) },
+  { id: 'en2fr', sec: 'vocab', grp: 'Sens', em: '🇬🇧➡️🇫🇷', c: '#13a39a', fr: 'Anglais → Français', en: 'How do you say it in French?', src: wordPool,
+    q: w => state.mode === 'type'
+      ? { kind: 'type', wid: w.id, key: w.id, text: w.fr, answer: w.fr, instr: "Écris en français (avec l'article).", prompt: `<div class="big">${esc(w.en)}</div>` }
+      : { kind: 'mcq', wid: w.id, key: w.id, text: w.fr, instr: 'Comment dit-on en français ?', prompt: `<div class="big">${esc(w.en)}</div>`, opts: mcqOpts(esc(w.fr), distract(w, 3).map(o => esc(o.fr))) } },
+
+  /* — Questions courantes — */
+  { id: 'qfr2en', sec: 'quest', grp: 'Comprendre', em: '🇫🇷➡️🇬🇧', c: '#13a39a', fr: 'Question → Anglais', en: 'What does the question mean?', src: () => QS,
+    q: s => ({ kind: 'mcq', sid: s.id, key: s.id, text: s.fr, instr: 'Que veut dire cette question ?', prompt: `<div class="big">${esc(s.fr)}</div>${audBtns(s.id, s.fr)}`,
+      opts: mcqOpts(esc(s.en), shuffle(QS.filter(x => x.id !== s.id)).slice(0, 3).map(o => esc(o.en))) }) },
+  { id: 'qen2fr', sec: 'quest', grp: 'Comprendre', em: '🇬🇧➡️🇫🇷', c: '#13a39a', fr: 'Anglais → Question', en: 'How do you ask it in French?', src: () => QS,
+    q: s => state.mode === 'type'
+      ? { kind: 'type', sid: s.id, key: s.id, text: s.fr, answer: s.fr, sentence: true, instr: 'Écris la question en français.', prompt: `<div class="big">${esc(s.en)}</div>` }
+      : { kind: 'mcq', sid: s.id, key: s.id, text: s.fr, instr: 'Comment pose-t-on cette question en français ?', prompt: `<div class="big">${esc(s.en)}</div>`,
+          opts: mcqOpts(esc(s.fr), shuffle(QS.filter(x => x.id !== s.id)).slice(0, 3).map(o => esc(o.fr))) } },
+  { id: 'qgap', sec: 'quest', grp: 'Écrire', em: '✏️', c: '#c2453a', fr: 'Complète la question', en: 'Fill the gap', src: () => QS,
+    q: s => ({ kind: 'mcq', sid: s.id, key: s.id, text: s.fr, tr: s.fr, instr: "Regarde l'anglais. Choisis le mot qui manque.",
+      prompt: `<div class="big" style="font-size:24px">${esc(s.pre)}<span style="border-bottom:4px solid var(--amber);padding:0 28px">&nbsp;</span>${esc(s.post)}</div><div class="sub">${esc(s.en)}</div>${audBtns(s.id, s.fr)}`,
+      opts: shuffle(s.opts).map(o => ({ ok: o === s.gap, html: esc(o) })) }) },
+  { id: 'qorder', sec: 'quest', grp: 'Écrire', em: '🧩', c: '#c2453a', fr: "Remets dans l'ordre", en: 'Unscramble the question', src: () => QS,
+    q: s => ({ kind: 'order', sid: s.id, key: s.id, text: s.fr, answer: s.fr, tr: s.en, tokens: s.tokens, instr: 'Touche les mots pour refaire la question.',
+      prompt: `<div class="sub">${esc(s.en)}</div>${audBtns(s.id, s.fr)}` }) },
+  { id: 'qdict', sec: 'quest', grp: 'Écrire', em: '📝', c: '#c2453a', fr: 'Dictée de questions', en: 'Question dictation', src: () => QS,
+    q: s => ({ kind: 'type', sid: s.id, key: s.id, text: s.fr, answer: s.fr, tr: s.en, sentence: true, instr: 'Écoute la question et écris-la en entier.',
+      prompt: `<div class="big">🎧</div>${audBtns(s.id, s.fr)}<div class="note">Majuscule et point d'interrogation ne comptent pas. Les accents, oui !</div>` }) },
+  { id: 'qmake', sec: 'quest', grp: 'Exercice C', em: '❔', c: '#7b52c9', fr: 'Fais la question', en: 'Make a question for the answer (exercise C)', src: () => PAIRS,
+    q: p => state.mode === 'type'
+      ? { kind: 'type', sid: p.id, key: p.id, text: p.q, answer: p.q, tr: p.a, sentence: true, instr: 'Écris la question pour cette réponse.', prompt: `<div class="big">${esc(p.a)}</div>` }
+      : { kind: 'mcq', sid: p.id, key: p.id, text: p.q, tr: p.a, instr: 'Quelle est la question pour cette réponse ?', prompt: `<div class="big">${esc(p.a)}</div>`,
+          opts: mcqOpts(esc(p.q), shuffle([...new Set(PAIRS.map(x => x.q).filter(x => x !== p.q))]).slice(0, 3).map(esc)) } },
+  { id: 'match', sec: 'quest', grp: 'Exercice B', em: '🔗', c: '#e8890c', fr: 'Relie les questions et les réponses', en: 'Match questions and answers (exercise B)', special: true },
+
+  /* — Est-ce que — */
+  { id: 'quque', sec: 'est', grp: 'Que ou qu\' ?', em: '🔀', c: '#2f6fd6', fr: "Est-ce que ou est-ce qu' ?", en: 'Choose que or qu\'', src: () => TRANS,
+    q: t => {
+      const rest = t.fr.replace(/^Est-ce (que|qu')\s?/, '');
+      return { kind: 'mcq', sid: t.id, key: t.id, text: t.fr, tr: t.fr, instr: "Voyelle ou consonne ? Choisis « que » ou « qu' ».",
+        prompt: `<div class="sub">${esc(t.st)}</div><div class="big" style="font-size:24px">Est-ce <span style="border-bottom:4px solid var(--amber);padding:0 26px">&nbsp;</span>${esc(rest)}</div>${audBtns(t.id, t.fr)}`,
+        opts: ['que', "qu'"].map(o => ({ ok: o === t.ans, html: esc(o) })) };
+    } },
+  { id: 'build', sec: 'est', grp: 'Exercice E', em: '🧱', c: '#c2453a', fr: 'Construis la question', en: "Build the question with est-ce que / est-ce qu'", src: () => TRANS,
+    q: t => ({ kind: 'order', sid: t.id, key: t.id, text: t.fr, answer: t.fr, tr: t.st, tokens: t.tokens, extra: [t.ans === 'que' ? "qu'" : 'que'], instr: "Transforme avec « est-ce que » ou « est-ce qu' ». Un mot est en trop !",
+      prompt: `<div class="big" style="font-size:24px">${esc(t.st)}</div>${audBtns(t.id, t.fr)}` }) },
+  { id: 'transform', sec: 'est', grp: 'Exercice E', em: '✍️', c: '#c2453a', fr: 'Écris la question', en: 'Type the question (exercise E)', src: () => TRANS,
+    q: t => ({ kind: 'type', sid: t.id, key: t.id, text: t.fr, answer: t.fr, tr: t.st, sentence: true, instr: "Transforme en question avec « est-ce que » ou « est-ce qu' ».",
+      prompt: `<div class="big" style="font-size:24px">${esc(t.st)}</div>` }) },
+  { id: 'danswer', sec: 'est', grp: 'Exercice D', em: '🖼️', c: '#13a39a', fr: 'Réponds avec l\'image', en: 'Answer the question about the picture (exercise D)', src: () => DQ,
+    q: d => state.mode === 'type'
+      ? { kind: 'type', sid: d.id, key: d.id, text: d.fr, answer: d.fr, tr: d.q, sentence: true, instr: 'Réponds comme dans l\'exemple. Écris les deux phrases si la réponse est non.', prompt: `${pic(d.ic)}<div class="big" style="font-size:22px">${esc(d.q)}</div>${d.id === 'd1' ? '<div class="note">Modèle · Example</div>' : ''}` }
+      : { kind: 'mcq', sid: d.id, key: d.id, text: d.fr, tr: d.q, instr: "Regarde l'image. Quelle est la bonne réponse ?", prompt: `${pic(d.ic)}<div class="big" style="font-size:22px">${esc(d.q)}</div>${d.id === 'd1' ? '<div class="note">Modèle · Example</div>' : ''}`,
+          opts: mcqOpts(esc(d.fr), d.bad.map(esc)) } },
+];
+const actById = Object.fromEntries(ACT.map(a => [a.id, a]));
+// fill in 'en' on the exercise D items so the results screen can show the question
+DQ.forEach(d => { d.en = d.q; });
+
+/* ---------- screens ---------- */
+const SECS = [
+  { id: 'vocab', em: '📚', c: '#14284b', fr: 'Vocabulaire', en: 'Words used at the library' },
+  { id: 'quest', em: '❓', c: '#14284b', fr: 'Les questions courantes', en: 'Common questions' },
+  { id: 'est', em: '🔀', c: '#14284b', fr: "Est-ce que…", en: 'Turn a statement into a question' },
+];
+function home() {
+  const card = a => `<button class="act" style="--c:${a.c}" data-act="${a.id}"><span class="em">${a.em}</span><span><b>${a.fr}</b><small>${a.en}</small></span></button>`;
+  const learnCards = {
+    vocab: [{ id: 'learn', em: '📖', c: '#14284b', fr: 'Les notes du chapitre', en: 'Words, questions and the est-ce que rule' }, { id: 'flash', em: '🃏', c: '#14284b', fr: 'Flashcards', en: 'Listen, repeat aloud, flip, self-check' }],
+    quest: [], est: []
+  };
+  const sections = SECS.map(s => {
+    const acts = ACT.filter(a => a.sec === s.id);
+    return `<h2>${s.em} ${s.fr} <span style="text-transform:none;letter-spacing:0;font-weight:600">· ${s.en}</span></h2><div class="grid">${[...learnCards[s.id], ...acts].map(card).join('')}</div>`;
+  }).join('');
+  app.innerHTML = `
+  <div class="hero"><div class="badge">📚</div>${/^\/resources\//.test(location.pathname) ? '<a href="/resources/#g6" style="color:#fff;font-size:13px;font-weight:700;text-decoration:none;display:inline-block;margin-bottom:8px;opacity:.9">← Resources</a><br>' : ''}<span class="tag">GRADE 6 · CHAPITRE 8 · RÉVISION</span><h1>Une visite à la bibliothèque</h1><p>Vocabulaire · Questions · Est-ce que<br>French with Haresh</p></div>
+  <div class="card"><b>Ton prénom · Your name</b><div style="margin-top:8px"><input type="text" id="nm" placeholder="Écris ton prénom…" value="${esc(state.name)}" autocomplete="off"></div></div>
+  <div class="row" style="justify-content:space-between;margin-top:14px">
+    <div><div class="note" style="margin:0 0 4px">Nombre de questions</div><div class="seg" id="len">${[5, 8, 'all'].map(n => `<button data-len="${n}" class="${state.len == n ? 'on' : ''}">${n === 'all' ? 'Tous' : n}</button>`).join('')}</div></div>
+    <div><div class="note" style="margin:0 0 4px">Réponses · Answers</div><div class="seg" id="mode"><button data-mode="choose" class="${state.mode === 'choose' ? 'on' : ''}">Choisir</button><button data-mode="type" class="${state.mode === 'type' ? 'on' : ''}">Écrire ✍️</button></div></div>
+  </div>
+  ${state.miss.size ? `<div class="row" style="margin-top:10px"><button class="chip ${state.weakOnly ? 'on' : ''}" data-weak="1">🔁 Mes mots à revoir (${state.miss.size})</button></div>${state.weakOnly ? '<p class="note">Seulement tes mots à revoir (activités de vocabulaire).</p>' : ''}` : ''}
+  ${sections}
+  <p class="note" style="text-align:center;margin-top:28px">🔊 normal · 🐢 lent</p>`;
+}
+
+/* ---------- notes of the chapter ---------- */
+function learn() {
+  const rows = W.map(w => `<div class="lrow ${state.hideEn ? 'hide' : ''}"><div class="pic">${pic(w.id)}</div><div class="t"><b>${esc(w.fr)}</b><small>${esc(w.en)}</small><small class="pr">🗣 ${esc(w.pr)}</small></div>${audBtns(w.id, w.fr)}</div>`).join('');
+  const titles = TITLES.map((t, i) => `<div class="lrow ${state.hideEn ? 'hide' : ''}"><div class="t"><b style="font-size:16px">${esc(t.fr)}</b><small>${esc(t.en)}</small><small class="pr">🗣 ${esc(t.pr)}</small></div>${audBtns('t' + (i + 1), t.fr)}</div>`).join('');
+  const qs = QS.map(s => `<div class="lrow ${state.hideEn ? 'hide' : ''}"><div class="t"><b style="font-size:17px">${esc(s.fr)}</b><small>${esc(s.en)}</small></div>${audBtns(s.id, s.fr)}</div>`).join('');
+  const ex = [TRANS[0], TRANS[1]].map(t => `<div style="margin:8px 0"><span class="mut">${esc(t.st)}</span> ➜ <b>${esc(t.fr)}</b></div>`).join('');
+  app.innerHTML = `<div class="top"><button class="back" data-home="1">←</button><b style="flex:1">Les notes du chapitre</b><button class="chip ${state.hideEn ? 'on' : ''}" data-hide="1">Cacher l'anglais</button></div>
+  <div class="gh"><span style="font-size:24px">📚</span>Vocabulaire <small style="color:var(--mut);font-weight:600">· Quelques mots utilisés à la bibliothèque</small></div><div class="card">${rows}</div>
+  <div class="gh"><span style="font-size:24px">🏷️</span>Titres <small style="color:var(--mut);font-weight:600">· Chapter titles</small></div><div class="card">${titles}</div>
+  <div class="gh"><span style="font-size:24px">❓</span>Questions courantes <small style="color:var(--mut);font-weight:600">· Commonly-used sentences</small></div><div class="card">${qs}</div>
+  <div class="gh"><span style="font-size:24px">🔀</span>Est-ce que <small style="color:var(--mut);font-weight:600">· Interrogation</small></div>
+  <div class="card rule"><p style="margin:0 0 6px">Pour poser une question, on peut mettre <b>Est-ce que</b> devant la phrase.<br><small class="mut">To ask a question, put <b>Est-ce que</b> in front of the sentence.</small></p>
+  <p style="margin:6px 0"><b>Est-ce que</b> + consonne &nbsp;·&nbsp; <b>Est-ce qu'</b> + voyelle (il, ils, elle, elles…)</p>${ex}</div>`;
+}
+
+/* ---------- flashcards ---------- */
+function flash(items) {
+  const p = wordPool(); if (!items && !p.length) return toast('Pas de mots à revoir !');
+  const deck = items || shuffle(p);
+  let i = 0, known = [];
+  const step = () => {
+    if (i >= deck.length) return finish({ title: 'Flashcards', total: deck.length, score: known.length, rows: deck.map(w => ({ w, ok: known.includes(w) })), again: () => flash(), redo: ws => flash(ws) });
+    const w = deck[i];
+    app.innerHTML = `<div class="top"><button class="back" data-home="1">←</button><div class="bar"><i style="width:${i / deck.length * 100}%"></i></div><div class="score">${i + 1}/${deck.length}</div></div>
+    <div class="fc" id="fc"><div class="pic-wrap">${pic(w.id, 'pic')}</div><div class="big" style="margin-top:8px">${esc(w.fr)}</div><div id="back" style="margin-top:6px"></div>${audBtns(w.id, w.fr)}<div class="say">🗣️ Écoute, puis répète à voix haute !<br>Listen, then say it aloud!</div><div class="note">Touche la carte pour voir l'anglais · Tap the card for English</div></div>
+    <div class="two" id="two" hidden><button class="good" id="yes">✓ Je sais</button><button class="bad" id="no">↻ À revoir</button></div>`;
+    setTimeout(() => play(w.id, w.fr), 250);
+    $('#fc').addEventListener('click', e => { if (e.target.closest('[data-play]')) return; $('#back').innerHTML = `<div class="en">${esc(w.en)}</div><div class="note" style="margin:2px 0 0">🗣 ${esc(w.pr)}</div>`; $('#two').hidden = false; });
+    $('#yes').onclick = () => { known.push(w); state.miss.delete(w.id); save(); i++; step(); };
+    $('#no').onclick = () => { state.miss.add(w.id); save(); i++; step(); };
+  };
+  step();
+}
+
+/* ---------- quiz engine ---------- */
+function startAct(id, items) {
+  const a = actById[id];
+  if (a.special) return match();
+  let list = items;
+  if (!list) {
+    const src = a.src();
+    if (!src.length) { toast('Pas de mots à revoir !'); return; }
+    list = pickN(src);
+  }
+  runQuiz(a, list.map(x => ({ ...a.q(x), item: x })));
+}
+
+function runQuiz(a, qs) {
+  let i = 0, score = 0, streak = 0; const res = [];
+  const next = () => {
+    if (i >= qs.length) {
+      return finish({ title: a.fr, total: qs.length, score, rows: qs.map((q, k) => ({ w: q.wid ? q.item : null, s: q.sid ? q.item : null, ok: res[k] })),
+        again: () => startAct(a.id), redo: items => startAct(a.id, items) });
+    }
+    const q = qs[i]; window.__cur = q;
+    app.innerHTML = `<div class="top"><button class="back" data-home="1">←</button><div class="bar"><i style="width:${i / qs.length * 100}%"></i></div><div class="score">⭐ ${score}${streak >= 3 ? ' 🔥' + streak : ''}</div></div>
+    <div class="card q"><div class="qtitle">${i + 1}/${qs.length} · ${esc(q.instr || '')}</div><div class="prompt" id="prompt">${q.prompt}</div><div id="ans"></div><div class="fb" id="fb"></div><button class="next" id="nx" hidden>Suivant →</button></div>`;
+    if (q.autoplay) setTimeout(() => play(q.key, q.text), 300);
+    if (q.kind === 'mcq') mcq(q); else if (q.kind === 'type') typeQ(q); else order(q);
+  };
+  const done = (q, ok, extra) => {
+    res[i] = ok; if (ok) { score++; streak++; } else streak = 0;
+    if (q.wid) { if (ok) state.miss.delete(q.wid); else state.miss.add(q.wid); save(); }
+    beep(ok);
+    const fb = $('#fb');
+    fb.className = 'fb ' + (ok ? 'ok' : 'ko');
+    const ans = q.kind === 'mcq' ? '' : esc(q.answer);
+    const tr = q.tr ? `<span class="tr">${esc(q.tr)}</span>` : (q.wid ? `<span class="tr">${esc(byId[q.wid].en)}</span>` : '');
+    fb.innerHTML = (ok ? '✔ Bravo !' : '✘ ' + (q.kind === 'mcq' ? 'Pas tout à fait.' : 'La bonne réponse : <b>' + ans + '</b>')) + (extra || '') + tr;
+    if (q.after) $('#prompt').insertAdjacentHTML('beforeend', q.after);
+    if (q.key) setTimeout(() => play(q.key, q.text), 150);
+    const nx = $('#nx'); nx.hidden = false; nx.focus();
+    nx.onclick = () => { i++; next(); };
+  };
+  function mcq(q) {
+    const html = q.opts.map((o, k) => `<button class="opt" data-k="${k}">${o.html}</button>`).join('');
+    const long = q.opts.some(o => o.html.length > 24 && !o.html.startsWith('<svg'));
+    $('#ans').innerHTML = `<div class="opts ${q.grid ? '' : (long ? 'one' : '')}">${html}</div>`;
+    $$('.opt').forEach(b => b.onclick = () => {
+      const o = q.opts[+b.dataset.k]; $$('.opt').forEach(x => x.disabled = true);
+      $$('.opt').forEach((x, k) => { if (q.opts[k].ok) x.classList.add('ok'); else if (x !== b) x.classList.add('dim'); });
+      if (!o.ok) b.classList.add('ko', 'shake'); else b.classList.add('pop');
+      done(q, o.ok);
+    });
+  }
+  function typeQ(q) {
+    let tries = 0;
+    $('#ans').innerHTML = `<div class="typebox"><input type="text" id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${q.sentence ? 'Écris la phrase…' : 'Écris ici…'}"><button id="chk">Vérifier</button></div>
+    <div class="acc">${['é', 'è', 'ê', 'à', 'â', 'ç', 'î', 'ô', 'û', 'ù', 'ï', 'ë', 'œ', "'"].map(c => `<button data-ch="${c}">${c}</button>`).join('')}</div>`;
+    const inp = $('#inp'); if (!/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) inp.focus();
+    $$('.acc button').forEach(b => b.onclick = () => { const s = inp.selectionStart == null ? inp.value.length : inp.selectionStart; inp.value = inp.value.slice(0, s) + b.dataset.ch + inp.value.slice(inp.selectionEnd == null ? s : inp.selectionEnd); inp.focus(); inp.setSelectionRange(s + 1, s + 1); });
+    const submit = () => {
+      const v = inp.value; if (!v.trim()) return;
+      const r = judge(v, q);
+      if (r === 'ok') { inp.classList.add('inok'); inp.disabled = true; $('#chk').disabled = true; $$('.acc button').forEach(b => b.disabled = true); return done(q, true, tries ? ' <span class="tr">(au 2e essai)</span>' : ''); }
+      tries++;
+      inp.classList.add('inko', 'shake'); setTimeout(() => inp.classList.remove('shake', 'inko'), 450);
+      beep(false);
+      if (tries >= 2) {
+        inp.disabled = true; $('#chk').disabled = true; $$('.acc button').forEach(b => b.disabled = true);
+        let extra = '';
+        if (q.sentence) extra = '<div class="diff" style="margin-top:6px">' + diffSent(v, q.answer) + '</div>';
+        return done(q, false, extra);
+      }
+      const fb = $('#fb'); fb.className = 'fb ko';
+      fb.textContent = r === 'accent' ? '🧐 Presque ! Vérifie les accents (é è ê à ç …).' : r === 'article' ? "🧐 N'oublie pas l'article : le / la / les / l'." : '🤔 Pas tout à fait. Essaie encore !' + (q.sentence ? '' : ' Commence par « ' + q.answer.slice(0, 2) + '… »');
+    };
+    $('#chk').onclick = submit; inp.onkeydown = e => { if (e.key === 'Enter') submit(); };
+  }
+  function order(q) {
+    const toks = shuffle(q.tokens.concat(q.extra || []).map((t, k) => ({ t, k })));
+    let line = [];
+    $('#ans').innerHTML = `<div class="line" id="line"></div><div class="words" id="pool"></div><button id="chk" style="display:block;margin:14px auto 0">Vérifier</button>`;
+    const draw = () => {
+      $('#line').innerHTML = line.map(o => `<button class="tok in" data-k="${o.k}">${esc(o.t)}</button>`).join('');
+      $('#pool').innerHTML = toks.filter(o => !line.includes(o)).map(o => `<button class="tok" data-k="${o.k}">${esc(o.t)}</button>`).join('');
+      $$('#line .tok').forEach(b => b.onclick = () => { line = line.filter(o => o.k !== +b.dataset.k); draw(); });
+      $$('#pool .tok').forEach(b => b.onclick = () => { line.push(toks.find(o => o.k === +b.dataset.k)); draw(); });
+    };
+    draw();
+    let tries = 0;
+    $('#chk').onclick = () => {
+      if (line.length < q.tokens.length) { const fb = $('#fb'); fb.className = 'fb ko'; fb.textContent = 'Il manque des mots !'; return; }
+      const ok = line.map(o => o.t).join(' ') === q.tokens.join(' ');
+      if (ok) { $('#chk').hidden = true; $('#line').classList.add('inok'); $('#pool').innerHTML = ''; return done(q, true); }
+      tries++; beep(false); $('#line').classList.add('shake'); setTimeout(() => $('#line').classList.remove('shake'), 400);
+      if (tries >= 2) { $('#chk').hidden = true; $('#pool').innerHTML = ''; $('#line').innerHTML = q.tokens.map(t => `<button class="tok in" disabled>${esc(t)}</button>`).join(''); return done(q, false); }
+      const fb = $('#fb'); fb.className = 'fb ko'; fb.textContent = '🤔 Pas encore. Essaie encore !';
+    };
+  }
+  next();
+}
+function diffSent(input, answer) {
+  const norm = s => clean(s).replace(/[.!?,]/g, '').trim().split(' ').filter(Boolean);
+  const A = norm(answer), I = norm(input);
+  const orig = answer.replace(/\s*[.?!]$/, '').split(' ');
+  return orig.map((w, k) => `<span class="${I[k] === A[k] ? 'g' : 'r'}">${esc(w)}</span>`).join(' ') + '<div class="note">Vert = bien · Rouge = à corriger</div>';
+}
+
+/* ---------- exercise B: match the questions with the answers ---------- */
+function match() {
+  let sel = null; const done = new Set(), first = new Set(), tried = new Set();
+  const L = 'abcdef';
+  const draw = () => {
+    app.innerHTML = `<div class="top"><button class="back" data-home="1">←</button><div class="bar"><i style="width:${done.size / 6 * 100}%"></i></div><div class="score">${done.size}/6</div></div>
+    <div class="card"><b>🔗 Reliez les questions avec les réponses.</b><div class="note">Match the questions with the answers. 1) Touche une question · 2) Touche sa réponse.</div>
+    <div class="mt"><div>${B_Q.map((q, i) => `<button class="mq ${sel === i ? 'sel' : ''} ${done.has(i) ? 'done' : ''}" data-mq="${i}"><b>${i + 1}.</b> ${esc(q)}</button>`).join('')}</div>
+    <div>${B_A.map((a, j) => { const qi = B_KEY.findIndex((k, i) => k === j && done.has(i)); return `<button class="ma ${qi >= 0 ? 'done' : ''}" data-ma="${j}" ${qi >= 0 ? 'disabled' : ''}><b>${L[j]}.</b> ${esc(a)}${qi >= 0 ? ` <span class="lk">← ${qi + 1}</span>` : ''}</button>`; }).join('')}</div></div><div class="fb" id="fb"></div></div>`;
+    $$('.mq').forEach(b => b.onclick = () => { const i = +b.dataset.mq; if (done.has(i)) return; sel = i; play('b' + i, B_Q[i]); draw(); });
+    $$('.ma').forEach(b => b.onclick = () => {
+      const j = +b.dataset.ma;
+      if (sel === null) { const fb = $('#fb'); fb.className = 'fb ko'; fb.textContent = "Touche d'abord une question."; return; }
+      if (B_KEY[sel] === j) { beep(true); if (!tried.has(sel)) first.add(sel); done.add(sel); play('ba' + j, B_A[j]); sel = null; if (done.size === 6) return setTimeout(end, 700); draw(); }
+      else { beep(false); tried.add(sel); b.classList.add('shake'); const fb = $('#fb'); fb.className = 'fb ko'; fb.textContent = '✘ Essaie encore !'; }
+    });
+  };
+  const end = () => finish({ title: 'Exercice B : relie', total: 6, score: first.size, rows: B_Q.map((q, i) => ({ s: { id: 'b' + i, fr: q, en: B_A[B_KEY[i]] }, ok: first.has(i) })), again: () => match(), redo: null });
+  draw();
+}
+
+/* ---------- results ---------- */
+function finish(r) {
+  const pct = r.total ? r.score / r.total : 0;
+  const stars = pct >= .9 ? '⭐⭐⭐' : pct >= .7 ? '⭐⭐' : pct >= .4 ? '⭐' : '💪';
+  const msg = pct >= .9 ? 'Excellent !' : pct >= .7 ? 'Très bien !' : pct >= .4 ? 'Bien, continue !' : 'Courage, révise encore !';
+  const missed = r.rows.filter(x => !x.ok);
+  const nm = x => x.w ? x.w.fr + ' (' + x.w.en + ')' : x.s ? x.s.fr : '';
+  const rowHtml = missed.map(x => x.w
+    ? `<div class="lrow"><div class="pic">${pic(x.w.id)}</div><div class="t"><b>${esc(x.w.fr)}</b><small>${esc(x.w.en)}</small></div>${audBtns(x.w.id, x.w.fr)}</div>`
+    : `<div class="lrow"><div class="t"><b style="font-size:16px">${esc(x.s.fr)}</b><small>${esc(x.s.en || '')}</small></div>${audBtns(x.s.id, x.s.fr)}</div>`).join('');
+  app.innerHTML = `<div class="top"><button class="back" data-home="1">←</button><b>Résultat · ${esc(r.title)}</b></div>
+  <div class="card"><div class="stars">${stars}</div><div class="big-score">${r.score}/${r.total}</div><div class="sub" style="text-align:center">${msg}</div></div>
+  ${missed.length ? `<h2>À revoir · To practise</h2><div class="card miss">${rowHtml}</div>` : '<p style="text-align:center;font-size:22px">🎉 Aucune erreur !</p>'}
+  <div class="card" style="margin-top:14px"><b>Envoyer à Haresh Sir · Send to your teacher</b><div style="margin-top:8px"><input type="text" id="nm2" placeholder="Ton prénom…" value="${esc(state.name)}"></div></div>
+  <div class="btns"><button id="again">▶ Rejouer</button>${missed.length && r.redo ? '<button class="alt" id="redo">↻ Refaire mes erreurs</button>' : ''}<button class="wa" id="wa">📲 Envoyer mon résultat (WhatsApp)</button><button class="alt" id="cp">Copier le résultat</button><button class="alt" data-home="1">Menu</button></div>`;
+  const text = () => {
+    state.name = $('#nm2').value.trim(); save();
+    return `Bonjour Haresh Sir !\nUne visite à la bibliothèque — Grade 6\nÉlève : ${state.name || '(nom ?)'}\nActivité : ${r.title}\nScore : ${r.score}/${r.total}\nÀ revoir : ${missed.length ? missed.map(nm).join('; ') : 'rien 🎉'}\nDate : ${new Date().toLocaleDateString('fr-FR')}`;
+  };
+  $('#again').onclick = r.again;
+  if ($('#redo')) $('#redo').onclick = () => r.redo(missed.map(x => x.w || x.s));
+  $('#wa').onclick = () => { if (!$('#nm2').value.trim()) return toast("Écris ton prénom d'abord !"); window.open('https://wa.me/?text=' + encodeURIComponent(text()), '_blank'); };
+  $('#cp').onclick = () => { const t = text(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Copié ✔'), () => { prompt('Copie ce texte :', t); }); };
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.play) { const k = t.dataset.play; play(k, t.dataset.text, !!t.dataset.slow); return; }
+  if (t.dataset.home) { try { speechSynthesis.cancel(); } catch (x) {} return home(); }
+  if (t.dataset.weak) { state.weakOnly = !state.weakOnly; return home(); }
+  if (t.dataset.len) { state.len = t.dataset.len === 'all' ? 'all' : +t.dataset.len; save(); return home(); }
+  if (t.dataset.mode) { state.mode = t.dataset.mode; save(); return home(); }
+  if (t.dataset.hide) { state.hideEn = !state.hideEn; return learn(); }
+  if (t.dataset.act) {
+    const id = t.dataset.act;
+    if (id === 'learn') return learn(); if (id === 'flash') return flash();
+    return startAct(id);
+  }
+});
+document.addEventListener('input', e => { if (e.target.id === 'nm') { state.name = e.target.value; save(); } });
+document.addEventListener('click', e => { const r = e.target.closest('.lrow.hide'); if (r) r.classList.remove('hide'); });
+home();
+})();
+</script>
+</body></html>
