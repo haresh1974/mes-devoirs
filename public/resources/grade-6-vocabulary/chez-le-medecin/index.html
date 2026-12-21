@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14284b">
+<title>Chez le médecin (Grade 6) · French with Haresh</title>
+<meta name="claude:search" content="A French revision game for Grade 6, chapter Chez le médecin: doctor and illness vocabulary (la fièvre, le rhume, l'ordonnance), expressions with être and avoir (avoir faim, être en retard, avoir mal à), example sentences and book exercises with multiple-choice answers. Flashcards, dictation, picture quizzes. Navy and amber, phone friendly.">
+<style>:root{--navy:#14284b;--navy2:#1f3a6b;--amber:#f5a524;--teal:#13a39a;--bg:#f3f6fb;--card:#fff;--ink:#1d2b44;--mut:#6b7a93;--ok:#2e9e5b;--okbg:#e3f6ea;--ko:#d6453d;--kobg:#fdeae8;--line:#dbe3ef}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Trebuchet MS","Segoe UI",Roboto,Arial,sans-serif;font-size:17px}
+#app{max-width:780px;margin:0 auto;padding:0 14px 40px}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;background:var(--navy);color:#fff;padding:12px 18px;font-weight:700}
+button:active{transform:scale(.97)}
+button[disabled]{opacity:.45;cursor:default}
+.hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;margin:0 -14px 16px;padding:22px 18px 18px;border-radius:0 0 26px 26px;position:relative;overflow:hidden}
+.hero h1{margin:0;font-size:30px;letter-spacing:.3px}
+.hero p{margin:4px 0 0;opacity:.9;font-size:15px}
+.hero .badge{position:absolute;right:14px;top:12px;font-size:46px;opacity:.95}
+.hero .tag{display:inline-block;background:var(--amber);color:#3a2600;font-weight:800;font-size:12px;border-radius:20px;padding:3px 10px;margin-bottom:8px}
+h2{font-size:15px;color:var(--mut);text-transform:uppercase;letter-spacing:1px;margin:22px 2px 8px}
+.card{background:var(--card);border-radius:18px;padding:14px;box-shadow:0 2px 10px rgba(20,40,75,.07)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{background:#fff;color:var(--ink);border:2px solid var(--line);padding:8px 12px;font-size:15px;border-radius:999px}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+.seg button{background:#fff;color:var(--ink);border-radius:0;padding:8px 14px;font-size:15px}
+.seg button.on{background:var(--teal);color:#fff}
+input[type=text]{font:inherit;font-size:18px;padding:11px 14px;border:2px solid var(--line);border-radius:14px;width:100%;background:#fff;color:var(--ink)}
+input[type=text]:focus{outline:0;border-color:var(--teal)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.act{display:flex;gap:12px;align-items:center;text-align:left;background:#fff;color:var(--ink);padding:12px 14px;border-radius:16px;box-shadow:0 2px 8px rgba(20,40,75,.07);border-left:6px solid var(--c,var(--navy))}
+.act .em{font-size:30px}
+.act b{display:block;font-size:17px}
+.act small{color:var(--mut);font-weight:600;font-size:13px}
+.note{font-size:13px;color:var(--mut);margin:6px 2px}
+/* top bar in quiz */
+.top{display:flex;align-items:center;gap:10px;padding:12px 0}
+.back{background:#fff;color:var(--ink);padding:8px 12px;box-shadow:0 1px 5px rgba(0,0,0,.1)}
+.bar{flex:1;height:12px;background:#dfe6f2;border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--amber));border-radius:8px;transition:width .3s}
+.score{font-weight:800;color:var(--navy);white-space:nowrap}
+.q{padding:18px 16px}
+.qtitle{font-size:14px;color:var(--mut);font-weight:700;margin-bottom:10px}
+.prompt{text-align:center;margin-bottom:14px}
+.prompt .pic{width:150px;height:150px;background:#f6f9fd;border-radius:20px;padding:8px}
+.big{font-size:30px;font-weight:800;color:var(--navy);line-height:1.2}
+.sub{color:var(--mut);font-weight:700;margin-top:4px}
+.aud{background:var(--amber);color:#3a2600;padding:8px 14px;margin:6px 4px 0;font-size:18px}
+.aud.slow{background:#ffe3a3}
+.mask{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 3px;margin:12px 0;min-height:44px}
+.mask .ch,.mask .p{font-size:30px;font-weight:800;color:var(--navy);min-width:19px;text-align:center}
+.mask .bl{display:inline-block;width:19px;height:34px;border-bottom:4px solid var(--amber);margin:0 1px}
+.mask .sp{width:16px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts.one{grid-template-columns:1fr}
+.opt{background:#fff;color:var(--ink);border:3px solid var(--line);padding:14px 10px;font-size:18px;border-radius:16px;min-height:60px}
+.opt .pic{width:100%;max-width:130px;height:auto}
+.opt.ok{background:var(--okbg);border-color:var(--ok);color:#14693a}
+.opt.ko{background:var(--kobg);border-color:var(--ko);color:#992a24}
+.opt.dim{opacity:.55}
+.typebox{display:flex;gap:8px}
+.typebox button{white-space:nowrap}
+.acc{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:10px 0 2px}
+.acc button{background:#eef2f9;color:var(--navy);padding:7px 11px;font-size:18px;border-radius:10px;font-weight:700}
+.fb{min-height:26px;margin:12px 2px 4px;font-weight:700;text-align:center}
+.fb.ok{color:var(--ok)}.fb.ko{color:var(--ko)}
+.fb .tr{display:block;color:var(--mut);font-weight:600;font-size:15px;margin-top:2px}
+.next{display:block;margin:10px auto 0;background:var(--teal);font-size:18px;padding:13px 30px}
+.shake{animation:shake .35s}
+@keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.pop{animation:pop .4s}
+@keyframes pop{50%{transform:scale(1.07)}}
+.inok{border-color:var(--ok)!important;background:var(--okbg)!important}
+.inko{border-color:var(--ko)!important;background:var(--kobg)!important}
+/* order */
+.line{min-height:58px;border:3px dashed var(--line);border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;background:#fbfdff}
+.tok{background:#fff;color:var(--ink);border:2px solid var(--navy);padding:9px 12px;font-size:18px;border-radius:12px}
+.tok.in{background:var(--navy);color:#fff}
+.words{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:50px}
+/* learn list */
+.lrow{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid var(--line)}
+.lrow:last-child{border:0}
+.lrow .pic{width:54px;height:54px;flex:none;background:#f6f9fd;border-radius:12px;padding:3px}
+.lrow .t{flex:1}
+.lrow .t b{font-size:19px;color:var(--navy)}
+.lrow .t small{display:block;color:var(--mut);font-weight:700}
+.lrow.hide small{filter:blur(7px);cursor:pointer}
+.lrow .aud{padding:6px 10px;margin:0;font-size:16px}
+.gh{display:flex;align-items:center;gap:8px;margin:18px 0 4px;font-weight:800;color:var(--navy)}
+/* flashcards */
+.flash{perspective:900px}
+.fc{background:#fff;border-radius:22px;padding:22px 14px;text-align:center;box-shadow:0 4px 16px rgba(20,40,75,.12);min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer}
+.fc .pic{width:170px;height:170px}
+.fc .en{font-size:30px;font-weight:800;color:var(--teal)}
+.say{background:#fff7e0;border-radius:12px;padding:8px 12px;font-weight:700;color:#8a5a00;margin-top:10px;font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.two .good{background:var(--ok)}.two .bad{background:var(--ko)}
+/* board */
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin:10px 0}
+.tile{background:#fff;border:3px solid var(--line);border-radius:16px;padding:8px 6px;text-align:center;color:var(--ink);position:relative;min-height:128px}
+.tile .pic{width:78px;height:78px}
+.tile .n{position:absolute;left:6px;top:4px;background:var(--navy);color:#fff;border-radius:50%;width:24px;height:24px;font-size:13px;line-height:24px;font-weight:800}
+.tile.sel{border-color:var(--amber);background:#fff8e6}
+.tile.done{border-color:var(--ok);background:var(--okbg)}
+.tile .lab{display:block;font-weight:800;color:#14693a;font-size:14px;margin-top:2px}
+.bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.bank .tok.used{opacity:.3}
+/* results */
+.big-score{font-size:54px;font-weight:900;color:var(--navy);text-align:center}
+.stars{text-align:center;font-size:34px;letter-spacing:4px}
+.miss .lrow .pic{width:44px;height:44px}
+.btns{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.btns .alt{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.btns .wa{background:#25a244}
+.diff span{padding:1px 3px;border-radius:5px;margin:0 1px}
+.diff .g{background:var(--okbg);color:#14693a}.diff .r{background:var(--kobg);color:#992a24;text-decoration:line-through}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:14px;z-index:9;font-weight:700}
+@media (max-width:420px){.hero h1{font-size:25px}.opts{gap:8px}.opt{font-size:16px}.mask .ch,.mask .p{font-size:25px;min-width:16px}.mask .bl{width:16px}}
+.pr{color:var(--teal)!important;font-weight:700}
+.mut{color:var(--mut)}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.mt>div{display:flex;flex-direction:column;gap:8px}
+.mt button{background:#fff;color:var(--ink);border:2px solid var(--line);text-align:left;font-weight:600;padding:10px;font-size:15px;line-height:1.25}
+.mt button b{color:var(--navy2)}
+.mt .sel{border-color:var(--amber);background:#fff6e0}
+.mt .done{background:var(--okbg);border-color:var(--ok);opacity:1}
+.mt .lk{color:var(--ok);font-weight:800}
+.rule{line-height:1.45}
+.opt small{display:block;font-weight:600;font-size:13px;opacity:.75;margin-top:2px}
+.pr{color:var(--teal)!important;font-weight:700}
+.mut{color:var(--mut)}
+.rule{line-height:1.45}
+</style></head>
+<body><div id="app"></div>
+<script>const AUDIO_IDS=[];</script>
+<script>// Flat illustrations, 64x64 viewBox. Original drawings for "Chez le médecin" revision.
+const SK = '#f3c7a0', DK = '#33231a';
+const eyes = (y = 28, dx = 8) => `<circle cx="${32 - dx}" cy="${y}" r="2.6" fill="${DK}"/><circle cx="${32 + dx}" cy="${y}" r="2.6" fill="${DK}"/>`;
+const smile = `<path d="M23 38q9 9 18 0" stroke="${DK}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+const face = (fill, inner) => `<circle cx="32" cy="32" r="22" fill="${fill}"/>${inner}`;
+const doc = (hair, long, coat = '#fff') =>
+  `<path d="M10 62q0-20 22-20t22 20z" fill="${coat}" stroke="#b9c6d6" stroke-width="2"/><path d="M26 42l6 12 6-12" fill="#7fc4f0"/>` +
+  `<path d="M22 46q-4 10 4 12M42 46q4 10-4 12" stroke="#33475b" stroke-width="2.2" fill="none"/><circle cx="26" cy="59" r="2.5" fill="#6b7885"/>` +
+  `<circle cx="32" cy="26" r="11" fill="${SK}"/>` + (long ? `<path d="M20 28q-3-18 12-18t12 18q-3-9-12-9t-12 9z" fill="${hair}"/><rect x="19" y="26" width="5" height="16" rx="2.5" fill="${hair}"/><rect x="40" y="26" width="5" height="16" rx="2.5" fill="${hair}"/>` : `<path d="M21 25q0-13 11-13t11 13q-6-7-22 0z" fill="${hair}"/>`) +
+  eyes(27, 4.5) + `<path d="M28 32q4 3 8 0" stroke="#a24a3a" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+const clock = (hx, hy, mx, my, fill = '#fff', ring = '#33475b') => `<circle cx="32" cy="34" r="22" fill="${fill}" stroke="${ring}" stroke-width="4"/><path d="M32 34L${hx} ${hy}M32 34L${mx} ${my}" stroke="${ring}" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="34" r="2.4" fill="${ring}"/><path d="M32 14v3M32 51v3M12 34h3M49 34h3" stroke="${ring}" stroke-width="2" stroke-linecap="round"/>`;
+const ICONS = {
+  /* ---- vocabulaire ---- */
+  medecin_f: `<rect x="3" y="3" width="58" height="58" rx="8" fill="#e8f3fb"/>` + doc('#4a3426', true),
+  medecin: `<rect x="3" y="3" width="58" height="58" rx="8" fill="#e8f3fb"/>` + doc('#2b2b2b', false),
+  patient:
+    `<rect x="3" y="3" width="58" height="58" rx="8" fill="#fdf0e0"/><path d="M12 62q0-18 20-18t20 18z" fill="#5fb985"/><circle cx="32" cy="27" r="12" fill="${SK}"/><path d="M20 24q0-13 12-13t12 13q-7-6-24 0z" fill="${DK}"/>${eyes(28, 5)}<path d="M28 34q4 3 8 0" stroke="#a24a3a" stroke-width="1.6" fill="none" stroke-linecap="round"/><rect x="38" y="15" width="10" height="4" rx="2" fill="#f7e3c4" stroke="#d8b98a" transform="rotate(-25 43 17)"/>`,
+  patiente:
+    `<rect x="3" y="3" width="58" height="58" rx="8" fill="#fdf0e0"/><path d="M12 62q0-18 20-18t20 18z" fill="#f4a3b8"/><path d="M19 30q-4-20 13-20t13 20v10h-5V28H24v12h-5z" fill="#6b3f26"/><circle cx="32" cy="28" r="11" fill="${SK}"/><path d="M21 25q2-10 11-10t11 10q-6-5-22 0z" fill="#6b3f26"/>${eyes(28, 4.5)}<path d="M28 33q4 3 8 0" stroke="#a24a3a" stroke-width="1.6" fill="none" stroke-linecap="round"/>`,
+  consultation:
+    `<rect x="3" y="3" width="58" height="58" rx="8" fill="#e8f3fb"/><rect x="14" y="8" width="36" height="46" rx="4" fill="#fff" stroke="#b9c6d6" stroke-width="2"/><rect x="24" y="4" width="16" height="9" rx="3" fill="#6b7885"/><path d="M29 22h6v6h6v6h-6v6h-6v-6h-6v-6h6z" fill="#e4572e"/><path d="M20 46h24" stroke="#9aa7b4" stroke-width="2.500" stroke-linecap="round"/>`,
+  douleur:
+    `<rect x="3" y="3" width="58" height="58" rx="8" fill="#fdecea"/>` + face('#f7cfa8', `<path d="M19 22l11 4M45 22l-11 4" stroke="${DK}" stroke-width="3" stroke-linecap="round"/><path d="M22 28l6 3M22 31l6-3M36 28l6 3M36 31l6-3" stroke="${DK}" stroke-width="2.200" stroke-linecap="round"/><path d="M24 43q8-8 16 0" stroke="${DK}" stroke-width="3" fill="none" stroke-linecap="round"/>`) +
+    `<path d="M50 6l3 6 6 1-5 4 1 6-5-3-5 3 1-6-5-4 6-1z" fill="#e4572e"/>`,
+  fievre:
+    `<rect x="3" y="3" width="58" height="58" rx="8" fill="#fdecea"/><rect x="26" y="6" width="12" height="38" rx="6" fill="#fff" stroke="#9aa7b4" stroke-width="2.500"/><circle cx="32" cy="48" r="9" fill="#e4572e" stroke="#9aa7b4" stroke-width="2.500"/><rect x="29.500" y="16" width="5" height="32" rx="2.500" fill="#e4572e"/><path d="M40 14h6M40 22h8M40 30h6" stroke="#9aa7b4" stroke-width="2" stroke-linecap="round"/>`,
+  rhume:
+    `<rect x="3" y="3" width="58" height="58" rx="8" fill="#eaf3e6"/>` + face('#f3c7a0', `${eyes(28, 8).replace(/r="2.6"/g, 'r="2.6"')}<circle cx="32" cy="35" r="5" fill="#e4572e"/><path d="M24 44q8 4 16 0" stroke="${DK}" stroke-width="2.600" fill="none" stroke-linecap="round"/>`) +
+    `<rect x="40" y="34" width="18" height="16" rx="3" fill="#fff" stroke="#9fc4e8" stroke-width="2" transform="rotate(-12 49 42)"/><path d="M44 40l8-2M45 44l8-2" stroke="#9fc4e8" stroke-width="1.500"/>`,
+  symptomes:
+    `<rect x="3" y="3" width="58" height="58" rx="8" fill="#eef0fb"/><rect x="12" y="8" width="40" height="50" rx="4" fill="#fff" stroke="#b9c6d6" stroke-width="2"/><rect x="22" y="4" width="20" height="8" rx="3" fill="#6b7885"/>` +
+    [0, 1, 2].map(i => `<path d="M17 ${24 + i * 12}l3 3 6-7" stroke="#2e9e5b" stroke-width="2.800" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 ${24 + i * 12}h16" stroke="#9aa7b4" stroke-width="3" stroke-linecap="round"/>`).join(''),
+  ordonnance:
+    `<rect x="3" y="3" width="58" height="58" rx="8" fill="#fdf6e3"/><path d="M14 6h30l8 8v42H14z" fill="#fff" stroke="#b9c6d6" stroke-width="2"/><path d="M44 6v8h8" fill="#e9edf1" stroke="#b9c6d6" stroke-width="2"/><path d="M20 20h6q6 0 6 5t-6 5h-6M26 30l7 10" stroke="#2f6fd6" stroke-width="3.500" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 38l6 6M42 38l-6 6" stroke="#2f6fd6" stroke-width="2.500" stroke-linecap="round"/><path d="M20 49h24" stroke="#9aa7b4" stroke-width="2.500" stroke-linecap="round"/>`,
+  traitement:
+    `<rect x="3" y="3" width="58" height="58" rx="8" fill="#e8f6f0"/><g transform="rotate(-35 24 28)"><rect x="6" y="20" width="36" height="16" rx="8" fill="#fff" stroke="#b9c6d6" stroke-width="2"/><path d="M24 20h10a8 8 0 0 1 0 16H24z" fill="#e4572e"/></g><g transform="rotate(30 44 44)"><rect x="26" y="37" width="34" height="14" rx="3" fill="#f2c9a0" stroke="#d9a877" stroke-width="2"/><rect x="38" y="37" width="10" height="14" fill="#fff" opacity=".7"/></g>`,
+  medicaments:
+    `<rect x="3" y="3" width="58" height="58" rx="8" fill="#e8f6f0"/><rect x="10" y="22" width="26" height="34" rx="4" fill="#f2a33a"/><rect x="10" y="14" width="26" height="9" rx="3" fill="#fff" stroke="#b9c6d6" stroke-width="2"/><rect x="14" y="30" width="18" height="14" rx="2" fill="#fff"/><path d="M23 33v8M19 37h8" stroke="#e4572e" stroke-width="2.600" stroke-linecap="round"/><circle cx="46" cy="40" r="6" fill="#e4572e"/><circle cx="50" cy="52" r="5" fill="#ffd34d"/><circle cx="41" cy="52" r="4.500" fill="#5b9bd5"/>`,
+  /* ---- être ---- */
+  e_heure: `<rect x="3" y="3" width="58" height="58" rx="8" fill="#eef6ee"/>` + clock(32, 20, 44, 34, '#fff') + `<path d="M44 12l6 6 10-12" stroke="#2e9e5b" stroke-width="4.500" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+  e_regime: `<rect x="3" y="3" width="58" height="58" rx="8" fill="#eef6ee"/><circle cx="24" cy="38" r="15" fill="#e4572e"/><path d="M24 24q-1-8 6-10" stroke="#6b4a2a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M26 22q8-6 14 0q-6 6-14 0z" fill="#5fb985"/><path d="M42 50h16M42 44h16M42 38h16" stroke="#9aa7b4" stroke-width="3" stroke-linecap="round"/>`,
+  e_accord: `<rect x="3" y="3" width="58" height="58" rx="8" fill="#eaf3fb"/><circle cx="32" cy="32" r="23" fill="#5b9bd5"/><path d="M22 30h7l6-12q3 0 3 3v7h8q3 0 3 3l-2 12q-1 3-4 3H22z" fill="#fff"/><rect x="17" y="30" width="6" height="16" rx="1.500" fill="#fff"/>`,
+  e_bhum: `<rect x="3" y="3" width="58" height="58" rx="8" fill="#fff8dc"/>` + face('#ffd34d', eyes(27, 8) + `<path d="M20 38q12 14 24 0z" fill="#8f2d25"/><path d="M24 40q8 5 16 0" fill="#fff"/>`),
+  e_mhum: `<rect x="3" y="3" width="58" height="58" rx="8" fill="#eceff3"/>` + face('#b7c0c9', `<path d="M17 22l13 5M47 22l-13 5" stroke="${DK}" stroke-width="3.200" stroke-linecap="round"/>${eyes(31, 8)}<path d="M22 45q10-8 20 0" stroke="${DK}" stroke-width="3" fill="none" stroke-linecap="round"/>`),
+  e_sante: `<rect x="3" y="3" width="58" height="58" rx="8" fill="#fdecef"/><path d="M32 52C8 36 10 14 24 14q8 0 8 8 0-8 8-8c14 0 16 22-8 38z" fill="#e4572e"/><path d="M26 30h12M32 24v12" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`,
+  e_forme: `<rect x="3" y="3" width="58" height="58" rx="8" fill="#eaf3fb"/><rect x="22" y="29" width="20" height="6" rx="2" fill="#6b7885"/><rect x="14" y="20" width="8" height="24" rx="3" fill="#33475b"/><rect x="42" y="20" width="8" height="24" rx="3" fill="#33475b"/><rect x="8" y="25" width="6" height="14" rx="2" fill="#6b7885"/><rect x="50" y="25" width="6" height="14" rx="2" fill="#6b7885"/>`,
+  e_avance: `<rect x="3" y="3" width="58" height="58" rx="8" fill="#eef6ee"/>` + clock(32, 18, 20, 34, '#fff', '#2e9e5b') + `<path d="M56 50H40" stroke="#2e9e5b" stroke-width="4" stroke-linecap="round"/><path d="M46 43l-8 7 8 7z" fill="#2e9e5b"/>`,
+  e_retard: `<rect x="3" y="3" width="58" height="58" rx="8" fill="#fdecea"/><circle cx="46" cy="16" r="11" fill="#fff" stroke="#e4572e" stroke-width="3"/><path d="M46 16v-6M46 16l4 3" stroke="#e4572e" stroke-width="2.500" stroke-linecap="round"/><circle cx="26" cy="20" r="7" fill="${SK}"/><path d="M19 19q1-8 8-7t6 7q-5-3-14 0z" fill="${DK}"/><path d="M20 28l12 4 10 10 6 14M28 32l-8 10-10 6M34 38l-6 14-8 6" stroke="#2f6fd6" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 34h8M3 42h10M6 50h7" stroke="#9aa7b4" stroke-width="2.500" stroke-linecap="round"/>`,
+  e_vac: `<rect x="3" y="3" width="58" height="58" rx="8" fill="#d9f0fb"/><circle cx="48" cy="16" r="8" fill="#ffd34d"/><path d="M5 48q13-8 27 0t27 0v11H5z" fill="#5b9bd5"/><path d="M5 52h54v7H5z" fill="#f2dcc0"/><path d="M26 52q-2-20 2-28" stroke="#a8683a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M28 24q-10-8-18-2q10-2 16 6M28 24q10-8 18-2q-10-2-16 6M28 24q-6-10-12-12q8 4 11 11M28 24q4-10 12-12q-8 4-10 11" fill="#2e9e5b" stroke="#2e9e5b" stroke-width="1.500"/>`,
+  e_colere: `<rect x="3" y="3" width="58" height="58" rx="8" fill="#fdecea"/>` + face('#e4572e', `<path d="M16 20l14 7M48 20l-14 7" stroke="${DK}" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="32" r="3" fill="#fff"/><circle cx="40" cy="32" r="3" fill="#fff"/><circle cx="24" cy="32" r="1.500" fill="${DK}"/><circle cx="40" cy="32" r="1.500" fill="${DK}"/><path d="M22 47q10-9 20 0z" fill="#fff" stroke="${DK}" stroke-width="2"/>`) + `<path d="M10 14l5 4M54 14l-5 4M32 3v7" stroke="#e8890c" stroke-width="3" stroke-linecap="round"/>`,
+  /* ---- avoir ---- */
+  a_chaud: `<rect x="3" y="3" width="58" height="58" rx="8" fill="#fdece0"/><path d="M32 6c2 10 14 14 14 28a14 14 0 0 1-28 0c0-6 3-9 6-12 0 5 3 7 5 7-2-9-1-17 3-23z" fill="#e8890c"/><path d="M32 30c1 6 7 8 7 14a7 7 0 0 1-14 0c0-4 3-6 5-8z" fill="#ffd34d"/><path d="M12 56q6 4 12 0M40 56q6 4 12 0" stroke="#e4572e" stroke-width="2.500" fill="none" stroke-linecap="round"/>`,
+  a_froid: `<rect x="3" y="3" width="58" height="58" rx="8" fill="#e2f1fb"/><g stroke="#4a9fd8" stroke-width="4" stroke-linecap="round"><path d="M32 6v52M9.500 19l45 26M9.500 45l45-26"/></g><g stroke="#4a9fd8" stroke-width="3" stroke-linecap="round" fill="none"><path d="M26 10l6 5 6-5M26 54l6-5 6 5M10 26l8 1-2 8M54 38l-8-1 2-8M10 38l8-1-2-8M54 26l-8 1 2 8"/></g>`,
+  a_an: `<rect x="3" y="3" width="58" height="58" rx="8" fill="#fdf0f6"/><rect x="10" y="34" width="44" height="22" rx="4" fill="#f4a3b8"/><path d="M10 42q6 5 11 0t11 0 11 0 11 0" stroke="#fff" stroke-width="3" fill="none"/><rect x="14" y="24" width="36" height="12" rx="3" fill="#ffd34d"/>` + [18, 27, 36, 45].map(x => `<rect x="${x}" y="13" width="3.500" height="11" fill="#5b9bd5"/><path d="M${x + 1.750} 6q3 4 0 6q-3-2 0-6z" fill="#e8890c"/>`).join(''),
+  a_sommeil: `<rect x="3" y="3" width="58" height="58" rx="8" fill="#ece8fb"/>` + face('#f3c7a0', `<path d="M17 28q7 5 14 0M33 28q7 5 14 0" stroke="${DK}" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="32" cy="42" rx="4" ry="5" fill="#a24a3a"/>`) + `<text x="40" y="16" font-family="Arial" font-weight="800" font-size="13" fill="#7b52c9">z</text><text x="48" y="10" font-family="Arial" font-weight="800" font-size="9" fill="#7b52c9">z</text>`,
+  a_peur: `<rect x="3" y="3" width="58" height="58" rx="8" fill="#eceff3"/>` + face('#f3dcc0', `<path d="M17 18l11-2M47 18l-11-2" stroke="${DK}" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="28" r="5" fill="#fff" stroke="${DK}" stroke-width="2"/><circle cx="40" cy="28" r="5" fill="#fff" stroke="${DK}" stroke-width="2"/><circle cx="24" cy="29" r="2" fill="${DK}"/><circle cx="40" cy="29" r="2" fill="${DK}"/><ellipse cx="32" cy="44" rx="5" ry="6.500" fill="#8f2d25"/>`) + `<path d="M8 20q-3 4 0 8M56 20q3 4 0 8" stroke="#5b9bd5" stroke-width="2.500" fill="none" stroke-linecap="round"/>`,
+  a_mal: `<rect x="3" y="3" width="58" height="58" rx="8" fill="#fdecea"/>` + face('#f3c7a0', `<path d="M20 25q4-3 8 0M36 25q4-3 8 0" stroke="${DK}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M26 44q6-5 12 0" stroke="${DK}" stroke-width="3" fill="none" stroke-linecap="round"/>`) + `<path d="M10 22q22-24 44 0q-6-4-22-4t-22 4z" fill="#fff" stroke="#b9c6d6" stroke-width="2"/><path d="M26 16h12" stroke="#e4572e" stroke-width="3"/><path d="M52 40l3 6 6 1-5 4 1 6-5-3-5 3 1-6-5-4 6-1z" fill="#e4572e"/>`,
+  a_faim: `<rect x="3" y="3" width="58" height="58" rx="8" fill="#fdf3e0"/><ellipse cx="32" cy="42" rx="26" ry="9" fill="#fff" stroke="#b9c6d6" stroke-width="2.500"/><ellipse cx="32" cy="40" rx="17" ry="5" fill="#e9edf1"/><path d="M8 12v14M12 12v14M16 12v14M8 24q4 6 8 0M12 26v18" stroke="#6b7885" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M50 12v32M50 12q8 6 4 18h-4" stroke="#6b7885" stroke-width="3" stroke-linecap="round" fill="none"/>`,
+  a_soif: `<rect x="3" y="3" width="58" height="58" rx="8" fill="#e2f1fb"/><path d="M16 10h32l-4 46H20z" fill="#cfe6fb" stroke="#8fb8e0" stroke-width="2.500" stroke-linejoin="round"/><path d="M18 26h28l-2 30H20z" fill="#5b9bd5"/><path d="M26 34v10M34 38v12" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/><path d="M50 6q4 6 0 9q-4-3 0-9z" fill="#5b9bd5"/>`,
+  a_raison: `<rect x="3" y="3" width="58" height="58" rx="8" fill="#eaf6ee"/><circle cx="32" cy="32" r="22" fill="#2e9e5b"/><path d="M20 33l8 8 17-19" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+  a_tort: `<rect x="3" y="3" width="58" height="58" rx="8" fill="#fdecea"/><circle cx="32" cy="32" r="22" fill="#d6453d"/><path d="M22 22l20 20M42 22L22 42" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`,
+};
+</script>
+<script>// "Chez le médecin" (Grade 6, chapter 9): content taken from the textbook pages and exercises A–F.
+// Vocabulary: id, French, English, pronunciation (as printed in the book)
+const W = [
+  ['medecin_f', 'la médecin', 'doctor (f.)', 'la may-the-saⁿ'],
+  ['patient', 'le patient', 'patient (m.)', 'le pa-see-awⁿ'],
+  ['consultation', 'la consultation médicale', 'medical consultation', 'la kawn-syul-ta-see-yoⁿ may-dee-kahl'],
+  ['medecin', 'le médecin', 'doctor / physician (m.)', 'le mayd-saⁿ'],
+  ['patiente', 'la patiente', 'patient (female)', 'la pa-see-yont'],
+  ['douleur', 'la douleur', 'pain', 'la doo-luhr'],
+  ['fievre', 'la fièvre', 'fever', 'la fee-evr'],
+  ['rhume', 'le rhume', 'cold (illness)', 'le rʰyum'],
+  ['symptomes', 'les symptômes', 'symptoms', 'lay sam-tohm'],
+  ['ordonnance', "l'ordonnance", 'prescription', 'lohr-d-nons'],
+  ['traitement', 'le traitement', 'treatment', 'le trayt-moⁿ'],
+  ['medicaments', 'les médicaments', 'medications / drugs', 'lay may-dee-ka-moⁿ'],
+].map(([id, fr, en, pr]) => ({ id, fr, en, pr }));
+
+const TITLES = [
+  { id: 't1', fr: 'chez le médecin', en: "at the doctor's", pr: 'shay le may-they-saaⁿ' },
+  { id: 't2', fr: 'des mots utilisés pour visiter le médecin', en: 'some words used for visiting the doctor', pr: 'they mo yutee-lee-zay poor vee-zee-tay le may-the-saⁿ' },
+];
+
+// Expressions with être / avoir. v = verb, tail = what follows the verb
+const E = [
+  ['e_heure', 'etre', "à l'heure", 'eh-tr aa ler', 'to be on time'],
+  ['e_regime', 'etre', 'au régime', 'eh-tr aw ray-jʰeem', 'to be on a diet'],
+  ['e_accord', 'etre', "d'accord", 'eh-tr daa-korʰ', 'to agree'],
+  ['e_bhum', 'etre', 'de bonne humeur', 'eh-tr the bon eu-muhr', 'to be in a good mood'],
+  ['e_mhum', 'etre', 'de mauvaise humeur', 'eh-tr the maw-vayz eu-muhr', 'to be in a bad mood'],
+  ['e_sante', 'etre', 'en bonne santé', 'eh-tr oⁿ bon son-tey', 'to be in good health'],
+  ['e_forme', 'etre', 'en forme', "eh-tr oⁿ fo'm", 'to be in good shape, to be fit'],
+  ['e_avance', 'etre', 'en avance', 'eh-tr on aa-vohns', 'to be early'],
+  ['e_retard', 'etre', 'en retard', 'eh-tr oⁿ r-taarʰ', 'to be late'],
+  ['e_vac', 'etre', 'en vacances', 'eh-tr oⁿ va-kohns', 'to be on holidays'],
+  ['e_colere', 'etre', 'en colère', 'eh-tr oⁿ koh-lair', 'to be angry'],
+  ['a_chaud', 'avoir', 'chaud', 'aa-vu-aar sho', 'to be hot'],
+  ['a_froid', 'avoir', 'froid', 'aa-vu-aar frua', 'to be cold'],
+  ['a_an', 'avoir', '… ans', 'aa-vu-aar … oⁿ', 'to be … years old'],
+  ['a_sommeil', 'avoir', 'sommeil', 'aa-vu-aar sohm-may-ee', 'to be sleepy'],
+  ['a_peur', 'avoir', 'peur de', 'aa-vu-aar puhr th', 'to be afraid of'],
+  ['a_mal', 'avoir', 'mal à', 'aa-vu-aar maal aa', 'to have an ache'],
+  ['a_faim', 'avoir', 'faim', 'aa-vu-aar faam', 'to be hungry'],
+  ['a_soif', 'avoir', 'soif', 'aa-vu-aar swaf', 'to be thirsty'],
+  ['a_raison', 'avoir', 'raison', 'aa-vu-aar ray-zoⁿ', 'to be right'],
+  ['a_tort', 'avoir', 'tort', 'aa-vu-aar tohr', 'to be wrong'],
+].map(([id, v, tail, pr, en]) => ({ id, ic: id, v, tail, fr: (v === 'etre' ? 'être ' : 'avoir ') + tail, pr, en }));
+// expressions used in quizzes (the "avoir … ans" one has a blank, so learn-list only)
+const EQ = E.filter(e => e.id !== 'a_an');
+
+// Example sentences from the book. gap / post / pre used by "avoir mal à + body part"
+const S = [
+  { id: 's1', fr: 'Les étudiants sont en retard.', en: 'The students are late.', tokens: ['Les', 'étudiants', 'sont', 'en', 'retard'] },
+  { id: 's2', fr: 'Ma mère est en colère.', en: 'My mother is angry.', tokens: ['Ma', 'mère', 'est', 'en', 'colère'] },
+  { id: 's3', fr: "Après un bon déjeuner, j'ai souvent sommeil.", en: 'After a good lunch, I often feel sleepy.', tokens: ['Après', 'un', 'bon', 'déjeuner,', "j'ai", 'souvent', 'sommeil'] },
+  { id: 's4', fr: 'Elle a peur de parler en public.', en: 'She is afraid of speaking in public.', tokens: ['Elle', 'a', 'peur', 'de', 'parler', 'en', 'public'] },
+  { id: 's5', fr: "J'ai mal à la tête.", en: 'I have a headache.', tokens: ["J'ai", 'mal', 'à', 'la', 'tête'], pre: "J'ai mal ", gap: 'à la', post: ' tête.' },
+  { id: 's6', fr: 'Elle a mal au dos.', en: 'She has back ache.', tokens: ['Elle', 'a', 'mal', 'au', 'dos'], pre: 'Elle a mal ', gap: 'au', post: ' dos.' },
+  { id: 's7', fr: 'Il a mal aux jambes.', en: 'He has leg pain.', tokens: ['Il', 'a', 'mal', 'aux', 'jambes'], pre: 'Il a mal ', gap: 'aux', post: ' jambes.' },
+];
+const S_MAL = S.filter(s => s.gap);
+
+// Exercise A: Trouvez l'intrus (find the odd one out). The book gives no answer key: see note to teacher.
+const A_ITEMS = [
+  { id: 'a1', words: ['bleue', 'jaune', 'rose', 'rouge'], odd: 'bleue' },
+  { id: 'a2', words: ['genou', 'jambe', 'livre', 'main'], odd: 'livre' },
+  { id: 'a3', words: ['chinois', 'française', 'italien', 'indien'], odd: 'française' },
+  { id: 'a4', words: ['chambre', 'cuisine', 'salle à manger', 'salon'], odd: 'salon' },
+].map(a => ({ ...a, fr: a.words.join(' · '), en: 'intrus : ' + a.odd }));
+
+// Exercise B: être or avoir? (tail -> verb) in book order
+const B_TAILS = [['mal', 'a_mal'], ['soif', 'a_soif'], ['tort', 'a_tort'], ['faim', 'a_faim'], ['chaud', 'a_chaud'], ["à l'heure", 'e_heure'], ["d'accord", 'e_accord'], ['sommeil', 'a_sommeil'], ['en retard', 'e_retard'], ['de bonne humeur', 'e_bhum']];
+const EBY = Object.fromEntries(E.map(e => [e.id, e]));
+const B_ITEMS = B_TAILS.map(([tail, id], i) => ({ id: 'b' + (i + 1), tail, e: EBY[id], fr: EBY[id].fr, en: EBY[id].en }));
+
+// Exercise C: complete the sentence with the right expression. [French, English] pairs
+const C_ITEMS = [
+  { stem: 'Il fait 45°.', stemEn: 'It is 45°.', ok: ["J'ai chaud.", 'I am hot.'], bad: [["J'ai froid.", 'I am cold.'], ["J'ai sommeil.", 'I am sleepy.'], ['Je suis en vacances.', 'I am on holidays.']] },
+  { stem: "Je veux de l'eau.", stemEn: 'I want some water.', ok: ["J'ai soif.", 'I am thirsty.'], bad: [["J'ai faim.", 'I am hungry.'], ["J'ai sommeil.", 'I am sleepy.'], ["Je suis à l'heure.", 'I am on time.']] },
+  { stem: 'Il fait 8h30 mais le cours est à 9h.', stemEn: 'It is 8:30 but the class is at 9:00.', ok: ['Je suis en avance.', 'I am early.'], bad: [['Je suis en retard.', 'I am late.'], ['Je suis en colère.', 'I am angry.'], ["J'ai peur.", 'I am afraid.']] },
+  { stem: 'Je ne peux pas manger quelque chose.', stemEn: 'I cannot eat something.', ok: ['Je suis au régime.', 'I am on a diet.'], bad: [['Je suis en vacances.', 'I am on holidays.'], ["J'ai chaud.", 'I am hot.'], ["Je suis d'accord.", 'I agree.']] },
+  { stem: 'Je ne fais pas les devoirs.', stemEn: 'I do not do the homework.', ok: ['Mon professeur est en colère.', 'My teacher is angry.'], bad: [['Mon professeur est en vacances.', 'My teacher is on holidays.'], ['Mon professeur est de bonne humeur.', 'My teacher is in a good mood.'], ['Mon professeur a faim.', 'My teacher is hungry.']] },
+].map((c, i) => ({ ...c, id: 'c' + (i + 1), fr: c.stem + ' ' + c.ok[0], en: c.stemEn + ' ' + c.ok[1] }));
+
+// Exercise D: make a sentence with the expression (choose the correct one)
+const D_ITEMS = [
+  { expr: 'avoir faim', exprEn: 'to be hungry', ok: ["J'ai faim.", 'I am hungry.'], bad: ['Je suis faim.', "J'ai en faim.", 'Je suis en faim.'] },
+  { expr: 'avoir mal à', exprEn: 'to have an ache', ok: ["J'ai mal à la tête.", 'I have a headache.'], bad: ['Je suis mal à la tête.', "J'ai mal la tête.", "J'ai mal de la tête."] },
+  { expr: 'avoir raison', exprEn: 'to be right', ok: ['Tu as raison.', 'You are right.'], bad: ['Tu es raison.', 'Tu as en raison.', 'Tu as à raison.'] },
+  { expr: 'être en colère', exprEn: 'to be angry', ok: ['Ma mère est en colère.', 'My mother is angry.'], bad: ['Ma mère a en colère.', 'Ma mère est colère.', 'Ma mère est à colère.'] },
+  { expr: 'être en avance', exprEn: 'to be early', ok: ['Je suis en avance.', 'I am early.'], bad: ["J'ai en avance.", 'Je suis avance.', 'Je suis à avance.'] },
+].map((d, i) => ({ ...d, id: 'd' + (i + 1), fr: d.ok[0], en: d.ok[1] }));
+
+// Exercise F: write the questions (choose the right question for the answer)
+const Q = {
+  qui: ['Qui est-ce ?', 'Who is this?'], quoi: ["Qu'est-ce que c'est ?", 'What is this?'], age: ['Quel âge avez-vous ?', 'What is your age?'],
+  habite: ['Où habitez-vous ?', 'Where do you live?'], crayon: ['Où est le crayon ?', 'Where is the pencil?'], nom: ['Comment il s’appelle ?'.replace('’', "'"), 'What is his name?'],
+  trousse: ['De quelle couleur est la trousse ?', 'What color is the pencil case?'], chemise: ['De quelle couleur est la chemise ?', 'What color is the shirt?'], stylo: ["Est-ce que c'est un stylo ?", 'Is it a pen?'],
+};
+const F_ITEMS = [
+  { a: "C'est une femme.", aEn: "It's a woman.", ok: Q.qui, bad: [Q.age, Q.habite, Q.chemise] },
+  { a: "Oui, c'est un stylo.", aEn: "Yes, it's a pen.", ok: Q.stylo, bad: [Q.quoi, Q.qui, Q.trousse] },
+  { a: 'La trousse est verte.', aEn: 'The pencil case is green.', ok: Q.trousse, bad: [Q.chemise, Q.crayon, Q.quoi] },
+  { a: "C'est un taille-crayon.", aEn: "It's a pencil sharpener.", ok: Q.quoi, bad: [Q.qui, Q.stylo, Q.nom] },
+  { a: "Il s'appelle Antony.", aEn: 'His name is Antony.', ok: Q.nom, bad: [Q.age, Q.habite, Q.quoi] },
+].map((f, i) => ({ ...f, id: 'f' + (i + 1), fr: f.ok[0], en: f.a }));
+</script>
+<script>(function () {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])).replace(/ \?/g, '&nbsp;?');
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+const state = {
+  name: store.get('med6_name', ''),
+  len: store.get('med6_len', 'all'),
+  mode: store.get('med6_mode', 'choose'),
+  weakOnly: false,
+  miss: new Set(store.get('med6_miss', [])),
+  hideEn: false
+};
+const save = () => { store.set('med6_name', state.name); store.set('med6_len', state.len); store.set('med6_mode', state.mode); store.set('med6_miss', [...state.miss]); };
+const byId = Object.fromEntries(W.map(w => [w.id, w]));
+const AUD = new Set(typeof AUDIO_IDS !== 'undefined' ? AUDIO_IDS : []);
+const app = $('#app');
+
+/* ---------- pictures ---------- */
+const pic = (id, cls = 'pic') => `<svg class="${cls}" viewBox="0 0 64 64" role="img" aria-label="${esc(byId[id] ? byId[id].en : id)}">${ICONS[id] || ''}</svg>`;
+
+/* ---------- audio: ElevenLabs mp3 when available (audio/<id>.mp3), device French voice otherwise ---------- */
+let curAudio = null, frVoice = null;
+function loadVoice() { const v = window.speechSynthesis ? speechSynthesis.getVoices() : []; frVoice = v.find(x => /^fr[-_]FR/i.test(x.lang)) || v.find(x => /^fr/i.test(x.lang)) || null; }
+if ('speechSynthesis' in window) { loadVoice(); speechSynthesis.onvoiceschanged = loadVoice; }
+function tts(text, slow) {
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'fr-FR'; if (frVoice) u.voice = frVoice; u.rate = slow ? 0.55 : 0.85;
+  speechSynthesis.speak(u);
+}
+function play(key, text, slow) {
+  try { if (curAudio) { curAudio.pause(); curAudio = null; } if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) {}
+  if (AUD.has(key)) {
+    const a = new Audio('audio/' + key + '.mp3');
+    a.playbackRate = slow ? 0.62 : 1; a.preservesPitch = true; a.mozPreservesPitch = true; a.webkitPreservesPitch = true;
+    a.onerror = () => tts(text, slow);
+    curAudio = a;
+    const p = a.play(); if (p && p.catch) p.catch(() => tts(text, slow));
+  } else tts(text, slow);
+}
+const audBtns = (key, text) => `<span class="ab"><button class="aud" data-play="${esc(key)}" data-text="${esc(text)}" aria-label="Écouter">🔊</button><button class="aud slow" data-play="${esc(key)}" data-text="${esc(text)}" data-slow="1" aria-label="Écouter lentement">🐢</button></span>`;
+let ac;
+function beep(ok) {
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const o = ac.createOscillator(), g = ac.createGain(); o.connect(g); g.connect(ac.destination); const t = ac.currentTime;
+    if (ok) { o.frequency.setValueAtTime(660, t); o.frequency.setValueAtTime(880, t + .1); g.gain.setValueAtTime(.14, t); g.gain.exponentialRampToValueAtTime(.001, t + .3); o.start(t); o.stop(t + .32); }
+    else { o.type = 'sawtooth'; o.frequency.setValueAtTime(170, t); g.gain.setValueAtTime(.08, t); g.gain.exponentialRampToValueAtTime(.001, t + .25); o.start(t); o.stop(t + .27); }
+  } catch (e) {}
+}
+function toast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2200); }
+
+/* ---------- text helpers ---------- */
+const clean = s => s.toLowerCase().replace(/[’‘`´]/g, "'").replace(/\s+/g, ' ').trim();
+const loose = s => clean(s).replace(/-/g, ' ').replace(/[.!?,]/g, '').replace(/\s+/g, ' ').trim();
+const deacc = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '');
+const noArt = s => s.replace(/^(le|la|les|l') ?/, '');
+const VOW = /[aeiouyàâäéèêëîïôöùûüœæ]/i, LET = /[a-zàâäéèêëîïôöùûüœæç]/i;
+function mask(s, mode) {
+  return [...s].map(ch => {
+    if (ch === ' ') return '<span class="sp"></span>';
+    if (!LET.test(ch)) return `<span class="p">${esc(ch)}</span>`;
+    const hide = mode === 'vow' ? VOW.test(ch) : !VOW.test(ch);
+    return hide ? '<span class="bl"></span>' : `<span class="ch">${esc(ch)}</span>`;
+  }).join('');
+}
+function judge(input, q) {
+  const answers = [q.answer, ...(q.alts || [])];
+  const v = loose(input);
+  if (answers.some(a => loose(a) === v)) return 'ok';
+  if (answers.some(a => deacc(loose(a)) === deacc(v))) return 'accent';
+  if (!q.sentence && answers.some(a => noArt(loose(a)) === v || deacc(noArt(loose(a))) === deacc(v))) return 'article';
+  return 'wrong';
+}
+
+/* ---------- pools ---------- */
+function pickN(p) { const n = state.len === 'all' ? p.length : Math.min(state.len, p.length); return shuffle(p).slice(0, n); }
+function wordPool() { let p = W.slice(); if (state.weakOnly) p = p.filter(w => state.miss.has(w.id)); return p; }
+const others = (list, x, n) => shuffle(list.filter(o => o.id !== x.id)).slice(0, n);
+const mcqOpts = (okHtml, badHtml) => shuffle([{ ok: true, html: okHtml }, ...badHtml.map(h => ({ ok: false, html: h }))]);
+const gl = (fr, en) => `${esc(fr)}<small>${esc(en)}</small>`;
+const blank = '<span style="border-bottom:4px solid var(--amber);padding:0 28px">&nbsp;</span>';
+
+/* ---------- activities ---------- */
+const ACT = [
+  /* — Vocabulaire — */
+  { id: 'vowels', sec: 'vocab', em: '🔤', c: '#2f6fd6', fr: 'Voyelles manquantes', en: 'Missing vowels — type the whole word', src: wordPool,
+    q: w => ({ kind: 'type', wid: w.id, key: w.id, text: w.fr, answer: w.fr, instr: 'Les voyelles ont disparu ! Écris le mot complet.',
+      prompt: `${pic(w.id)}<div class="mask">${mask(w.fr, 'vow')}</div><div class="sub">${esc(w.en)}</div>${audBtns(w.id, w.fr)}` }) },
+  { id: 'consonants', sec: 'vocab', em: '🔡', c: '#2f6fd6', fr: 'Consonnes manquantes', en: 'Missing consonants — type the whole word', src: wordPool,
+    q: w => ({ kind: 'type', wid: w.id, key: w.id, text: w.fr, answer: w.fr, instr: 'Les consonnes ont disparu ! Écris le mot complet.',
+      prompt: `${pic(w.id)}<div class="mask">${mask(w.fr, 'con')}</div><div class="sub">${esc(w.en)}</div>${audBtns(w.id, w.fr)}` }) },
+  { id: 'dictee', sec: 'vocab', em: '👂', c: '#2f6fd6', fr: 'Dictée de mots', en: 'Dictation — listen and write', src: wordPool,
+    q: w => ({ kind: 'type', wid: w.id, key: w.id, text: w.fr, answer: w.fr, instr: "Écoute et écris le mot (avec l'article).", after: pic(w.id),
+      prompt: `<div class="big">🎧</div>${audBtns(w.id, w.fr)}<div class="note">Tu peux écouter plusieurs fois. 🐢 = lent</div>` }) },
+  { id: 'listen', sec: 'vocab', em: '🎧', c: '#e8890c', fr: 'Écoute et choisis', en: 'Listen and pick the picture', src: wordPool,
+    q: w => ({ kind: 'mcq', wid: w.id, key: w.id, text: w.fr, instr: 'Écoute. Quelle image correspond ?', autoplay: true, grid: true,
+      prompt: `<div class="big">🎧</div>${audBtns(w.id, w.fr)}`, opts: mcqOpts(pic(w.id), others(W, w, 3).map(o => pic(o.id))) }) },
+  { id: 'fr2pic', sec: 'vocab', em: '🖼️', c: '#e8890c', fr: "Trouve l'image", en: 'Read / hear the word — pick the picture', src: wordPool,
+    q: w => ({ kind: 'mcq', wid: w.id, key: w.id, text: w.fr, instr: 'Quelle image correspond à ce mot ?', grid: true,
+      prompt: `<div class="big">${esc(w.fr)}</div>${audBtns(w.id, w.fr)}`, opts: mcqOpts(pic(w.id), others(W, w, 3).map(o => pic(o.id))) }) },
+  { id: 'pic2fr', sec: 'vocab', em: '❓', c: '#7b52c9', fr: 'Quel est ce mot ?', en: 'Picture → French word', src: wordPool,
+    q: w => state.mode === 'type'
+      ? { kind: 'type', wid: w.id, key: w.id, text: w.fr, answer: w.fr, instr: "Écris le mot en français (avec l'article).", prompt: pic(w.id) }
+      : { kind: 'mcq', wid: w.id, key: w.id, text: w.fr, instr: 'Quel est ce mot ?', prompt: pic(w.id), opts: mcqOpts(esc(w.fr), others(W, w, 3).map(o => esc(o.fr))) } },
+  { id: 'fr2en', sec: 'vocab', em: '🇫🇷➡️🇬🇧', c: '#13a39a', fr: 'Français → Anglais', en: 'What does it mean?', src: wordPool,
+    q: w => ({ kind: 'mcq', wid: w.id, key: w.id, text: w.fr, instr: 'Que veut dire ce mot en anglais ?',
+      prompt: `<div class="big">${esc(w.fr)}</div>${audBtns(w.id, w.fr)}`, opts: mcqOpts(esc(w.en), others(W, w, 3).map(o => esc(o.en))) }) },
+  { id: 'en2fr', sec: 'vocab', em: '🇬🇧➡️🇫🇷', c: '#13a39a', fr: 'Anglais → Français', en: 'How do you say it in French?', src: wordPool,
+    q: w => state.mode === 'type'
+      ? { kind: 'type', wid: w.id, key: w.id, text: w.fr, answer: w.fr, instr: "Écris en français (avec l'article).", prompt: `<div class="big">${esc(w.en)}</div>` }
+      : { kind: 'mcq', wid: w.id, key: w.id, text: w.fr, instr: 'Comment dit-on en français ?', prompt: `<div class="big">${esc(w.en)}</div>`, opts: mcqOpts(esc(w.fr), others(W, w, 3).map(o => esc(o.fr))) } },
+
+  /* — Expressions avec être et avoir — */
+  { id: 'epic', sec: 'expr', em: '🖼️', c: '#e8890c', fr: "Trouve l'expression", en: 'Picture → expression', src: () => EQ,
+    q: e => ({ kind: 'mcq', sid: e.id, key: e.id, text: e.fr, tr: e.fr + ' — ' + e.en, instr: "Quelle expression correspond à l'image ?", prompt: pic(e.id),
+      opts: mcqOpts(esc(e.fr), others(EQ, e, 3).map(o => esc(o.fr))) }) },
+  { id: 'efr2en', sec: 'expr', em: '🇫🇷➡️🇬🇧', c: '#13a39a', fr: 'Expression → Anglais', en: 'What does the expression mean?', src: () => EQ,
+    q: e => ({ kind: 'mcq', sid: e.id, key: e.id, text: e.fr, instr: 'Que veut dire cette expression ?', prompt: `<div class="big">${esc(e.fr)}</div>${audBtns(e.id, e.fr)}`, after: pic(e.id),
+      opts: mcqOpts(esc(e.en), others(EQ, e, 3).map(o => esc(o.en))) }) },
+  { id: 'een2fr', sec: 'expr', em: '🇬🇧➡️🇫🇷', c: '#13a39a', fr: 'Anglais → Expression', en: 'How do you say it in French?', src: () => EQ,
+    q: e => state.mode === 'type'
+      ? { kind: 'type', sid: e.id, key: e.id, text: e.fr, answer: e.fr, sentence: true, instr: "Écris l'expression en français (avec être ou avoir).", prompt: `<div class="big">${esc(e.en)}</div>`, after: pic(e.id) }
+      : { kind: 'mcq', sid: e.id, key: e.id, text: e.fr, instr: "Comment dit-on en français ?", prompt: `<div class="big">${esc(e.en)}</div>`, after: pic(e.id),
+          opts: mcqOpts(esc(e.fr), others(EQ, e, 3).map(o => esc(o.fr))) } },
+  { id: 'edict', sec: 'expr', em: '👂', c: '#2f6fd6', fr: "Dictée d'expressions", en: 'Dictation — listen and write', src: () => EQ,
+    q: e => ({ kind: 'type', sid: e.id, key: e.id, text: e.fr, answer: e.fr, tr: e.en, sentence: true, instr: "Écoute et écris l'expression en entier.", after: pic(e.id),
+      prompt: `<div class="big">🎧</div>${audBtns(e.id, e.fr)}<div class="note">Écris aussi « être » ou « avoir ». Les accents comptent !</div>` }) },
+  { id: 'everb', sec: 'expr', em: '⚖️', c: '#c2453a', fr: 'Être ou avoir ?', en: 'Exercise B — add the auxiliary être or avoir', src: () => B_ITEMS,
+    q: b => ({ kind: 'mcq', sid: b.id, key: b.e.id, text: b.e.fr, tr: b.e.fr + ' — ' + b.e.en, instr: 'Complète avec « être » ou « avoir ».', grid: true,
+      prompt: `<div class="big">${blank} ${esc(b.tail)}</div>${audBtns(b.e.id, b.e.fr)}`,
+      opts: ['être', 'avoir'].map(v => ({ ok: (b.e.v === 'etre') === (v === 'être'), html: v })) }) },
+
+  /* — Phrases — */
+  { id: 'sfr2en', sec: 'phr', em: '🇫🇷➡️🇬🇧', c: '#13a39a', fr: 'Phrase → Anglais', en: 'What does the sentence mean?', src: () => S,
+    q: s => ({ kind: 'mcq', sid: s.id, key: s.id, text: s.fr, instr: 'Que veut dire cette phrase ?', prompt: `<div class="big" style="font-size:22px">${esc(s.fr)}</div>${audBtns(s.id, s.fr)}`,
+      opts: mcqOpts(esc(s.en), others(S, s, 3).map(o => esc(o.en))) }) },
+  { id: 'sen2fr', sec: 'phr', em: '🇬🇧➡️🇫🇷', c: '#13a39a', fr: 'Anglais → Phrase', en: 'How do you say it in French?', src: () => S,
+    q: s => state.mode === 'type'
+      ? { kind: 'type', sid: s.id, key: s.id, text: s.fr, answer: s.fr, sentence: true, instr: 'Écris la phrase en français.', prompt: `<div class="big" style="font-size:22px">${esc(s.en)}</div>` }
+      : { kind: 'mcq', sid: s.id, key: s.id, text: s.fr, instr: 'Comment dit-on cette phrase en français ?', prompt: `<div class="big" style="font-size:22px">${esc(s.en)}</div>`,
+          opts: mcqOpts(esc(s.fr), others(S, s, 3).map(o => esc(o.fr))) } },
+  { id: 'sorder', sec: 'phr', em: '🧩', c: '#c2453a', fr: "Remets dans l'ordre", en: 'Unscramble the sentence', src: () => S,
+    q: s => ({ kind: 'order', sid: s.id, key: s.id, text: s.fr, answer: s.fr, tr: s.en, tokens: s.tokens, instr: 'Touche les mots pour refaire la phrase.',
+      prompt: `<div class="sub">${esc(s.en)}</div>${audBtns(s.id, s.fr)}` }) },
+  { id: 'sdict', sec: 'phr', em: '📝', c: '#c2453a', fr: 'Dictée de phrases', en: 'Sentence dictation', src: () => S,
+    q: s => ({ kind: 'type', sid: s.id, key: s.id, text: s.fr, answer: s.fr, tr: s.en, sentence: true, instr: 'Écoute la phrase et écris-la en entier.',
+      prompt: `<div class="big">🎧</div>${audBtns(s.id, s.fr)}<div class="note">Majuscule et point ne comptent pas. Les accents, oui !</div>` }) },
+  { id: 'smal', sec: 'phr', em: '🤕', c: '#7b52c9', fr: 'Avoir mal à…', en: 'à la / au / aux — fill the gap', src: () => S_MAL,
+    q: s => ({ kind: 'mcq', sid: s.id, key: s.id, text: s.fr, tr: s.fr + ' — ' + s.en, instr: 'Choisis : à la / au / aux.',
+      prompt: `<div class="big" style="font-size:24px">${esc(s.pre)}${blank}${esc(s.post)}</div><div class="sub">${esc(s.en)}</div>${audBtns(s.id, s.fr)}`,
+      opts: shuffle(['à la', 'au', 'aux', "à l'"]).map(o => ({ ok: o === s.gap, html: esc(o) })) }) },
+
+  /* — Exercices du livre — */
+  { id: 'exA', sec: 'ex', em: '🕵️', c: '#14284b', fr: "A · Trouve l'intrus", en: 'Find the odd one out', src: () => A_ITEMS,
+    q: a => ({ kind: 'mcq', sid: a.id, tr: 'Intrus : ' + a.odd, instr: "Trouve l'intrus.", grid: true, prompt: `<div class="note" style="font-size:15px">Find the odd one out. Touche le mot qui ne va pas avec les autres.</div>`,
+      opts: shuffle(a.words).map(w => ({ ok: w === a.odd, html: esc(w) })) }) },
+  { id: 'exC', sec: 'ex', em: '💡', c: '#14284b', fr: "C · Complète avec l'expression", en: 'Choose the right expression for the sentence', src: () => C_ITEMS,
+    q: c => ({ kind: 'mcq', sid: c.id, key: c.id, text: c.fr, tr: c.fr + ' — ' + c.en, instr: "Complète la phrase avec l'expression appropriée.",
+      prompt: `<div class="big" style="font-size:22px">${esc(c.stem)} ${blank}</div><div class="sub">${esc(c.stemEn)}</div>`,
+      opts: mcqOpts(gl(...c.ok), c.bad.map(b => gl(...b))) }) },
+  { id: 'exD', sec: 'ex', em: '✏️', c: '#14284b', fr: 'D · Fais des phrases', en: 'Choose the correct sentence with the expression', src: () => D_ITEMS,
+    q: d => ({ kind: 'mcq', sid: d.id, key: d.id, text: d.fr, tr: d.fr + ' — ' + d.en, instr: 'Choisis la phrase correcte avec cette expression.',
+      prompt: `<div class="big">${esc(d.expr)}</div><div class="sub">= ${esc(d.exprEn)}</div>`,
+      opts: mcqOpts(esc(d.ok[0]), d.bad.map(esc)) }) },
+  { id: 'exF', sec: 'ex', em: '❔', c: '#14284b', fr: 'F · Écris les questions', en: 'Choose the question for the answer', src: () => F_ITEMS,
+    q: f => ({ kind: 'mcq', sid: f.id, key: f.id, text: f.fr, tr: f.fr + ' — ' + f.ok[1], instr: 'Quelle est la question pour cette réponse ?',
+      prompt: `<div class="big" style="font-size:22px">${esc(f.a)}</div><div class="sub">${esc(f.aEn)}</div>`,
+      opts: mcqOpts(gl(...f.ok), f.bad.map(b => gl(...b))) }) },
+];
+const actById = Object.fromEntries(ACT.map(a => [a.id, a]));
+
+/* ---------- screens ---------- */
+const SECS = [
+  { id: 'vocab', em: '📚', fr: 'Vocabulaire', en: 'Words used when visiting the doctor' },
+  { id: 'expr', em: '🎭', fr: 'Expressions avec être et avoir', en: 'Grammaire' },
+  { id: 'phr', em: '💬', fr: 'Les phrases', en: 'Example sentences from the book' },
+  { id: 'ex', em: '📝', fr: 'Les exercices du livre', en: 'Exercises A, C, D and F' },
+];
+function home() {
+  const card = a => `<button class="act" style="--c:${a.c}" data-act="${a.id}"><span class="em">${a.em}</span><span><b>${a.fr}</b><small>${a.en}</small></span></button>`;
+  const lead = {
+    vocab: [{ id: 'learn', em: '📖', c: '#14284b', fr: 'Les notes du chapitre', en: 'Words, expressions and examples' }, { id: 'flash', em: '🃏', c: '#14284b', fr: 'Flashcards : vocabulaire', en: 'Listen, repeat aloud, flip, self-check' }],
+    expr: [{ id: 'eflash', em: '🃏', c: '#14284b', fr: 'Flashcards : expressions', en: 'être and avoir expressions' }], phr: [], ex: []
+  };
+  const sections = SECS.map(s => `<h2>${s.em} ${s.fr} <span style="text-transform:none;letter-spacing:0;font-weight:600">· ${s.en}</span></h2><div class="grid">${[...lead[s.id], ...ACT.filter(a => a.sec === s.id)].map(card).join('')}</div>`).join('');
+  app.innerHTML = `
+  <div class="hero"><div class="badge">🩺</div>${/^\/resources\//.test(location.pathname) ? '<a href="/resources/#g6" style="color:#fff;font-size:13px;font-weight:700;text-decoration:none;display:inline-block;margin-bottom:8px;opacity:.9">← Resources</a><br>' : ''}<span class="tag">GRADE 6 · CHAPITRE 9 · RÉVISION</span><h1>Chez le médecin</h1><p>Vocabulaire · être et avoir · Exercices<br>French with Haresh</p></div>
+  <div class="card"><b>Ton prénom · Your name</b><div style="margin-top:8px"><input type="text" id="nm" placeholder="Écris ton prénom…" value="${esc(state.name)}" autocomplete="off"></div></div>
+  <div class="row" style="justify-content:space-between;margin-top:14px">
+    <div><div class="note" style="margin:0 0 4px">Nombre de questions</div><div class="seg" id="len">${[5, 8, 'all'].map(n => `<button data-len="${n}" class="${state.len == n ? 'on' : ''}">${n === 'all' ? 'Tous' : n}</button>`).join('')}</div></div>
+    <div><div class="note" style="margin:0 0 4px">Réponses · Answers</div><div class="seg" id="mode"><button data-mode="choose" class="${state.mode === 'choose' ? 'on' : ''}">Choisir</button><button data-mode="type" class="${state.mode === 'type' ? 'on' : ''}">Écrire ✍️</button></div></div>
+  </div>
+  ${state.miss.size ? `<div class="row" style="margin-top:10px"><button class="chip ${state.weakOnly ? 'on' : ''}" data-weak="1">🔁 Mes mots à revoir (${state.miss.size})</button></div>${state.weakOnly ? '<p class="note">Seulement tes mots à revoir (activités de vocabulaire).</p>' : ''}` : ''}
+  ${sections}
+  <p class="note" style="text-align:center;margin-top:28px">🔊 normal · 🐢 lent</p>`;
+}
+
+/* ---------- notes of the chapter ---------- */
+function learn() {
+  const row = (x, withPic, big) => `<div class="lrow ${state.hideEn ? 'hide' : ''}">${withPic ? `<div class="pic">${pic(x.ic || x.id)}</div>` : ''}<div class="t"><b${big ? ' style="font-size:16px"' : ''}>${esc(x.fr)}</b><small>${esc(x.en)}</small>${x.pr ? `<small class="pr">🗣 ${esc(x.pr)}</small>` : ''}</div>${audBtns(x.id, x.fr)}</div>`;
+  const head = (em, t, s) => `<div class="gh"><span style="font-size:24px">${em}</span>${t} <small style="color:var(--mut);font-weight:600">· ${s}</small></div>`;
+  app.innerHTML = `<div class="top"><button class="back" data-home="1">←</button><b style="flex:1">Les notes du chapitre</b><button class="chip ${state.hideEn ? 'on' : ''}" data-hide="1">Cacher l'anglais</button></div>
+  ${head('📚', 'Vocabulaire', 'Des mots utilisés pour visiter le médecin')}<div class="card">${W.map(w => row(w, true)).join('')}</div>
+  ${head('🏷️', 'Titres', 'Chapter titles')}<div class="card">${TITLES.map(t => row(t, false, true)).join('')}</div>
+  ${head('🎭', 'Expressions avec « être »', 'to be late, to be angry…')}<div class="card">${E.filter(e => e.v === 'etre').map(e => row(e, true)).join('')}</div>
+  ${head('🧠', 'Expressions avec « avoir »', 'to be hungry, to have an ache…')}<div class="card">${E.filter(e => e.v === 'avoir').map(e => row(e, true)).join('')}</div>
+  ${head('💬', 'Exemples', 'Example sentences')}<div class="card">${S.map(s => row(s, false, true)).join('')}</div>
+  <div class="card rule" style="margin-top:14px"><b>Souvenez-vous !</b><p style="margin:6px 0 0"><b>avoir mal à</b> means to be in pain with. It is commonly used to describe pain in a specific part of the body.<br><small class="mut">à la tête · au dos · aux jambes</small></p></div>`;
+}
+
+/* ---------- flashcards ---------- */
+function flash(items, title) {
+  title = title || 'Flashcards';
+  const deck = items || shuffle(title === 'Flashcards' ? wordPool() : EQ);
+  if (!deck.length) return toast('Pas de mots à revoir !');
+  let i = 0, known = [];
+  const isW = x => !!byId[x.id];
+  const step = () => {
+    if (i >= deck.length) return finish({ title, total: deck.length, score: known.length, rows: deck.map(x => ({ w: isW(x) ? x : null, s: isW(x) ? null : x, ok: known.includes(x) })), again: () => flash(null, title), redo: ws => flash(ws, title) });
+    const w = deck[i];
+    app.innerHTML = `<div class="top"><button class="back" data-home="1">←</button><div class="bar"><i style="width:${i / deck.length * 100}%"></i></div><div class="score">${i + 1}/${deck.length}</div></div>
+    <div class="fc" id="fc"><div class="pic-wrap">${pic(w.ic || w.id, 'pic')}</div><div class="big" style="margin-top:8px">${esc(w.fr)}</div><div id="back" style="margin-top:6px"></div>${audBtns(w.id, w.fr)}<div class="say">🗣️ Écoute, puis répète à voix haute !<br>Listen, then say it aloud!</div><div class="note">Touche la carte pour voir l'anglais · Tap the card for English</div></div>
+    <div class="two" id="two" hidden><button class="good" id="yes">✓ Je sais</button><button class="bad" id="no">↻ À revoir</button></div>`;
+    setTimeout(() => play(w.id, w.fr), 250);
+    $('#fc').addEventListener('click', e => { if (e.target.closest('[data-play]')) return; $('#back').innerHTML = `<div class="en">${esc(w.en)}</div><div class="note" style="margin:2px 0 0">🗣 ${esc(w.pr)}</div>`; $('#two').hidden = false; });
+    $('#yes').onclick = () => { known.push(w); if (isW(w)) { state.miss.delete(w.id); save(); } i++; step(); };
+    $('#no').onclick = () => { if (isW(w)) { state.miss.add(w.id); save(); } i++; step(); };
+  };
+  step();
+}
+
+/* ---------- quiz engine ---------- */
+function startAct(id, items) {
+  const a = actById[id];
+  let list = items;
+  if (!list) {
+    const src = a.src();
+    if (!src.length) { toast('Pas de mots à revoir !'); return; }
+    list = pickN(src);
+  }
+  runQuiz(a, list.map(x => ({ ...a.q(x), item: x })));
+}
+
+function runQuiz(a, qs) {
+  let i = 0, score = 0, streak = 0; const res = [];
+  const next = () => {
+    if (i >= qs.length) {
+      return finish({ title: a.fr, total: qs.length, score, rows: qs.map((q, k) => ({ w: q.wid ? q.item : null, s: q.sid ? q.item : null, ok: res[k] })),
+        again: () => startAct(a.id), redo: items => startAct(a.id, items) });
+    }
+    const q = qs[i]; window.__cur = q;
+    app.innerHTML = `<div class="top"><button class="back" data-home="1">←</button><div class="bar"><i style="width:${i / qs.length * 100}%"></i></div><div class="score">⭐ ${score}${streak >= 3 ? ' 🔥' + streak : ''}</div></div>
+    <div class="card q"><div class="qtitle">${i + 1}/${qs.length} · ${esc(q.instr || '')}</div><div class="prompt" id="prompt">${q.prompt}</div><div id="ans"></div><div class="fb" id="fb"></div><button class="next" id="nx" hidden>Suivant →</button></div>`;
+    if (q.autoplay) setTimeout(() => play(q.key, q.text), 300);
+    if (q.kind === 'mcq') mcq(q); else if (q.kind === 'type') typeQ(q); else order(q);
+  };
+  const done = (q, ok, extra) => {
+    res[i] = ok; if (ok) { score++; streak++; } else streak = 0;
+    if (q.wid) { if (ok) state.miss.delete(q.wid); else state.miss.add(q.wid); save(); }
+    beep(ok);
+    const fb = $('#fb');
+    fb.className = 'fb ' + (ok ? 'ok' : 'ko');
+    const ans = q.kind === 'mcq' ? '' : esc(q.answer);
+    const tr = q.tr ? `<span class="tr">${esc(q.tr)}</span>` : (q.wid ? `<span class="tr">${esc(byId[q.wid].en)}</span>` : '');
+    fb.innerHTML = (ok ? '✔ Bravo !' : '✘ ' + (q.kind === 'mcq' ? 'Pas tout à fait.' : 'La bonne réponse : <b>' + ans + '</b>')) + (extra || '') + tr;
+    if (q.after) $('#prompt').insertAdjacentHTML('beforeend', q.after);
+    if (q.key) setTimeout(() => play(q.key, q.text), 150);
+    const nx = $('#nx'); nx.hidden = false; nx.focus();
+    nx.onclick = () => { i++; next(); };
+  };
+  function mcq(q) {
+    const html = q.opts.map((o, k) => `<button class="opt" data-k="${k}">${o.html}</button>`).join('');
+    const long = q.opts.some(o => o.html.length > 24 && !o.html.startsWith('<svg'));
+    $('#ans').innerHTML = `<div class="opts ${q.grid ? '' : (long ? 'one' : '')}">${html}</div>`;
+    $$('.opt').forEach(b => b.onclick = () => {
+      const o = q.opts[+b.dataset.k]; $$('.opt').forEach(x => x.disabled = true);
+      $$('.opt').forEach((x, k) => { if (q.opts[k].ok) x.classList.add('ok'); else if (x !== b) x.classList.add('dim'); });
+      if (!o.ok) b.classList.add('ko', 'shake'); else b.classList.add('pop');
+      done(q, o.ok);
+    });
+  }
+  function typeQ(q) {
+    let tries = 0;
+    $('#ans').innerHTML = `<div class="typebox"><input type="text" id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${q.sentence ? 'Écris la phrase…' : 'Écris ici…'}"><button id="chk">Vérifier</button></div>
+    <div class="acc">${['é', 'è', 'ê', 'à', 'â', 'ç', 'î', 'ô', 'û', 'ù', 'ï', 'ë', 'œ', "'"].map(c => `<button data-ch="${c}">${c}</button>`).join('')}</div>`;
+    const inp = $('#inp'); if (!/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) inp.focus();
+    $$('.acc button').forEach(b => b.onclick = () => { const s = inp.selectionStart == null ? inp.value.length : inp.selectionStart; inp.value = inp.value.slice(0, s) + b.dataset.ch + inp.value.slice(inp.selectionEnd == null ? s : inp.selectionEnd); inp.focus(); inp.setSelectionRange(s + 1, s + 1); });
+    const submit = () => {
+      const v = inp.value; if (!v.trim()) return;
+      const r = judge(v, q);
+      if (r === 'ok') { inp.classList.add('inok'); inp.disabled = true; $('#chk').disabled = true; $$('.acc button').forEach(b => b.disabled = true); return done(q, true, tries ? ' <span class="tr">(au 2e essai)</span>' : ''); }
+      tries++;
+      inp.classList.add('inko', 'shake'); setTimeout(() => inp.classList.remove('shake', 'inko'), 450);
+      beep(false);
+      if (tries >= 2) {
+        inp.disabled = true; $('#chk').disabled = true; $$('.acc button').forEach(b => b.disabled = true);
+        let extra = '';
+        if (q.sentence) extra = '<div class="diff" style="margin-top:6px">' + diffSent(v, q.answer) + '</div>';
+        return done(q, false, extra);
+      }
+      const fb = $('#fb'); fb.className = 'fb ko';
+      fb.textContent = r === 'accent' ? '🧐 Presque ! Vérifie les accents (é è ê à ç …).' : r === 'article' ? "🧐 N'oublie pas l'article : le / la / les / l'." : '🤔 Pas tout à fait. Essaie encore !' + (q.sentence ? '' : ' Commence par « ' + q.answer.slice(0, 2) + '… »');
+    };
+    $('#chk').onclick = submit; inp.onkeydown = e => { if (e.key === 'Enter') submit(); };
+  }
+  function order(q) {
+    const toks = shuffle(q.tokens.concat(q.extra || []).map((t, k) => ({ t, k })));
+    let line = [];
+    $('#ans').innerHTML = `<div class="line" id="line"></div><div class="words" id="pool"></div><button id="chk" style="display:block;margin:14px auto 0">Vérifier</button>`;
+    const draw = () => {
+      $('#line').innerHTML = line.map(o => `<button class="tok in" data-k="${o.k}">${esc(o.t)}</button>`).join('');
+      $('#pool').innerHTML = toks.filter(o => !line.includes(o)).map(o => `<button class="tok" data-k="${o.k}">${esc(o.t)}</button>`).join('');
+      $$('#line .tok').forEach(b => b.onclick = () => { line = line.filter(o => o.k !== +b.dataset.k); draw(); });
+      $$('#pool .tok').forEach(b => b.onclick = () => { line.push(toks.find(o => o.k === +b.dataset.k)); draw(); });
+    };
+    draw();
+    let tries = 0;
+    $('#chk').onclick = () => {
+      if (line.length < q.tokens.length) { const fb = $('#fb'); fb.className = 'fb ko'; fb.textContent = 'Il manque des mots !'; return; }
+      const ok = line.map(o => o.t).join(' ') === q.tokens.join(' ');
+      if (ok) { $('#chk').hidden = true; $('#line').classList.add('inok'); $('#pool').innerHTML = ''; return done(q, true); }
+      tries++; beep(false); $('#line').classList.add('shake'); setTimeout(() => $('#line').classList.remove('shake'), 400);
+      if (tries >= 2) { $('#chk').hidden = true; $('#pool').innerHTML = ''; $('#line').innerHTML = q.tokens.map(t => `<button class="tok in" disabled>${esc(t)}</button>`).join(''); return done(q, false); }
+      const fb = $('#fb'); fb.className = 'fb ko'; fb.textContent = '🤔 Pas encore. Essaie encore !';
+    };
+  }
+  next();
+}
+function diffSent(input, answer) {
+  const norm = s => clean(s).replace(/[.!?,]/g, '').trim().split(' ').filter(Boolean);
+  const A = norm(answer), I = norm(input);
+  const orig = answer.replace(/\s*[.?!]$/, '').split(' ');
+  return orig.map((w, k) => `<span class="${I[k] === A[k] ? 'g' : 'r'}">${esc(w)}</span>`).join(' ') + '<div class="note">Vert = bien · Rouge = à corriger</div>';
+}
+
+/* ---------- results ---------- */
+function finish(r) {
+  const pct = r.total ? r.score / r.total : 0;
+  const stars = pct >= .9 ? '⭐⭐⭐' : pct >= .7 ? '⭐⭐' : pct >= .4 ? '⭐' : '💪';
+  const msg = pct >= .9 ? 'Excellent !' : pct >= .7 ? 'Très bien !' : pct >= .4 ? 'Bien, continue !' : 'Courage, révise encore !';
+  const missed = r.rows.filter(x => !x.ok);
+  const nm = x => x.w ? x.w.fr + ' (' + x.w.en + ')' : x.s ? x.s.fr : '';
+  const rowHtml = missed.map(x => x.w
+    ? `<div class="lrow"><div class="pic">${pic(x.w.id)}</div><div class="t"><b>${esc(x.w.fr)}</b><small>${esc(x.w.en)}</small></div>${audBtns(x.w.id, x.w.fr)}</div>`
+    : `<div class="lrow">${x.s.ic ? `<div class="pic">${pic(x.s.ic)}</div>` : ''}<div class="t"><b style="font-size:16px">${esc(x.s.fr)}</b><small>${esc(x.s.en || '')}</small></div>${audBtns(x.s.id, x.s.fr)}</div>`).join('');
+  app.innerHTML = `<div class="top"><button class="back" data-home="1">←</button><b>Résultat · ${esc(r.title)}</b></div>
+  <div class="card"><div class="stars">${stars}</div><div class="big-score">${r.score}/${r.total}</div><div class="sub" style="text-align:center">${msg}</div></div>
+  ${missed.length ? `<h2>À revoir · To practise</h2><div class="card miss">${rowHtml}</div>` : '<p style="text-align:center;font-size:22px">🎉 Aucune erreur !</p>'}
+  <div class="card" style="margin-top:14px"><b>Envoyer à Haresh Sir · Send to your teacher</b><div style="margin-top:8px"><input type="text" id="nm2" placeholder="Ton prénom…" value="${esc(state.name)}"></div></div>
+  <div class="btns"><button id="again">▶ Rejouer</button>${missed.length && r.redo ? '<button class="alt" id="redo">↻ Refaire mes erreurs</button>' : ''}<button class="wa" id="wa">📲 Envoyer mon résultat (WhatsApp)</button><button class="alt" id="cp">Copier le résultat</button><button class="alt" data-home="1">Menu</button></div>`;
+  const text = () => {
+    state.name = $('#nm2').value.trim(); save();
+    return `Bonjour Haresh Sir !\nChez le médecin — Grade 6\nÉlève : ${state.name || '(nom ?)'}\nActivité : ${r.title}\nScore : ${r.score}/${r.total}\nÀ revoir : ${missed.length ? missed.map(nm).join('; ') : 'rien 🎉'}\nDate : ${new Date().toLocaleDateString('fr-FR')}`;
+  };
+  $('#again').onclick = r.again;
+  if ($('#redo')) $('#redo').onclick = () => r.redo(missed.map(x => x.w || x.s));
+  $('#wa').onclick = () => { if (!$('#nm2').value.trim()) return toast("Écris ton prénom d'abord !"); window.open('https://wa.me/?text=' + encodeURIComponent(text()), '_blank'); };
+  $('#cp').onclick = () => { const t = text(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Copié ✔'), () => { prompt('Copie ce texte :', t); }); };
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.play) { const k = t.dataset.play; play(k, t.dataset.text, !!t.dataset.slow); return; }
+  if (t.dataset.home) { try { speechSynthesis.cancel(); } catch (x) {} return home(); }
+  if (t.dataset.weak) { state.weakOnly = !state.weakOnly; return home(); }
+  if (t.dataset.len) { state.len = t.dataset.len === 'all' ? 'all' : +t.dataset.len; save(); return home(); }
+  if (t.dataset.mode) { state.mode = t.dataset.mode; save(); return home(); }
+  if (t.dataset.hide) { state.hideEn = !state.hideEn; return learn(); }
+  if (t.dataset.act) {
+    const id = t.dataset.act;
+    if (id === 'learn') return learn(); if (id === 'flash') return flash(); if (id === 'eflash') return flash(null, 'Flashcards : expressions');
+    return startAct(id);
+  }
+});
+document.addEventListener('input', e => { if (e.target.id === 'nm') { state.name = e.target.value; save(); } });
+document.addEventListener('click', e => { const r = e.target.closest('.lrow.hide'); if (r) r.classList.remove('hide'); });
+home();
+})();
+</script>
+</body></html>

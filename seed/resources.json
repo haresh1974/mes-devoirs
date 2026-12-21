@@ -10803,5 +10803,18 @@
     "added": "2026-12-21",
     "url": "/resources/grade-6-vocabulary/une-visite-bibliotheque/",
     "access": "open"
+  },
+  {
+    "id": "g6v-medecin",
+    "title": "Chez le médecin",
+    "desc": "Chapter 9 revision: doctor vocabulary, expressions with être and avoir, example sentences and exercises A, C, D, F with English meanings and multiple-choice answers.",
+    "group": "Grade 6_Final_Revision: Chez le médecin",
+    "skill": "Reading",
+    "boards": [
+      "ICSE"
+    ],
+    "added": "2026-12-21",
+    "url": "/resources/grade-6-vocabulary/chez-le-medecin/",
+    "access": "open"
   }
 ]
