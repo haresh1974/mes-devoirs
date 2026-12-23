@@ -1,5 +1,109 @@
 [
   {
+    "id": "pp-ash-0",
+    "title": "Start here: how to solve this paper",
+    "desc": "All the questions, the marks and a plan for the three hours.",
+    "group": "Past papers (ICSE): Ashoka Pre-Board I 2026-27",
+    "skill": "Reading",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/past-papers/ashoka-prelim-1/",
+    "access": "open",
+    "added": "2026-12-23"
+  },
+  {
+    "id": "pp-ash-q1",
+    "title": "Q1 Essay: five topics, mind maps and the picture guide",
+    "desc": "Plan each topic with its mind map. Describe the picture with the foreground, midground and background guideline and picture vocabulary.",
+    "group": "Past papers (ICSE): Ashoka Pre-Board I 2026-27",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/past-papers/ashoka-prelim-1/#q1",
+    "access": "open",
+    "added": "2026-12-23"
+  },
+  {
+    "id": "pp-ash-q2",
+    "title": "Q2 Letter: the 7-part format, models and checker",
+    "desc": "The letter format, a model letter to a friend and to a teacher, mind maps and a live checklist.",
+    "group": "Past papers (ICSE): Ashoka Pre-Board I 2026-27",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/past-papers/ashoka-prelim-1/#q2",
+    "access": "open",
+    "added": "2026-12-23"
+  },
+  {
+    "id": "pp-ash-q3",
+    "title": "Q3 Reading: Une initiative pour sauver la planète",
+    "desc": "The comprehension with word meanings, help for every question and a model answer.",
+    "group": "Past papers (ICSE): Ashoka Pre-Board I 2026-27",
+    "skill": "Reading",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/teacher/icse-comprehensions/#p-48",
+    "access": "assigned",
+    "added": "2026-12-23"
+  },
+  {
+    "id": "pp-ash-q4",
+    "title": "Q4 Grammar: rules first, then the questions",
+    "desc": "Tenses, pronouns, comparatives, relative pronouns, adjectives and negation, with an explanation for every answer.",
+    "group": "Past papers (ICSE): Ashoka Pre-Board I 2026-27",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/past-papers/ashoka-prelim-1/#q4",
+    "access": "open",
+    "added": "2026-12-23"
+  },
+  {
+    "id": "pp-ash-q5a",
+    "title": "Q5(i) Translate into English: L’exposition scientifique",
+    "desc": "Translation Lab text with hint bubbles and marking.",
+    "group": "Past papers (ICSE): Ashoka Pre-Board I 2026-27",
+    "skill": "Translation",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/translation-fr-en/#expo",
+    "access": "open",
+    "added": "2026-12-23"
+  },
+  {
+    "id": "pp-ash-q5b",
+    "title": "Q5(ii) Translate into French: Le festival culturel",
+    "desc": "Translation Lab text with hint bubbles and marking.",
+    "group": "Past papers (ICSE): Ashoka Pre-Board I 2026-27",
+    "skill": "Translation",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/translation-en-fr/#17",
+    "access": "open",
+    "added": "2026-12-23"
+  },
+  {
+    "id": "pp-ash-q5c",
+    "title": "Q5(iii) Dialogue: your plans for the future",
+    "desc": "Three ways to practise: questions given, answers given, or write it yourself.",
+    "group": "Past papers (ICSE): Ashoka Pre-Board I 2026-27",
+    "skill": "Speaking",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/past-papers/ashoka-prelim-1/#q5",
+    "access": "open",
+    "added": "2026-12-23"
+  },
+  {
     "id": "tr-fe-pantalon",
     "title": "Le pantalon bleu",
     "desc": "A shopper orders black trousers online but receives blue ones, and has to buy them anyway.",
@@ -206,6 +310,20 @@
     ],
     "url": "/resources/translation-fr-en/#voyages",
     "access": "open"
+  },
+  {
+    "id": "tr-fe-expo",
+    "title": "L’exposition scientifique",
+    "desc": "A school science fair: a model eco-house built from recycled materials.",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#expo",
+    "access": "open",
+    "added": "2026-12-23"
   },
   {
     "id": "tr-fe-booklet",
@@ -427,6 +545,20 @@
     ],
     "url": "/resources/translation-en-fr/#16",
     "access": "open"
+  },
+  {
+    "id": "tr-ef-17",
+    "title": "Le festival culturel",
+    "desc": "English text to translate into French: the school’s annual cultural festival.",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#17",
+    "access": "open",
+    "added": "2026-12-23"
   },
   {
     "id": "tr-ef-booklet",
@@ -4876,6 +5008,19 @@
     ],
     "url": "/resources/teacher/icse-comprehensions/#p-47",
     "access": "assigned"
+  },
+  {
+    "id": "rc-48",
+    "title": "Passage 48: Une initiative pour sauver la planète",
+    "desc": "ICSE school preliminary paper (Ashoka Pre-Board I 2026-27).",
+    "group": "Reading comprehension (ICSE)",
+    "skill": "Reading",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/teacher/icse-comprehensions/#p-48",
+    "access": "assigned",
+    "added": "2026-12-23"
   },
   {
     "id": "wr-t01-votre-sur-ainee-est-tombee-malade-et-elle-reste-a-la-maison-v",
