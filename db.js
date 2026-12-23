@@ -55,6 +55,12 @@ const SCHEMA = [
   `CREATE INDEX IF NOT EXISTS i_notice_class ON notices(class_id)`,
   `CREATE TABLE IF NOT EXISTS audio (
     key TEXT PRIMARY KEY, mp3 TEXT NOT NULL, created BIGINT NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS device_requests (
+    id TEXT PRIMARY KEY, student_id TEXT NOT NULL, dev TEXT NOT NULL, label TEXT, ip TEXT, ts BIGINT NOT NULL, status TEXT NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS login_log (
+    id TEXT PRIMARY KEY, student_id TEXT NOT NULL, dev TEXT, ip TEXT, ts BIGINT NOT NULL, result TEXT NOT NULL)`,
+  `CREATE INDEX IF NOT EXISTS i_devreq_student ON device_requests(student_id)`,
+  `CREATE INDEX IF NOT EXISTS i_loginlog_student ON login_log(student_id)`,
   `CREATE INDEX IF NOT EXISTS i_students_class ON students(class_id)`,
   `CREATE INDEX IF NOT EXISTS i_assign_class ON assignments(class_id)`,
   `CREATE INDEX IF NOT EXISTS i_assign_hw ON assignments(homework_id)`,
@@ -107,6 +113,7 @@ async function upgrade(db) {
   try { await db.run('ALTER TABLE guided_subs ADD COLUMN tmarks TEXT'); } catch (e) { /* already there */ }
   try { await db.run("ALTER TABLE classes ADD COLUMN board TEXT DEFAULT 'Both'"); } catch (e) { /* already there */ }
   try { await db.run('ALTER TABLE students ADD COLUMN link_id TEXT'); } catch (e) { /* already there */ }
+  try { await db.run('ALTER TABLE students ADD COLUMN device TEXT'); } catch (e) { /* already there */ }
   // Homework that was already given to a class (it has a due date) becomes an assignment to the whole class, once.
   const done = await db.get("SELECT v FROM meta WHERE k = 'assign_migrated'");
   if (!done) {

@@ -43,6 +43,24 @@ function limited(key, max, windowMs) {
   h.n++;
   return h.n > max;
 }
+// Wrong-PIN tries: counted only when a try fails, so an honest class is never slowed down.
+function blockedNow(key) { const h = hits.get(key); return !!(h && h.reset > now() && h.n >= 8); }
+function noteFail(key) { limited(key, 8, 15 * 60000); }
+// Each phone or computer gets a long-lived random id; a PIN is tied to the first one that used it.
+function deviceOf(req, res) {
+  let raw = parseCookies(req).dvc;
+  if (!/^[0-9a-f]{48}$/.test(raw || '')) {
+    raw = crypto.randomBytes(24).toString('hex');
+    res.append('Set-Cookie', `dvc=${raw}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${365 * 86400}${req.secure ? '; Secure' : ''}`);
+  }
+  return crypto.createHash('sha256').update(raw).digest('hex');
+}
+function deviceLabel(ua) {
+  ua = String(ua || '');
+  const os = /iPhone|iPad/.test(ua) ? 'iPhone/iPad' : /Android/.test(ua) ? 'Android' : /Windows/.test(ua) ? 'Windows' : /Mac OS/.test(ua) ? 'Mac' : /Linux|CrOS/.test(ua) ? 'Linux' : 'Unknown device';
+  const br = /Edg\//.test(ua) ? 'Edge' : /OPR\//.test(ua) ? 'Opera' : /Chrome\//.test(ua) ? 'Chrome' : /Firefox\//.test(ua) ? 'Firefox' : /Safari\//.test(ua) ? 'Safari' : 'browser';
+  return os + ' · ' + br;
+}
 setInterval(() => { const t = now(); for (const [k, v] of hits) if (v.reset < t) hits.delete(k); }, 600000).unref();
 
 const wrap = (fn) => (req, res) => fn(req, res).catch((e) => { console.error(e); res.status(500).json({ error: 'Something went wrong. Please try again.' }); });
@@ -118,15 +136,28 @@ app.post('/api/teacher/login', wrap(async (req, res) => {
 
 app.post('/api/student/login', wrap(async (req, res) => {
   const code = clean(req.body.code, 10).toUpperCase(), pin = clean(req.body.pin, 8);
-  if (limited('sl:' + req.ip, 15, 600000) || limited('slc:' + code, 60, 600000)) return res.status(429).json({ error: 'Too many tries. Please wait a few minutes.' });
+  if (limited('sl:' + req.ip, 40, 600000) || limited('slc:' + code, 120, 600000)) return res.status(429).json({ error: 'Too many tries. Please wait a few minutes.' });
+  const fk = 'slf:' + req.ip + ':' + code;
+  if (blockedNow(fk)) return res.status(429).json({ error: 'Too many wrong PINs. Please wait 15 minutes, then ask your teacher if you are not sure of your PIN.' });
   const c = await db.get('SELECT id FROM classes WHERE code = ?', [code]);
   const s = c && await db.get('SELECT * FROM students WHERE class_id = ? AND pin = ?', [c.id, pin]);
-  if (!s) return res.status(400).json({ error: 'Class code or PIN is not right.' });
+  if (!s) { noteFail(fk); return res.status(400).json({ error: 'Class code or PIN is not right.' }); }
+  const dev = deviceOf(req, res), t = now();
+  if (!s.device) await db.run('UPDATE students SET device = ? WHERE id = ?', [dev, s.id]); // first sign-in: this device owns the PIN
+  else if (s.device !== dev) {
+    const open = await db.get("SELECT id FROM device_requests WHERE student_id = ? AND dev = ? AND status = 'pending'", [s.id, dev]);
+    if (!open) await db.run('INSERT INTO device_requests (id,student_id,dev,label,ip,ts,status) VALUES (?,?,?,?,?,?,?)', [uid(), s.id, dev, deviceLabel(req.headers['user-agent']), req.ip, t, 'pending']);
+    await db.run('INSERT INTO login_log (id,student_id,dev,ip,ts,result) VALUES (?,?,?,?,?,?)', [uid(), s.id, dev, req.ip, t, 'blocked']);
+    return res.status(403).json({ pending: true, error: 'This PIN is already used on another phone or computer. Your teacher has been asked to allow this one. Try again after your teacher says yes.' });
+  }
+  await db.run('INSERT INTO login_log (id,student_id,dev,ip,ts,result) VALUES (?,?,?,?,?,?)', [uid(), s.id, dev, req.ip, t, 'ok']);
   await db.run('DELETE FROM sessions WHERE kind = ? AND user_id = ?', ['student', s.id]); // one device per PIN
   const token = crypto.randomBytes(32).toString('hex');
-  await db.run('INSERT INTO sessions (token,kind,user_id,created) VALUES (?,?,?,?)', [token, 'student', s.id, now()]);
-  await db.run('UPDATE students SET last_active = ? WHERE id = ?', [now(), s.id]);
+  await db.run('INSERT INTO sessions (token,kind,user_id,created) VALUES (?,?,?,?)', [token, 'student', s.id, t]);
+  await db.run('UPDATE students SET last_active = ? WHERE id = ?', [t, s.id]);
+  const keep = res.getHeader('Set-Cookie');
   setSession(res, req, token, 'student');
+  if (keep) res.setHeader('Set-Cookie', [].concat(keep, res.getHeader('Set-Cookie')));
   res.json({ ok: true });
 }));
 
@@ -235,6 +266,9 @@ app.get('/api/classes/:id/overview', teacherOnly(async (req, res) => {
   const hws = await db.all('SELECT * FROM homework WHERE id IN (SELECT homework_id FROM assignments WHERE class_id = ?)', [c.id]);
   const atts = await db.all('SELECT * FROM attempts WHERE homework_id IN (SELECT homework_id FROM assignments WHERE class_id = ?)', [c.id]);
   const acts = await db.all('SELECT * FROM activity WHERE student_id IN (SELECT id FROM students WHERE class_id = ?)', [c.id]);
+  const pendBy = {}, blkBy = {};
+  (await db.all("SELECT id, student_id, label, ts FROM device_requests WHERE status = 'pending' AND student_id IN (SELECT id FROM students WHERE class_id = ?) ORDER BY ts", [c.id])).forEach((r) => { pendBy[r.student_id] = { id: r.id, label: r.label, ts: r.ts }; });
+  (await db.all("SELECT student_id, COUNT(*) AS n FROM login_log WHERE result = 'blocked' AND ts > ? AND student_id IN (SELECT id FROM students WHERE class_id = ?) GROUP BY student_id", [now() - 14 * DAY, c.id])).forEach((r) => { blkBy[r.student_id] = +r.n; });
   const hwBy = {}; hws.forEach((h) => { hwBy[h.id] = h; });
   const today = dayStr(now()), yest = dayStr(now() - DAY), t = now();
   const sOut = students.map((s) => {
@@ -245,7 +279,7 @@ app.get('/api/classes/:id/overview', teacherOnly(async (req, res) => {
       if (x.start_at > t || !hwBy[x.homework_id] || !idsOf(x, students).includes(s.id)) return;
       tot++; if (onTime(hwStatus(hwBy[x.homework_id], s.id, atts), x.due_at)) ok++;
     });
-    return { id: s.id, name: s.name, pin: s.pin, secsTotal: sum(() => true), secsToday: sum((x) => x.day === today), secsYesterday: sum((x) => x.day === yest), lastActive: s.last_active, onTime: ok, hwTotal: tot };
+    return { id: s.id, name: s.name, pin: s.pin, pending: pendBy[s.id] || null, blocked14: blkBy[s.id] || 0, secsTotal: sum(() => true), secsToday: sum((x) => x.day === today), secsYesterday: sum((x) => x.day === yest), lastActive: s.last_active, onTime: ok, hwTotal: tot };
   });
   const hOut = asg.filter((x) => hwBy[x.homework_id]).map((x) => {
     const h = hwBy[x.homework_id], sm = summarise(x, h, students, atts, c.name);
@@ -460,12 +494,50 @@ async function ownStudent(req) {
   if (!s) return null;
   return (await ownClass(req, s.class_id)) ? s : null;
 }
+app.post('/api/device-requests/:id/:action', teacherOnly(async (req, res) => {
+  const r = await db.get('SELECT * FROM device_requests WHERE id = ?', [req.params.id]);
+  const s = r && await db.get('SELECT * FROM students WHERE id = ?', [r.student_id]);
+  if (!s || !(await ownClass(req, s.class_id))) return res.status(404).json({ error: 'Not found.' });
+  if (req.params.action === 'approve') {
+    await db.run('UPDATE students SET device = ? WHERE id = ?', [r.dev, s.id]);
+    await db.run('DELETE FROM sessions WHERE kind = ? AND user_id = ?', ['student', s.id]); // the old device is signed out
+    await db.run("UPDATE device_requests SET status = 'denied' WHERE student_id = ? AND status = 'pending' AND id <> ?", [s.id, r.id]);
+    await db.run("UPDATE device_requests SET status = 'approved' WHERE id = ?", [r.id]);
+  } else {
+    await db.run("UPDATE device_requests SET status = 'denied' WHERE id = ?", [r.id]);
+  }
+  res.json({ ok: true });
+}));
+// New PINs for a whole class. Every student is signed out and must use the new PIN; the first device to use it becomes theirs.
+async function resetClassPins(c) {
+  const students = await db.all('SELECT id, name, pin FROM students WHERE class_id = ? ORDER BY name', [c.id]);
+  const taken = new Set(students.map((s) => s.pin)), out = [];
+  for (const s of students) {
+    const pin = newPin(taken);
+    await db.run('UPDATE students SET pin = ?, device = NULL WHERE id = ?', [pin, s.id]);
+    await db.run('DELETE FROM sessions WHERE user_id = ?', [s.id]);
+    await db.run("UPDATE device_requests SET status = 'denied' WHERE student_id = ? AND status = 'pending'", [s.id]);
+    out.push({ id: s.id, name: s.name, pin, cls: c.name, code: c.code });
+  }
+  return out;
+}
+app.post('/api/classes/:id/resetpins', teacherOnly(async (req, res) => {
+  const c = await ownClass(req, req.params.id);
+  if (!c) return res.status(404).json({ error: 'Not found.' });
+  res.json({ students: await resetClassPins(c) });
+}));
+app.post('/api/teacher/resetpins', teacherOnly(async (req, res) => {
+  const cs = await db.all('SELECT * FROM classes WHERE teacher_id = ? ORDER BY created', [req.teacher.id]);
+  let all = [];
+  for (const c of cs) all = all.concat(await resetClassPins(c));
+  res.json({ students: all });
+}));
 app.post('/api/students/:id/newpin', teacherOnly(async (req, res) => {
   const s = await ownStudent(req);
   if (!s) return res.status(404).json({ error: 'Not found.' });
   const taken = new Set((await db.all('SELECT pin FROM students WHERE class_id = ?', [s.class_id])).map((x) => x.pin));
   const pin = newPin(taken);
-  await db.run('UPDATE students SET pin = ? WHERE id = ?', [pin, s.id]);
+  await db.run('UPDATE students SET pin = ?, device = NULL WHERE id = ?', [pin, s.id]);
   await db.run('DELETE FROM sessions WHERE user_id = ?', [s.id]);
   res.json({ pin });
 }));
@@ -1363,6 +1435,24 @@ app.get('/api/students/:id/profile', teacherOnly(async (req, res) => {
 app.use('/api', (req, res) => res.status(404).json({ error: 'Not found.' }));
 // Private resources: a signed-in teacher, or a student whose class has been assigned that resource.
 /* ---------- which resource pages each student opens (so the teacher can see Speaking / Reading / Listening use) ---------- */
+// Signed-in students see their own name faintly across every page (watermark.js), so a shared screenshot can be traced.
+function injectHtml(root) {
+  const st = express.static(root, { etag: true, setHeaders: (res, f) => { if (/\.(js|css|html)$/.test(f)) res.set('Cache-Control', 'no-cache'); } });
+  return (req, res, next) => {
+    if (req.method !== 'GET') return next();
+    let p; try { p = decodeURIComponent(req.path); } catch (e) { return next(); }
+    if (p.includes('..') || p.includes('\0')) return next();
+    if (!p.endsWith('/') && !/\.html$/i.test(p)) return st(req, res, next);
+    const f = path.join(root, p.endsWith('/') ? p + 'index.html' : p);
+    if (!f.startsWith(root)) return next();
+    fs.readFile(f, 'utf8', (err, html) => {
+      if (err) return st(req, res, next);
+      const tag = '<script src="/watermark.js" defer></script>';
+      if (!html.includes('/watermark.js')) html = /<\/body>/i.test(html) ? html.replace(/<\/body>/i, tag + '</body>') : html + tag;
+      res.set('Cache-Control', 'no-cache').type('html').send(html);
+    });
+  };
+}
 app.use('/resources', async (req, res, next) => {
   try {
     if (req.method === 'GET' && (/\/$/.test(req.path) || /\.html$/.test(req.path))) {
@@ -1394,7 +1484,8 @@ app.use('/resources/teacher', (req, res, next) => {
     const hws = await db.all('SELECT extra FROM homework WHERE id IN (' + inList(ids) + ')', ids);
     return hws.some((h) => (h.extra || '').includes('/resources/teacher/' + seg + '/'));
   })().then((ok) => { if (!ok) return res.redirect('/'); res.set('Cache-Control', 'private, no-cache'); next(); }).catch(next);
-}, express.static(path.join(__dirname, 'private')));
+}, injectHtml(path.join(__dirname, 'private')));
+app.use('/resources', injectHtml(path.join(__dirname, 'public', 'resources')));
 /* ---------- installable apps: the same site, opened as a Teacher app or a Student app ---------- */
 const APP_LOOK = { teacher: { color: '#2e4fc4', title: 'French with Haresh: Teacher' }, student: { color: '#d8402f', title: 'French with Haresh: Student' } };
 for (const kind of Object.keys(APP_LOOK)) {

@@ -172,12 +172,12 @@ ROUTES.push([/^\/t\/class\/(\w+)$/, async (id) => {
         : '<div class="card mute">Nothing assigned to this class yet. Open the Library and assign a homework.</div>');
   } else {
     inner = `<div class="spread" style="margin-bottom:14px"><h3>Students</h3><div class="row"><button class="btn ghost" data-act="showPins">🔑 Student PINs</button><button class="btn" data-act="addStudents">＋ Add students</button></div></div>` +
-      (o.students.length ? `<div class="card scroll" style="padding:6px 14px"><table><tr><th>Student</th><th>Time on app</th><th>Today</th><th>Yesterday</th><th>Last active</th><th>Done on time</th><th></th></tr>${o.students.map((s) => `<tr><td><a href="#/t/student/${esc(s.id)}" style="text-decoration:none;color:inherit"><b>${esc(s.name)}</b> <span class="mute small">▸ see work</span></a></td><td>${fmtDur(s.secsTotal)}</td><td>${fmtDur(s.secsToday)}</td><td>${fmtDur(s.secsYesterday)}</td><td>${esc(ago(s.lastActive))}</td><td>${s.onTime} / ${s.hwTotal}</td><td style="text-align:right;white-space:nowrap"><button class="btn ghost sm" data-act="pinCard" data-id="${esc(s.id)}">🖨 PIN card</button> <button class="btn ghost sm" data-act="newPin" data-id="${esc(s.id)}">New PIN</button> <button class="btn ghost sm" data-act="rmStudent" data-id="${esc(s.id)}">Remove</button></td></tr>`).join('')}</table></div>`
+      (o.students.some((x) => x.pending) ? `<div class="card" style="border-color:#e0a800;background:#fff8e1"><b>⚠ ${o.students.filter((x) => x.pending).length} PIN${o.students.filter((x) => x.pending).length === 1 ? ' is' : 's are'} being used on a new phone or computer.</b><div class="small">If it is the child on a new phone, press Allow. If it is a friend, press Not them.</div></div>` : '') + (o.students.length ? `<div class="card scroll" style="padding:6px 14px"><table><tr><th>Student</th><th>Time on app</th><th>Today</th><th>Yesterday</th><th>Last active</th><th>Done on time</th><th></th></tr>${o.students.map((s) => `<tr><td><a href="#/t/student/${esc(s.id)}" style="text-decoration:none;color:inherit"><b>${esc(s.name)}</b> <span class="mute small">▸ see work</span></a>${s.pending ? `<div class="small" style="margin-top:4px"><span class="badge a">⚠ New device: ${esc(s.pending.label || 'unknown')}</span> <button class="btn sm" data-act="devOk" data-id="${esc(s.pending.id)}">Allow</button> <button class="btn ghost sm" data-act="devNo" data-id="${esc(s.pending.id)}">Not them</button></div>` : (s.blocked14 ? `<div class="small mute" style="margin-top:2px">${s.blocked14} sign-in ${s.blocked14 === 1 ? 'try' : 'tries'} from other devices (14 days)</div>` : '')}</td><td>${fmtDur(s.secsTotal)}</td><td>${fmtDur(s.secsToday)}</td><td>${fmtDur(s.secsYesterday)}</td><td>${esc(ago(s.lastActive))}</td><td>${s.onTime} / ${s.hwTotal}</td><td style="text-align:right;white-space:nowrap"><button class="btn ghost sm" data-act="pinCard" data-id="${esc(s.id)}">🖨 PIN card</button> <button class="btn ghost sm" data-act="newPin" data-id="${esc(s.id)}">New PIN</button> <button class="btn ghost sm" data-act="rmStudent" data-id="${esc(s.id)}">Remove</button></td></tr>`).join('')}</table></div>`
         : '<div class="card mute">No students yet. Add your class list to get a PIN for each child.</div>');
   }
   shell(c.id, `<div class="spread"><div class="row"><span style="font-size:34px">${flagOf(c.language, 40)}</span><h1>${esc(c.name)}</h1><span class="mute">${o.students.length} students</span><select data-act="setBoard" title="Board: decides which resources this class sees" style="padding:6px 10px;border-radius:10px;border:2px solid var(--line);font-weight:800">${['ICSE', 'IGCSE', 'Both'].map((b) => `<option ${((c.board || 'Both') === b) ? 'selected' : ''}>${b}</option>`).join('')}</select></div>
     <div class="row"><div class="codechip"><span class="mute small" style="font-weight:800">CLASS CODE</span><b>${esc(c.code)}</b><button class="icon-btn" style="width:32px;height:32px" data-act="copyCode" title="Copy">⧉</button></div><button class="btn ghost" data-act="notify" data-id="${esc(c.id)}">🔔 Send notification</button><button class="btn ghost" data-act="classSettings">⚙ Class settings</button></div></div>
-    <div class="tabs" style="margin-top:18px"><button class="${T.tab === 'hw' ? 'on' : ''}" data-act="tabHw">📝 Homework ${o.homework.length}</button><button class="${T.tab === 'st' ? 'on' : ''}" data-act="tabSt">👥 Students ${o.students.length}</button></div>${inner}`);
+    <div class="tabs" style="margin-top:18px"><button class="${T.tab === 'hw' ? 'on' : ''}" data-act="tabHw">📝 Homework ${o.homework.length}</button><button class="${T.tab === 'st' ? 'on' : ''}" data-act="tabSt">👥 Students ${o.students.length}${o.students.some((x) => x.pending) ? ' ⚠' : ''}</button></div>${inner}`);
 }]);
 ACT.setBoard = async (t) => { try { await api('/classes/' + CLS.cls.id + '/board', 'PUT', { board: t.value }); toast('Board set to ' + t.value); } catch (e) { toast(e.message); } };
 ACT.tabHw = () => { T.tab = 'hw'; route(); };
@@ -196,6 +196,24 @@ ACT.delClass = () => {
 };
 ACT.delClass2 = async () => { await api('/classes/' + CLS.cls.id, 'DELETE'); closeModal(); go('#/t'); };
 ACT.newPin = async (t) => { const r = await api('/students/' + t.dataset.id + '/newpin', 'POST', {}); const s = CLS.students.find((x) => x.id === t.dataset.id); modal(`<h2>New PIN</h2><p><b>${esc(s.name)}</b> now signs in with PIN</p><div class="big" style="font-size:40px;letter-spacing:10px;font-weight:800;text-align:center;margin:14px 0">${esc(r.pin)}</div><div class="foot"><span></span><button class="btn" data-act="doneReload">Done</button></div>`); };
+ACT.devOk = async (t) => { await api('/device-requests/' + t.dataset.id + '/approve', 'POST', {}); route(); };
+ACT.devNo = async (t) => { await api('/device-requests/' + t.dataset.id + '/deny', 'POST', {}); route(); };
+ACT.resetPins = () => {
+  setModal(`<h2>New PINs for ${esc(CLS.cls.name)}?</h2><p>Every student in this class gets a <b>new PIN</b>. The old PINs stop working at once, everyone is signed out, and each PIN will belong to the first phone or computer that uses it.</p><p class="mute small">Do this when you are ready to hand out the new PINs, because children cannot sign in until you give them.</p><div class="foot"><button class="btn ghost" data-act="showPins">Cancel</button><button class="btn red" data-act="resetPins2">Yes, make new PINs</button></div>`);
+};
+ACT.resetPins2 = async () => {
+  const r = await api('/classes/' + CLS.cls.id + '/resetpins', 'POST', {});
+  PINLIST = r.students; CLS.students.forEach((s) => { const n = r.students.find((x) => x.id === s.id); if (n) s.pin = n.pin; });
+  setModal('<h2>New PINs</h2><p class="mute small">These are the only PINs that work now. Copy or print them before you close this.</p>' + pinTable(PINLIST) + pinFoot());
+};
+ACT.resetAllPins = () => {
+  setModal(`<h2>New PINs for every class?</h2><p>Every student in <b>all your classes</b> gets a new PIN, and everyone is signed out. Each PIN will belong to the first phone or computer that uses it.</p><div class="foot"><button class="btn ghost" data-act="showPins">Cancel</button><button class="btn red" data-act="resetAllPins2">Yes, all classes</button></div>`);
+};
+ACT.resetAllPins2 = async () => {
+  const r = await api('/teacher/resetpins', 'POST', {});
+  PINLIST = r.students;
+  setModal('<h2>New PINs, all classes</h2><p class="mute small">These are the only PINs that work now. Copy or print them before you close this.</p>' + pinTable(PINLIST) + pinFoot());
+};
 ACT.rmStudent = (t) => {
   const s = CLS.students.find((x) => x.id === t.dataset.id);
   modal(`<h2>Remove ${esc(s.name)}?</h2><p>Their results will be deleted too.</p><div class="foot"><button class="btn ghost" data-act="close">Cancel</button><button class="btn red" data-act="rmStudent2" data-id="${esc(s.id)}">Remove</button></div>`);
@@ -205,21 +223,21 @@ ACT.doneReload = () => { closeModal(); route(); };
 
 /* PINs */
 function pinTable(list) {
-  return `<div class="card scroll" style="padding:4px 14px;max-height:340px;overflow:auto"><table><tr><th>Student</th><th style="text-align:right">PIN</th></tr>${list.map((s) => `<tr><td>${esc(s.name)}</td><td style="text-align:right;font-weight:800;letter-spacing:5px">${esc(s.pin)}</td></tr>`).join('')}</table></div>`;
+  return `<div class="card scroll" style="padding:4px 14px;max-height:340px;overflow:auto"><table><tr><th>Student</th><th style="text-align:right">PIN</th></tr>${list.map((s) => `<tr><td>${esc(s.name)}${s.cls ? ' <span class="mute small">· ' + esc(s.cls) + '</span>' : ''}</td><td style="text-align:right;font-weight:800;letter-spacing:5px">${esc(s.pin)}</td></tr>`).join('')}</table></div>`;
 }
 let PINLIST = [];
 function pinFoot() {
   return `<div class="row" style="justify-content:space-between"><div class="row"><button class="btn ghost" data-act="copyPins">⧉ Copy table</button><button class="btn ghost" data-act="paperCards">🖨 Paper cards</button></div><button class="btn" data-act="doneReload">Done</button></div>`;
 }
-ACT.showPins = () => { PINLIST = CLS.students; modal('<h2>Student PINs</h2>' + (PINLIST.length ? pinTable(PINLIST) : '<p class="mute">No students yet.</p>') + pinFoot()); };
-const cardHtml = (s) => `<div class="pcardp"><img src="/logo.svg" alt="" style="width:64px;height:64px;float:right"><b>French with Haresh</b><br>${esc(s.name)}<br>Website: ${esc(location.origin)}<br>Class code: <b>${esc(CLS.cls.code)}</b><br>PIN:<div class="big">${esc(s.pin)}</div><div style="font-size:12px;color:#666">Personal to you. Please do not share it: it works on one device at a time.</div></div>`;
+ACT.showPins = () => { PINLIST = CLS.students; const h = '<h2>Student PINs</h2>' + (PINLIST.length ? pinTable(PINLIST) : '<p class="mute">No students yet.</p>') + pinFoot() + '<div class="row" style="margin-top:10px"><button class="btn ghost sm" data-act="resetPins">↻ New PINs for this class</button><button class="btn ghost sm" data-act="resetAllPins">↻ New PINs for every class</button></div>'; if (modalEl && modalEl.isConnected) setModal(h); else modal(h); };
+const cardHtml = (s) => `<div class="pcardp"><img src="/logo.svg" alt="" style="width:64px;height:64px;float:right"><b>French with Haresh</b><br>${esc(s.name)}<br>Website: ${esc(location.origin)}<br>Class code: <b>${esc(s.code || CLS.cls.code)}</b><br>PIN:<div class="big">${esc(s.pin)}</div><div style="font-size:12px;color:#666">Personal to you. Please do not share it: it works on one device at a time.</div></div>`;
 ACT.pinCard = (t) => {
   const s = CLS.students.find((x) => x.id === t.dataset.id); if (!s) return;
   PINLIST = [s];
   modal(`<h2>${esc(s.name)}</h2><div class="pbox" style="text-align:center">Class code <b style="letter-spacing:3px">${esc(CLS.cls.code)}</b><div style="font-size:40px;letter-spacing:10px;font-weight:800;margin:10px 0">${esc(s.pin)}</div><span class="mute small">${esc(location.origin)}</span></div><div class="foot"><button class="btn ghost" data-act="close">Close</button><button class="btn" data-act="printOne">🖨 Print card</button></div>`);
 };
 ACT.printOne = () => printHTML('<div class="pcards">' + cardHtml(PINLIST[0]) + '</div>');
-ACT.copyPins = () => copyText('Student\tPIN\n' + PINLIST.map((s) => s.name + '\t' + s.pin).join('\n'));
+ACT.copyPins = () => copyText((PINLIST.some((s) => s.cls) ? 'Class\tStudent\tPIN\n' : 'Student\tPIN\n') + PINLIST.map((s) => (s.cls ? s.cls + '\t' : '') + s.name + '\t' + s.pin).join('\n'));
 ACT.paperCards = () => {
   printHTML('<div class="pcards">' + PINLIST.map((s) => cardHtml(s)).join('') + '</div>');
 };
