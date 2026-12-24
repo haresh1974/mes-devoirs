@@ -1421,6 +1421,15 @@ app.post('/api/teacher/writing-ocr', teacherOnly(async (req, res) => {
       if (!r.ok) return res.status(502).json({ error: 'The reading service said: ' + ((j.error && j.error.message) || r.status) });
       return res.json({ text: (j.content || []).map((c) => c.text || '').join('').trim(), by: 'claude' });
     }
+    if (process.env.GEMINI_API_KEY) {
+      const parts = imgs.map((i) => ({ inline_data: { mime_type: 'image/jpeg', data: i.data.split(',')[1] } }));
+      parts.push({ text: 'These are photos of a school student\'s handwritten French work, in page order. Transcribe it exactly as written, in French, line by line. Keep every spelling, accent, agreement and grammar mistake exactly as the student wrote it: do NOT correct anything. Keep paragraph breaks. If a word is unreadable write [?]. Output only the transcription, no comments.' });
+      const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + (process.env.GEMINI_MODEL || 'gemini-2.5-flash') + ':generateContent', { method: 'POST', headers: { 'x-goog-api-key': process.env.GEMINI_API_KEY, 'content-type': 'application/json' }, body: JSON.stringify({ contents: [{ parts }], generationConfig: { temperature: 0 } }) });
+      const j = await r.json();
+      if (!r.ok) return res.status(502).json({ error: 'The reading service said: ' + ((j.error && j.error.message) || r.status) });
+      const txt = (((j.candidates || [])[0] || {}).content || {}).parts || [];
+      return res.json({ text: txt.map((p) => p.text || '').join('').trim(), by: 'gemini' });
+    }
     if (GK) {
       let out = [];
       for (const i of imgs) {
@@ -1431,7 +1440,7 @@ app.post('/api/teacher/writing-ocr', teacherOnly(async (req, res) => {
       }
       return res.json({ text: out.join('\n').trim(), by: 'google' });
     }
-    res.status(501).json({ error: 'Photo reading is not switched on yet. Add an ANTHROPIC_API_KEY in Render (Environment).' });
+    res.status(501).json({ error: 'Photo reading is not switched on yet. Add a GEMINI_API_KEY (free) or an ANTHROPIC_API_KEY in Render (Environment).' });
   } catch (e) { res.status(502).json({ error: 'Could not reach the reading service.' }); }
 }));
 app.post('/api/teacher/writing-text', teacherOnly(async (req, res) => {
