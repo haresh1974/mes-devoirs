@@ -1485,6 +1485,60 @@ app.post('/api/teacher/writing-correct', teacherOnly(async (req, res) => {
   await db.run("UPDATE writing_subs SET corr = ?, status = 'corrected', seen = 0, corrected_at = ?, updated = ? WHERE id = ?", [JSON.stringify(corr), t, t, row.id]);
   res.json({ ok: true });
 }));
+async function aiJson(prompt) {
+  if (process.env.ANTHROPIC_API_KEY) {
+    const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' }, body: JSON.stringify({ model: process.env.OCR_MODEL || 'claude-sonnet-5-5', max_tokens: 6000, messages: [{ role: 'user', content: prompt }] }) });
+    const j = await r.json();
+    if (!r.ok) throw new Error((j.error && j.error.message) || r.status);
+    return (j.content || []).map((c) => c.text || '').join('');
+  }
+  if (process.env.GEMINI_API_KEY) {
+    const models = [process.env.GEMINI_MODEL, 'gemini-3.5-flash', 'gemini-flash-latest', 'gemini-3.5-flash-lite', 'gemini-2.5-flash-lite'].filter((m, i, a) => m && a.indexOf(m) === i);
+    let lastErr = '';
+    for (const m of models) {
+      const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + m + ':generateContent', { method: 'POST', headers: { 'x-goog-api-key': process.env.GEMINI_API_KEY, 'content-type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0.2, responseMimeType: 'application/json' } }) });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok) return ((((j.candidates || [])[0] || {}).content || {}).parts || []).map((p) => p.text || '').join('');
+      lastErr = (j.error && j.error.message) || String(r.status);
+      if (![400, 404, 429, 503].includes(r.status)) break;
+    }
+    throw new Error(lastErr);
+  }
+  throw new Error('No AI key is set on the server.');
+}
+const AI_PROMPT = (label, text) => 'You are a kind, careful French teacher correcting the work of a school student (age 13 to 16, ICSE board, level A2). The work type is: ' + label + '.\n\nSTUDENT TEXT (exactly as written, mistakes included):\n<<<\n' + text + '\n>>>\n\nFind the real mistakes: verb forms and tenses (T), agreement of gender, number and adjectives (Ag), spelling and accents (Sp), wrong or invented vocabulary and false friends (Voc), missing or misplaced words and word order (WO), pronouns (Pr), and letter or dialogue format (Fmt). Do NOT flag correct French or style preferences. Be accurate; if unsure, leave it out.\n\nReturn ONLY JSON of this shape:\n{"notes":[{"wrong":"the exact wrong word or words copied from the student text (1 to 4 words)","before":"the one word just before it in the text, or empty","cat":"T|Ag|Sp|Voc|WO|Pr|Fmt","fix":"the corrected words","note":"one or two short simple sentences in English saying why it is wrong, written for a young student","help":"a very short rule with one French example"}],"well":"2 or 3 sentences in English about what the student did well","ideas":"1 or 2 sentences about the ideas or content and how to improve them","tense":"1 or 2 sentences about tenses to use for this kind of writing","comment":"one warm encouraging sentence in English"}\nUse at most 25 notes, in the order they appear. Copy the wrong words exactly, with the own spelling of the student.';
+app.post('/api/teacher/writing-ai', teacherOnly(async (req, res) => {
+  const row = await db.get('SELECT w.id,w.text,w.label,w.part FROM writing_subs w JOIN students s ON s.id = w.student_id JOIN classes c ON c.id = s.class_id WHERE w.id = ? AND c.teacher_id = ?', [clean((req.body || {}).id, 40), req.teacher.id]);
+  if (!row) return res.status(404).json({ error: 'Not found.' });
+  const text = String(row.text || '').trim();
+  if (!text) return res.status(400).json({ error: 'There is no text yet. Type it, or read the handwriting and save the text first.' });
+  try {
+    let raw = await aiJson(AI_PROMPT(row.label || row.part || 'writing', text));
+    raw = raw.replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();
+    let d; try { d = JSON.parse(raw); } catch (e) { const mm = raw.match(/\{[\s\S]*\}/); d = mm ? JSON.parse(mm[0]) : null; }
+    if (!d) return res.status(502).json({ error: 'The AI answer could not be read. Try again.' });
+    const toks = []; const re = /\S+/g; let m;
+    while ((m = re.exec(text))) toks.push(m[0]);
+    const norm = (w) => String(w).toLowerCase().replace(/[’']/g, "'").replace(/[.,;:!?()«»"“”…]/g, '').trim();
+    const nt = toks.map(norm);
+    const used = new Set(); const notes = [];
+    for (const n of (Array.isArray(d.notes) ? d.notes : []).slice(0, 30)) {
+      const wr = String(n.wrong || '').split(/\s+/).map(norm).filter(Boolean);
+      if (!wr.length) continue;
+      const hits = [];
+      for (let i = 0; i + wr.length <= nt.length; i++) { let ok = true; for (let j = 0; j < wr.length; j++) if (nt[i + j] !== wr[j]) { ok = false; break; } if (ok) hits.push(i); }
+      const bf = norm(n.before || '');
+      let at = hits.find((i) => bf && i > 0 && nt[i - 1] === bf && !used.has(i));
+      if (at == null) at = hits.find((i) => !used.has(i));
+      if (at == null) continue;
+      used.add(at);
+      notes.push({ a: at, b: at + wr.length - 1, cat: ['T', 'Ag', 'Sp', 'Voc', 'WO', 'Pr', 'Fmt'].includes(n.cat) ? n.cat : 'WO', note: keepNl(n.note, 700), help: keepNl(n.help, 700), fix: clean(n.fix, 300) });
+    }
+    notes.sort((x, y) => x.a - y.a);
+    const clear = []; for (const n of notes) { if (clear.length && n.a <= clear[clear.length - 1].b) continue; clear.push(n); }
+    res.json({ notes: clear, well: keepNl(d.well, 1200), ideas: keepNl(d.ideas, 1500), tense: keepNl(d.tense, 800), comment: keepNl(d.comment, 1500), asked: (Array.isArray(d.notes) ? d.notes.length : 0) });
+  } catch (e) { res.status(502).json({ error: 'The AI said: ' + String(e.message || e).slice(0, 300) }); }
+}));
 app.get('/resources/go/:rid', wrap(async (req, res) => {
   const st = await auth(req, 'student');
   if (!st) return res.redirect('/');
