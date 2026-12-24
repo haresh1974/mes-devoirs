@@ -171,7 +171,7 @@ ROUTES.push([/^\/t\/class\/(\w+)$/, async (id) => {
         <div class="mini"><span class="chip">${esc(h.tier)}</span><span class="chip">${esc(audLabel(h.audience))}</span><span class="badge g">${h.counts.complete} complete</span><span class="badge a">${h.counts.progress} in progress</span><span class="badge n">${h.counts.new} not started</span></div></div><div style="text-align:right" class="small mute">${h.start_at > Date.now() ? 'Starts ' + esc(fmtDate(h.start_at)) + '<br>' : ''}Due<br><b style="color:var(--ink)">${esc(fmtDate(h.due_at))}</b></div></div>`).join('')
         : '<div class="card mute">Nothing assigned to this class yet. Open the Library and assign a homework.</div>');
   } else {
-    inner = `<div class="spread" style="margin-bottom:14px"><h3>Students</h3><div class="row"><button class="btn ghost" data-act="showPins">🔑 Student PINs</button><button class="btn" data-act="addStudents">＋ Add students</button></div></div>` +
+    inner = `<div class="spread" style="margin-bottom:14px"><h3>Students</h3><div class="row"><button class="btn ghost" data-act="showPins">🔑 Student PINs</button><button class="btn ghost" data-act="printAllCards">🖨 Print all PIN cards</button><button class="btn" data-act="addStudents">＋ Add students</button></div></div>` +
       (o.students.some((x) => x.pending) ? `<div class="card" style="border-color:#e0a800;background:#fff8e1"><b>⚠ ${o.students.filter((x) => x.pending).length} PIN${o.students.filter((x) => x.pending).length === 1 ? ' is' : 's are'} being used on a new phone or computer.</b><div class="small">If it is the child on a new phone, press Allow. If it is a friend, press Not them.</div></div>` : '') + (o.students.length ? `<div class="card scroll" style="padding:6px 14px"><table><tr><th>Student</th><th>Time on app</th><th>Today</th><th>Yesterday</th><th>Last active</th><th>Done on time</th><th></th></tr>${o.students.map((s) => `<tr><td><a href="#/t/student/${esc(s.id)}" style="text-decoration:none;color:inherit"><b>${esc(s.name)}</b> <span class="mute small">▸ see work</span></a>${s.pending ? `<div class="small" style="margin-top:4px"><span class="badge a">⚠ New device: ${esc(s.pending.label || 'unknown')}</span> <button class="btn sm" data-act="devOk" data-id="${esc(s.pending.id)}">Allow</button> <button class="btn ghost sm" data-act="devNo" data-id="${esc(s.pending.id)}">Not them</button></div>` : (s.blocked14 ? `<div class="small mute" style="margin-top:2px">${s.blocked14} sign-in ${s.blocked14 === 1 ? 'try' : 'tries'} from other devices (14 days)</div>` : '')}</td><td>${fmtDur(s.secsTotal)}</td><td>${fmtDur(s.secsToday)}</td><td>${fmtDur(s.secsYesterday)}</td><td>${esc(ago(s.lastActive))}</td><td>${s.onTime} / ${s.hwTotal}</td><td style="text-align:right;white-space:nowrap"><button class="btn ghost sm" data-act="pinCard" data-id="${esc(s.id)}">🖨 PIN card</button> <button class="btn ghost sm" data-act="newPin" data-id="${esc(s.id)}">New PIN</button> <button class="btn ghost sm" data-act="rmStudent" data-id="${esc(s.id)}">Remove</button></td></tr>`).join('')}</table></div>`
         : '<div class="card mute">No students yet. Add your class list to get a PIN for each child.</div>');
   }
@@ -227,7 +227,7 @@ function pinTable(list) {
 }
 let PINLIST = [];
 function pinFoot() {
-  return `<div class="row" style="justify-content:space-between"><div class="row"><button class="btn ghost" data-act="copyPins">⧉ Copy table</button><button class="btn ghost" data-act="paperCards">🖨 Paper cards</button></div><button class="btn" data-act="doneReload">Done</button></div>`;
+  return `<div class="row" style="justify-content:space-between"><div class="row"><button class="btn ghost" data-act="copyPins">⧉ Copy table</button><button class="btn ghost" data-act="paperCards">🖨 Print all PIN cards</button></div><button class="btn" data-act="doneReload">Done</button></div>`;
 }
 ACT.showPins = () => { PINLIST = CLS.students; const h = '<h2>Student PINs</h2>' + (PINLIST.length ? pinTable(PINLIST) : '<p class="mute">No students yet.</p>') + pinFoot() + '<div class="row" style="margin-top:10px"><button class="btn ghost sm" data-act="resetPins">↻ New PINs for this class</button><button class="btn ghost sm" data-act="resetAllPins">↻ New PINs for every class</button></div>'; if (modalEl && modalEl.isConnected) setModal(h); else modal(h); };
 const cardHtml = (s) => `<div class="pcardp"><img src="/logo.svg" alt="" style="width:64px;height:64px;float:right"><b>French with Haresh</b><br>${esc(s.name)}<br>Website: ${esc(location.origin)}<br>Class code: <b>${esc(s.code || CLS.cls.code)}</b><br>PIN:<div class="big">${esc(s.pin)}</div><div style="font-size:12px;color:#666">Personal to you. Please do not share it: it works on one device at a time.</div></div>`;
@@ -246,6 +246,7 @@ function cardsPage(list) {
   if (!w) printHTML('<div class="pcards">' + list.map((s) => cardHtml(s)).join('') + '</div>'); // pop-ups blocked: print from this page instead
 }
 ACT.paperCards = () => cardsPage(PINLIST);
+ACT.printAllCards = () => { PINLIST = CLS.students; if (!PINLIST.length) return toast('No students yet.'); cardsPage(PINLIST); };
 
 /* add students */
 let AS = null;
