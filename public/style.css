@@ -442,3 +442,5 @@ body:has(.sbody),body:has(.play),body:has(.landing){--bleu:#2447D6;--bleu-d:#183
 .coinpill{padding:5px 10px 5px 7px;font-size:14px}
 .hw .ring b{font-size:12.5px;line-height:1}.hw .ring.done b{font-size:22px}
 .sbody .stop .brand span{white-space:normal;line-height:1.02;font-size:15.5px;max-width:120px}
+
+.corrbar{display:flex;align-items:center;gap:12px;width:100%;margin:-8px 0 20px;padding:12px 14px;border:2px solid #cbd5e1;border-radius:16px;background:#fff;text-align:left;cursor:pointer;font:inherit;position:relative}.corrbar .ci{font-size:1.6rem}.corrbar .ct{display:flex;flex-direction:column;flex:1;min-width:0}.corrbar small{color:#64748b;font-weight:500}.corrbar .qb{position:static;flex:none}
