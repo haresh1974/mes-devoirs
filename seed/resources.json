@@ -10991,5 +10991,59 @@
     "url": "/resources/board-papers/icse-2024/",
     "access": "open",
     "added": "2026-12-24"
+  },
+  {
+    "id": "rc-50",
+    "title": "Passage 50: Damien en Thaïlande",
+    "desc": "ICSE board paper 2023.",
+    "group": "Reading comprehension (ICSE)",
+    "skill": "Reading",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/teacher/icse-comprehensions/#p-50",
+    "access": "assigned",
+    "added": "2026-12-24"
+  },
+  {
+    "id": "bp-icse-2023",
+    "title": "ICSE 2023 board paper: solve the whole paper",
+    "desc": "The real board paper of 80 marks. Essay and picture, letter, reading with answer key, grammar with every mistake explained, translations and dialogue.",
+    "group": "Board papers (ICSE): ICSE 2023",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/board-papers/icse-2023/",
+    "access": "open",
+    "added": "2026-12-24"
+  },
+  {
+    "id": "tr-fe-haussmann",
+    "title": "Haussmann et Paris",
+    "desc": "How Baron Haussmann rebuilt Paris in the 19th century: wide avenues, cleaner air and a huge cost (ICSE 2023).",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#haussmann",
+    "access": "open",
+    "added": "2026-12-24"
+  },
+  {
+    "id": "tr-ef-20",
+    "title": "Sylvie, ma meilleure amie",
+    "desc": "Two very different friends who have known each other for ten years (ICSE 2023).",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#20",
+    "access": "open",
+    "added": "2026-12-24"
   }
 ]
