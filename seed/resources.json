@@ -11356,5 +11356,44 @@
     "url": "/resources/board-papers/icse-2004/",
     "access": "open",
     "added": "2026-12-24"
+  },
+  {
+    "id": "tr-fe-jouragreable",
+    "title": "Un jour agréable",
+    "desc": "A dream of a world without misery (ICSE 2003).",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#jouragreable",
+    "access": "open"
+  },
+  {
+    "id": "tr-ef-25",
+    "title": "Le coq et le renard",
+    "desc": "The fox and the cock (ICSE 2003).",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#25",
+    "access": "open"
+  },
+  {
+    "id": "bp-icse-2003",
+    "title": "ICSE 2003 board paper",
+    "desc": "The real board paper of 80 marks. Composition with a picture, letter, reading with answer key, grammar with every mistake explained, translations and a dialogue with the doctor.",
+    "group": "Board papers (ICSE): ICSE 2003",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/board-papers/icse-2003/",
+    "access": "open",
+    "added": "2026-12-24"
   }
 ]
