@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Corrections · teacher</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3fb;color:#14213d;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.wrap{max-width:1180px;margin:0 auto;padding:14px}
+h1{font:800 1.5rem/1.2 system-ui;margin:.2em 0}.muted{color:#5b6b86}.back{color:#1d4ed8;font-weight:700;text-decoration:none}
+.item{display:flex;gap:10px;justify-content:space-between;align-items:center;background:#fff;border:1px solid #dbe3f0;border-radius:14px;padding:11px 14px;margin-bottom:9px;cursor:pointer}.item b{display:block}
+.badge{border-radius:999px;padding:3px 10px;font:700 .8rem system-ui;white-space:nowrap}.new{background:#fde68a;color:#92400e}.ok{background:#bbf7d0;color:#166534}
+.btn{background:#1d4ed8;color:#fff;border:0;border-radius:12px;padding:10px 14px;font:700 .95rem system-ui;cursor:pointer}.btn.g{background:#fff;color:#1d4ed8;border:2px solid #1d4ed8}.btn.r{background:#fff;color:#b91c1c;border:2px solid #b91c1c}
+.card{background:#fff;border:1px solid #dbe3f0;border-radius:14px;padding:12px 14px;margin:12px 0}
+textarea,select,input{width:100%;border:2px solid #cbd5e1;border-radius:10px;padding:8px;font:1rem/1.5 system-ui}textarea{min-height:70px}
+.tw{line-height:2.2;font:500 1.1rem/2.2 Georgia,serif;word-spacing:3px}.tw span{cursor:pointer;padding:2px 1px;border-radius:5px}.tw span.on{background:#93c5fd}.tw span.has{outline:2px solid #1d4ed8}.tw span.st{background:#60a5fa;color:#fff}
+.cats{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.cats button{border:2px solid transparent;border-radius:999px;padding:5px 11px;font:700 .85rem system-ui;cursor:pointer}.cats button.sel{border-color:#111}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.sticky{position:sticky;bottom:0;background:#eef3fb;padding:8px 0}
+</style></head><body><div class="wrap">
+<p><a class="back" href="/">← Teacher home</a></p>
+<div id="app"><p class="muted">Loading…</p></div></div>
+<script src="/resources/papers/correction.js"></script>
+<script>
+const $=(s,r)=>(r||document).querySelector(s),esc=Corr.esc,CATS=Corr.CATS;
+const sty=document.createElement('style');sty.textContent=Corr.CSS;document.head.appendChild(sty);
+let ITEMS=[],CUR=null,NOTES=[],SEL=null,FILTER='new';
+const ago=(t)=>t?new Date(t).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
+async function load(){const r=await fetch('/api/teacher/writing',{credentials:'same-origin'});if(!r.ok){$('#app').innerHTML='<p>Please sign in as a teacher first.</p><p><a class="btn" href="/">Sign in</a></p>';return}ITEMS=(await r.json()).items;list()}
+function list(){
+ CUR=null;const shown=ITEMS.filter((i)=>FILTER==='all'||(FILTER==='new'?i.status==='new':i.status==='corrected'));
+ let h='<h1>✍️ Corrections</h1><div class="row"><button class="btn '+(FILTER==='new'?'':'g')+'" data-f="new">To correct ('+ITEMS.filter((i)=>i.status==='new').length+')</button><button class="btn '+(FILTER==='corrected'?'':'g')+'" data-f="corrected">Done</button><button class="btn '+(FILTER==='all'?'':'g')+'" data-f="all">All</button></div>';
+ if(!shown.length)h+='<p class="muted">Nothing here.</p>';
+ shown.forEach((i)=>{h+='<div class="item" data-id="'+i.id+'"><div><b>'+esc(i.student)+' · '+esc(i.cls)+'</b><span class="muted">'+esc(i.label||i.part)+' · '+ago(i.updated)+'</span></div><span class="badge '+(i.status==='new'?'new':'ok')+'">'+(i.status==='new'?'To correct':'Done')+'</span></div>'});
+ $('#app').innerHTML=h}
+function edit(id){
+ CUR=ITEMS.find((x)=>x.id===id);if(!CUR)return;SEL=null;
+ const c=CUR.corr||{};NOTES=(c.notes||[]).map((n)=>Object.assign({},n));
+ $('#app').innerHTML='<p><button class="btn g" id="bk">← Back</button></p><h1>'+esc(CUR.student)+'</h1><p class="muted">'+esc(CUR.label||CUR.part)+'</p>'
+ +'<div class="card"><p class="muted">Tap the first word of a mistake, then the last word (the same word for one word). Then choose the kind of mistake and explain it.</p><div class="tw" id="tw"></div><div class="row"><button class="btn g" id="scan">Find the common mistakes for me</button></div></div>'
+ +'<div class="card" id="form" hidden><b id="fsel"></b><div class="cats" id="cats">'+Object.keys(CATS).map((k)=>'<button type="button" data-c="'+k+'" style="background:'+CATS[k][1]+';color:'+CATS[k][2]+'">'+esc(CATS[k][0])+'</button>').join('')+'</div>'
+ +'<select id="bank"><option value="">Pick a ready explanation (optional)</option></select><p></p><textarea id="fnote" placeholder="Explain the mistake simply, so the student can understand it."></textarea><p></p><input id="ffix" placeholder="Correct form (optional), e.g. je suis allé"><p></p><textarea id="fhelp" placeholder="Help for tender students (optional): What did you want to say? Which words do you need? In which order? Which rule?"></textarea><div class="row"><button class="btn" id="fadd">Add this note</button><button class="btn g" id="fcancel">Cancel</button></div></div>'
+ +'<div class="card"><b>Notes (<span id="nn"></span>)</b><div id="nlist"></div></div>'
+ +'<div class="card"><b>What the student did well</b><textarea id="well">'+esc(c.well||'')+'</textarea><p></p><b>Tenses used</b><textarea id="tense" placeholder="e.g. Past ✔ passé composé and imparfait; Future ✘ not used">'+esc(c.tense||'')+'</textarea><p></p><b>Ideas to add</b><textarea id="ideas" placeholder="Two or three ideas from the mind map">'+esc(c.ideas||'')+'</textarea><p></p><b>Message to the student</b><textarea id="cmt">'+esc(c.comment||'')+'</textarea></div>'
+ +'<div class="row sticky"><button class="btn g" id="prev">Preview</button><button class="btn" id="pub">Send the correction to the student</button></div><div id="pv"></div><p class="muted" id="msg"></p>';
+ drawText();drawNotes();$('#bk').onclick=()=>{load()}}
+function drawText(){
+ const W=Corr.words(CUR.text);const inN={};NOTES.forEach((n)=>{for(let j=n.a;j<=n.b;j++)inN[j]=1});
+ let h='';W.forEach((w,j)=>{const pre=j?CUR.text.slice(W[j-1].i+W[j-1].w.length,w.i):'';h+=(pre.indexOf('\n')>=0?'<br>':' ')+'<span data-w="'+j+'" class="'+(inN[j]?'has':'')+((SEL&&j>=SEL.a&&j<=(SEL.b==null?SEL.a:SEL.b))?' on':'')+'">'+esc(w.w)+'</span>'});
+ $('#tw').innerHTML=h}
+function drawNotes(){
+ const W=Corr.words(CUR.text);$('#nn').textContent=NOTES.length;
+ $('#nlist').innerHTML=NOTES.map((n,k)=>{const c=CATS[n.cat]||CATS.WO;return '<div style="border-left:5px solid '+c[2]+';padding:4px 10px;margin:8px 0"><span class="badge" style="background:'+c[1]+';color:'+c[2]+'">'+esc(c[0])+'</span> <b>“'+esc(W.slice(n.a,n.b+1).map((x)=>x.w).join(' '))+'”</b><br>'+esc(n.note)+(n.fix?'<br>Try: <b>'+esc(n.fix)+'</b>':'')+(n.help?'<br><i>Help: '+esc(n.help)+'</i>':'')+' <button class="btn r" data-del="'+k+'" style="padding:3px 9px">Delete</button></div>'}).join('')||'<p class="muted">No notes yet.</p>'}
+function collect(){return {notes:NOTES.slice().sort((x,y)=>x.a-y.a),well:$('#well').value,tense:$('#tense').value,ideas:$('#ideas').value,comment:$('#cmt').value}}
+let CAT='T';
+function openForm(){
+ const W=Corr.words(CUR.text);const b=SEL.b==null?SEL.a:SEL.b;$('#form').hidden=false;$('#fsel').textContent='“'+W.slice(SEL.a,b+1).map((x)=>x.w).join(' ')+'”';
+ setCat(CAT);$('#fnote').value='';$('#ffix').value='';$('#fhelp').value='';$('#form').scrollIntoView({behavior:'smooth',block:'center'})}
+function setCat(k){CAT=k;document.querySelectorAll('#cats button').forEach((b)=>b.classList.toggle('sel',b.dataset.c===k));$('#bank').innerHTML='<option value="">Pick a ready explanation (optional)</option>'+(Corr.RULES[k]||[]).map((r,i)=>'<option value="'+i+'">'+esc(r.slice(0,90))+'</option>').join('')}
+document.addEventListener('click',(e)=>{
+ const it=e.target.closest('.item');if(it){edit(it.dataset.id);return}
+ const f=e.target.closest('[data-f]');if(f){FILTER=f.dataset.f;list();return}
+ const w=e.target.closest('[data-w]');if(w&&CUR){const j=+w.dataset.w;if(!SEL||SEL.b!=null){SEL={a:j,b:null}}else{const a=Math.min(SEL.a,j),b=Math.max(SEL.a,j);SEL={a,b}}drawText();if(SEL.b!=null||false)openForm();else{/* wait for second tap; a double tap on same word ends it */}return}
+ const c=e.target.closest('#cats button');if(c){setCat(c.dataset.c);return}
+ const d=e.target.closest('[data-del]');if(d){NOTES.splice(+d.dataset.del,1);drawNotes();drawText();return}
+ const id=e.target.id;
+ if(id==='fadd'){const n=$('#fnote').value.trim();if(!n){alert('Write the explanation first.');return}const b=SEL.b==null?SEL.a:SEL.b;NOTES.push({a:SEL.a,b,cat:CAT,note:n,fix:$('#ffix').value.trim(),help:$('#fhelp').value.trim()});SEL=null;$('#form').hidden=true;drawText();drawNotes();return}
+ if(id==='fcancel'){SEL=null;$('#form').hidden=true;drawText();return}
+ if(id==='scan'){const found=Corr.scan(CUR.text);let add=0;found.forEach((f)=>{if(!NOTES.some((n)=>!(f.b<n.a||f.a>n.b))){NOTES.push(f);add++}});drawNotes();drawText();$('#msg').textContent=add?add+' common mistake'+(add>1?'s':'')+' added. Check them and add the rest yourself.':'Nothing found automatically. Mark the mistakes yourself.';return}
+ if(id==='prev'){const box=$('#pv');box.innerHTML='<h2>What the student will see</h2><div id="pvv"></div>';Corr.render($('#pvv'),{text:CUR.text,corr:collect()});box.scrollIntoView({behavior:'smooth'});return}
+ if(id==='pub'){if(!NOTES.length&&!confirm('There are no notes. Send it as “no mistakes”?'))return;$('#msg').textContent='Sending…';fetch('/api/teacher/writing-correct',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:CUR.id,corr:collect()})}).then((r)=>r.json()).then((j)=>{if(j.ok){$('#msg').textContent='Sent ✓ The student can see it now.';load()}else $('#msg').textContent=j.error||'Could not send.'});return}
+});
+document.addEventListener('change',(e)=>{if(e.target.id==='bank'&&e.target.value!==''){$('#fnote').value=Corr.RULES[CAT][+e.target.value]}});
+document.addEventListener('dblclick',(e)=>{const w=e.target.closest('[data-w]');if(w&&CUR){SEL={a:+w.dataset.w,b:+w.dataset.w};drawText();openForm()}});
+load();
+</script></body></html>

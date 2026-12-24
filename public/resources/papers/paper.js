@@ -55,9 +55,29 @@ function check(t,o){
   if(o.kind!=='letter')add(/à mon avis|selon moi|je pense que|je trouve que|je crois que|d’après moi/.test(low),'Your opinion (à mon avis…)','Give your opinion with a reason.');
   return res;
 }
+const sendRow=(id)=>`<div class="row sendrow"><button type="button" class="btn p" data-send="${id}">Send to Haresh Sir for correction</button><a class="btn" href="/resources/my-corrections/">My corrections</a></div><p class="muted sendmsg" id="sd-${id}"></p>`;
+function partLabel(id){
+ if(id==='q1p')return 'Q1 Essay · the picture';
+ if(/^q1\d$/.test(id))return 'Q1 Essay · topic '+id.slice(2);
+ if(id.indexOf('q2')===0){const l=LETTERS[id.slice(2)];return 'Q2 Letter · '+(l?l.tab:'')}
+ return {comp:'Q3 Reading answers',trfe:'Q5 Translation into English',tref:'Q5 Translation into French',dial:'Q5 Dialogue'}[id]||id}
+function sendText(id){
+ if(id==='comp')return (P.comp.qs||[]).map((q,i)=>'('+(q.n||i+1)+') '+(store.get('ca'+i)||'')).join('\n');
+ if(id==='dial'){const c=$('#dc');if(c&&c.value.trim())return c.value;
+  const out=[];$$('[data-dk]').forEach((t)=>{const m=t.dataset.dk[0],i=+t.dataset.dk.slice(1),d=DIAL[i];if(t.value.trim()){const g=m==='a'?d.q:d.a,w=m==='a'?d.a:d.q;out.push(g.w+' : '+g.fr);out.push(w.w+' : '+t.value.trim())}});return out.join('\n')}
+ const t=$('#ta-'+id);return t?t.value:''}
+async function sendFor(id){
+ const msg=$('#sd-'+id)||$('#sd-dial');const txt=sendText(id);
+ if(!txt||txt.trim().split(/\s+/).length<5){if(msg)msg.textContent='Write a little more first.';return}
+ if(msg)msg.textContent='Sending…';
+ try{const r=await fetch('/api/student/writing-submit',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({paper:P.slug,part:id,label:P.title+' · '+partLabel(id),text:txt})});
+  const j=await r.json().catch(()=>({}));
+  if(r.ok){if(msg)msg.innerHTML='Sent ✓ Haresh Sir will correct it. You will find the correction in <a href="/resources/my-corrections/">My corrections</a>. You can send it again after changing it.'}
+  else if(r.status===401||r.status===403)msg.textContent='Sign in as a student first, then send it.';
+  else msg.textContent=j.error||'Could not send it. Try again.'}catch(e){if(msg)msg.textContent='No connection. Try again.'}}
 function writer(id,o,ph){
   return `<div class="card" data-w="${id}"><h3>Write it here</h3><textarea id="ta-${id}" placeholder="${esc(ph||'Write in French…')}" aria-label="Your text"></textarea>
-  <p><span class="count" id="ct-${id}"></span> <span class="muted">Your text is saved on this device only.</span></p><ul class="chk" id="ck-${id}"></ul></div>`;
+  <p><span class="count" id="ct-${id}"></span> <span class="muted">Your text is saved on this device only.</span></p><ul class="chk" id="ck-${id}"></ul>${sendRow(id)}</div>`;
 }
 function wireWriter(id,o){
   const ta=$('#ta-'+id);if(!ta)return;ta.value=store.get(id);
@@ -126,7 +146,7 @@ ${C.passage?`<details ${sub?'':'open'}><summary>Read the passage</summary><div c
 <div class="card"><h2>Answer rules for comprehension</h2><ul class="tight"><li>Answer in a <b>full sentence</b> in your own words, using the verb from the question.</li><li>Keep the tense of the question.</li><li>Do not copy a whole sentence. Copying earns only the content mark.</li><li>Stay in your lane: use only the part of the text that answers this question.</li></ul></div>
 <div class="card"><h2>Your answers</h2><p>Write every answer, then press <b>Submit my answers</b>. The answer key appears after you submit.</p>
 ${qs.map((q,i)=>`<div class="cq" data-cq="${i}"><p class="fr"><b>(${esc(q.n||String.fromCharCode(105+i))})</b> ${esc(q.fr)} <span class="muted">[${q.marks}]</span></p><textarea class="sm" data-ca="${i}" ${sub?'readonly':''} aria-label="Answer ${i+1}"></textarea><div class="keybox" id="key-${i}" ${sub?'':'hidden'}></div></div>`).join('')}
-<div class="row"><button type="button" class="btn p" id="csubmit" ${sub?'hidden':''}>Submit my answers</button><button type="button" class="btn" id="cagain" ${sub?'':'hidden'}>Try again</button><button type="button" class="btn" data-send="comp" id="csend" ${sub?'':'hidden'}>Send my answers to Haresh Sir</button></div><p class="score" id="cscore"></p><span class="muted" id="sd-comp"></span></div>`};
+<div class="row"><button type="button" class="btn p" id="csubmit" ${sub?'hidden':''}>Submit my answers</button><button type="button" class="btn" id="cagain" ${sub?'':'hidden'}>Try again</button><button type="button" class="btn" data-send="comp" id="csend" ${sub?'':'hidden'}>Send my answers to Haresh Sir</button></div><p class="score" id="cscore"></p><p class="muted sendmsg" id="sd-comp"></p></div>`};
 function wireComp(){
  const qs=P.comp.qs||[];
  $$('textarea[data-ca]').forEach((t)=>{t.value=store.get('ca'+t.dataset.ca);t.addEventListener('input',()=>store.set('ca'+t.dataset.ca,t.value))});
@@ -154,21 +174,22 @@ function wireGrammar(){
  $('#greset').onclick=()=>{$$('input[type=radio]').forEach((r)=>r.checked=false);$$('.opt').forEach((l)=>l.classList.remove('right','wrong'));$$('.exp').forEach((e)=>e.hidden=true);$('#gscore').textContent=''};
 }
 
+const transBox=(id,h)=>`<details class="tbox"><summary>${h}: write it here and send it for correction</summary><textarea id="ta-${id}" placeholder="Write the whole translation…" aria-label="${h}"></textarea><p class="muted">Saved on this device only until you send it.</p>${sendRow(id)}</details>`;
 V.q5=()=>{const T=P.trans,D=P.dial;return `<div class="card"><h2>Q5 · Translation and dialogue · 25 marks</h2><p>Two translations (10 marks each) and a dialogue (5 marks). Both translations open in the Translation Lab right here, where every sentence is marked on the spot, with hint bubbles, the answer key and the explanations of the word order.</p></div>
-<div class="card"><h2>(i) Translate into English · 10 marks</h2><p class="fr">${esc(T.fe.first)}</p><div class="row"><button type="button" class="btn p" data-lab="/resources/translation-fr-en/index.html#${T.fe.key}">Solve it here</button><a class="btn" href="/resources/translation-fr-en/#${T.fe.key}">Open it on its own page</a></div><div class="labbox" hidden></div></div>
-<div class="card"><h2>(ii) Translate into French · 10 marks</h2><p class="en">${esc(T.ef.first)}</p><div class="row"><button type="button" class="btn p" data-lab="/resources/translation-en-fr/index.html#${T.ef.id}">Solve it here</button><a class="btn" href="/resources/translation-en-fr/#${T.ef.id}">Open it on its own page</a></div><div class="labbox" hidden></div></div>
+<div class="card"><h2>(i) Translate into English · 10 marks</h2><p class="fr">${esc(T.fe.first)}</p><div class="row"><button type="button" class="btn p" data-lab="/resources/translation-fr-en/index.html#${T.fe.key}">Solve it here</button><a class="btn" href="/resources/translation-fr-en/#${T.fe.key}">Open it on its own page</a></div><div class="labbox" hidden></div>${transBox('trfe','Your translation into English')}</div>
+<div class="card"><h2>(ii) Translate into French · 10 marks</h2><p class="en">${esc(T.ef.first)}</p><div class="row"><button type="button" class="btn p" data-lab="/resources/translation-en-fr/index.html#${T.ef.id}">Solve it here</button><a class="btn" href="/resources/translation-en-fr/#${T.ef.id}">Open it on its own page</a></div><div class="labbox" hidden></div>${transBox('tref','Your translation into French')}</div>
 <div class="card"><h2>Four habits for translation</h2><ul class="tight">${TIPS.map(([a,b])=>`<li><b>${esc(a)}.</b> ${esc(b)}</li>`).join('')}</ul></div>
 <div class="card"><h2>(iii) Dialogue · 5 marks</h2><p class="fr">${esc(D.fr)}</p><ul class="tight">${D.cues.map((c)=>`<li>${esc(c)}</li>`).join('')}</ul><p>Cover all the cues. Each speaker talks several times. Begin with a greeting and end with a short goodbye.</p>
 <div class="seg" id="dmodes" role="tablist"><button type="button" class="tab" role="tab" data-dm="a" aria-selected="true">A · Questions given, write the answers</button><button type="button" class="tab" role="tab" data-dm="b" aria-selected="false">B · Answers given, write the questions</button><button type="button" class="tab" role="tab" data-dm="c" aria-selected="false">C · Write your own</button></div></div><div id="dial"></div>`};
 function dialView(m){
  const toolbox=`<details><summary>Toolbox of useful sentences</summary>${phr(DTOOL)}</details>`;
- if(m==='c')return `<div class="card"><h2>C · Write the whole dialogue yourself</h2><p>Use the five cues above in order. Write about 10 lines.</p>${toolbox}<textarea id="dc" style="min-height:260px" placeholder="Moi : Salut ! …&#10;Ami(e) : …"></textarea><p class="muted">Saved on this device only.</p><details><summary>See a model dialogue</summary>${modelDial()}</details></div>`;
+ if(m==='c')return `<div class="card"><h2>C · Write the whole dialogue yourself</h2><p>Use the five cues above in order. Write about 10 lines.</p>${toolbox}<textarea id="dc" style="min-height:260px" placeholder="Moi : Salut ! …&#10;Ami(e) : …"></textarea><p class="muted">Saved on this device only.</p><details><summary>See a model dialogue</summary>${modelDial()}</details>${sendRow('dial')}</div>`;
  const givenQ=m==='a';
  return `<div class="card"><h2>${givenQ?'A · The questions are given. Write the answers.':'B · The answers are given. Write the questions.'}</h2>${toolbox}
  <div class="turn given"><span class="who">${esc(DOPEN.w)}</span><p class="fr">${esc(DOPEN.fr)}</p></div>
  ${DIAL.map((d,i)=>{const g=givenQ?d.q:d.a,w=givenQ?d.a:d.q;return `<div class="turn" data-d="${i}"><div class="turn given"><span class="who">${esc(g.w)}</span><p class="fr">${esc(g.fr)}</p></div><span class="who">${esc(w.w)} · write ${givenQ?'the answer':'the question'}</span><textarea class="sm" data-dk="${m}${i}" aria-label="Your line ${i+1}"></textarea>
  <div class="row"><button type="button" class="btn" data-dchk="${i}">Check</button><button type="button" class="btn" data-dshow="${i}">Show a model line</button></div><div class="exp" hidden></div></div>`}).join('')}
- <div class="turn given"><span class="who">${esc(DCLOSE.w)}</span><p class="fr">${esc(DCLOSE.fr)}</p></div><details><summary>See the whole model dialogue</summary>${modelDial()}</details></div>`;
+ <div class="turn given"><span class="who">${esc(DCLOSE.w)}</span><p class="fr">${esc(DCLOSE.fr)}</p></div><details><summary>See the whole model dialogue</summary>${modelDial()}</details>${sendRow('dial')}</div>`;
 }
 function modelDial(){return `<div class="fmt"><p><span class="who">${esc(DOPEN.w)}</span> <span class="fr">${esc(DOPEN.fr)}</span></p>${DIAL.map((d)=>`<p><span class="who">${esc(d.q.w)}</span> <span class="fr">${esc(d.q.fr)}</span><br><span class="en">${esc(d.q.en)}</span></p><p><span class="who">${esc(d.a.w)}</span> <span class="fr">${esc(d.a.fr)}</span><br><span class="en">${esc(d.a.en)}</span></p>`).join('')}<p><span class="who">${esc(DCLOSE.w)}</span> <span class="fr">${esc(DCLOSE.fr)}</span></p></div>`}
 const norm=(s)=>s.toLowerCase().replace(/'/g,'’').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -190,7 +211,7 @@ function go(k,push){if(!V[k])k='plan';cur=k;drawTabs();$('#view').innerHTML=V[k]
  if(k==='q2')letterSel(Object.keys(LETTERS)[0]);
  if(k==='q3')wireComp();
  if(k==='q4')wireGrammar();
- if(k==='q5'){dialSel('a')}
+ if(k==='q5'){dialSel('a');['trfe','tref'].forEach((id)=>{const t=$('#ta-'+id);if(t){t.value=store.get(id);t.addEventListener('input',()=>store.set(id,t.value))}})}
  if(push!==false){try{history.replaceState(null,'','#'+k)}catch(e){location.hash=k}}
  window.scrollTo(0,0)}
 const PNN=()=>ESSAYS.length+1;
@@ -200,6 +221,7 @@ function dialSel(m){$$('[data-dm]').forEach((b)=>b.setAttribute('aria-selected',
 document.addEventListener('click',(e)=>{
  const t=e.target.closest('[data-t]');if(t){go(t.dataset.t);return}
  const et=e.target.closest('[data-et]');if(et){essaySel(+et.dataset.et);return}
+const sd=e.target.closest('[data-send]');if(sd){sendFor(sd.dataset.send);return}
 const lb=e.target.closest('[data-lab]');if(lb){const box=lb.closest('.card').querySelector('.labbox');if(box.hidden){box.innerHTML='<iframe src="'+lb.dataset.lab+'" title="Translation Lab" loading="lazy"></iframe>';box.hidden=false;lb.textContent='Hide it'}else{box.hidden=true;box.innerHTML='';lb.textContent='Solve it here'}return}
  const lt=e.target.closest('[data-lt]');if(lt){letterSel(lt.dataset.lt);return}
  const dm=e.target.closest('[data-dm]');if(dm){dialSel(dm.dataset.dm);return}

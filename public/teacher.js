@@ -20,6 +20,7 @@ function shell(active, content) {
       <button class="nav" data-act="tPractice">🎮 Practice games</button>
       <button class="nav ${active === 'tests' ? 'on' : ''}" data-act="tTests">📝 Class tests</button>
       <button class="nav" data-act="tRes">📎 Resources</button>
+      <button class="nav" data-act="tCorr">✍️ Corrections</button>
       <button class="nav ${active === 'selfstudy' ? 'on' : ''}" data-act="tSelfNav">🎒 Self-study work</button>
       <button class="nav ${active === 'pres' ? 'on' : ''}" data-act="tPres">📈 Practice results</button>
       <button class="nav ${active === 'tl' ? 'on' : ''}" data-act="tTl">🗓 Timeline</button>
@@ -34,6 +35,7 @@ ACT.menu = () => $('#side').classList.toggle('open');
 ACT.tHome = () => go('#/t');
 ACT.tPractice = () => { if (typeof PH !== 'undefined' && PH) PH.keep = null; go('#/s/practice'); };
 ACT.tRes = () => { location.href = '/resources/'; };
+ACT.tCorr = () => { location.href = '/resources/teacher/corrections/'; };
 ACT.tTests = () => go('#/t/tests');
 ACT.tSelfNav = () => go('#/t/selfstudy');
 ACT.tPres = () => go('#/t/practice');
@@ -80,7 +82,7 @@ ROUTES.push([/^\/t$/, async () => {
       <div class="th-acts"><button class="btn" data-act="tLib">＋ Set homework</button><button class="btn ghost" data-act="newClass">＋ New class</button></div></section>
     ${!hasClass ? setup : ''}
     <div class="th-cols th-cols-tl"><aside class="th-side"><section class="th-sec"><h2>Tools</h2><div class="th-tools">
-      ${tool('tLib', '📚', 'Library', 'Create and assign homework', '#2563eb')}${tool('tTl', '🗓', 'Timeline', 'Open and scheduled homework', '#d97706')}${tool('tTests', '📝', 'Class tests', 'Set tests and see marks', '#0f766e')}${tool('tSelfNav', '🎒', 'Self-study work', 'Papers students did on their own; mark and release', '#b45309')}${tool('tRes', '📎', 'Resources', 'ICSE and IGCSE material', '#9333ea')}${tool('tPractice', '🎮', 'Practice games', 'Try what students play', '#dc2626')}${tool('tPres', '📈', 'Practice results', 'What students practised', '#16a34a')}${tool('tDemo', '🧑‍🎓', 'See as a student', 'Open the student view with a demo account', '#ca8a04')}${tool('instr', '✉️', 'Student instructions', 'Link, sign-in steps, printable page', '#475569')}${tool('tHelp', '❓', 'Help', 'How everything works', '#0891b2')}
+      ${tool('tLib', '📚', 'Library', 'Create and assign homework', '#2563eb')}${tool('tTl', '🗓', 'Timeline', 'Open and scheduled homework', '#d97706')}${tool('tTests', '📝', 'Class tests', 'Set tests and see marks', '#0f766e')}${tool('tSelfNav', '🎒', 'Self-study work', 'Papers students did on their own; mark and release', '#b45309')}${tool('tRes', '📎', 'Resources', 'ICSE and IGCSE material', '#9333ea')}${tool('tCorr', '✍️', 'Corrections', 'Essays, letters, translations and dialogues sent by students', '#e11d48')}${tool('tPractice', '🎮', 'Practice games', 'Try what students play', '#dc2626')}${tool('tPres', '📈', 'Practice results', 'What students practised', '#16a34a')}${tool('tDemo', '🧑‍🎓', 'See as a student', 'Open the student view with a demo account', '#ca8a04')}${tool('instr', '✉️', 'Student instructions', 'Link, sign-in steps, printable page', '#475569')}${tool('tHelp', '❓', 'Help', 'How everything works', '#0891b2')}
     </div></section></aside>
       <div class="th-main"><section class="th-sec"><h2>My classes</h2>${ov.map(clsCard).join('') || '<div class="th-empty"><b>No classes yet</b><p>A class gives your students a code to sign in with.</p><button class="btn sm" data-act="newClass">Create class</button></div>'}</section>
       <section class="th-sec"><h2>Homework open now</h2><div class="th-panel">${openHtml}</div></section></div></div>

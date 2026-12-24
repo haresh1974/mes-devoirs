@@ -1360,6 +1360,46 @@ app.get('/api/teacher/resource-subs', teacherOnly(async (req, res) => {
   }
   res.json({ title: r.title, classes: out });
 }));
+/* ---------- written work sent for correction (essays, letters, translations, dialogues) ---------- */
+app.post('/api/student/writing-submit', studentOnly(async (req, res) => {
+  const b = req.body || {};
+  const paper = clean(b.paper, 60), part = clean(b.part, 40), label = clean(b.label, 120);
+  const text = keepNl(b.text, 8000);
+  if (!paper || !part) return res.status(400).json({ error: 'Missing details.' });
+  if (text.split(/\s+/).filter(Boolean).length < 5) return res.status(400).json({ error: 'Write a little more first (at least five words).' });
+  const t = now(), parent = b.parent ? clean(b.parent, 40) : null;
+  const had = parent ? null : await db.get("SELECT id FROM writing_subs WHERE student_id = ? AND paper = ? AND part = ? AND status = 'new' AND parent IS NULL", [req.student.id, paper, part]);
+  let id;
+  if (had) { id = had.id; await db.run('UPDATE writing_subs SET text = ?, label = ?, updated = ? WHERE id = ?', [text, label, t, id]); }
+  else { id = uid(); await db.run('INSERT INTO writing_subs (id,student_id,paper,part,label,text,parent,status,seen,created,updated) VALUES (?,?,?,?,?,?,?,?,?,?,?)', [id, req.student.id, paper, part, label, text, parent, 'new', 0, t, t]); }
+  await db.run('UPDATE students SET last_active = ? WHERE id = ?', [t, req.student.id]);
+  res.json({ ok: true, id, at: t });
+}));
+app.get('/api/student/writing', studentOnly(async (req, res) => {
+  const rows = await db.all('SELECT id,paper,part,label,text,parent,status,corr,seen,created,updated,corrected_at FROM writing_subs WHERE student_id = ? ORDER BY updated DESC LIMIT 200', [req.student.id]);
+  res.json({ name: req.student.name, items: rows.map((r) => { let c = null; if (r.corr) { try { c = JSON.parse(r.corr); } catch (e) { c = null; } } return Object.assign({}, r, { corr: c }); }) });
+}));
+app.post('/api/student/writing-seen', studentOnly(async (req, res) => {
+  await db.run('UPDATE writing_subs SET seen = 1 WHERE id = ? AND student_id = ?', [clean((req.body || {}).id, 40), req.student.id]);
+  res.json({ ok: true });
+}));
+app.get('/api/teacher/writing', teacherOnly(async (req, res) => {
+  const rows = await db.all('SELECT w.*, s.name AS sname, c.name AS cname FROM writing_subs w JOIN students s ON s.id = w.student_id JOIN classes c ON c.id = s.class_id WHERE c.teacher_id = ? ORDER BY w.updated DESC LIMIT 400', [req.teacher.id]);
+  res.json({ items: rows.map((r) => { let c = null; if (r.corr) { try { c = JSON.parse(r.corr); } catch (e) { c = null; } } return { id: r.id, student: r.sname, cls: r.cname, paper: r.paper, part: r.part, label: r.label, text: r.text, parent: r.parent, status: r.status, corr: c, created: r.created, updated: r.updated, corrected_at: r.corrected_at }; }) });
+}));
+app.post('/api/teacher/writing-correct', teacherOnly(async (req, res) => {
+  const b = req.body || {};
+  const row = await db.get('SELECT w.id FROM writing_subs w JOIN students s ON s.id = w.student_id JOIN classes c ON c.id = s.class_id WHERE w.id = ? AND c.teacher_id = ?', [clean(b.id, 40), req.teacher.id]);
+  if (!row) return res.status(404).json({ error: 'Not found.' });
+  const c = b.corr || {};
+  const corr = {
+    notes: (Array.isArray(c.notes) ? c.notes : []).slice(0, 80).map((n) => ({ a: Math.max(0, parseInt(n.a, 10) || 0), b: Math.max(0, parseInt(n.b, 10) || 0), cat: clean(n.cat, 6), note: keepNl(n.note, 700), help: keepNl(n.help, 700), fix: clean(n.fix, 300) })),
+    well: keepNl(c.well, 1200), ideas: keepNl(c.ideas, 1500), tense: keepNl(c.tense, 800), comment: keepNl(c.comment, 1500)
+  };
+  const t = now();
+  await db.run("UPDATE writing_subs SET corr = ?, status = 'corrected', seen = 0, corrected_at = ?, updated = ? WHERE id = ?", [JSON.stringify(corr), t, t, row.id]);
+  res.json({ ok: true });
+}));
 app.get('/resources/go/:rid', wrap(async (req, res) => {
   const st = await auth(req, 'student');
   if (!st) return res.redirect('/');
