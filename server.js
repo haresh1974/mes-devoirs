@@ -1424,9 +1424,16 @@ app.post('/api/teacher/writing-ocr', teacherOnly(async (req, res) => {
     if (process.env.GEMINI_API_KEY) {
       const parts = imgs.map((i) => ({ inline_data: { mime_type: 'image/jpeg', data: i.data.split(',')[1] } }));
       parts.push({ text: 'These are photos of a school student\'s handwritten French work, in page order. Transcribe it exactly as written, in French, line by line. Keep every spelling, accent, agreement and grammar mistake exactly as the student wrote it: do NOT correct anything. Keep paragraph breaks. If a word is unreadable write [?]. Output only the transcription, no comments.' });
-      const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + (process.env.GEMINI_MODEL || 'gemini-2.5-flash') + ':generateContent', { method: 'POST', headers: { 'x-goog-api-key': process.env.GEMINI_API_KEY, 'content-type': 'application/json' }, body: JSON.stringify({ contents: [{ parts }], generationConfig: { temperature: 0 } }) });
-      const j = await r.json();
-      if (!r.ok) return res.status(502).json({ error: 'The reading service said: ' + ((j.error && j.error.message) || r.status) });
+      const models = [process.env.GEMINI_MODEL, 'gemini-3.5-flash-lite', 'gemini-flash-latest', 'gemini-3.5-flash', 'gemini-2.5-flash-lite'].filter((m, k, a) => m && a.indexOf(m) === k);
+      let j = null, lastErr = '';
+      for (const m of models) {
+        const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + m + ':generateContent', { method: 'POST', headers: { 'x-goog-api-key': process.env.GEMINI_API_KEY, 'content-type': 'application/json' }, body: JSON.stringify({ contents: [{ parts }], generationConfig: { temperature: 0 } }) });
+        const jj = await r.json().catch(() => ({}));
+        if (r.ok) { j = jj; break; }
+        lastErr = (jj.error && jj.error.message) || String(r.status);
+        if (![400, 404, 429, 503].includes(r.status)) break;
+      }
+      if (!j) return res.status(502).json({ error: 'The reading service said: ' + lastErr });
       const txt = (((j.candidates || [])[0] || {}).content || {}).parts || [];
       return res.json({ text: txt.map((p) => p.text || '').join('').trim(), by: 'gemini' });
     }
