@@ -11317,5 +11317,31 @@
     "url": "/resources/board-papers/icse-2006/",
     "access": "open",
     "added": "2026-12-24"
+  },
+  {
+    "id": "tr-fe-chaleur",
+    "title": "Lutter contre la chaleur",
+    "desc": "How does a Parisian fight the heat? (ICSE 2005).",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#chaleur",
+    "access": "open"
+  },
+  {
+    "id": "bp-icse-2005",
+    "title": "ICSE 2005 board paper",
+    "desc": "The real board paper of 80 marks. Composition with a picture, letter, reading with answer key, grammar with every mistake explained, translations and a dialogue with the doctor.",
+    "group": "Board papers (ICSE): ICSE 2005",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/board-papers/icse-2005/",
+    "access": "open",
+    "added": "2026-12-24"
   }
 ]
