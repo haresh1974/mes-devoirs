@@ -10928,7 +10928,7 @@
   {
     "id": "bp-icse-2026",
     "title": "ICSE 2026 board paper: solve the whole paper",
-    "desc": "The real board paper of 80 marks. Essay and picture, letter, reading with answer key, grammar with every mistake explained, translations and dialogue.",
+    "desc": "The ICSE specimen paper of 80 marks. Essay and picture, letter, reading with answer key, grammar with every mistake explained, translations and dialogue.",
     "group": "Board papers (ICSE): ICSE 2026",
     "skill": "Writing",
     "boards": [
@@ -10982,7 +10982,7 @@
   {
     "id": "bp-icse-2024",
     "title": "ICSE 2024 board paper: solve the whole paper",
-    "desc": "The real board paper of 80 marks. Essay and picture, letter, reading with answer key, grammar with every mistake explained, translations and dialogue.",
+    "desc": "The ICSE specimen paper of 80 marks. Essay and picture, letter, reading with answer key, grammar with every mistake explained, translations and dialogue.",
     "group": "Board papers (ICSE): ICSE 2024",
     "skill": "Writing",
     "boards": [
@@ -11008,7 +11008,7 @@
   {
     "id": "bp-icse-2023",
     "title": "ICSE 2023 board paper: solve the whole paper",
-    "desc": "The real board paper of 80 marks. Essay and picture, letter, reading with answer key, grammar with every mistake explained, translations and dialogue.",
+    "desc": "The ICSE specimen paper of 80 marks. Essay and picture, letter, reading with answer key, grammar with every mistake explained, translations and dialogue.",
     "group": "Board papers (ICSE): ICSE 2023",
     "skill": "Writing",
     "boards": [
@@ -11043,6 +11043,60 @@
       "IGCSE"
     ],
     "url": "/resources/translation-en-fr/#20",
+    "access": "open",
+    "added": "2026-12-24"
+  },
+  {
+    "id": "rc-51",
+    "title": "Passage 51: La francophonie",
+    "desc": "ICSE 2023 specimen paper.",
+    "group": "Reading comprehension (ICSE)",
+    "skill": "Reading",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/teacher/icse-comprehensions/#p-51",
+    "access": "assigned",
+    "added": "2026-12-24"
+  },
+  {
+    "id": "tr-fe-equilibre",
+    "title": "Une alimentation équilibrée",
+    "desc": "What a balanced diet is: the body’s needs, quality and quantity, and the ideal plate (ICSE 2023 specimen).",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#equilibre",
+    "access": "open",
+    "added": "2026-12-24"
+  },
+  {
+    "id": "tr-ef-21",
+    "title": "Mes années d’école",
+    "desc": "A student remembers his school days: classroom, festivals, favourite subjects and teachers (ICSE 2023 specimen).",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#21",
+    "access": "open",
+    "added": "2026-12-24"
+  },
+  {
+    "id": "bp-icse-2023-specimen",
+    "title": "ICSE 2023 Specimen paper",
+    "desc": "The ICSE specimen paper of 80 marks. Essay and picture, letter, reading with answer key, grammar with every mistake explained, translations and dialogue.",
+    "group": "Board papers (ICSE): ICSE 2023 Specimen",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/board-papers/icse-2023-specimen/",
     "access": "open",
     "added": "2026-12-24"
   }
