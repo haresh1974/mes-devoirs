@@ -11629,5 +11629,44 @@
     "url": "/resources/board-papers/icse-1996/",
     "access": "open",
     "added": "2026-12-24"
+  },
+  {
+    "id": "tr-fe-cafes",
+    "title": "Les cafés",
+    "desc": "Cafés in French country and town (ICSE 1995).",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#cafes",
+    "access": "open"
+  },
+  {
+    "id": "tr-ef-32",
+    "title": "Kamala",
+    "desc": "Kamala and her old house (ICSE 1995).",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#32",
+    "access": "open"
+  },
+  {
+    "id": "bp-icse-1995",
+    "title": "ICSE 1995 board paper",
+    "desc": "The real board paper of 80 marks. Composition with a picture, letter, reading with answer key, grammar with every mistake explained, translations and a dialogue with the doctor.",
+    "group": "Board papers (ICSE): ICSE 1995",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/board-papers/icse-1995/",
+    "access": "open",
+    "added": "2026-12-24"
   }
 ]
