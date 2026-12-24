@@ -11590,5 +11590,44 @@
     "url": "/resources/board-papers/icse-1998/",
     "access": "open",
     "added": "2026-12-24"
+  },
+  {
+    "id": "tr-fe-viecanada",
+    "title": "La vie au Canada",
+    "desc": "A couple’s life in Canada (ICSE 1996).",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#viecanada",
+    "access": "open"
+  },
+  {
+    "id": "tr-ef-31",
+    "title": "Un chat malin",
+    "desc": "A clever cat (ICSE 1996).",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#31",
+    "access": "open"
+  },
+  {
+    "id": "bp-icse-1996",
+    "title": "ICSE 1996 board paper",
+    "desc": "The real board paper of 80 marks. Composition with a picture, letter, reading with answer key, grammar with every mistake explained, translations and a dialogue with the doctor.",
+    "group": "Board papers (ICSE): ICSE 1996",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/board-papers/icse-1996/",
+    "access": "open",
+    "added": "2026-12-24"
   }
 ]
