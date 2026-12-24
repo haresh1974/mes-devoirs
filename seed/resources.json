@@ -11551,5 +11551,44 @@
     "url": "/resources/board-papers/icse-1999/",
     "access": "open",
     "added": "2026-12-24"
+  },
+  {
+    "id": "tr-fe-sportsloisirs",
+    "title": "Sports et Loisirs",
+    "desc": "Sport and free time in Quebec (ICSE 1998).",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#sportsloisirs",
+    "access": "open"
+  },
+  {
+    "id": "tr-ef-30",
+    "title": "Une mère rusée",
+    "desc": "A clever mother and the wolf (ICSE 1998).",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#30",
+    "access": "open"
+  },
+  {
+    "id": "bp-icse-1998",
+    "title": "ICSE 1998 board paper",
+    "desc": "The real board paper of 80 marks. Composition with a picture, letter, reading with answer key, grammar with every mistake explained, translations and a dialogue with the doctor.",
+    "group": "Board papers (ICSE): ICSE 1998",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/board-papers/icse-1998/",
+    "access": "open",
+    "added": "2026-12-24"
   }
 ]
