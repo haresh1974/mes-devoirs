@@ -11239,5 +11239,44 @@
     "url": "/resources/board-papers/icse-2008/",
     "access": "open",
     "added": "2026-12-24"
+  },
+  {
+    "id": "tr-fe-cravate",
+    "title": "La cravate bleue",
+    "desc": "Sébastien buys a blue tie for his new job (ICSE 2007).",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#cravate",
+    "access": "open"
+  },
+  {
+    "id": "tr-ef-23",
+    "title": "Le garçon gourmand",
+    "desc": "A greedy boy and the chocolates: imparfait and plus-que-parfait (ICSE 2007).",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#23",
+    "access": "open"
+  },
+  {
+    "id": "bp-icse-2007",
+    "title": "ICSE 2007 board paper",
+    "desc": "The real board paper of 80 marks. Composition with a picture, letter, reading with answer key, grammar with every mistake explained, translations and a dialogue with the doctor.",
+    "group": "Board papers (ICSE): ICSE 2007",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/board-papers/icse-2007/",
+    "access": "open",
+    "added": "2026-12-24"
   }
 ]
