@@ -10965,5 +10965,18 @@
     "url": "/resources/translation-en-fr/#19",
     "access": "open",
     "added": "2026-12-24"
+  },
+  {
+    "id": "my-corrections",
+    "title": "My corrections: see your mistakes and why they were wrong",
+    "desc": "Your essays, letters, translations and dialogues that Haresh Sir has corrected. Every mistake is explained, and you can write it again and send it back.",
+    "group": "Board papers (ICSE): My corrections",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/my-corrections/",
+    "access": "open",
+    "added": "2026-12-24"
   }
 ]
