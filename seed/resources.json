@@ -11434,5 +11434,44 @@
     "url": "/resources/board-papers/icse-2002/",
     "access": "open",
     "added": "2026-12-24"
+  },
+  {
+    "id": "tr-fe-madagascar",
+    "title": "Madagascar : l’île continent",
+    "desc": "A travel text about Madagascar (ICSE 2001).",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#madagascar",
+    "access": "open"
+  },
+  {
+    "id": "tr-ef-27",
+    "title": "L’homme riche et ses voyages",
+    "desc": "The rich man and his travels (ICSE 2001).",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#27",
+    "access": "open"
+  },
+  {
+    "id": "bp-icse-2001",
+    "title": "ICSE 2001 board paper",
+    "desc": "The real board paper of 80 marks. Composition with a picture, letter, reading with answer key, grammar with every mistake explained, translations and a dialogue with the doctor.",
+    "group": "Board papers (ICSE): ICSE 2001",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/board-papers/icse-2001/",
+    "access": "open",
+    "added": "2026-12-24"
   }
 ]
