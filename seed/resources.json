@@ -10924,5 +10924,46 @@
     "url": "/resources/teacher/icse-comprehensions/#p-49",
     "access": "assigned",
     "added": "2026-12-24"
+  },
+  {
+    "id": "bp-icse-2026",
+    "title": "ICSE 2026 board paper: solve the whole paper",
+    "desc": "The real board paper of 80 marks. Essay and picture, letter, reading with answer key, grammar with every mistake explained, translations and dialogue.",
+    "group": "Board papers (ICSE): ICSE 2026",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/board-papers/icse-2026/",
+    "access": "open",
+    "added": "2026-12-24"
+  },
+  {
+    "id": "tr-fe-jeunes",
+    "title": "Les jeunes et les voyages",
+    "desc": "How young people under 25 travel today: short stays, cheap flights, social media and Airbnb (ICSE 2026).",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#jeunes",
+    "access": "open",
+    "added": "2026-12-24"
+  },
+  {
+    "id": "tr-ef-19",
+    "title": "Charles et le vieil homme",
+    "desc": "A bored company director meets an old man in the park and goes off on a trip (ICSE 2026).",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#19",
+    "access": "open",
+    "added": "2026-12-24"
   }
 ]
