@@ -24,22 +24,29 @@ async function load(){
  if(!r.ok){$('#app').innerHTML='<h1>My corrections</h1><p>Please sign in as a student to see your corrections.</p><p><a class="btn" href="/">Sign in</a></p>';return}
  const j=await r.json();ITEMS=j.items;list()}
 function list(){
- let h='<h1>My corrections</h1><p class="muted">Your essays, letters, translations and dialogues that Haresh Sir has checked. Open one to see each mistake explained.</p>';
+ let h='<h1>My corrections</h1><p class="muted">Your essays, letters, translations and dialogues that Haresh Sir has checked. Open one to see each mistake explained.</p>'
+ +'<div class="cbox" id="photo"><h3>📷 Wrote it in your notebook?</h3><p class="muted">Take a clear photo of each page (good light, the whole page, straight on). Haresh Sir will type it out and correct it, and you will see every mistake explained here.</p><select id="pk" style="width:100%;padding:10px;border-radius:10px;border:2px solid #cbd5e1;font:1rem system-ui"><option>Essay</option><option>Letter</option><option>Translation into English</option><option>Translation into French</option><option>Dialogue</option><option>Comprehension answers</option><option>Other</option></select><p><input id="pt" placeholder="Which paper or topic? e.g. ICSE 2026, Letter to my brother" style="width:100%;padding:10px;border-radius:10px;border:2px solid #cbd5e1;font:1rem system-ui"></p><p><input type="file" id="pf" accept="image/*" multiple></p><p><button class="btn" id="ps">Send my photos</button></p><p class="muted" id="pm"></p></div>';
  if(!ITEMS.length)h+='<p>Nothing here yet. Open a paper, write an answer and press <b>Send to Haresh Sir for correction</b>.</p>';
- ITEMS.forEach((it)=>{const done=it.status==='corrected';h+='<div class="item" data-id="'+it.id+'"><div><b>'+esc(it.label||it.part)+'</b><span class="muted">Sent '+ago(it.created)+(done?' · corrected '+ago(it.corrected_at):'')+'</span></div><span class="badge '+(done?(it.seen?'ok':'new'):'wait')+'">'+(done?(it.seen?'Corrected':'New correction'):'Waiting for Haresh Sir')+'</span></div>'});
+ ITEMS.forEach((it)=>{const done=it.status==='corrected';h+='<div class="item" data-id="'+it.id+'"><div><b>'+((it.imgs||[]).length?'📷 ':'')+esc(it.label||it.part)+'</b><span class="muted">Sent '+ago(it.created)+(done?' · corrected '+ago(it.corrected_at):'')+'</span></div><span class="badge '+(done?(it.seen?'ok':'new'):'wait')+'">'+(done?(it.seen?'Corrected':'New correction'):'Waiting for Haresh Sir')+'</span></div>'});
  $('#app').innerHTML=h;history.replaceState(null,'','#')}
 function open_(id){
  const it=ITEMS.find((x)=>x.id===id);if(!it)return;
  let h='<p><button class="btn g" id="bk">← All my corrections</button></p><h1>'+esc(it.label||it.part)+'</h1>';
- if(it.status!=='corrected'){h+='<div class="cbox"><p><b>Waiting for Haresh Sir.</b> This is what you sent:</p><p style="white-space:pre-wrap;font-family:Georgia,serif">'+esc(it.text)+'</p></div>'}
+ const pics=(it.imgs||[]).map((x)=>'<a href="/api/writing-img/'+x+'" target="_blank"><img src="/api/writing-img/'+x+'" alt="Photo of my notebook" style="max-width:100%;border-radius:10px;border:1px solid #dbe3f0;margin:4px 0"></a>').join('');
+ if(it.status!=='corrected'){h+='<div class="cbox"><p><b>Waiting for Haresh Sir.</b> This is what you sent:</p>'+pics+(it.text?'<p style="white-space:pre-wrap;font-family:Georgia,serif">'+esc(it.text)+'</p>':'')+'</div>'}
  else{h+='<div id="cv"></div><div class="cbox"><h3>Now write it again</h3><p class="muted">Use the notes and the yellow help boxes. Build every corrected sentence yourself, then send the new version.</p><textarea id="rw" placeholder="Write your new version here…"></textarea><p><button class="btn" id="cp">Copy my first text</button> <button class="btn" id="sr">Send my new version</button></p><p class="muted" id="rm"></p></div>';}
  $('#app').innerHTML=h;history.replaceState(null,'','#'+id);
  $('#bk').onclick=list;
- if(it.status==='corrected'){Corr.render($('#cv'),it);
+ if(it.status==='corrected'){if(pics)$('#cv').insertAdjacentHTML('beforebegin','<details class="cbox"><summary>My notebook photos</summary>'+pics+'</details>');Corr.render($('#cv'),it);
   fetch('/api/student/writing-seen',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:it.id})});it.seen=1;
   const rw=$('#rw'),k='rw-'+it.id;try{rw.value=localStorage.getItem(k)||''}catch(e){}rw.oninput=()=>{try{localStorage.setItem(k,rw.value)}catch(e){}};
   $('#cp').onclick=()=>{rw.value=it.text;rw.oninput()};
   $('#sr').onclick=async()=>{const m=$('#rm');m.textContent='Sending…';const r=await fetch('/api/student/writing-submit',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({paper:it.paper,part:it.part+'-v2-'+Date.now().toString(36),label:(it.label||'')+' (new version)',text:rw.value,parent:it.id})});const j=await r.json().catch(()=>({}));m.textContent=r.ok?'Sent ✓ Haresh Sir will check your new version.':(j.error||'Could not send it.');if(r.ok)load()}}}
-document.addEventListener('click',(e)=>{const i=e.target.closest('.item');if(i)open_(i.dataset.id)});
+function shrink(file){return new Promise((ok,no)=>{const im=new Image(),u=URL.createObjectURL(file);im.onload=()=>{const M=1500,k=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',0.72))};im.onerror=()=>no(new Error('bad'));im.src=u})}
+async function sendPhotos(){const f=[...$('#pf').files],m=$('#pm');if(!f.length){m.textContent='Choose at least one photo.';return}if(f.length>4){m.textContent='Choose up to four photos.';return}
+ const label=$('#pk').value+(' · '+($('#pt').value||'').trim()).replace(/ · $/,'');let sub=null;m.textContent='Sending…';
+ try{for(let i=0;i<f.length;i++){m.textContent='Sending photo '+(i+1)+' of '+f.length+'…';const img=await shrink(f[i]);const r=await fetch('/api/student/writing-photo',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({image:img,label,sub})});const j=await r.json().catch(()=>({}));if(!r.ok){m.textContent=j.error||'Could not send it.';return}sub=j.sub}
+  m.textContent='Sent ✓ Haresh Sir will type it out and correct it.';$('#pf').value='';load()}catch(e){m.textContent='Could not read that photo. Try another one.'}}
+document.addEventListener('click',(e)=>{if(e.target.id==='ps'){sendPhotos();return}const i=e.target.closest('.item');if(i)open_(i.dataset.id)});
 load().then(()=>{const id=location.hash.slice(1);if(id)open_(id)});
 </script></body></html>

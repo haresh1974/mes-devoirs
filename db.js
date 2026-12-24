@@ -53,6 +53,9 @@ const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS writing_subs (
     id TEXT PRIMARY KEY, student_id TEXT NOT NULL, paper TEXT NOT NULL, part TEXT NOT NULL, label TEXT, text TEXT NOT NULL, parent TEXT, status TEXT NOT NULL, corr TEXT, seen INTEGER NOT NULL DEFAULT 0, created BIGINT NOT NULL, updated BIGINT NOT NULL, corrected_at BIGINT)`,
   `CREATE INDEX IF NOT EXISTS i_writing_student ON writing_subs(student_id)`,
+  `CREATE TABLE IF NOT EXISTS writing_imgs (
+    id TEXT PRIMARY KEY, sub_id TEXT NOT NULL, data TEXT NOT NULL, created BIGINT NOT NULL)`,
+  `CREATE INDEX IF NOT EXISTS i_wimg_sub ON writing_imgs(sub_id)`,
   `CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT)`,
   `CREATE TABLE IF NOT EXISTS notices (id TEXT PRIMARY KEY, class_id TEXT, message TEXT, created BIGINT)`,
   `CREATE INDEX IF NOT EXISTS i_notice_class ON notices(class_id)`,

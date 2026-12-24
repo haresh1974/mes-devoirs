@@ -11,7 +11,7 @@ const SH = require('./public/shared.js');
 
 const app = express();
 app.set('trust proxy', 1);
-app.use(express.json({ limit: '1mb' }));
+app.use((req, res, next) => express.json({ limit: req.path === '/api/student/writing-photo' ? '4mb' : '1mb' })(req, res, next));
 
 /* ---------- helpers ---------- */
 const uid = () => crypto.randomBytes(9).toString('hex');
@@ -1375,9 +1375,49 @@ app.post('/api/student/writing-submit', studentOnly(async (req, res) => {
   await db.run('UPDATE students SET last_active = ? WHERE id = ?', [t, req.student.id]);
   res.json({ ok: true, id, at: t });
 }));
+app.post('/api/student/writing-photo', studentOnly(async (req, res) => {
+  const b = req.body || {};
+  const img = String(b.image || '');
+  if (!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(img) || img.length > 3000000) return res.status(400).json({ error: 'That photo could not be used. Try again.' });
+  const t = now();
+  let sub = null;
+  if (b.sub) sub = await db.get('SELECT id FROM writing_subs WHERE id = ? AND student_id = ? AND status = ?', [clean(b.sub, 40), req.student.id, 'new']);
+  if (!sub) {
+    const id = uid();
+    await db.run('INSERT INTO writing_subs (id,student_id,paper,part,label,text,parent,status,seen,created,updated) VALUES (?,?,?,?,?,?,?,?,?,?,?)', [id, req.student.id, 'photo', 'photo-' + id.slice(0, 6), clean(b.label, 120) || 'Notebook work', '', null, 'new', 0, t, t]);
+    sub = { id };
+  }
+  const n = await db.get('SELECT COUNT(*) AS n FROM writing_imgs WHERE sub_id = ?', [sub.id]);
+  if (n && Number(n.n) >= 4) return res.status(400).json({ error: 'You can send up to four photos.' });
+  await db.run('INSERT INTO writing_imgs (id,sub_id,data,created) VALUES (?,?,?,?)', [uid(), sub.id, img, t]);
+  await db.run('UPDATE writing_subs SET updated = ? WHERE id = ?', [t, sub.id]);
+  res.json({ ok: true, sub: sub.id });
+}));
+app.get('/api/writing-img/:id', wrap(async (req, res) => {
+  const im = await db.get('SELECT i.data, w.student_id FROM writing_imgs i JOIN writing_subs w ON w.id = i.sub_id WHERE i.id = ?', [req.params.id]);
+  if (!im) return res.status(404).end();
+  const st = await auth(req, 'student');
+  let ok = st && st.id === im.student_id;
+  if (!ok) {
+    const tc = await auth(req, 'teacher');
+    if (tc) ok = !!(await db.get('SELECT s.id FROM students s JOIN classes c ON c.id = s.class_id WHERE s.id = ? AND c.teacher_id = ?', [im.student_id, tc.id]));
+  }
+  if (!ok) return res.status(403).end();
+  const buf = Buffer.from(im.data.split(',')[1], 'base64');
+  res.set({ 'Content-Type': 'image/jpeg', 'Cache-Control': 'private, max-age=3600', 'X-Robots-Tag': 'noindex' }).send(buf);
+}));
+app.post('/api/teacher/writing-text', teacherOnly(async (req, res) => {
+  const b = req.body || {};
+  const row = await db.get('SELECT w.id FROM writing_subs w JOIN students s ON s.id = w.student_id JOIN classes c ON c.id = s.class_id WHERE w.id = ? AND c.teacher_id = ?', [clean(b.id, 40), req.teacher.id]);
+  if (!row) return res.status(404).json({ error: 'Not found.' });
+  await db.run('UPDATE writing_subs SET text = ?, updated = ? WHERE id = ?', [keepNl(b.text, 8000), now(), row.id]);
+  res.json({ ok: true });
+}));
+const imgIds = async (ids) => { const m = {}; if (!ids.length) return m; const rows = await db.all('SELECT id, sub_id FROM writing_imgs WHERE sub_id IN (' + ids.map(() => '?').join(',') + ') ORDER BY created', ids); rows.forEach((r) => { (m[r.sub_id] = m[r.sub_id] || []).push(r.id); }); return m; };
 app.get('/api/student/writing', studentOnly(async (req, res) => {
   const rows = await db.all('SELECT id,paper,part,label,text,parent,status,corr,seen,created,updated,corrected_at FROM writing_subs WHERE student_id = ? ORDER BY updated DESC LIMIT 200', [req.student.id]);
-  res.json({ name: req.student.name, items: rows.map((r) => { let c = null; if (r.corr) { try { c = JSON.parse(r.corr); } catch (e) { c = null; } } return Object.assign({}, r, { corr: c }); }) });
+  const im = await imgIds(rows.map((r) => r.id));
+  res.json({ name: req.student.name, items: rows.map((r) => { let c = null; if (r.corr) { try { c = JSON.parse(r.corr); } catch (e) { c = null; } } return Object.assign({}, r, { corr: c, imgs: im[r.id] || [] }); }) });
 }));
 app.post('/api/student/writing-seen', studentOnly(async (req, res) => {
   await db.run('UPDATE writing_subs SET seen = 1 WHERE id = ? AND student_id = ?', [clean((req.body || {}).id, 40), req.student.id]);
@@ -1385,7 +1425,8 @@ app.post('/api/student/writing-seen', studentOnly(async (req, res) => {
 }));
 app.get('/api/teacher/writing', teacherOnly(async (req, res) => {
   const rows = await db.all('SELECT w.*, s.name AS sname, c.name AS cname FROM writing_subs w JOIN students s ON s.id = w.student_id JOIN classes c ON c.id = s.class_id WHERE c.teacher_id = ? ORDER BY w.updated DESC LIMIT 400', [req.teacher.id]);
-  res.json({ items: rows.map((r) => { let c = null; if (r.corr) { try { c = JSON.parse(r.corr); } catch (e) { c = null; } } return { id: r.id, student: r.sname, cls: r.cname, paper: r.paper, part: r.part, label: r.label, text: r.text, parent: r.parent, status: r.status, corr: c, created: r.created, updated: r.updated, corrected_at: r.corrected_at }; }) });
+  const im = await imgIds(rows.map((r) => r.id));
+  res.json({ items: rows.map((r) => { let c = null; if (r.corr) { try { c = JSON.parse(r.corr); } catch (e) { c = null; } } return { imgs: im[r.id] || [], id: r.id, student: r.sname, cls: r.cname, paper: r.paper, part: r.part, label: r.label, text: r.text, parent: r.parent, status: r.status, corr: c, created: r.created, updated: r.updated, corrected_at: r.corrected_at }; }) });
 }));
 app.post('/api/teacher/writing-correct', teacherOnly(async (req, res) => {
   const b = req.body || {};
