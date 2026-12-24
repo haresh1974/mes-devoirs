@@ -236,11 +236,16 @@ ACT.pinCard = (t) => {
   PINLIST = [s];
   modal(`<h2>${esc(s.name)}</h2><div class="pbox" style="text-align:center">Class code <b style="letter-spacing:3px">${esc(CLS.cls.code)}</b><div style="font-size:40px;letter-spacing:10px;font-weight:800;margin:10px 0">${esc(s.pin)}</div><span class="mute small">${esc(location.origin)}</span></div><div class="foot"><button class="btn ghost" data-act="close">Close</button><button class="btn" data-act="printOne">🖨 Print card</button></div>`);
 };
-ACT.printOne = () => printHTML('<div class="pcards">' + cardHtml(PINLIST[0]) + '</div>');
+ACT.printOne = () => cardsPage([PINLIST[0]]);
 ACT.copyPins = () => copyText((PINLIST.some((s) => s.cls) ? 'Class\tStudent\tPIN\n' : 'Student\tPIN\n') + PINLIST.map((s) => (s.cls ? s.cls + '\t' : '') + s.name + '\t' + s.pin).join('\n'));
-ACT.paperCards = () => {
-  printHTML('<div class="pcards">' + PINLIST.map((s) => cardHtml(s)).join('') + '</div>');
-};
+// Cards open in their own page (works on phones and in the installed app too). It prints by itself and has a Print button.
+function cardsPage(list) {
+  const css = 'body{font-family:system-ui,sans-serif;margin:16px}.bar{margin-bottom:14px}.bar button{font-size:16px;padding:10px 18px}.pcards{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pcardp{border:2px dashed #888;border-radius:12px;padding:16px;font-size:15px;break-inside:avoid;line-height:1.7}.pcardp .big{font-size:28px;letter-spacing:8px;font-weight:800}@media print{.bar{display:none}}@media(max-width:560px){.pcards{grid-template-columns:1fr}}';
+  const doc = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PIN cards</title><style>' + css + '</style></head><body><div class="bar"><button onclick="window.print()">🖨 Print these cards</button> <span style="color:#666">Cut along the dashed lines. You can also choose “Save as PDF” in the print window.</span></div><div class="pcards">' + list.map((s) => cardHtml(s)).join('').split('src="/logo.svg"').join('src="' + location.origin + '/logo.svg"') + '</div></body></html>';
+  const w = window.open(URL.createObjectURL(new Blob([doc], { type: 'text/html' })), '_blank');
+  if (!w) printHTML('<div class="pcards">' + list.map((s) => cardHtml(s)).join('') + '</div>'); // pop-ups blocked: print from this page instead
+}
+ACT.paperCards = () => cardsPage(PINLIST);
 
 /* add students */
 let AS = null;
