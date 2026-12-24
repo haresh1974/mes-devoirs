@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Solve a real ICSE French pre-board paper step by step: essay, letter, reading, grammar, translation and dialogue, with mind maps and guided help.">
+<title>Solving past papers · Ashoka Pre-Board I 2025-26</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Figtree:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
+<style>
+:root{--bg:#EEF2F9;--surface:#fff;--surface2:#F5F8FD;--fg:#14213D;--muted:#566379;--line:#D5DDEB;--accent:#1F46A8;--on:#fff;--soft:#E3EBFB;--red:#D63C3F;
+--good:#17784A;--good-t:#DDF3E7;--warn:#946008;--warn-t:#FBEFD2;--bad:#B23B24;--bad-t:#FBE1DA;--shadow:0 1px 2px rgba(20,33,61,.06),0 6px 18px rgba(20,33,61,.07);
+--f-head:'Fredoka',system-ui,sans-serif;--f-ui:'Figtree',system-ui,sans-serif;--f-fr:'Newsreader',Georgia,serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0E1424;--surface:#172038;--surface2:#1D2842;--fg:#E9EEFA;--muted:#A5B0C8;--line:#2C3957;--accent:#8FB1FF;--on:#0E1424;--soft:#22305A;--red:#FF7B7E;--good:#6FD6A3;--good-t:#173A2B;--warn:#F2BD5E;--warn-t:#3E3115;--bad:#FF907A;--bad-t:#43211B;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 var(--f-ui);padding:0 max(14px,env(safe-area-inset-right)) 60px max(14px,env(safe-area-inset-left))}
+.wrap{max-width:860px;margin:0 auto}
+a{color:var(--accent)}
+.top{display:flex;align-items:center;gap:10px;padding:14px 0 6px}
+.top .back{font-weight:700;text-decoration:none;font-size:.9rem;margin-left:auto}
+.top b{font-family:var(--f-head);font-size:1.05rem;display:block}.top small{color:var(--muted);display:block}
+h1{font:600 1.7rem/1.15 var(--f-head);margin:10px 0 4px}
+.sub{color:var(--muted);margin:0 0 12px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin:0 0 6px;border-bottom:1px solid var(--line);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:7px 13px;font:700 .9rem var(--f-ui);cursor:pointer;min-height:40px}
+.tab small{font-weight:600;color:var(--muted);margin-left:5px}
+.tab[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:var(--on)}.tab[aria-selected=true] small{color:inherit;opacity:.85}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;box-shadow:var(--shadow)}
+.card h2{font:600 1.2rem var(--f-head);margin:0 0 6px}.card h3{font:700 1rem var(--f-ui);margin:14px 0 4px}
+.card p{margin:6px 0}.muted{color:var(--muted)}
+.fr{font-family:var(--f-fr);font-size:1.06rem}
+.en{color:var(--muted);font-size:.92rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{border:1px solid var(--line);background:var(--surface2);color:var(--fg);border-radius:10px;padding:6px 10px;font:500 .95rem var(--f-fr);cursor:pointer;text-align:left;min-height:36px}
+.chip[aria-pressed=true]{background:var(--soft);border-color:var(--accent)}.chip .m{display:block;font:600 .78rem var(--f-ui);color:var(--accent);margin-top:1px}
+ul.tight{margin:6px 0;padding-left:20px}ul.tight li{margin:3px 0}
+.map{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;background:var(--surface2)}
+.map b{flex:1 1 220px;font-weight:600;font-size:.93rem}
+.btn,.map a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--accent);background:var(--surface);color:var(--accent);font:700 .9rem var(--f-ui);text-decoration:none;cursor:pointer}
+.btn.p{background:var(--accent);color:var(--on)}
+.btn:disabled{opacity:.5}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.tbl{width:100%;border-collapse:collapse;font-size:.95rem}.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}.tbl th{font-size:.82rem;color:var(--muted)}
+.tag{display:inline-block;font:700 .72rem var(--f-ui);border-radius:999px;padding:2px 9px;background:var(--soft);color:var(--accent);margin-right:6px}
+.tag.n{background:var(--accent);color:var(--on);min-width:112px;text-align:center}
+.sheet{position:relative;max-width:560px;margin:8px auto;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}.sheet img{display:block;width:100%;height:auto}
+.band{position:absolute;left:6%;right:6%;background:rgba(255,196,0,.32);border:2px solid #e0a800;border-radius:4px;pointer-events:none}
+.labbox{margin-top:10px}.labbox iframe{width:100%;height:78vh;min-height:520px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.zone{position:absolute;left:4%;right:4%;border:0;background:transparent;cursor:pointer;padding:0}.zone:focus-visible{outline:2px solid #e0a800}
+.pinfo{max-width:560px;margin:6px auto;padding:10px 12px;border-radius:10px;background:var(--surface2);min-height:3.2em}.legend{display:flex;flex-wrap:wrap;gap:6px;max-width:560px;margin:6px auto}.chip[aria-pressed=true]{background:#111;color:#fff}.chip{font:inherit;font-size:14px;padding:6px 10px;border:1px solid var(--line);border-radius:99px;background:#fff;cursor:pointer}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}.thumbs button{border:1px solid var(--line);border-radius:8px;background:#fff;padding:4px;cursor:pointer;font:inherit;font-size:12px}.thumbs img{width:100%;height:auto;display:block;border-radius:4px}
+.zoom{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.85);overflow:auto;padding:12px;text-align:center}.zoom[hidden]{display:none}.zoom img{max-width:100%;height:auto;display:block;margin:10px auto;background:#fff}
+.pieces{display:grid;gap:6px;margin:8px 0}.piece{font:inherit;font-size:14px;text-align:left;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer}.piece[aria-pressed=true]{outline:3px solid #e0a800}.piece[disabled]{opacity:.35;cursor:default}
+.page{max-width:560px;margin:10px auto;border:1px solid var(--line);background:#fff;border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:6px}.slot{font:inherit;text-align:left;border:2px dashed var(--line);border-radius:6px;background:transparent;padding:8px;cursor:pointer;min-height:42px;width:100%}.slot.sr{width:70%;align-self:flex-end;text-align:right}.slot .sn{display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;background:#e8e8e8;font-size:12px;margin-right:6px}.slot .sl{color:var(--muted,#667)}.slot.ok{border:2px solid #2e8b57;background:#eaf7ef;color:#111}.slot.ok .sl{display:none}.slot.no{animation:shk .3s}@keyframes shk{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.body3 .b3{border:2px dashed var(--line);border-radius:8px;padding:8px 10px;margin:8px 0;background:#fff}
+@media (prefers-reduced-motion:reduce){.slot.no{animation:none}}
+.fmt{border:1px solid var(--line);border-radius:10px;background:var(--surface2);padding:6px 12px}.fmt p{margin:8px 0}
+details{border:1px solid var(--line);border-radius:12px;background:var(--surface2);margin:8px 0;padding:0 12px}
+details>summary{cursor:pointer;font-weight:700;padding:11px 0;min-height:44px;list-style:none}details>summary::-webkit-details-marker{display:none}
+details>summary:before{content:"▸ ";color:var(--accent)}details[open]>summary:before{content:"▾ "}
+details[open]{padding-bottom:10px}
+textarea{width:100%;min-height:170px;border:1.5px solid var(--line);border-radius:10px;padding:10px;font:1.05rem/1.7 var(--f-fr);background:var(--surface);color:var(--fg);resize:vertical}
+textarea.sm{min-height:70px}
+textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.chk{list-style:none;padding:0;margin:8px 0}.chk li{display:flex;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:.93rem}
+.chk .ic{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.8rem;background:var(--line);color:var(--muted)}
+.chk .ok .ic{background:var(--good);color:#fff}.chk .no .ic{background:var(--warn-t);color:var(--warn)}
+.count{font-weight:700}.count.ok{color:var(--good)}.count.no{color:var(--warn)}
+.pic{width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+.grid2{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:720px){.grid2{grid-template-columns:1fr 1fr}.gal{grid-template-columns:1fr}}
+.say{border-left:4px solid var(--accent);background:var(--soft);padding:8px 12px;border-radius:0 10px 10px 0;margin:8px 0}
+.note{border-left:4px solid var(--warn);background:var(--warn-t);padding:8px 12px;border-radius:0 10px 10px 0;margin:8px 0;font-size:.93rem}
+.q{border-top:1px solid var(--line);padding:12px 0}.q:first-of-type{border-top:0}
+.opt{display:flex;gap:8px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;cursor:pointer;background:var(--surface);min-height:44px}
+.opt input{margin-top:5px}.opt.right{border-color:var(--good);background:var(--good-t)}.opt.wrong{border-color:var(--bad);background:var(--bad-t)}
+.exp{margin:6px 0 0;font-size:.93rem;padding:8px 10px;border-radius:10px;background:var(--surface2)}
+.who{font:700 .78rem var(--f-ui);color:var(--accent)}
+.turn{border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0;background:var(--surface)}
+.turn.given{background:var(--soft)}
+.seg{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}
+.score{font:600 1.1rem var(--f-head)}
+[hidden]{display:none!important}
+button:focus-visible,a:focus-visible,summary:focus-visible,.tab:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+</style></head><body><div class="wrap">
+<div class="top"><div><b>Learn French with Haresh Sir</b><small>Solving past papers</small></div><a class="back" href="/resources/">← Resources</a></div>
+<h1>Ashoka Pre-Board I · 2025-26</h1>
+<p class="sub">Grade X French · 3 hours · 80 marks · paper of 20 November 2025. Work through it in order, one question at a time.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<main id="view"></main>
+</div>
+<script>
+const M={"future": {"t": "Mes projets d’avenir", "f": "t07-future-aspirations-world-of-wo/mes-projets-davenir", "ok": true}, "future2": {"t": "Mon pays dans dix ans", "f": "t04-travel-tourism/mon-pays-dans-dix-ans-linde-en-2050", "ok": true}, "social": {"t": "Les avantages et les inconvénients des réseaux sociaux", "f": "t06-technology-progress/les-avantages-et-les-inconvenients-des-reseaux-sociaux", "ok": true}, "memorable": {"t": "Un événement mémorable", "f": "t11-accidents-events-incidents/un-evenement-memorable-une-journee-inoubliable-un-incident-a", "ok": true}, "souvenirs": {"t": "Quelques souvenirs de mon enfance", "f": "t01-family-friends-relationships/quelques-souvenirs-de-mon-enfance", "ok": true}, "rules": {"t": "Les règlements à l’école nous préparent pour la vie. Que pensez-vous de ces règlements ? Pensez-vous qu’ils sont nécessaires ?", "f": "t02-school-education/les-reglements-a-lecole-nous-preparent-pour-la-vie-que-pense", "ok": true}, "change": {"t": "Si vous pouviez changer une chose dans le monde ou dans votre pays, ce serait quoi et pourquoi ? Comment feriez-vous ?", "f": "t05-environment-social-issues/si-vous-pouviez-changer-une-chose-dans-le-monde-ou-dans-votr", "ok": true}, "bestmoment": {"t": "Décrivez l’un des meilleurs moments de votre vie scolaire qui vous a le plus touché", "f": "t02-school-education/decrivez-lun-des-meilleurs-moments-de-votre-vie-scolaire-qui", "ok": true}, "thank": {"t": "C’est la fin de vos études scolaires, écrivez une lettre à votre professeur pour le/la remercier et l’apprécier de son soutien tout au long de votre vie scolaire", "f": "t01-family-friends-relationships/cest-la-fin-de-vos-etudes-scolaires-ecrivez-une-lettre-a-vot", "ok": true}, "summer": {"t": "Décrivez vos vacances d’été", "f": "t03-leisure-hobbies/decrivez-vos-vacances-dete", "ok": true}, "sea": {"t": "Mes vacances inoubliables passées au bord de la mer", "f": "t03-leisure-hobbies/mes-vacances-inoubliables-passees-au-bord-de-la-mer", "ok": true}, "leisure": {"t": "Les loisirs des jeunes en Inde", "f": "t03-leisure-hobbies/les-loisirs-des-jeunes-en-inde-limportance-des-passe-temps-d", "ok": true}, "sports": {"t": "Les loisirs et les sports", "f": "t03-leisure-hobbies/les-loisirs-et-les-sports", "ok": true}, "grand": {"t": "Le rôle des grands-parents dans notre vie", "f": "t01-family-friends-relationships/le-role-des-grands-parents-dans-notre-vie-limportance-des-gr", "ok": true}, "city": {"t": "Vivre à la campagne ou en ville", "f": "t04-travel-tourism/vivre-a-la-campagne-ou-en-ville", "ok": true}, "country": {"t": "Un séjour à la campagne", "f": "t04-travel-tourism/un-sejour-a-la-campagne", "ok": true}, "poll": {"t": "Le danger de la pollution", "f": "t05-environment-social-issues/le-danger-de-la-pollution", "ok": true}, "noapp": {"t": "Faut-il interdire le portable à l’école ?", "f": "t06-technology-progress/faut-il-interdire-le-portable-a-lecole", "ok": true}};
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=(s)=>String(s).replace(/[&<>"]/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store={get(k){try{return localStorage.getItem('pp-ash2-'+k)||''}catch(e){return ''}},set(k,v){try{localStorage.setItem('pp-ash2-'+k,v)}catch(e){}}};
+const mapLinks=(ks)=>ks.filter((k)=>M[k]).map((k)=>`<div class="map"><b>${esc(M[k].t)}</b><a href="/resources/icse-writing/${M[k].f}/full-guide-map/">Full guide map</a><a href="/resources/icse-writing/${M[k].f}/vocab-map/">Vocabulary map</a></div>`).join('');
+const phr=(a)=>`<ul class="tight">${a.map(([f,e])=>`<li><span class="fr">${esc(f)}</span><br><span class="en">${esc(e)}</span></li>`).join('')}</ul>`;
+const chips=(a)=>`<div class="chips">${a.map(([f,e])=>`<button type="button" class="chip" aria-pressed="false" data-chip>${esc(f)}<span class="m" hidden>${esc(e)}</span></button>`).join('')}</div>`;
+
+/* ---------- writing checker ---------- */
+const CONN=['d’abord','ensuite','puis','enfin','mais','car','donc','cependant','pourtant','de plus','en effet','par contre','d’un côté','de l’autre côté','d’autre part','parce que','alors','ainsi','en conclusion','pour conclure','finalement','d’ailleurs','quand','lorsque','pendant que','grâce à','c’est pourquoi','par exemple','en plus'];
+const wordsOf=(t)=>(t.trim().match(/[\p{L}\p{N}’'-]+/gu)||[]).length;
+function check(t,o){
+  const B0='(?<![\\p{L}\\p{N}])',B1='(?![\\p{L}\\p{N}])',RX=(x)=>new RegExp(x.replace(/<</g,B0).replace(/>>/g,B1),'u');
+  const n=wordsOf(t),low=t.toLowerCase().replace(/'/g,'’'),res=[];
+  const add=(ok,label,tip)=>res.push({ok,label,tip});
+  const [lo,hi]=o.range;
+  add(n>=lo&&n<=hi,`Length: about ${o.target} words`,n<lo?`${n} words so far. Aim for ${lo} to ${hi}.`:n>hi?`${n} words. Cut it to ${hi} or fewer so you have time to check.`:`${n} words. Good length.`);
+  if(o.kind==='letter'){
+    add(/^\s*[\p{L}-]+,\s*le\s+\d/imu.test(t),'Date: place, le + day, month, year','Start with: Nashik, le 23 décembre 2026');
+    if(o.who!=='teacher')add(/^\s*(cher|chère|chers|chères)(?![\p{L}])[^\n]*,/imu.test(t),'2 · Salutation: Cher / Chère … ,','Write Cher + name, or Chère + name, then a comma.');
+    if(o.who==='parents'){
+      add(RX('<<(comment allez-vous|j’espère que (tout )?(va bien|vous allez bien)|je vous écris)').test(low),'3 · Opening: Comment allez-vous ? J’espère que tout va bien…','Open with a greeting and say why you write: Je vous écris pour vous raconter…');
+      add(RX('<<vous>>').test(low)&&!RX('<<(tu|ton|ta|tes|toi)>>').test(low),'Use vous all through (to your parents)','Do not mix tu and vous. Use vous, votre, vos.');
+      add(/embrass|bises|affectueusement|grosses bises/.test(low),'6 · Subscription: Je vous embrasse / Bises','End with Je vous embrasse très fort, then your name.');
+    }else if(o.who==='friend'){
+      add(/j’ai reçu ta lettre avec plaisir/.test(low)&&/je n’ai pas (répondu|écrit)/.test(low)&&/je profite d’un moment libre pour t’écrire/.test(low),'3 · Opening: the three fixed sentences','Use all three sentences from the format box, then finish the last one.');
+      add(/écris-moi vite/.test(low)&&/saluent|bonjour de ma part/.test(low),'5 · Closing: the three fixed sentences','Mes parents te saluent… Dis le bonjour… Écris-moi vite.');
+      add(/amicalement|amitiés/.test(low),'6 · Subscription: Amicalement / Amitiés','End with Amicalement or Amitiés, then your name.');
+    }else{
+      add(RX('<<objet( de la lettre)?\\s*:').test(low),'4 · Objet : …','Add a line: Objet : Remerciements');
+      add(RX('<<(chère|cher)\\s+(madame|monsieur)').test(low),'5 · Formule d’appel: Cher Monsieur / Chère Madame,','A teacher you know: Chère Madame, / Cher Monsieur,');
+      add(RX('<<(je vous écris|suite à|en réponse|j’ai le plaisir)').test(low),'6 · Introduction: Je vous écris pour vous remercier…','Start with the reason you are writing.');
+      add(RX('<<vous>>').test(low)&&!RX('<<(tu|ton|ta|tes|toi)>>').test(low),'Use vous all through (a teacher)','Do not use tu, ton, ta, tes or toi to a teacher.');
+      add(/agréer[^.]*(sentiments respectueux|salutations distinguées)/.test(low),'8 · Formule de politesse: Je vous prie d’agréer, Madame, l’expression de mes sentiments respectueux.','Learn this closing sentence exactly.');
+    }
+  }else{
+    const paras=t.split(/\n\s*\n/).filter((p)=>p.trim()).length;
+    add(paras>=3,'At least 3 clear paragraphs (blank line between them)',`${paras} paragraph${paras===1?'':'s'} so far. Plan an introduction, a development and a conclusion.`);
+    add(RX('<<(en conclusion|pour conclure|enfin|finalement|pour terminer)>>').test(low),'A conclusion marker','Start the last paragraph with En conclusion, / Pour conclure,');
+  }
+  const nocond=low.replace(RX('<<\\p{L}+(rais|rait|raient|rions|riez)>>'),' ');
+  const pc=RX('<<(ai|as|a|avons|avez|ont|suis|es|est|sommes|êtes|sont)\\s+(\\p{L}+(é|és|ée|ées|i|is|u|us)|fait|pris|mis|vu|eu|été|dit|écrit|ouvert|appris|compris|voulu|pu|dû)>>').test(low),
+        imp=RX('<<\\p{L}{2,}(ais|ait|aient|ions|iez)>>').test(nocond),
+        fut=RX('<<\\p{L}{2,}(rai|ras|rons|rez|ront)>>|<<(vais|vas|allons|allez|vont)\\s+\\p{L}+(er|ir|re)>>').test(low),
+        cond=RX('<<\\p{L}{2,}(rais|rait|raient|rions|riez)>>').test(low);
+  add(pc&&imp,'Past: passé composé AND imparfait','Tell what happened (j’ai visité) and describe the scene (il faisait beau).');
+  add(fut||cond,o.cond?'Conditional or future (je ferais, je serai)':'Future (je serai, je vais partir)',o.cond?'Si + imparfait, then the conditional: si j’étais directeur, je changerais…':'Say what you will do later: Je partirai…, Je vais étudier…');
+  const cs=CONN.filter((c)=>low.includes(c));
+  add(cs.length>=4,'At least 4 linking words',`Found ${cs.length}${cs.length?': '+cs.slice(0,6).join(', '):''}. Add: d’abord, ensuite, mais, donc, car, enfin.`);
+  add(RX('<<(qui|dont|où|ce que|ce qui|que|qu’)').test(low.replace(/parce qu(e|’)|pour qu(e|’)|avant qu(e|’)|alors qu(e|’)|bien qu(e|’)|jusqu’à ce qu(e|’)/g,'')),'A relative pronoun (qui, que, dont, où)','Join two ideas: le parc où je joue, un film que j’ai vu.');
+  if(o.kind!=='letter')add(/à mon avis|selon moi|je pense que|je trouve que|je crois que|d’après moi/.test(low),'Your opinion (à mon avis…)','Give your opinion with a reason.');
+  return res;
+}
+function writer(id,o,ph){
+  return `<div class="card" data-w="${id}"><h3>Write it here</h3><textarea id="ta-${id}" placeholder="${esc(ph||'Write in French…')}" aria-label="Your text"></textarea>
+  <p><span class="count" id="ct-${id}"></span> <span class="muted">Your text is saved on this device only.</span></p><ul class="chk" id="ck-${id}"></ul></div>`;
+}
+function wireWriter(id,o){
+  const ta=$('#ta-'+id);if(!ta)return;ta.value=store.get(id);
+  const upd=()=>{store.set(id,ta.value);const r=check(ta.value,o),n=wordsOf(ta.value);const c=$('#ct-'+id);c.textContent=n+' words (target about '+o.target+')';c.className='count '+(n>=o.range[0]&&n<=o.range[1]?'ok':'no');
+    $('#ck-'+id).innerHTML=r.map((x)=>`<li class="${x.ok?'ok':'no'}"><span class="ic">${x.ok?'✓':'!'}</span><span><b>${esc(x.label)}</b>${x.ok?'':'<br><span class="muted">'+esc(x.tip)+'</span>'}</span></li>`).join('')};
+  ta.addEventListener('input',upd);upd();
+}
+
+/* ---------- content ---------- */
+const TABS=[['plan','Start here',''],['q1','Q1 Essay','15'],['q2','Q2 Letter','15'],['q3','Q3 Reading','10'],['q4','Q4 Grammar','15'],['q5','Q5 Translate and dialogue','25']];
+
+const ESSAYS=[
+{n:1,fr:'Ma ville dans dix ans.',en:'My town in ten years.',maps:['future2','city','poll'],
+ plan:[['Introduction','Say where you live now and that you often imagine how it will change (présent).'],['Transport and buildings','Futur: new metro lines, electric buses, tall green buildings, more parks.'],['People and environment','Cleaner air, less traffic, solar energy. One problem that exists today (présent) and how it will be solved.'],['Conclusion','A childhood memory of your town (imparfait and passé composé), then your opinion and your hope.']],
+ ph:[['Dans dix ans, ma ville sera beaucoup plus moderne.','In ten years my town will be much more modern.'],['Il y aura des bus électriques et moins de circulation.','There will be electric buses and less traffic.'],['On construira de grands jardins publics.','They will build big public gardens.'],['Quand j’étais petit(e), l’air était plus pur qu’aujourd’hui.','When I was little the air was cleaner than today.'],['À mon avis, il faut protéger la nature pour que la ville reste agréable.','In my opinion we must protect nature so that the town stays pleasant.'],['J’espère que les habitants seront plus heureux.','I hope the inhabitants will be happier.']]},
+{n:2,fr:'La technologie a changé notre vie, nos habitudes.',en:'Technology has changed our lives and our habits.',maps:['social','noapp','future'],
+ plan:[['Introduction','Technology is everywhere: phone, computer, internet (présent).'],['How life has changed','Before and after: autrefois (imparfait) and maintenant (présent / passé composé).'],['Good and bad effects','Advantages: communication, school, information. Disadvantages: screen time, less sleep, less talking with family.'],['Conclusion','Your opinion, a short story from last week, and what you will do in the future.']],
+ ph:[['Autrefois, les gens écrivaient des lettres ; aujourd’hui, ils envoient des messages.','In the past people wrote letters; today they send messages.'],['Grâce à Internet, on peut apprendre n’importe quoi.','Thanks to the internet we can learn anything.'],['Je passais beaucoup de temps devant l’écran.','I used to spend a lot of time in front of the screen.'],['Hier soir, j’ai regardé mon téléphone jusqu’à minuit.','Last night I looked at my phone until midnight.'],['D’un côté, c’est pratique ; de l’autre côté, c’est dangereux.','On the one hand it is practical; on the other it is dangerous.'],['À l’avenir, j’utiliserai la technologie avec plus de sagesse.','In the future I will use technology more wisely.']]},
+{n:3,fr:'Décrivez un jour bien ordinaire de votre vie.',en:'Describe a very ordinary day of your life.',maps:['leisure','sports','rules'],
+ plan:[['Introduction','Say that your days look alike and describe this one in the présent.'],['Morning','Je me réveille, je me lave, je prends le petit déjeuner, je vais à l’école (verbes pronominaux).'],['School and afternoon','Lessons, friends, lunch, homework, sport or hobbies. Use d’abord, ensuite, puis.'],['Evening and conclusion','Dinner, family, bed. One different day last month (passé composé) and your plan for tomorrow (futur).']],
+ ph:[['Je me réveille à six heures et demie et je me lève tout de suite.','I wake up at half past six and get up straight away.'],['D’abord, je prends mon petit déjeuner, puis je pars à l’école.','First I have breakfast, then I leave for school.'],['Après les cours, je fais mes devoirs et je joue avec mes amis.','After lessons I do my homework and play with my friends.'],['Le soir, toute la famille dîne ensemble.','In the evening the whole family has dinner together.'],['Hier, par contre, nous avons fait une promenade.','Yesterday, on the other hand, we went for a walk.'],['Demain, ce sera presque la même chose.','Tomorrow it will be almost the same thing.']]},
+{n:4,fr:'Si j’étais le directeur / la directrice de mon école…',en:'If I were the principal of my school…',maps:['change','rules','bestmoment'],
+ plan:[['Introduction','Your school today in two sentences (présent), then: Si j’étais directeur / directrice, je changerais…'],['First change','What you would do and why (si + imparfait, conditionnel).'],['Second change','Another idea and the good effect on students and teachers.'],['Conclusion','A problem you lived last year (passé composé and imparfait), and why your change would help.']],
+ ph:[['Si j’étais le directeur / la directrice, je construirais une grande bibliothèque.','If I were the principal I would build a big library.'],['Je donnerais plus de temps pour le sport et la musique.','I would give more time for sport and music.'],['Les élèves seraient plus heureux et ils apprendraient mieux.','Students would be happier and learn better.'],['Je ferais aussi des règles plus justes.','I would also make fairer rules.'],['L’année dernière, nous n’avions pas assez de matériel de sciences.','Last year we did not have enough science equipment.'],['Ces changements seraient très utiles parce que…','These changes would be very useful because…']],cond:true}
+];
+
+const PICSTEPS=[['Step 1 · Describe what you see (about 20% of the essay)','One paragraph, literal. Où ? Qui ? Quel temps ? Quelles activités ? Quel équipement ?'],['Step 2 · Mind map (about 80% of the essay)','Ask: What does this picture make me think of? Then write about that theme with your own ideas.']];
+const PICCHECK=['Use different tenses through anecdotal examples (a story from your life)','Use connecteurs logiques (d’abord, ensuite, mais, donc, car, enfin)','Use pronoms relatifs (qui, que, dont, où) and pronoms personnels (le, la, lui, y, en)','Include 6 to 8 new ideas','Make it interesting to read','Write 250 to 300 words in distinct paragraphs (this paper asks for about 200: follow the paper’s number)'];
+const PICSTART=[['Cette image me fait penser à (+ nom) que…','This picture makes me think of…'],['Cette image me rappelle (+ nom)…','This picture reminds me of…'],['Cette image nous montre que / le (+ nom)…','This picture shows us that…'],['Selon moi, cette image représente (+ nom)…','In my view, this picture represents…']];
+const PLANES=[['Au premier plan','in the foreground'],['Au deuxième plan','in the midground'],['À l’arrière-plan','in the background'],['L’image donnée montre…','the given picture shows…'],['La scène se passe…','the scene takes place…'],['Dans l’image, on peut voir / il y a…','in the image one can see / there is…'],['Au premier plan, on peut voir…','in the foreground one can see…'],['Au deuxième plan, on aperçoit…','in the midground one sees…'],['À l’arrière-plan, on remarque…','in the background one notices…']];
+const PARKV=[
+ ['Le lieu',[['sous l’eau','under the water'],['dans la mer / l’océan','in the sea / the ocean'],['les profondeurs','the depths'],['l’eau sombre / claire','the dark / clear water'],['un fond marin','the sea bed'],['des rochers','rocks'],['des bulles','bubbles'],['la lumière du soleil','sunlight']]],
+ ['La personne',[['un plongeur / une plongeuse','a diver'],['un masque de plongée','a diving mask'],['un tuyau pour respirer / un détendeur','a breathing tube / a regulator'],['une bouteille d’oxygène','an oxygen tank'],['une combinaison','a wetsuit'],['des palmes','flippers'],['un tuba','a snorkel']]],
+ ['Les actions',[['plonger','to dive'],['nager','to swim'],['respirer sous l’eau','to breathe under water'],['explorer le fond de la mer','to explore the sea bed'],['flotter','to float'],['observer les poissons','to watch the fish'],['prendre des photos sous l’eau','to take photos under water']]],
+ ['L’ambiance',[['mystérieux / mystérieuse','mysterious'],['calme / silencieux','calm / silent'],['sombre','dark'],['dangereux','dangerous'],['fascinant(e)','fascinating'],['J’ai l’impression que…','I get the impression that…'],['L’image est en noir et blanc.','The picture is in black and white.']]]];
+const PARKIDEAS=[['Mes vacances au bord de la mer','Cette image me fait penser à la mer : le sable, la plage, la plongée avec des amis. Racontez des vacances (passé composé et imparfait), puis dites où vous irez l’été prochain.',['sea','summer']],['La protection des océans / le danger de la pollution','Un plongeur voit sous l’eau les déchets en plastique : pollution, animaux en danger, ce qu’on doit faire.',['poll','change']],['Les loisirs et les sports','La plongée est un sport d’aventure : quel sport faites-vous, quand, où, avec qui ? Et quel sport voudriez-vous essayer ?',['sports','leisure']],['Le courage et les rêves','Le plongeur n’a pas peur de l’inconnu. Parlez d’une chose qui vous faisait peur et que vous avez réussie.',['memorable','bestmoment']]];
+const PARKMODEL='L’image donnée montre un plongeur sous l’eau, en noir et blanc. La scène se passe dans la mer ou dans l’océan, sans doute loin de la surface. Au premier plan, on peut voir le plongeur avec son masque et un tuyau pour respirer. Autour de lui, il y a beaucoup de bulles. À l’arrière-plan, on remarque des rochers et une eau sombre. L’ambiance est calme et mystérieuse. Cette image me fait penser aux vacances au bord de la mer et à la protection des océans.';
+
+const GAL=[
+ {img:'pic-classroom.jpg',alt:'A teacher and four pupils in a classroom',t:'In the classroom',v:[['une salle de classe','a classroom'],['un professeur / une élève','a teacher / a pupil'],['une carte du monde','a world map'],['un globe','a globe'],['concentré(e)','focused'],['attentif / attentive','attentive'],['porter un costume','to wear a suit'],['avoir de longs cheveux blonds','to have long blond hair'],['prendre des notes','to take notes'],['un cours de géographie','a geography lesson'],['travailler en groupe','to work in a group']],maps:['rules','bestmoment','thank'],ideas:'Mon professeur préféré · Les règlements à l’école · Un souvenir de ma vie scolaire. Use the picture to say what a good lesson is like, then tell a story from your own class (passé composé + imparfait).'},
+ {img:'pic-beach.jpg',alt:'A sketch of a sailing boat and a palm tree on a beach',t:'On the beach',v:[['la plage','the beach'],['le sable','the sand'],['un voilier','a sailing boat'],['un cocotier','a coconut tree'],['une mer calme','a calm sea'],['un parasol','a parasol'],['se bronzer','to sunbathe'],['un château de sable','a sandcastle'],['la crème solaire','sun cream'],['le maillot de bain','swimming costume'],['un ciel bleu avec des nuages','a blue sky with clouds']],maps:['sea','summer','poll'],ideas:'Mes vacances au bord de la mer · Mes dernières vacances · La pollution des plages. Move from the sand to a memory of a holiday (passé composé), then say where you will go next year (futur).'},
+ {img:'pic-leisure.jpg',alt:'A drawing of a young artist with a palette and people cycling, flying a kite, gardening, picnicking and resting in a hammock',t:'Leisure activities',v:[['faire du vélo','to go cycling'],['faire du cerf-volant','to fly a kite'],['faire du jardinage','to do gardening'],['se détendre dans un hamac','to relax in a hammock'],['faire un pique-nique','to have a picnic'],['la peinture / peindre','painting / to paint'],['une palette de couleurs','a colour palette'],['un chevalet','an easel'],['un pinceau','a paintbrush'],['des lignes en pointillés','dotted lines'],['une silhouette','a silhouette']],maps:['leisure','sports'],ideas:'Les loisirs des jeunes Indiens · Mes loisirs · Les loisirs et les sports. Say which hobby you do, when, where and with whom, one you would like to try, and a balance between studies and leisure.'},
+ {img:'pic-bench.jpg',alt:'How to describe a picture in French: an elderly couple and a dog on a bench by the sea, with six boxes of sentences',t:'A couple on a bench (the model from your revision sheet)',v:[['un banc','a bench'],['un couple âgé','an elderly couple'],['un chien','a dog'],['la mer','the sea'],['un ciel nuageux avec des éclaircies','a cloudy sky with bright spells'],['un chapeau','a hat'],['un tee-shirt à fleurs','a flowery T-shirt'],['des baskets','trainers'],['se reposer sur un banc','to rest on a bench'],['être en vacances','to be on holiday'],['un paysage beau et relaxant','a beautiful, relaxing landscape']],maps:['grand','sea','summer'],ideas:'Le rôle des grands-parents · Mes vacances · Une visite à la campagne avec mes grands-parents. Follow the six boxes: Où ? Qui ? Météo ? Activités ? Vêtements ? Opinion ?'}
+];
+
+const LETTERS={
+ f:{key:'f',tab:'(i) To a French friend',fr:'Écrivez une lettre à votre ami français parlant de vos derniers jours à l’école et de vos souvenirs des années que vous y avez passées.',en:'Write a letter to your French friend about your last days at school and your memories of the years you spent there.',who:'friend',maps:['bestmoment','souvenirs','thank','future'],
+  cues:[['Your last days at school','Comment sont ces derniers jours ? Examens, fêtes, adieux. (présent)'],['Memories of the years','Un souvenir de classe, un voyage, un professeur. (imparfait + passé composé)'],['Your feelings','Tristesse, joie, fierté. Qu’avez-vous appris ? (passé composé)'],['What comes next','Votre nouvelle école, rester en contact, inviter votre ami. (futur)']],
+  ph:[['Ces jours-ci, l’ambiance est très émouvante.','These days the atmosphere is very moving.'],['J’ai passé dix ans dans cette école.','I spent ten years in this school.'],['Quand j’étais petit(e), je pleurais le premier jour de classe.','When I was little I cried on the first day of school.'],['Je me souviens surtout de notre voyage scolaire.','I especially remember our school trip.'],['Mes amis m’ont offert un cahier avec leurs messages.','My friends gave me a notebook with their messages.'],['Je n’oublierai jamais mes camarades ni mes professeurs.','I will never forget my classmates or my teachers.'],['L’année prochaine, tu pourras venir me voir.','Next year you will be able to come and see me.']],
+  model:[['1 Date','Nashik, le 23 décembre 2026'],['2 Salutation','Cher Lucas,'],['3 Opening','J’ai reçu ta lettre avec plaisir. Je n’ai pas répondu car j’avais mes examens. Je profite d’un moment libre pour t’écrire de mes derniers jours à l’école.'],['4 Body','Ces jours-ci, l’ambiance est très émouvante parce que je quitterai bientôt l’école où j’ai passé dix ans. D’abord, mes professeurs nous ont donné des conseils pour nos examens. Ensuite, la semaine dernière, nous avons organisé une petite fête d’adieu et mes amis m’ont offert un cahier avec leurs messages. Quand j’étais petit, je pleurais le premier jour de classe, mais maintenant, je suis triste de partir. Je me souviens surtout de notre voyage scolaire où nous avons fait du camping et chanté autour du feu. À mon avis, ces années m’ont appris à travailler en équipe. L’année prochaine, je serai dans un nouveau lycée, mais je n’oublierai jamais mes camarades.'],['5 Closing','Mes parents te saluent. Dis le bonjour de ma part à tes parents. Écris-moi vite.'],['6 Subscription','Amicalement,'],['7 Name','Rohan']]},
+ p:{key:'p',tab:'(ii) To your parents',fr:'Vous habitez avec une famille française pour un mois. Écrivez une lettre à vos parents décrivant une soirée qu’on avait organisée pour vous. (2 jours avant le départ, beaucoup d’invités, plats et boissons, activités, dire au revoir etc)',en:'You are living with a French family for a month. Write a letter to your parents describing a party that was organised for you. (2 days before leaving, many guests, food and drinks, activities, saying goodbye, etc.)',who:'parents',maps:['memorable','summer','thank'],
+  cues:[['When and who','Il y a deux jours, avant le départ. Qui a organisé la soirée ? Qui est venu ? (passé composé)'],['Food and drinks','Quels plats, quelles boissons, quel gâteau ? (imparfait : il y avait… ; plus-que-parfait : le gâteau que Madame … avait fait)'],['Activities','Musique, danse, jeux, photos. (passé composé + imparfait)'],['Saying goodbye','Cadeau, émotion, promesse de revenir. (passé composé, futur)']],
+  ph:[['Il y a deux jours, la famille a organisé une grande soirée d’adieu.','Two days ago the family organised a big farewell party.'],['Beaucoup d’invités sont venus : les voisins, les cousins et mes nouveaux amis.','Many guests came: the neighbours, the cousins and my new friends.'],['Il y avait des plats typiques et des jus de fruits.','There were typical dishes and fruit juices.'],['Nous avons dansé pendant que mon correspondant chantait.','We danced while my exchange partner sang.'],['On m’a offert un petit cadeau.','They gave me a little present.'],['J’avais les larmes aux yeux quand j’ai dit au revoir.','I had tears in my eyes when I said goodbye.'],['Je reviendrai bientôt en France.','I will come back to France soon.']],
+  model:[['1 Date','Lyon, le 23 décembre 2026'],['2 Salutation','Chers parents,'],['3 Opening','Comment allez-vous ? J’espère que tout va bien à la maison. Je vous écris pour vous raconter la soirée qu’on avait organisée pour moi.'],['4 Body','Il y a deux jours, avant mon départ, la famille Moreau a organisé une grande soirée d’adieu. Beaucoup d’invités sont venus : les voisins, les cousins et mes nouveaux amis. D’abord, nous avons goûté des plats typiques comme la quiche et la ratatouille, puis nous avons mangé le gâteau au chocolat que Madame Moreau avait fait. Il y avait aussi des jus de fruits et du thé glacé. Ensuite, nous avons joué à des jeux et dansé pendant que mon correspondant chantait. À la fin, on m’a offert un petit cadeau parce que j’étais triste de partir. Quand j’ai dit au revoir, j’avais les larmes aux yeux, mais je reviendrai bientôt en France.'],['5 Closing','Embrassez ma petite sœur de ma part. Écrivez-moi vite.'],['6 Subscription','Je vous embrasse très fort,'],['7 Name','Rohan']]}
+};
+const FORMAT=[['1 Date','Nashik, le (day) (month) (year)'],['2 Salutation','Cher … / Chère … ,'],['3 Opening','J’ai reçu ta lettre avec plaisir. Je n’ai pas répondu / écrit car j’avais mes examens. Je profite d’un moment libre pour t’écrire de … (finish with your topic)'],['4 Body','BODY OF THE LETTER (this is the only part that is yours)'],['5 Closing','Mes parents te saluent / te disent un petit bonjour. Dis le bonjour de ma part à tes parents. Écris-moi vite.'],['6 Subscription','Amicalement / Amitiés'],['7 Name','Your first name']];
+const FORMAT_P=[['1 Date','Lyon, le (day) (month) (year)'],['2 Salutation','Chers parents,'],['3 Opening','Comment allez-vous ? J’espère que tout va bien à la maison. Je vous écris pour vous raconter … (finish with your topic)'],['4 Body','BODY OF THE LETTER (this is the only part that is yours)'],['5 Closing','Embrassez ma petite sœur / mon frère de ma part. Écrivez-moi vite.'],['6 Subscription','Je vous embrasse très fort, / Bises, / Affectueusement,'],['7 Name','Your first name']];
+
+const RC_WORDS=[['sauter partout','to jump about everywhere'],['s’ennuyer','to be bored'],['motiver','to motivate'],['inscrire (au club)','to enrol'],['un talent exceptionnel','an exceptional talent'],['le groupe de compétition','the competition group'],['un programme chargé','a packed programme'],['un entraînement intensif','intensive training'],['s’enfermer','to shut oneself in'],['une blessure au genou','a knee injury'],['empêcher de','to stop someone from'],['abandonner / reprendre','to give up / to resume'],['une médaille d’or','a gold medal'],['se consacrer à','to devote oneself to']];
+
+const RULES=[
+ {t:'(i) Choose the tense that fits best · 5 marks',body:`<p>Find the time word first. It tells you the tense.</p><table class="tbl"><tr><th>Time clue</th><th>Tense</th><th>Example</th></tr>
+ <tr><td>quand j’étais petit, autrefois, souvent, chaque été (a habit) or a description in the past (ils étaient trop difficiles)</td><td>imparfait</td><td>ils étaient</td></tr>
+ <tr><td>l’été dernier, hier, un jour (one finished event, like the teacher gave the homework)</td><td>passé composé</td><td>j’ai passé, il a donné</td></tr>
+ <tr><td>aujourd’hui, maintenant, en ce moment</td><td>présent</td><td>il travaille</td></tr>
+ <tr><td>l’année prochaine, demain, dans deux ans</td><td>futur (me lèverai) or futur proche (vais essayer)</td><td>je me lèverai</td></tr>
+ </table>
+ <p class="note">Imparfait endings: -ais, -ais, -ait, -ions, -iez, -aient. Futur endings: -ai, -as, -a, -ons, -ez, -ont after the infinitive (se lever → je me lèverai: the e takes an accent). Two futures can both be correct (me lèverai / vais me lever): choose the one that fits the options.</p>`},
+ {t:'(ii) Replace the underlined words with pronouns · 3 marks',body:`<p>Two jobs: choose the pronoun, then put it in the right place.</p><ul class="tight"><li><b>Stressed pronouns</b> after c’est / ce sont: moi, toi, lui, elle, nous, vous, eux, elles. <i>Ce sont mes parents qui ont fait le gâteau → Ce sont eux qui l’ont fait.</i></li><li><b>COD</b> (answers quoi ? / qui ?): le, la, l’, les. <b>COI</b> (à + person): lui, leur. <b>Place</b>: y. <b>Quantity / de</b>: en.</li><li><b>Order before the verb</b>: me/te/nous/vous → le/la/les → lui/leur → y → en. Example: <i>Je les lui ai donnés.</i></li><li><b>Y + en together</b>: y comes first. <i>Elle n’y en a pas apporté.</i></li><li><b>Passé composé</b>: the pronouns go before avoir. The participle agrees with the COD placed before it: <i>les documents → donnés</i>.</li><li><b>Futur proche</b>: pronouns go before the infinitive: <i>Nous allons les y mettre.</i></li><li><b>Positive command</b>: pronouns go after the verb with hyphens, le/la/les first: <i>Montre-les-leur !</i> (moi becomes me, but is kept as moi in Donne-le-moi.)</li><li><b>Negative command</b>: normal order again: <i>Ne les leur montre pas.</i></li></ul>`},
+ {t:'(iii) Comparative and superlative · 2 marks',body:`<ul class="tight"><li><b>Comparative</b>: plus / moins / aussi + adjective + que. <i>Elle est plus pressée que toi.</i> The adjective agrees with the subject (elle, so pressée).</li><li><b>Superlative</b>: le / la / les plus (moins) + adjective. <i>C’est le plus grand supermarché.</i></li><li><b>Irregular</b>: bon → meilleur (comparative), le / la meilleur(e) (superlative). Never plus bon. For the adverb bien: mieux, le mieux.</li><li>With a noun after c’est, the superlative takes le / la with the noun’s gender: <i>le meilleur supermarché</i> (masculine).</li></ul>`},
+ {t:'(iv) Relative pronouns · 2 marks',body:`<table class="tbl"><tr><th>Pronoun</th><th>Use</th><th>Example</th></tr><tr><td>qui</td><td>subject (qui is followed by a verb)</td><td>le garçon qui parle</td></tr><tr><td>que / qu’</td><td>object (followed by a subject)</td><td>le livre que je lis</td></tr><tr><td>dont</td><td>replaces de + noun (the rules of the game, the person I speak of)</td><td>un jeu dont les règles sont compliquées</td></tr><tr><td>où</td><td>place or time</td><td>une région où on produit…</td></tr></table><p class="note">Quick test: if the sentence says <i>de + the thing</i> (les règles du jeu) use dont. If it says a place (dans cette région) use où.</p>`},
+ {t:'(v) Adjective agreement · 1 mark',body:`<ul class="tight"><li>Feminine usually adds -e: blanc → <b>blanche</b>, grand → grande. Plural adds -s.</li><li>The adjective agrees with the noun it describes: <i>une robe</i> is feminine singular, so <b>blanche</b>.</li><li>Special feminines: blanc/blanche, beau/belle, nouveau/nouvelle, long/longue, sportif/sportive.</li><li>The adjective agrees with the noun it describes: <i>une robe blanche</i>.</li></ul>`},
+ {t:'(vi) Answer in the negative · 2 marks',body:`<table class="tbl"><tr><th>Question word</th><th>Negative answer</th></tr><tr><td>encore, toujours (still)</td><td>ne … plus (not any more)</td></tr><tr><td>quelqu’un</td><td>ne … personne / Personne ne … (personne as subject comes first)</td></tr><tr><td>quelque chose</td><td>ne … rien / Rien ne …</td></tr><tr><td>déjà, souvent</td><td>ne … jamais / ne … pas encore</td></tr></table><ul class="tight"><li>After a negative, du / de la / des become <b>de</b>: <i>je ne veux plus de gâteau</i>.</li><li>Personne as a subject: <i>Personne n’a téléphoné.</i> (ne + verb, no pas).</li></ul>`}];
+
+const QS=[
+ {s:'(i)',ctx:'Hier je 1. ____ (passer) deux heures à faire les devoirs que mon professeur me 2. ____ (donner) mais ils 3. ____ (être) trop difficiles. Demain je 4. ____ (se lever) tôt et je 5. ____ (essayer) de les refaire avant de partir pour l’école.',items:[
+  {q:'1. passer',o:['ai passé','passais','vais passer','suis passé'],a:0,e:'Hier + a finished action: passé composé with avoir: j’ai passé.'},
+  {q:'2. donner',o:['donnais','donnait','a donné','donnera'],a:2,e:'The teacher gave the homework: a finished action, so passé composé. The subject is mon professeur (il), so a donné.'},
+  {q:'3. être',o:['étaient','est','était','seront'],a:0,e:'A description of the homework in the past: imparfait. Ils (les devoirs) is plural: étaient.'},
+  {q:'4. se lever',o:['me lèverai','me suis levé','me levais','vais me lever'],a:0,e:'Demain = the future. Me lèverai (futur simple) is the best fit. Vais me lever is also a future, so ask Haresh Sir which one the school’s key takes: the paper has a flaw here.'},
+  {q:'5. essayer',o:['essayait','vais essayer','ai essayé','suis essayé'],a:1,e:'Demain again, so a future form: je vais essayer (futur proche). Essayait (imparfait) and ai essayé (passé composé) are past tenses, and suis essayé does not exist.'}]},
+ {s:'(ii)',ctx:'Rewrite the sentence with pronouns. Choose the right one.',items:[
+  {q:'Ce sont <u>mes parents</u> qui ont fait le gâteau.',o:['Ce sont eux qui ont fait.','Ce sont les qui l’ont fait.','Ce sont ils qui l’ont fait.','Ce sont eux qui l’ont fait.'],a:3,e:'After c’est / ce sont the pronoun is a stressed one: eux (mes parents). Le gâteau becomes l’ before ont: l’ont fait.'},
+  {q:'Pierre n’a pas prêté <u>sa voiture</u> <u>à ses parents</u> hier.',o:['Il ne leur la a pas prêtée hier.','Il ne la leur a pas prêtée hier.','Il ne lui l’a pas prêtée hier.','Il n’a pas la leur prêtée hier.'],a:1,e:'COD (la) before COI (leur): ne la leur a pas prêtée. The participle agrees with la (feminine): prêtée.'},
+  {q:'Marie n’a pas apporté <u>des fleurs</u> <u>à l’hôpital</u>.',o:['Elle n’y en a pas apporté.','Elle n’en y a pas apporté.','Elle ne les y a pas apportées.','Elle ne leur en a pas apporté.'],a:0,e:'À l’hôpital (a place) = y. Des fleurs = en. The order is y then en: elle n’y en a pas apporté. No agreement with en.'}]},
+ {s:'(iii)',ctx:'Complete the sentence with the comparative or the superlative.',items:[
+  {q:'Elle n’est pas libre ce soir : elle est toujours ____ que toi.',o:['moins pressé','la plus pressée','plus pressé','plus pressée'],a:3,e:'A comparison with que, and elle is feminine: plus pressée que toi.'},
+  {q:'C’est ____ dessert sur le menu.',o:['le bon','meilleur','le meilleur','la meilleure'],a:2,e:'Superlative of bon is le meilleur, and dessert is masculine.'}]},
+ {s:'(iv)',ctx:'Complete with the right relative pronoun.',items:[
+  {q:'Le Périgord est une région de France ____ on produit beaucoup de foie gras.',o:['qui','que','dont','où'],a:3,e:'A region = a place: où.'},
+  {q:'Paul a inventé un jeu ____ les règles sont très simples.',o:['qui','que','dont','où'],a:2,e:'Les règles du jeu (de + the game): dont.'}]},
+ {s:'(v)',ctx:'Complete with the right adjective.',items:[
+  {q:'Elle porte une robe ____.',o:['blanc','blanche','blancs','blanches'],a:1,e:'Robe is feminine singular, so blanc becomes blanche.'}]},
+ {s:'(vi)',ctx:'Answer in the negative.',items:[
+  {q:'Est-ce que tu veux encore du chocolat ?',o:['Non, je ne veux plus du chocolat.','Non, je ne veux plus de chocolat.','Non, je ne veux rien de chocolat.','Non, je ne veux personne de chocolat.'],a:1,e:'Encore becomes ne … plus, and du becomes de after a negative: plus de chocolat.'},
+  {q:'Quelque chose ne va pas ?',o:['Rien ne va.','Personne ne va.','Plus de va pas.','Jamais ne va pas.'],a:0,e:'Quelque chose becomes rien, and rien comes first as a subject: Rien ne va. The question is oddly worded (a better one would be Quelque chose ne va pas ? Non, rien ne va pas… or Non, tout va bien), so ask Haresh Sir if the key says the same.'}]}];
+
+const TIPS=[['Find the tense first','Look at the time words: la semaine dernière, le matin, avant de partir.'],['False friends in these texts','déchets (rubbish, not “debts”), le directeur (the principal), une journée (the whole day), avoir l’air, le terrain (the ground, not “terrain”).'],['Do not translate word for word','nous a fait comprendre = made us understand. Pour protéger = to protect. En profitant de = enjoying.'],['Check the little words','des arbres = trees (no “some” needed). Avant de + infinitive = before + -ing.']];
+const DIAL=[
+ {q:{w:'Libraire',fr:'Bonjour ! Que puis-je faire pour vous ?',en:'Hello! What can I do for you?',kw:[['bonjour','salut','bonsoir','puis-je','désirez','cherchez','aider'],['vous','pour','faire','désir','cherch']]},a:{w:'Moi',fr:'Bonjour Monsieur. Je cherche un roman policier, s’il vous plaît.',en:'Hello, sir. I am looking for a detective novel, please.',kw:[['cherche','voudrais','veux','aimerais','désire','je'],['roman','policier','livre']]}},
+ {q:{w:'Moi',fr:'Pouvez-vous me conseiller quelques auteurs ?',en:'Can you recommend some authors to me?',kw:[['conseiller','conseillez','suggérer','recommander','proposer','connaissez','quels'],['auteurs','auteur','écrivains','livres','romans']]},a:{w:'Libraire',fr:'Bien sûr ! Je vous conseille Agatha Christie, Georges Simenon ou Pierre Lemaitre.',en:'Of course! I recommend Agatha Christie, Georges Simenon or Pierre Lemaitre.',kw:[['conseille','recommande','propose','suggère','bien sûr','oui','voici'],['christie','simenon','lemaitre','auteur','écrivain','livre']]}},
+ {q:{w:'Libraire',fr:'Quel auteur choisissez-vous ?',en:'Which author do you choose?',kw:[['quel','lequel','qui','auteur','choisissez','préférez','aimez'],['auteur','choisissez','préférez','vous','aimez']]},a:{w:'Moi',fr:'Je choisis Georges Simenon. Avez-vous quelques-uns de ses livres ?',en:'I choose Georges Simenon. Do you have some of his books?',kw:[['choisis','prends','préfère','voudrais','aimerais','veux','je'],['livres','romans','avez-vous','auteur','simenon','ses']]}},
+ {q:{w:'Libraire',fr:'Oui, bien sûr. « Le Chien jaune » est un roman très célèbre : le commissaire Maigret y mène une enquête passionnante.',en:'Yes, of course. “Le Chien jaune” is a very famous novel: Inspector Maigret leads a fascinating investigation in it.',kw:[['oui','bien sûr','voici','nous avons','j’ai'],['roman','livre','célèbre','enquête','commissaire','histoire']]},a:{w:'Moi',fr:'Je prends ce roman. Il coûte combien ?',en:'I will take this novel. How much does it cost?',kw:[['prends','voudrais','choisis','achète','veux','je'],['combien','prix','coûte','coute','cher','euros','roupies']]}},
+ {q:{w:'Libraire',fr:'Il coûte douze euros.',en:'It costs twelve euros.',kw:[['coûte','coute','prix','fait','c’est','euros','roupies'],['douze','euros','roupies','prix','coûte']]},a:{w:'Moi',fr:'Voici l’argent. Merci beaucoup, Monsieur, et bonne journée !',en:'Here is the money. Thank you very much, sir, and have a nice day!',kw:[['voici','voilà','tenez','payer','paie','argent','je vous paie'],['merci','remercie','bonne journée','au revoir','bonne']]}}];
+const DOPEN={w:'Moi',fr:'(J’entre dans la librairie.) Bonjour Monsieur !'},DCLOSE={w:'Libraire',fr:'Avec plaisir ! Bonne lecture et à bientôt.'};
+const DTOOL=[['Bonjour Monsieur / Madame, je cherche un roman policier.','Hello, I am looking for a detective novel.'],['Pouvez-vous me conseiller un auteur ?','Can you recommend an author?'],['Avez-vous des livres de cet auteur ?','Do you have books by this author?'],['Pouvez-vous me parler de ce livre ?','Can you tell me about this book?'],['De quoi parle ce roman ?','What is this novel about?'],['Je prends celui-ci. Il coûte combien ? / Quel est le prix ?','I will take this one. How much is it?'],['Voici l’argent. Voilà, c’est tout.','Here is the money. That is all.'],['Merci beaucoup, au revoir et bonne journée !','Thank you, goodbye and have a nice day!']];
+
+
+/* ---------- views ---------- */
+const V={};
+V.plan=()=>`<div class="card"><h2>How to use this page</h2><p>This is a real pre-board paper. Solve it in the same order as the exam. For each question you get help <b>before</b> you write, then you write, then you check.</p>
+<table class="tbl"><tr><th>Question</th><th>Marks</th><th>What you will find</th></tr>
+<tr><td><a href="#q1">Q1 Essay</a></td><td>15</td><td>The 5 topics, each linked to its mind maps. A guide to describing the picture of the diver, with vocabulary.</td></tr>
+<tr><td><a href="#q2">Q2 Letter</a></td><td>15</td><td>The letter format step by step: a letter to a friend and a letter to your parents, with a model for each, mind maps and a checker.</td></tr>
+<tr><td><a href="#q3">Q3 Reading</a></td><td>10</td><td>The comprehension, with word meanings and help for every question.</td></tr>
+<tr><td><a href="#q4">Q4 Grammar</a></td><td>15</td><td>The rules to read first, then the questions with an explanation for each answer.</td></tr>
+<tr><td><a href="#q5">Q5 Translate and dialogue</a></td><td>25</td><td>French to English (10), English to French (10) and the dialogue (5), three ways.</td></tr></table></div>
+<div class="card"><h2>A plan for the 3 hours</h2><table class="tbl"><tr><th>Part</th><th>Time</th></tr><tr><td>Read the whole paper, choose your essay and letter (the first 15 minutes are for reading)</td><td>15 min</td></tr><tr><td>Q3 Reading, then Q4 Grammar (easy marks first)</td><td>45 min</td></tr><tr><td>Q5 Translations and dialogue</td><td>55 min</td></tr><tr><td>Q1 Essay and Q2 Letter</td><td>55 min</td></tr><tr><td>Check: tenses, agreements, accents, word count</td><td>10 min</td></tr></table>
+<p class="note">Change the order if you like. Many students keep the essay and the letter for when their mind is fresh. Just make sure you have time for every question.</p></div>
+<div class="card"><h2>Four steps for every answer</h2><ul class="tight"><li><b>Read</b> the question twice and underline what you must do.</li><li><b>Plan</b> with the mind map, three or four ideas, in French.</li><li><b>Write</b> with the tense reminders next to you.</li><li><b>Check</b>: verbs, agreements, linking words, length.</li></ul></div>`;
+
+V.q1=()=>{
+ const tabs=ESSAYS.map((e)=>`<button type="button" class="tab" role="tab" data-et="${e.n}" aria-selected="${e.n===1}">Topic ${e.n}</button>`).join('')+`<button type="button" class="tab" role="tab" data-et="5" aria-selected="false">Topic 5 · Picture</button>`;
+ return `<div class="card"><h2>Q1 · Essay of about 200 words · 15 marks</h2><p>Choose <b>one</b> of five topics. Choose the one for which you have the most ideas and words, not the one that looks easiest.</p><div class="seg" id="etabs" role="tablist">${tabs}</div></div><div id="essay"></div>`};
+function essayView(n){
+ if(n===5)return `<div class="card"><h2>Topic 5 · Describe the picture, or say what it suggests</h2><p class="fr">Faites une description de l’image ci-dessous ou décrivez ce qu’elle vous suggère.</p><p class="en">Describe the picture below, or describe what it suggests to you.</p><img class="pic" src="img/q1-diver.jpg" alt="A black and white photo taken under water: a scuba diver with a mask and a breathing tube, with bubbles all around" loading="lazy"></div>
+ <div class="card"><h2>How the marks are won</h2><div class="grid2">${PICSTEPS.map(([a,b])=>`<div class="say"><b>${esc(a)}</b><br>${esc(b)}</div>`).join('')}</div><h3>Your checklist</h3><ul class="tight">${PICCHECK.map((c)=>`<li>${esc(c)}</li>`).join('')}</ul>
+ <h3>Start the first paragraph with these</h3>${phr(PLANES)}<h3>Then move to the idea (Step 2)</h3>${phr(PICSTART)}<div class="note">Tips: read the question twice. Sketch an introduction, a detailed description and a conclusion. Watch your tenses. Do not repeat the same word. Do not mix <i>on</i> and <i>nous</i>.</div></div>
+ <div class="card"><h2>Vocabulary for this picture</h2><p class="muted">Tap a word to see its meaning.</p>${PARKV.map(([t,a])=>`<h3>${esc(t)}</h3>${chips(a)}`).join('')}</div>
+ <div class="card"><h2>Paragraph 1: describe what you see</h2><p class="fr">${esc(PARKMODEL)}</p><p class="muted">Use this as a model, then describe the details you notice yourself (clothes, who is with whom, what the weather looks like).</p></div>
+ <div class="card"><h2>Step 2: what does the picture make you think of?</h2><p>Pick one idea and open its mind map. Then write 3 more paragraphs.</p>${PARKIDEAS.map(([t,s,ks])=>`<details><summary>${esc(t)}</summary><p class="fr">${esc(s)}</p>${mapLinks(ks)}</details>`).join('')}</div>
+ <div class="card"><h2>More pictures to practise (from your revision sheet)</h2><p class="muted">Each picture has vocabulary and the mind maps it connects to.</p>${GAL.map((g)=>`<details><summary>${esc(g.t)}</summary><img class="pic" src="img/${g.img}" alt="${esc(g.alt)}" loading="lazy">${chips(g.v)}<div class="say"><b>Ideas to link</b><br>${esc(g.ideas)}</div>${mapLinks(g.maps)}</details>`).join('')}</div>${writer('q1p',{target:200,range:[170,240],kind:'essay'},'Describe the picture, then write about what it suggests…')}`;
+ const e=ESSAYS[n-1];
+ return `<div class="card"><h2>Topic ${e.n}</h2><p class="fr">${esc(e.fr)}</p><p class="en">${esc(e.en)}</p><h3>Open your mind map first</h3>${mapLinks(e.maps)}
+ <h3>A plan in four paragraphs</h3><ul class="tight">${e.plan.map(([a,b])=>`<li><b>${esc(a)}.</b> ${esc(b)}</li>`).join('')}</ul><h3>Sentences you can use</h3>${phr(e.ph)}</div>${writer('q1'+n,{target:200,range:[170,240],kind:'essay',cond:e.cond},'Write your essay here…')}`;
+}
+
+V.q2=()=>`<div class="card"><h2>Q2 · Letter of about 150 words · 15 marks</h2><p>Choose <b>one</b> letter. Choose the one for which you can use the format best and tell a real story.</p><div class="seg" id="ltabs" role="tablist">${Object.values(LETTERS).map((l,i)=>`<button type="button" class="tab" role="tab" data-lt="${l.key}" aria-selected="${i===0}">${esc(l.tab)}</button>`).join('')}</div></div>
+<div id="letter"></div>`;
+function letterView(k){
+ const l=LETTERS[k],F=k==='p'?FORMAT_P:FORMAT;
+ const fmt=`<div class="card"><h2>The format of ${k==='p'?'a letter to your parents':'a letter to a friend'}</h2><p>Use this exact order, with a blank line between the parts. It is the same format we corrected in the Diwali homework.</p><div class="fmt">${F.map(([a,b])=>`<p><span class="tag n">${esc(a)}</span><span class="fr">${esc(b)}</span></p>`).join('')}</div><p class="muted">${k==='p'?'To your parents you may use <b>vous</b> all through (votre, vos) as long as you stay with it. In the closing you hug them: Je vous embrasse.':'Use <b>tu</b> all through a letter to a friend: ta, tes, toi, t’.'}</p></div>`;
+ return fmt+`<div class="card"><h2>${esc(l.tab)}</h2><p class="fr">${esc(l.fr)}</p><p class="en">${esc(l.en)}</p>
+ <h3>Four things the question asks for</h3><ul class="tight">${l.cues.map(([a,b])=>`<li><b>${esc(a)}.</b> ${esc(b)}</li>`).join('')}</ul><h3>Open your mind map</h3>${mapLinks(l.maps)}<h3>Sentences you can use</h3>${phr(l.ph)}
+<details><summary>See a model letter in the 7 parts</summary><div class="fmt">${l.model.map(([a,b])=>`<p><span class="tag n">${esc(a)}</span><span class="fr">${esc(b)}</span></p>`).join('')}</div><p class="muted">Write your own story. Change the names, the places and the memories.</p></details></div>${writer('q2'+k,{target:150,range:[130,180],kind:'letter',who:l.who},'Write your letter here…')}`;
+}
+
+V.q3=()=>`<div class="card"><h2>Q3 · Reading comprehension · 10 marks</h2><p class="fr"><b>Karine, une jeune gymnaste</b></p><p>Five questions, 2 marks each. This passage has the same help as every comprehension on the site: tap any word for its meaning, orange highlights show words that go together, and each question has four help buttons (what it means, how to answer, where in the text, a model answer).</p>
+<div class="row"><a class="btn p" href="/resources/teacher/icse-comprehensions/#p-49">Open the comprehension</a></div>
+<p class="muted">Your teacher assigns the comprehensions. If the page does not open, ask Haresh Sir to assign it to you.</p></div>
+<div class="card"><h2>Read these words first</h2><p class="muted">Tap a word to see its meaning.</p>${chips(RC_WORDS)}</div>
+<div class="card"><h2>Answer rules for comprehension</h2><ul class="tight"><li>Answer in a <b>full sentence</b> in your own words, using the verb from the question.</li><li>Keep the tense of the question (the question is in the imparfait? so is your answer). Question 1 asks <i>Pourquoi … s’ennuyait-elle ?</i> and <i>Elle avait quel âge ?</i>: answer both parts.</li><li>Do not copy a whole sentence. Copying earns only the content mark.</li><li>Stay in your lane: use only the part of the text that answers this question.</li></ul></div>`;
+
+V.q4=()=>`<div class="card"><h2>Q4 · Grammar · 15 marks</h2><p>Read the rules, then solve. Tap a rule to open it.</p>${RULES.map((r,i)=>`<details ${i===0?'open':''}><summary>${esc(r.t)}</summary>${r.body}</details>`).join('')}</div>
+${QS.map((g,gi)=>`<div class="card" data-g="${gi}"><h2>Question 4 ${esc(g.s)}</h2><p class="fr">${esc(g.ctx)}</p>${g.items.map((it,ii)=>`<div class="q" data-i="${ii}"><p class="fr"><b>${it.q.startsWith(String(ii+1))?'':''}</b>${it.q}</p>${it.o.map((o,oi)=>`<label class="opt"><input type="radio" name="g${gi}i${ii}" value="${oi}"><span class="fr"><b>${'abcd'[oi]})</b> ${esc(o)}</span></label>`).join('')}<div class="exp" hidden></div></div>`).join('')}</div>`).join('')}
+<div class="card"><div class="row"><button type="button" class="btn p" id="gcheck">Check my answers</button><button type="button" class="btn" id="greset">Start again</button></div><p class="score" id="gscore"></p></div>`;
+function wireGrammar(){
+ $('#gcheck').onclick=()=>{let tot=0,ok=0;QS.forEach((g,gi)=>g.items.forEach((it,ii)=>{tot++;const box=$(`[data-g="${gi}"] [data-i="${ii}"]`),ch=$(`input[name="g${gi}i${ii}"]:checked`,box);$$('.opt',box).forEach((l,oi)=>{l.classList.remove('right','wrong');if(oi===it.a)l.classList.add('right');else if(ch&&+ch.value===oi)l.classList.add('wrong')});
+   const ex=$('.exp',box);ex.hidden=false;const good=ch&&+ch.value===it.a;if(good)ok++;ex.innerHTML=(ch?(good?'<b>Correct.</b> ':'<b>Not quite.</b> '):'<b>Not answered.</b> ')+esc(it.e)}));
+  $('#gscore').textContent='You got '+ok+' out of '+tot+' right ('+tot+' items = 15 marks in the paper).'};
+ $('#greset').onclick=()=>{$$('input[type=radio]').forEach((r)=>r.checked=false);$$('.opt').forEach((l)=>l.classList.remove('right','wrong'));$$('.exp').forEach((e)=>e.hidden=true);$('#gscore').textContent=''};
+}
+
+V.q5=()=>`<div class="card"><h2>Q5 · Translation and dialogue · 25 marks</h2><p>Two translations (10 marks each) and a dialogue (5 marks).</p></div>
+<div class="card"><h2>(i) Translate into English · 10 marks</h2><p class="fr">La semaine dernière, notre école a organisé une journée spéciale pour protéger l’environnement…</p><p>It is in the Translation Lab, and it opens right here so you can solve it with the paper: read the text, tap the coloured hint bubbles, write each sentence and get it marked, then see the answer key and the booklet help.</p><div class="row"><button type="button" class="btn p" data-lab="../../translation-fr-en/index.html#envir">Solve it here</button><a class="btn" href="/resources/translation-fr-en/#envir">Open it on its own page</a></div><div class="labbox" hidden></div></div>
+<div class="card"><h2>(ii) Translate into French · 10 marks</h2><p class="en">Last Sunday, our family decided to visit a small village near the mountains…</p><div class="row"><button type="button" class="btn p" data-lab="../../translation-en-fr/index.html#18">Solve it here</button><a class="btn" href="/resources/translation-en-fr/#18">Open it on its own page</a></div><div class="labbox" hidden></div></div>
+<div class="card"><h2>Four habits for translation</h2><ul class="tight">${TIPS.map(([a,b])=>`<li><b>${esc(a)}.</b> ${esc(b)}</li>`).join('')}</ul></div>
+<div class="card"><h2>(iii) Dialogue in a bookshop · 5 marks</h2><p class="fr">Écrivez un dialogue entre vous et le libraire dans une librairie.</p><ul class="tight"><li>Saluez le libraire et demandez-lui un roman policier.</li><li>Il vous suggère quelques auteurs.</li><li>Choisissez un auteur et demandez-lui ses livres.</li><li>Il vous parle de quelques livres. Prenez-en un et demandez le prix.</li><li>Payez et remerciez le libraire.</li></ul><p>Cover all the cues. Each speaker talks several times. Begin with a greeting and end with a short goodbye.</p>
+<div class="seg" id="dmodes" role="tablist"><button type="button" class="tab" role="tab" data-dm="a" aria-selected="true">A · Questions given, write the answers</button><button type="button" class="tab" role="tab" data-dm="b" aria-selected="false">B · Answers given, write the questions</button><button type="button" class="tab" role="tab" data-dm="c" aria-selected="false">C · Write your own</button></div></div><div id="dial"></div>`;
+function dialView(m){
+ const toolbox=`<details><summary>Toolbox of useful sentences</summary>${phr(DTOOL)}</details>`;
+ if(m==='c')return `<div class="card"><h2>C · Write the whole dialogue yourself</h2><p>Use the five cues above in order. Write about 10 lines.</p>${toolbox}<textarea id="dc" style="min-height:260px" placeholder="Moi : Salut ! …&#10;Ami(e) : …"></textarea><p class="muted">Saved on this device only.</p><details><summary>See a model dialogue</summary>${modelDial()}</details></div>`;
+ const givenQ=m==='a';
+ return `<div class="card"><h2>${givenQ?'A · The questions are given. Write the answers.':'B · The answers are given. Write the questions.'}</h2>${toolbox}
+ <div class="turn given"><span class="who">${esc(DOPEN.w)}</span><p class="fr">${esc(DOPEN.fr)}</p></div>
+ ${DIAL.map((d,i)=>{const g=givenQ?d.q:d.a,w=givenQ?d.a:d.q;return `<div class="turn" data-d="${i}"><div class="turn given"><span class="who">${esc(g.w)}</span><p class="fr">${esc(g.fr)}</p></div><span class="who">${esc(w.w)} · write ${givenQ?'the answer':'the question'}</span><textarea class="sm" data-dk="${m}${i}" aria-label="Your line ${i+1}"></textarea>
+ <div class="row"><button type="button" class="btn" data-dchk="${i}">Check</button><button type="button" class="btn" data-dshow="${i}">Show a model line</button></div><div class="exp" hidden></div></div>`}).join('')}
+ <div class="turn given"><span class="who">${esc(DCLOSE.w)}</span><p class="fr">${esc(DCLOSE.fr)}</p></div><details><summary>See the whole model dialogue</summary>${modelDial()}</details></div>`;
+}
+function modelDial(){return `<div class="fmt"><p><span class="who">${esc(DOPEN.w)}</span> <span class="fr">${esc(DOPEN.fr)}</span></p>${DIAL.map((d)=>`<p><span class="who">${esc(d.q.w)}</span> <span class="fr">${esc(d.q.fr)}</span><br><span class="en">${esc(d.q.en)}</span></p><p><span class="who">${esc(d.a.w)}</span> <span class="fr">${esc(d.a.fr)}</span><br><span class="en">${esc(d.a.en)}</span></p>`).join('')}<p><span class="who">${esc(DCLOSE.w)}</span> <span class="fr">${esc(DCLOSE.fr)}</span></p></div>`}
+const norm=(s)=>s.toLowerCase().replace(/'/g,'’').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function wireDial(m){
+ $$('textarea[data-dk]').forEach((t)=>{t.value=store.get(t.dataset.dk);t.addEventListener('input',()=>store.set(t.dataset.dk,t.value))});
+ const dc=$('#dc');if(dc){dc.value=store.get('dc');dc.addEventListener('input',()=>store.set('dc',dc.value))}
+ $$('[data-dchk]').forEach((b)=>b.onclick=()=>{const i=+b.dataset.dchk,t=$(`[data-dk="${m}${i}"]`),ex=$('.exp',b.closest('.turn')),tg=m==='a'?DIAL[i].a:DIAL[i].q,txt=norm(t.value);
+   if(!t.value.trim()){ex.hidden=false;ex.textContent='Write your line first, then check it.';return}
+   const miss=tg.kw.filter((g)=>!g.some((w)=>txt.includes(norm(w))));ex.hidden=false;
+   ex.innerHTML=(miss.length?'<b>Nearly.</b> Your line may be missing an idea. Look at the model line and see what you can add.':'<b>Good.</b> Your line has the key ideas.')+' Also check: a verb in every sentence, the right tense, a capital letter and a question mark for questions.'});
+ $$('[data-dshow]').forEach((b)=>b.onclick=()=>{const i=+b.dataset.dshow,ex=$('.exp',b.closest('.turn')),tg=m==='a'?DIAL[i].a:DIAL[i].q;ex.hidden=false;ex.innerHTML=`<span class="fr">${esc(tg.fr)}</span><br><span class="en">${esc(tg.en)}</span>`});
+}
+
+/* ---------- router ---------- */
+let cur='plan';
+function drawTabs(){$('#tabs').innerHTML=TABS.map(([k,t,m])=>`<button type="button" class="tab" role="tab" data-t="${k}" aria-selected="${k===cur}">${esc(t)}${m?`<small>${m}</small>`:''}</button>`).join('')}
+function go(k,push){if(!V[k])k='plan';cur=k;drawTabs();$('#view').innerHTML=V[k]();
+ if(k==='q1'){essaySel(1)}
+ if(k==='q2')letterSel('f');
+ if(k==='q4')wireGrammar();
+ if(k==='q5'){dialSel('a')}
+ if(push!==false){try{history.replaceState(null,'','#'+k)}catch(e){location.hash=k}}
+ window.scrollTo(0,0)}
+function essaySel(n){$$('[data-et]').forEach((b)=>b.setAttribute('aria-selected',+b.dataset.et===n));$('#essay').innerHTML=essayView(n);wireWriter(n===5?'q1p':'q1'+n,{target:200,range:[170,240],kind:'essay',cond:n<5&&ESSAYS[n-1].cond})}
+function letterSel(k){$$('[data-lt]').forEach((b)=>b.setAttribute('aria-selected',b.dataset.lt===k));$('#letter').innerHTML=letterView(k);wireWriter('q2'+k,{target:150,range:[130,180],kind:'letter',who:LETTERS[k].who})}
+function dialSel(m){$$('[data-dm]').forEach((b)=>b.setAttribute('aria-selected',b.dataset.dm===m));$('#dial').innerHTML=dialView(m);wireDial(m)}
+document.addEventListener('click',(e)=>{
+ const t=e.target.closest('[data-t]');if(t){go(t.dataset.t);return}
+ const et=e.target.closest('[data-et]');if(et){essaySel(+et.dataset.et);return}
+const lb=e.target.closest('[data-lab]');if(lb){const box=lb.closest('.card').querySelector('.labbox');if(box.hidden){box.innerHTML='<iframe src="'+lb.dataset.lab+'" title="Translation Lab" loading="lazy"></iframe>';box.hidden=false;lb.textContent='Hide it'}else{box.hidden=true;box.innerHTML='';lb.textContent='Solve it here'}return}
+ const lt=e.target.closest('[data-lt]');if(lt){letterSel(lt.dataset.lt);return}
+ const dm=e.target.closest('[data-dm]');if(dm){dialSel(dm.dataset.dm);return}
+ const ch=e.target.closest('[data-chip]');if(ch){const on=ch.getAttribute('aria-pressed')!=='true';ch.setAttribute('aria-pressed',on);$('.m',ch).hidden=!on;return}
+ const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();go(a.getAttribute('href').slice(1))}
+});
+window.addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(V[k]&&k!==cur)go(k,false)});
+go((location.hash||'').slice(1)||'plan',false);
+</script></body></html>

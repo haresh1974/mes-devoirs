@@ -10870,5 +10870,59 @@
     "added": "2026-12-21",
     "url": "/resources/grade-6-vocabulary/chez-le-medecin/",
     "access": "open"
+  },
+  {
+    "id": "pp-ash-1",
+    "title": "Ashoka Pre-Board I 2025-26: solve the whole paper",
+    "desc": "Essay, letters, reading, grammar, translation and dialogue, step by step, with a plan for the three hours.",
+    "group": "Past papers (ICSE): Ashoka Pre-Board I 2025-26",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/past-papers/ashoka-preboard-1-2025-26/",
+    "access": "open",
+    "added": "2026-12-24"
+  },
+  {
+    "id": "tr-fe-envir",
+    "title": "Une journée pour la planète",
+    "desc": "A school environment day: planting trees, cleaning the ground, recycling and a film.",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#envir",
+    "access": "open",
+    "added": "2026-12-24"
+  },
+  {
+    "id": "tr-ef-18",
+    "title": "Un dimanche au village",
+    "desc": "English text to translate into French: a Sunday trip to a small mountain village.",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#18",
+    "access": "open",
+    "added": "2026-12-24"
+  },
+  {
+    "id": "rc-49",
+    "title": "Passage 49: Karine, une jeune gymnaste",
+    "desc": "ICSE school preliminary paper (Ashoka Pre-Board I 2025-26).",
+    "group": "Reading comprehension (ICSE)",
+    "skill": "Reading",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/teacher/icse-comprehensions/#p-49",
+    "access": "assigned",
+    "added": "2026-12-24"
   }
 ]
