@@ -11313,5 +11313,58 @@
     "url": "/resources/translation-en-fr/#25",
     "access": "open",
     "added": "2026-12-24"
+  },
+  {
+    "id": "bp-icse-2016",
+    "title": "ICSE 2016 board paper",
+    "desc": "The real board paper of 80 marks. Composition with a picture, letter, reading with answer key, grammar with every mistake explained, translations and a dialogue.",
+    "group": "Board papers (ICSE): ICSE 2016",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/board-papers/icse-2016/",
+    "access": "open",
+    "added": "2026-12-24"
+  },
+  {
+    "id": "rc-55",
+    "title": "Passage 55: Édith Piaf",
+    "desc": "ICSE 2016 board paper.",
+    "group": "Reading comprehension (ICSE)",
+    "skill": "Reading",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/teacher/icse-comprehensions/#p-55",
+    "access": "assigned",
+    "added": "2026-12-24"
+  },
+  {
+    "id": "tr-fe-feuilletons",
+    "title": "Les feuilletons et le sport",
+    "desc": "TV tastes: soap operas, documentaries and live sport; reflexive verbs and object pronouns (ICSE 2016).",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#feuilletons",
+    "access": "open"
+  },
+  {
+    "id": "tr-ef-26",
+    "title": "Mes loisirs",
+    "desc": "Hobbies, music, cricket and rainy days: aimer + infinitive, weather expressions (ICSE 2016).",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#26",
+    "access": "open",
+    "added": "2026-12-24"
   }
 ]
