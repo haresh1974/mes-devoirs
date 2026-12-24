@@ -11187,5 +11187,18 @@
     "url": "/resources/board-papers/icse-2012/",
     "access": "open",
     "added": "2026-12-24"
+  },
+  {
+    "id": "bp-icse-2011",
+    "title": "ICSE 2011 board paper",
+    "desc": "The real board paper of 80 marks. Composition with a picture, letter, reading with answer key, grammar with every mistake explained, translations and a dialogue with the doctor.",
+    "group": "Board papers (ICSE): ICSE 2011",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/board-papers/icse-2011/",
+    "access": "open",
+    "added": "2026-12-24"
   }
 ]
