@@ -10939,34 +10939,6 @@
     "added": "2026-12-24"
   },
   {
-    "id": "tr-fe-jeunes",
-    "title": "Les jeunes et les voyages",
-    "desc": "How young people under 25 travel today: short stays, cheap flights, social media and Airbnb (ICSE 2026).",
-    "group": "Translation: French to English",
-    "skill": "Translation",
-    "boards": [
-      "ICSE",
-      "IGCSE"
-    ],
-    "url": "/resources/translation-fr-en/#jeunes",
-    "access": "open",
-    "added": "2026-12-24"
-  },
-  {
-    "id": "tr-ef-19",
-    "title": "Charles et le vieil homme",
-    "desc": "A bored company director meets an old man in the park and goes off on a trip (ICSE 2026).",
-    "group": "Translation: English to French",
-    "skill": "Translation",
-    "boards": [
-      "ICSE",
-      "IGCSE"
-    ],
-    "url": "/resources/translation-en-fr/#19",
-    "access": "open",
-    "added": "2026-12-24"
-  },
-  {
     "id": "my-corrections",
     "title": "My corrections: see your mistakes and why they were wrong",
     "desc": "Your essays, letters, translations and dialogues that Haresh Sir has corrected. Every mistake is explained, and you can write it again and send it back.",
@@ -11060,34 +11032,6 @@
     "added": "2026-12-24"
   },
   {
-    "id": "tr-fe-equilibre",
-    "title": "Une alimentation équilibrée",
-    "desc": "What a balanced diet is: the body’s needs, quality and quantity, and the ideal plate (ICSE 2023 specimen).",
-    "group": "Translation: French to English",
-    "skill": "Translation",
-    "boards": [
-      "ICSE",
-      "IGCSE"
-    ],
-    "url": "/resources/translation-fr-en/#equilibre",
-    "access": "open",
-    "added": "2026-12-24"
-  },
-  {
-    "id": "tr-ef-21",
-    "title": "Mes années d’école",
-    "desc": "A student remembers his school days: classroom, festivals, favourite subjects and teachers (ICSE 2023 specimen).",
-    "group": "Translation: English to French",
-    "skill": "Translation",
-    "boards": [
-      "ICSE",
-      "IGCSE"
-    ],
-    "url": "/resources/translation-en-fr/#21",
-    "access": "open",
-    "added": "2026-12-24"
-  },
-  {
     "id": "bp-icse-2023-specimen",
     "title": "ICSE 2023 Specimen paper",
     "desc": "The ICSE specimen paper of 80 marks. Essay and picture, letter, reading with answer key, grammar with every mistake explained, translations and dialogue.",
@@ -11123,20 +11067,6 @@
       "ICSE"
     ],
     "url": "/resources/board-papers/icse-2022-sem2/",
-    "access": "open",
-    "added": "2026-12-24"
-  },
-  {
-    "id": "tr-fe-cousteau",
-    "title": "Jacques Cousteau",
-    "desc": "A French sailor, explorer and filmmaker who loved the sea (ICSE 2022 Semester 2).",
-    "group": "Translation: French to English",
-    "skill": "Translation",
-    "boards": [
-      "ICSE",
-      "IGCSE"
-    ],
-    "url": "/resources/translation-fr-en/#cousteau",
     "access": "open",
     "added": "2026-12-24"
   },
@@ -11181,34 +11111,6 @@
     "added": "2026-12-24"
   },
   {
-    "id": "tr-fe-vedette",
-    "title": "Devenir vedette",
-    "desc": "A young person dreams of becoming a star, then finds another interest (ICSE 2019).",
-    "group": "Translation: French to English",
-    "skill": "Translation",
-    "boards": [
-      "ICSE",
-      "IGCSE"
-    ],
-    "url": "/resources/translation-fr-en/#vedette",
-    "access": "open",
-    "added": "2026-12-24"
-  },
-  {
-    "id": "tr-ef-23",
-    "title": "Une rencontre avec Gérard Depardieu",
-    "desc": "Meeting a famous person: past tense, dates, hours and the future (ICSE 2019).",
-    "group": "Translation: English to French",
-    "skill": "Translation",
-    "boards": [
-      "ICSE",
-      "IGCSE"
-    ],
-    "url": "/resources/translation-en-fr/#23",
-    "access": "open",
-    "added": "2026-12-24"
-  },
-  {
     "id": "bp-icse-2018",
     "title": "ICSE 2018 board paper",
     "desc": "The real board paper of 80 marks. Composition with a picture, letter, reading with answer key, grammar with every mistake explained, translations and a dialogue.",
@@ -11232,33 +11134,6 @@
     ],
     "url": "/resources/teacher/icse-comprehensions/#p-53",
     "access": "assigned",
-    "added": "2026-12-24"
-  },
-  {
-    "id": "tr-fe-gain",
-    "title": "Le plus beau jour de ma vie",
-    "desc": "A lottery win changes everything: past tenses, ago, and a ticket in the washing machine (ICSE 2018).",
-    "group": "Translation: French to English",
-    "skill": "Translation",
-    "boards": [
-      "ICSE",
-      "IGCSE"
-    ],
-    "url": "/resources/translation-fr-en/#gain",
-    "access": "open"
-  },
-  {
-    "id": "tr-ef-24",
-    "title": "Marc et le chat",
-    "desc": "A man and a cat on a park bench: past tenses, the imperative and time words (ICSE 2018).",
-    "group": "Translation: English to French",
-    "skill": "Translation",
-    "boards": [
-      "ICSE",
-      "IGCSE"
-    ],
-    "url": "/resources/translation-en-fr/#24",
-    "access": "open",
     "added": "2026-12-24"
   },
   {
@@ -11288,33 +11163,6 @@
     "added": "2026-12-24"
   },
   {
-    "id": "tr-fe-olympiques",
-    "title": "Le français et les Jeux Olympiques",
-    "desc": "Why French is the language of the Olympic Games: Pierre de Coubertin and the first committee (ICSE 2017).",
-    "group": "Translation: French to English",
-    "skill": "Translation",
-    "boards": [
-      "ICSE",
-      "IGCSE"
-    ],
-    "url": "/resources/translation-fr-en/#olympiques",
-    "access": "open"
-  },
-  {
-    "id": "tr-ef-25",
-    "title": "Les vacances d’hiver au Cachemire",
-    "desc": "A family trip to Kashmir: weather, snow, skiing and a brave fall (ICSE 2017).",
-    "group": "Translation: English to French",
-    "skill": "Translation",
-    "boards": [
-      "ICSE",
-      "IGCSE"
-    ],
-    "url": "/resources/translation-en-fr/#25",
-    "access": "open",
-    "added": "2026-12-24"
-  },
-  {
     "id": "bp-icse-2016",
     "title": "ICSE 2016 board paper",
     "desc": "The real board paper of 80 marks. Composition with a picture, letter, reading with answer key, grammar with every mistake explained, translations and a dialogue.",
@@ -11338,33 +11186,6 @@
     ],
     "url": "/resources/teacher/icse-comprehensions/#p-55",
     "access": "assigned",
-    "added": "2026-12-24"
-  },
-  {
-    "id": "tr-fe-feuilletons",
-    "title": "Les feuilletons et le sport",
-    "desc": "TV tastes: soap operas, documentaries and live sport; reflexive verbs and object pronouns (ICSE 2016).",
-    "group": "Translation: French to English",
-    "skill": "Translation",
-    "boards": [
-      "ICSE",
-      "IGCSE"
-    ],
-    "url": "/resources/translation-fr-en/#feuilletons",
-    "access": "open"
-  },
-  {
-    "id": "tr-ef-26",
-    "title": "Mes loisirs",
-    "desc": "Hobbies, music, cricket and rainy days: aimer + infinitive, weather expressions (ICSE 2016).",
-    "group": "Translation: English to French",
-    "skill": "Translation",
-    "boards": [
-      "ICSE",
-      "IGCSE"
-    ],
-    "url": "/resources/translation-en-fr/#26",
-    "access": "open",
     "added": "2026-12-24"
   },
   {
@@ -11394,33 +11215,6 @@
     "added": "2026-12-24"
   },
   {
-    "id": "tr-fe-campagne",
-    "title": "Une nouvelle vie à la campagne",
-    "desc": "Moving from Paris to the countryside: comparatives, il n’y a pas de, car and je vais + infinitive (ICSE 2015).",
-    "group": "Translation: French to English",
-    "skill": "Translation",
-    "boards": [
-      "ICSE",
-      "IGCSE"
-    ],
-    "url": "/resources/translation-fr-en/#campagne",
-    "access": "open"
-  },
-  {
-    "id": "tr-ef-27",
-    "title": "Chez mes grands-parents",
-    "desc": "Childhood visits: the imparfait for habits (used to / would) (ICSE 2015).",
-    "group": "Translation: English to French",
-    "skill": "Translation",
-    "boards": [
-      "ICSE",
-      "IGCSE"
-    ],
-    "url": "/resources/translation-en-fr/#27",
-    "access": "open",
-    "added": "2026-12-24"
-  },
-  {
     "id": "bp-icse-2014",
     "title": "ICSE 2014 board paper",
     "desc": "The real board paper of 80 marks. Composition with a picture, letter, reading with answer key, grammar with every mistake explained, translations and a dialogue.",
@@ -11447,30 +11241,16 @@
     "added": "2026-12-24"
   },
   {
-    "id": "tr-fe-valentin",
-    "title": "Saint Valentin",
-    "desc": "The legend of Saint Valentine: the imparfait and passé composé in a story (ICSE 2014).",
+    "id": "tr-fe-cousteau2",
+    "title": "Jacques Cousteau (2)",
+    "desc": "Another Cousteau text: sailor, explorer and film-maker (ICSE 2022 Semester 2).",
     "group": "Translation: French to English",
     "skill": "Translation",
     "boards": [
       "ICSE",
       "IGCSE"
     ],
-    "url": "/resources/translation-fr-en/#valentin",
+    "url": "/resources/translation-fr-en/#cousteau2",
     "access": "open"
-  },
-  {
-    "id": "tr-ef-28",
-    "title": "Une journée à la foire",
-    "desc": "A day at the fair: passé composé and imparfait (ICSE 2014).",
-    "group": "Translation: English to French",
-    "skill": "Translation",
-    "boards": [
-      "ICSE",
-      "IGCSE"
-    ],
-    "url": "/resources/translation-en-fr/#28",
-    "access": "open",
-    "added": "2026-12-24"
   }
 ]
