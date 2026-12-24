@@ -90,12 +90,13 @@ function wireWriter(id,o){
 const P=window.PAPER,CM=window.COMMON;
 const {PICSTEPS,PICCHECK,PICSTART,PLANES,GAL,FORMAT,FORMAT_P}=CM;
 const FORMAL=CM.FORMAL||[];
-const TABS=[['plan','Start here',''],['q1','Q1 Essay','15'],['q2','Q2 Letter','15'],['q3','Q3 Reading','10'],['q4','Q4 Grammar','15'],['q5','Q5 Translate and dialogue','25']].map((t)=>(P.marks&&P.marks[t[0]]?[t[0],t[1],P.marks[t[0]]]:t));
+const TABS=[['plan','Start here',''],['q1','Q1 Essay','15'],['q2','Q2 Letter','15'],['q3','Q3 Reading','10'],['q4','Q4 Grammar','15'],['q5','Q5 Translate and dialogue','25']].map((t)=>(P.marks&&P.marks[t[0]]?[t[0],t[1],P.marks[t[0]]]:t)).filter((t)=>!P.only||P.only.indexOf(t[0])>=0).map((t)=>(P.names&&P.names[t[0]]?[t[0],P.names[t[0]],t[2]]:t));
+P.comp=P.comp||{};P.grammar=P.grammar||[];P.dial=P.dial||{lines:[],tool:[],cues:[]};
 const ESSAYS=P.essays,PARKV=(P.pic||{}).v||[],PARKIDEAS=(P.pic||{}).ideas||[],PARKMODEL=(P.pic||{}).model||'';
 const LETTERS=P.letters,RC_WORDS=P.comp.words||[],RULES=P.rules||CM.RULES,QS=P.grammar,TIPS=P.tips||[],DIAL=P.dial.lines,DOPEN=P.dial.open,DCLOSE=P.dial.close,DTOOL=P.dial.tool;
 /* ---------- views ---------- */
 const V={};
-V.plan=()=>`<div class="card"><h2>How to use this page</h2><p>This is a real ${P.kind==='board'?'ICSE board':'school pre-board'} paper. Solve it in the same order as the exam. For each question you get help <b>before</b> you write, then you write, then you check. Anything you write can be sent to Haresh Sir for correction.</p>
+V.plan=()=>P.planHtml?P.planHtml:`<div class="card"><h2>How to use this page</h2><p>This is a real ${P.kind==='board'?'ICSE board':'school pre-board'} paper. Solve it in the same order as the exam. For each question you get help <b>before</b> you write, then you write, then you check. Anything you write can be sent to Haresh Sir for correction.</p>
 <table class="tbl"><tr><th>Question</th><th>Marks</th><th>What you will find</th></tr>
 <tr><td><a href="#q1">Q1 Essay</a></td><td>15</td><td>${P.essays.length+(P.pic?1:0)} topics, each linked to its mind maps${P.pic?', and a guide to describing the picture with vocabulary':''}.</td></tr>
 <tr><td><a href="#q2">Q2 Letter</a></td><td>15</td><td>The letter format step by step, a model for each letter, mind maps and a checker.</td></tr>
@@ -109,7 +110,7 @@ V.plan=()=>`<div class="card"><h2>How to use this page</h2><p>This is a real ${P
 V.q1=()=>{
  const PN=ESSAYS.length+1;
  const tabs=ESSAYS.map((e)=>`<button type="button" class="tab" role="tab" data-et="${e.n}" aria-selected="${e.n===1}">Topic ${e.n}</button>`).join('')+`${P.pic?`<button type="button" class="tab" role="tab" data-et="${PN}" aria-selected="false">Topic ${PN} · Picture</button>`:''}`;
- return `<div class="card"><h2>Q1 · Essay of about 200 words · 15 marks</h2><p>Choose <b>one</b> of the ${P.pic?ESSAYS.length+1:ESSAYS.length} topics. Choose the one for which you have the most ideas and words, not the one that looks easiest.</p><div class="seg" id="etabs" role="tablist">${tabs}</div></div><div id="essay"></div>`};
+ return `<div class="card"><h2>Q1 · Essay of about 200 words · ${P.q1marks||15} marks</h2><p>Choose <b>one</b> of the ${P.pic?ESSAYS.length+1:ESSAYS.length} topics. Choose the one for which you have the most ideas and words, not the one that looks easiest.</p><div class="seg" id="etabs" role="tablist">${tabs}</div></div><div id="essay"></div>`};
 function essayView(n){
  if(P.pic&&n===ESSAYS.length+1)return `<div class="card"><h2>Topic ${n} · Describe the picture, or say what it suggests</h2><p class="fr">${esc(P.pic.fr||'Faites une description de l’image ci-dessous ou décrivez ce qu’elle vous suggère.')}</p><p class="en">${esc(P.pic.en||'Describe the picture below, or describe what it suggests to you.')}</p><img class="pic" src="${esc(P.pic.img)}" alt="${esc(P.pic.alt)}" loading="lazy"></div>
  <div class="card"><h2>How the marks are won</h2><div class="grid2">${PICSTEPS.map(([a,b])=>`<div class="say"><b>${esc(a)}</b><br>${esc(b)}</div>`).join('')}</div><h3>Your checklist</h3><ul class="tight">${PICCHECK.map((c)=>`<li>${esc(c)}</li>`).join('')}</ul>
@@ -123,7 +124,7 @@ function essayView(n){
  <h3>A plan in four paragraphs</h3><ul class="tight">${e.plan.map(([a,b])=>`<li><b>${esc(a)}.</b> ${esc(b)}</li>`).join('')}</ul><h3>Sentences you can use</h3>${phr(e.ph)}</div>${writer('q1'+n,{target:200,range:[170,240],kind:'essay',cond:e.cond},'Write your essay here…')}`;
 }
 
-V.q2=()=>`<div class="card"><h2>Q2 · Letter of about 150 words · 15 marks</h2><p>Choose <b>one</b> letter. Choose the one for which you can use the format best and tell a real story.</p><div class="seg" id="ltabs" role="tablist">${Object.entries(LETTERS).map(([k,l],i)=>`<button type="button" class="tab" role="tab" data-lt="${k}" aria-selected="${i===0}">${esc(l.tab)}</button>`).join('')}</div></div>
+V.q2=()=>`<div class="card"><h2>Q2 · Letter of about ${(P.lw||{}).target||150} words · ${P.q2marks||15} marks</h2><p>Choose <b>one</b> letter. Choose the one for which you can use the format best and tell a real story.</p><div class="seg" id="ltabs" role="tablist">${Object.entries(LETTERS).map(([k,l],i)=>`<button type="button" class="tab" role="tab" data-lt="${k}" aria-selected="${i===0}">${esc(l.tab)}</button>`).join('')}</div></div>
 <div id="letter"></div>`;
 function letterView(k){
  const l=LETTERS[k],kind=l.kind||'friend';
@@ -133,7 +134,7 @@ function letterView(k){
  else fmt=`<div class="card"><h2>The format of ${kind==='family'?'a letter to your parents':kind==='sibling'?'a letter to your brother or sister':'a letter to a friend'}</h2><p>Use this exact order, with a blank line between the parts. It is the same format we corrected in the Diwali homework.</p><div class="fmt">${F.map(([a,b])=>`<p><span class="tag n">${esc(a)}</span><span class="fr">${esc(b)}</span></p>`).join('')}</div><p class="muted">${kind==='family'?'To your parents you may use <b>vous</b> all through (votre, vos) as long as you stay with it. In the closing you hug them: Je vous embrasse.':'Use <b>tu</b> all through (ta, tes, toi, t’).'}</p></div>`;
  return fmt+`<div class="card"><h2>${esc(l.tab)}</h2><p class="fr">${esc(l.fr)}</p><p class="en">${esc(l.en)}</p>
  <h3>What the question asks for</h3><ul class="tight">${l.cues.map(([a,b])=>`<li><b>${esc(a)}.</b> ${esc(b)}</li>`).join('')}</ul><h3>Open your mind map</h3>${mapLinks(l.maps)}<h3>Sentences you can use</h3>${phr(l.ph)}
-<details><summary>See a model letter in the parts</summary><div class="fmt">${l.model.map(([a,b])=>`<p><span class="tag n">${esc(a)}</span><span class="fr">${esc(b)}</span></p>`).join('')}</div><p class="muted">Write your own story. Change the names, the places and the memories.</p></details></div>${writer('q2'+k,{target:150,range:[130,180],kind:'letter',who:l.who},'Write your letter here…')}`;
+<details><summary>See a model letter in the parts</summary><div class="fmt">${l.model.map(([a,b])=>`<p><span class="tag n">${esc(a)}</span><span class="fr">${esc(b)}</span></p>`).join('')}</div><p class="muted">Write your own story. Change the names, the places and the memories.</p></details></div>${writer('q2'+k,{target:(P.lw||{}).target||150,range:(P.lw||{}).range||[130,180],kind:'letter',who:l.who},'Write your letter here…')}`;
 }
 
 const cnorm=(t)=>String(t||'').toLowerCase().replace(/[’‘`´]/g,"'").replace(/œ/g,'oe').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[«»“”"]/g,' ').replace(/[.,;:!?()\[\]*–—\-]/g,' ').replace(/'/g,' ').replace(/\s+/g,' ').trim();
@@ -175,7 +176,10 @@ function wireGrammar(){
 }
 
 const transBox=(id,h)=>`<details class="tbox"><summary>${h}: write it here and send it for correction</summary><textarea id="ta-${id}" placeholder="Write the whole translation…" aria-label="${h}"></textarea><p class="muted">Saved on this device only until you send it.</p>${sendRow(id)}</details>`;
-V.q5=()=>{const T=P.trans,D=P.dial;return `<div class="card"><h2>Q5 · Translation and dialogue · 25 marks</h2><p>Two translations (10 marks each) and a dialogue (5 marks). Both translations open in the Translation Lab right here, where every sentence is marked on the spot, with hint bubbles, the answer key and the explanations of the word order.</p></div>
+V.q5=()=>{const T=P.trans,D=P.dial;if(P.transOnly)return `<div class="card"><h2>Q3 · Translation · 10 marks</h2><p>Two short translations, 5 marks each. Both open in the Translation Lab right here, where every sentence is marked on the spot, with hint bubbles, the answer key and the explanations of the word order.</p></div>
+<div class="card"><h2>(i) Translate into English · 5 marks</h2><p class="fr">${esc(T.fe.first)}</p><div class="row"><button type="button" class="btn p" data-lab="/resources/translation-fr-en/index.html#${T.fe.key}">Solve it here</button><a class="btn" href="/resources/translation-fr-en/#${T.fe.key}">Open it on its own page</a></div><div class="labbox" hidden></div>${transBox('trfe','Your translation into English')}</div>
+<div class="card"><h2>(ii) Translate into French · 5 marks</h2><p class="en">${esc(T.ef.first)}</p><div class="row"><button type="button" class="btn p" data-lab="/resources/translation-en-fr/index.html#${T.ef.id}">Solve it here</button><a class="btn" href="/resources/translation-en-fr/#${T.ef.id}">Open it on its own page</a></div><div class="labbox" hidden></div>${transBox('tref','Your translation into French')}</div>
+<div class="card"><h2>Four habits for translation</h2><ul class="tight">${TIPS.map(([a,b])=>`<li><b>${esc(a)}.</b> ${esc(b)}</li>`).join('')}</ul></div>`;return `<div class="card"><h2>Q5 · Translation and dialogue · 25 marks</h2><p>Two translations (10 marks each) and a dialogue (5 marks). Both translations open in the Translation Lab right here, where every sentence is marked on the spot, with hint bubbles, the answer key and the explanations of the word order.</p></div>
 <div class="card"><h2>(i) Translate into English · 10 marks</h2><p class="fr">${esc(T.fe.first)}</p><div class="row"><button type="button" class="btn p" data-lab="/resources/translation-fr-en/index.html#${T.fe.key}">Solve it here</button><a class="btn" href="/resources/translation-fr-en/#${T.fe.key}">Open it on its own page</a></div><div class="labbox" hidden></div>${transBox('trfe','Your translation into English')}</div>
 <div class="card"><h2>(ii) Translate into French · 10 marks</h2><p class="en">${esc(T.ef.first)}</p><div class="row"><button type="button" class="btn p" data-lab="/resources/translation-en-fr/index.html#${T.ef.id}">Solve it here</button><a class="btn" href="/resources/translation-en-fr/#${T.ef.id}">Open it on its own page</a></div><div class="labbox" hidden></div>${transBox('tref','Your translation into French')}</div>
 <div class="card"><h2>Four habits for translation</h2><ul class="tight">${TIPS.map(([a,b])=>`<li><b>${esc(a)}.</b> ${esc(b)}</li>`).join('')}</ul></div>
@@ -211,12 +215,12 @@ function go(k,push){if(!V[k])k='plan';cur=k;drawTabs();$('#view').innerHTML=V[k]
  if(k==='q2')letterSel(Object.keys(LETTERS)[0]);
  if(k==='q3')wireComp();
  if(k==='q4')wireGrammar();
- if(k==='q5'){dialSel('a');['trfe','tref'].forEach((id)=>{const t=$('#ta-'+id);if(t){t.value=store.get(id);t.addEventListener('input',()=>store.set(id,t.value))}})}
+ if(k==='q5'){if(!P.transOnly)dialSel('a');['trfe','tref'].forEach((id)=>{const t=$('#ta-'+id);if(t){t.value=store.get(id);t.addEventListener('input',()=>store.set(id,t.value))}})}
  if(push!==false){try{history.replaceState(null,'','#'+k)}catch(e){location.hash=k}}
  window.scrollTo(0,0)}
 const PNN=()=>ESSAYS.length+1;
 function essaySel(n){$$('[data-et]').forEach((b)=>b.setAttribute('aria-selected',+b.dataset.et===n));$('#essay').innerHTML=essayView(n);wireWriter(P.pic&&n===PNN()?'q1p':'q1'+n,{target:200,range:[170,240],kind:'essay',cond:n<PNN()&&ESSAYS[n-1].cond})}
-function letterSel(k){$$('[data-lt]').forEach((b)=>b.setAttribute('aria-selected',b.dataset.lt===k));$('#letter').innerHTML=letterView(k);wireWriter('q2'+k,{target:150,range:[130,180],kind:'letter',who:LETTERS[k].who})}
+function letterSel(k){$$('[data-lt]').forEach((b)=>b.setAttribute('aria-selected',b.dataset.lt===k));$('#letter').innerHTML=letterView(k);wireWriter('q2'+k,{target:(P.lw||{}).target||150,range:(P.lw||{}).range||[130,180],kind:'letter',who:LETTERS[k].who})}
 function dialSel(m){$$('[data-dm]').forEach((b)=>b.setAttribute('aria-selected',b.dataset.dm===m));$('#dial').innerHTML=dialView(m);wireDial(m)}
 document.addEventListener('click',(e)=>{
  const t=e.target.closest('[data-t]');if(t){go(t.dataset.t);return}
