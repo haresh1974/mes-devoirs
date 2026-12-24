@@ -9,7 +9,7 @@ const chips=(a)=>`<div class="chips">${a.map(([f,e])=>`<button type="button" cla
 const CONN=['d’abord','ensuite','puis','enfin','mais','car','donc','cependant','pourtant','de plus','en effet','par contre','d’un côté','de l’autre côté','d’autre part','parce que','alors','ainsi','en conclusion','pour conclure','finalement','d’ailleurs','quand','lorsque','pendant que','grâce à','c’est pourquoi','par exemple','en plus'];
 const wordsOf=(t)=>(t.trim().match(/[\p{L}\p{N}’'-]+/gu)||[]).length;
 function check(t,o){
-  const B0='(?<![\\p{L}\\p{N}])',B1='(?![\\p{L}\\p{N}])',RX=(x)=>new RegExp(x.replace(/<</g,B0).replace(/>>/g,B1),'u');
+  const B0='(?<![\\p{L}\\p{N}])',B1='(?![\\p{L}\\p{N}])',RX=(x)=>{try{return new RegExp(x.replace(/<</g,B0).replace(/>>/g,B1),'u')}catch(e){return new RegExp(x.replace(/<</g,'(?:^|[^\\p{L}\\p{N}])').replace(/>>/g,B1),'u')}};
   const n=wordsOf(t),low=t.toLowerCase().replace(/'/g,'’'),res=[];
   const add=(ok,label,tip)=>res.push({ok,label,tip});
   const [lo,hi]=o.range;
