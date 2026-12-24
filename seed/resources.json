@@ -11366,5 +11366,58 @@
     "url": "/resources/translation-en-fr/#26",
     "access": "open",
     "added": "2026-12-24"
+  },
+  {
+    "id": "bp-icse-2015",
+    "title": "ICSE 2015 board paper",
+    "desc": "The real board paper of 80 marks. Composition with a picture, letter, reading with answer key, grammar with every mistake explained, translations and a dialogue.",
+    "group": "Board papers (ICSE): ICSE 2015",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/board-papers/icse-2015/",
+    "access": "open",
+    "added": "2026-12-24"
+  },
+  {
+    "id": "rc-56",
+    "title": "Passage 56: Louis Braille",
+    "desc": "ICSE 2015 board paper.",
+    "group": "Reading comprehension (ICSE)",
+    "skill": "Reading",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/teacher/icse-comprehensions/#p-56",
+    "access": "assigned",
+    "added": "2026-12-24"
+  },
+  {
+    "id": "tr-fe-campagne",
+    "title": "Une nouvelle vie à la campagne",
+    "desc": "Moving from Paris to the countryside: comparatives, il n’y a pas de, car and je vais + infinitive (ICSE 2015).",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#campagne",
+    "access": "open"
+  },
+  {
+    "id": "tr-ef-27",
+    "title": "Chez mes grands-parents",
+    "desc": "Childhood visits: the imparfait for habits (used to / would) (ICSE 2015).",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#27",
+    "access": "open",
+    "added": "2026-12-24"
   }
 ]
