@@ -11512,5 +11512,44 @@
     "url": "/resources/board-papers/icse-2000/",
     "access": "open",
     "added": "2026-12-24"
+  },
+  {
+    "id": "tr-fe-maman",
+    "title": "Maman",
+    "desc": "A son remembers his courageous mother (ICSE 1999).",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#maman",
+    "access": "open"
+  },
+  {
+    "id": "tr-ef-29",
+    "title": "Le grand sac de Charlie",
+    "desc": "Charlie's big bag (ICSE 1999).",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#29",
+    "access": "open"
+  },
+  {
+    "id": "bp-icse-1999",
+    "title": "ICSE 1999 board paper",
+    "desc": "The real board paper of 80 marks. Composition with a picture, letter, reading with answer key, grammar with every mistake explained, translations and a dialogue with the doctor.",
+    "group": "Board papers (ICSE): ICSE 1999",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/board-papers/icse-1999/",
+    "access": "open",
+    "added": "2026-12-24"
   }
 ]
