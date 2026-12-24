@@ -1506,17 +1506,7 @@ async function aiJson(prompt) {
   }
   throw new Error('No AI key is set on the server.');
 }
-const AI_PROMPT = (label, text) => 'You are a kind, careful French teacher correcting the work of a school student (age 13 to 16, ICSE board, level A2). The work type is: ' + label + '.\n\nSTUDENT TEXT (exactly as written, mistakes included):\n<<<\n' + text + '\n>>>\n\nFind the real mistakes: verb forms and tenses (T), agreement of gender, number and adjectives (Ag), spelling and accents (Sp), wrong or invented vocabulary and false friends (Voc), missing or misplaced words and word order (WO), pronouns (Pr), and letter or dialogue format (Fmt). Do NOT flag correct French or style preferences. Be accurate; if unsure, leave it out.\n\nReturn ONLY JSON of this shape:\n{"notes":[{"wrong":"the exact wrong word or words copied from the student text (1 to 4 words)","before":"the one word just before it in the text, or empty","cat":"T|Ag|Sp|Voc|WO|Pr|Fmt","fix":"the corrected words","note":"one or two short simple sentences in English saying why it is wrong, written for a young student","help":"a very short rule with one French example"}],"well":"2 or 3 sentences in English about what the student did well","ideas":"1 or 2 sentences about the ideas or content and how to improve them","tense":"1 or 2 sentences about tenses to use for this kind of writing","comment":"one warm encouraging sentence in English"}\nUse at most 25 notes, in the order they appear. Copy the wrong words exactly, with the own spelling of the student.';
-app.post('/api/teacher/writing-ai', teacherOnly(async (req, res) => {
-  const row = await db.get('SELECT w.id,w.text,w.label,w.part FROM writing_subs w JOIN students s ON s.id = w.student_id JOIN classes c ON c.id = s.class_id WHERE w.id = ? AND c.teacher_id = ?', [clean((req.body || {}).id, 40), req.teacher.id]);
-  if (!row) return res.status(404).json({ error: 'Not found.' });
-  const text = String(row.text || '').trim();
-  if (!text) return res.status(400).json({ error: 'There is no text yet. Type it, or read the handwriting and save the text first.' });
-  try {
-    let raw = await aiJson(AI_PROMPT(row.label || row.part || 'writing', text));
-    raw = raw.replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();
-    let d; try { d = JSON.parse(raw); } catch (e) { const mm = raw.match(/\{[\s\S]*\}/); d = mm ? JSON.parse(mm[0]) : null; }
-    if (!d) return res.status(502).json({ error: 'The AI answer could not be read. Try again.' });
+function mapAiNotes(text, d) {
     const toks = []; const re = /\S+/g; let m;
     while ((m = re.exec(text))) toks.push(m[0]);
     const norm = (w) => String(w).toLowerCase().replace(/[’']/g, "'").replace(/[.,;:!?()«»"“”…]/g, '').trim();
@@ -1536,8 +1526,32 @@ app.post('/api/teacher/writing-ai', teacherOnly(async (req, res) => {
     }
     notes.sort((x, y) => x.a - y.a);
     const clear = []; for (const n of notes) { if (clear.length && n.a <= clear[clear.length - 1].b) continue; clear.push(n); }
-    res.json({ notes: clear, well: keepNl(d.well, 1200), ideas: keepNl(d.ideas, 1500), tense: keepNl(d.tense, 800), comment: keepNl(d.comment, 1500), asked: (Array.isArray(d.notes) ? d.notes.length : 0) });
+  return { notes: clear, well: keepNl(d.well, 1200), ideas: keepNl(d.ideas, 1500), tense: keepNl(d.tense, 800), comment: keepNl(d.comment, 1500), asked: (Array.isArray(d.notes) ? d.notes.length : 0) };
+}
+const AI_PROMPT = (label, text) => 'You are a kind, careful French teacher correcting the work of a school student (age 13 to 16, ICSE board, level A2). The work type is: ' + label + '.\n\nSTUDENT TEXT (exactly as written, mistakes included):\n<<<\n' + text + '\n>>>\n\nFind the real mistakes: verb forms and tenses (T), agreement of gender, number and adjectives (Ag), spelling and accents (Sp), wrong or invented vocabulary and false friends (Voc), missing or misplaced words and word order (WO), pronouns (Pr), and letter or dialogue format (Fmt). Do NOT flag correct French or style preferences. Be accurate; if unsure, leave it out.\n\nReturn ONLY JSON of this shape:\n{"notes":[{"wrong":"the exact wrong word or words copied from the student text (1 to 4 words)","before":"the one word just before it in the text, or empty","cat":"T|Ag|Sp|Voc|WO|Pr|Fmt","fix":"the corrected words","note":"one or two short simple sentences in English saying why it is wrong, written for a young student","help":"a very short rule with one French example"}],"well":"2 or 3 sentences in English about what the student did well","ideas":"1 or 2 sentences about the ideas or content and how to improve them","tense":"1 or 2 sentences about tenses to use for this kind of writing","comment":"one warm encouraging sentence in English"}\nUse at most 25 notes, in the order they appear. Copy the wrong words exactly, with the own spelling of the student.';
+app.post('/api/teacher/writing-ai', teacherOnly(async (req, res) => {
+  const row = await db.get('SELECT w.id,w.text,w.label,w.part FROM writing_subs w JOIN students s ON s.id = w.student_id JOIN classes c ON c.id = s.class_id WHERE w.id = ? AND c.teacher_id = ?', [clean((req.body || {}).id, 40), req.teacher.id]);
+  if (!row) return res.status(404).json({ error: 'Not found.' });
+  const text = String(row.text || '').trim();
+  if (!text) return res.status(400).json({ error: 'There is no text yet. Type it, or read the handwriting and save the text first.' });
+  try {
+    let raw = await aiJson(AI_PROMPT(row.label || row.part || 'writing', text));
+    raw = raw.replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();
+    let d; try { d = JSON.parse(raw); } catch (e) { const mm = raw.match(/\{[\s\S]*\}/); d = mm ? JSON.parse(mm[0]) : null; }
+    if (!d) return res.status(502).json({ error: 'The AI answer could not be read. Try again.' });
+    res.json(mapAiNotes(text, d));
   } catch (e) { res.status(502).json({ error: 'The AI said: ' + String(e.message || e).slice(0, 300) }); }
+}));
+app.post('/api/teacher/writing-import', teacherOnly(async (req, res) => {
+  const row = await db.get('SELECT w.id,w.text FROM writing_subs w JOIN students s ON s.id = w.student_id JOIN classes c ON c.id = s.class_id WHERE w.id = ? AND c.teacher_id = ?', [clean((req.body || {}).id, 40), req.teacher.id]);
+  if (!row) return res.status(404).json({ error: 'Not found.' });
+  let raw = String((req.body || {}).json || '').trim().replace(/^```(?:json)?/i, '').replace(/```$/, '').trim(), d = null;
+  try { d = JSON.parse(raw); } catch (e) { const mm = raw.match(/\{[\s\S]*\}/); try { d = mm ? JSON.parse(mm[0]) : null; } catch (e2) { d = null; } }
+  if (!d || typeof d !== 'object') return res.status(400).json({ error: 'That is not a correction. Paste exactly what Claude gave you, from the first { to the last }.' });
+  let text = String(row.text || '').trim();
+  if (typeof d.text === 'string' && d.text.trim()) { text = keepNl(d.text, 6000).trim(); await db.run('UPDATE writing_subs SET text = ?, updated = ? WHERE id = ?', [text, now(), row.id]); }
+  if (!text) return res.status(400).json({ error: 'There is no text yet.' });
+  res.json(Object.assign(mapAiNotes(text, d), { text }));
 }));
 app.get('/resources/go/:rid', wrap(async (req, res) => {
   const st = await auth(req, 'student');
