@@ -1406,6 +1406,34 @@ app.get('/api/writing-img/:id', wrap(async (req, res) => {
   const buf = Buffer.from(im.data.split(',')[1], 'base64');
   res.set({ 'Content-Type': 'image/jpeg', 'Cache-Control': 'private, max-age=3600', 'X-Robots-Tag': 'noindex' }).send(buf);
 }));
+app.post('/api/teacher/writing-ocr', teacherOnly(async (req, res) => {
+  const row = await db.get('SELECT w.id FROM writing_subs w JOIN students s ON s.id = w.student_id JOIN classes c ON c.id = s.class_id WHERE w.id = ? AND c.teacher_id = ?', [clean((req.body || {}).id, 40), req.teacher.id]);
+  if (!row) return res.status(404).json({ error: 'Not found.' });
+  const imgs = await db.all('SELECT data FROM writing_imgs WHERE sub_id = ? ORDER BY created', [row.id]);
+  if (!imgs.length) return res.status(400).json({ error: 'There are no photos.' });
+  const AK = process.env.ANTHROPIC_API_KEY || '', GK = process.env.GOOGLE_VISION_API_KEY || process.env.GOOGLE_TTS_API_KEY || '';
+  try {
+    if (AK) {
+      const content = imgs.map((i) => ({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: i.data.split(',')[1] } }));
+      content.push({ type: 'text', text: 'These are photos of a school student\'s handwritten French work, in page order. Transcribe it exactly as written, in French, line by line. Keep every spelling, accent, agreement and grammar mistake exactly as the student wrote it: do NOT correct anything. Keep paragraph breaks. If a word is unreadable write [?]. Output only the transcription, no comments.' });
+      const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'x-api-key': AK, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' }, body: JSON.stringify({ model: process.env.OCR_MODEL || 'claude-sonnet-5-5', max_tokens: 3000, messages: [{ role: 'user', content }] }) });
+      const j = await r.json();
+      if (!r.ok) return res.status(502).json({ error: 'The reading service said: ' + ((j.error && j.error.message) || r.status) });
+      return res.json({ text: (j.content || []).map((c) => c.text || '').join('').trim(), by: 'claude' });
+    }
+    if (GK) {
+      let out = [];
+      for (const i of imgs) {
+        const r = await fetch('https://vision.googleapis.com/v1/images:annotate?key=' + encodeURIComponent(GK), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ requests: [{ image: { content: i.data.split(',')[1] }, features: [{ type: 'DOCUMENT_TEXT_DETECTION' }], imageContext: { languageHints: ['fr'] } }] }) });
+        const j = await r.json();
+        if (!r.ok) return res.status(502).json({ error: 'The reading service said: ' + ((j.error && j.error.message) || r.status) });
+        out.push((j.responses && j.responses[0] && j.responses[0].fullTextAnnotation && j.responses[0].fullTextAnnotation.text) || '');
+      }
+      return res.json({ text: out.join('\n').trim(), by: 'google' });
+    }
+    res.status(501).json({ error: 'Photo reading is not switched on yet. Add an ANTHROPIC_API_KEY in Render (Environment).' });
+  } catch (e) { res.status(502).json({ error: 'Could not reach the reading service.' }); }
+}));
 app.post('/api/teacher/writing-text', teacherOnly(async (req, res) => {
   const b = req.body || {};
   const row = await db.get('SELECT w.id FROM writing_subs w JOIN students s ON s.id = w.student_id JOIN classes c ON c.id = s.class_id WHERE w.id = ? AND c.teacher_id = ?', [clean(b.id, 40), req.teacher.id]);
