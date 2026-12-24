@@ -11153,5 +11153,59 @@
     "url": "/resources/translation-en-fr/#22",
     "access": "open",
     "added": "2026-12-24"
+  },
+  {
+    "id": "bp-icse-2019",
+    "title": "ICSE 2019 board paper",
+    "desc": "The real board paper of 80 marks. Composition with a picture, letter, reading with answer key, grammar with every mistake explained, translations and a dialogue with the doctor.",
+    "group": "Board papers (ICSE): ICSE 2019",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/board-papers/icse-2019/",
+    "access": "open",
+    "added": "2026-12-24"
+  },
+  {
+    "id": "rc-52",
+    "title": "Passage 52: Être chirurgien en Afrique",
+    "desc": "ICSE 2019 board paper.",
+    "group": "Reading comprehension (ICSE)",
+    "skill": "Reading",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/teacher/icse-comprehensions/#p-52",
+    "access": "assigned",
+    "added": "2026-12-24"
+  },
+  {
+    "id": "tr-fe-vedette",
+    "title": "Devenir vedette",
+    "desc": "A young person dreams of becoming a star, then finds another interest (ICSE 2019).",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#vedette",
+    "access": "open",
+    "added": "2026-12-24"
+  },
+  {
+    "id": "tr-ef-23",
+    "title": "Une rencontre avec Gérard Depardieu",
+    "desc": "Meeting a famous person: past tense, dates, hours and the future (ICSE 2019).",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#23",
+    "access": "open",
+    "added": "2026-12-24"
   }
 ]
