@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ICSE 2022 Semester 1 · Learn French with Haresh Sir</title>
+<link rel="stylesheet" href="/resources/papers/paper.css">
+<style>
+.q{border-top:1px solid var(--line);padding:12px 0}.q:first-of-type{border-top:0}
+.q .n{font:700 .8rem var(--f-ui);color:var(--accent)}
+.q .st{font-family:var(--f-fr);font-size:1.08rem;margin:2px 0 6px;white-space:pre-line}
+.q .ex{display:none;margin:6px 0 0;padding:8px 10px;border-radius:10px;background:var(--surface2);border:1px solid var(--line);font-size:.93rem}
+.q.done .ex{display:block}.q.done .opt{cursor:default}
+.opt .fr{flex:1}
+.score{font:600 1.5rem var(--f-head)}
+.pass{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-family:var(--f-fr);font-size:1.05rem;line-height:1.6;margin:8px 0}
+.sheet img{max-width:100%}
+</style></head>
+<body><div class="wrap"><div class="top"><div><b>Learn French with Haresh Sir</b><small>ICSE board papers</small></div><a class="back" href="/resources/">← Resources</a></div>
+<h1>ICSE 2022 Semester 1 paper</h1>
+<p class="sub">40 marks · 1½ hours · all multiple choice. Choose an answer for every question, then check.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<main id="view"></main></div>
+<script>
+var PASSAGE=["Pour la première fois, une série française est à la première place dans le top 10 des séries les plus vues sur le site Netflix, et ce dans 10 pays !",
+"La série <i>Lupin</i> a de nombreux fans en France, mais aussi aux États-Unis, au Brésil, au Vietnam, en Allemagne, en Belgique, en Espagne, en Italie, au Maroc, au Pays-Bas… <i>Lupin</i> est une version moderne des aventures d’Arsène Lupin, le gentleman cambrioleur imaginé par l’écrivain Maurice Leblanc en 1905 : la série raconte les aventures d’un jeune homme à l’époque actuelle, Assane Diop, qui s’inspire de son modèle Arsène Lupin pour se venger.",
+"La série a été créée par les réalisateurs français Georges Kay et François Uzan. Son style est esthétique : l’action se passe dans le centre de Paris, dans les musées, dans les beaux appartements, et parfois dans les campagnes françaises… des décors et un style qui donnent une « French touch » qui a du succès, surtout à l’étranger. Le casting est aussi réussi : le personnage principal, Assane Diop, est joué par Omar Sy, un des acteurs préférés des Français. D’autres grands acteurs français font aussi partie de la distribution, comme Ludivine Sagnier ou Nicole Garcia.",
+"Trois jours après la diffusion des premiers épisodes, les fans de la série attendent déjà la deuxième saison."];
+var GLOSS=[["pour la première fois","for the first time"],["la série la plus vue","the most watched series"],["de nombreux fans","many fans"],["un cambrioleur","a burglar"],["s’inspirer de","to take inspiration from"],["se venger","to take revenge"],["un réalisateur","a director"],["un décor","a set, scenery"],["à l’étranger","abroad"],["le casting / la distribution","the cast"],["jouer un personnage","to play a character"],["la diffusion","the broadcast"],["attendre","to wait for"],["la deuxième saison","the second season"]];
+/* o = options (a,b,c,d), a = index of right answer, e = explanation */
+var T=[
+{id:'r',tab:'Reading',sub:'Q1 · 5 marks',intro:'Read the text, then answer. Every answer is in the text. Find the sentence first, then choose.',pass:true,qs:[
+{n:'1 (i)',q:'Une des séries françaises qui a gagné sa popularité à l’époque actuelle dans plusieurs pays.',o:['Arsène Lupin.','Lupin.','Assane Diop.','Omar Sy.'],a:1,e:'The series is called Lupin. Arsène Lupin is the old hero of 1905, Assane Diop is the character and Omar Sy is the actor.'},
+{n:'1 (ii)',q:'Cette série française est diffusée ___.',o:['sur le site Netflix','seulement en France.','dans le passé.','dans les musées.'],a:0,e:'First sentence: “sur le site Netflix”. It is watched in 10 countries, so not only in France.'},
+{n:'1 (iii)',q:'Omar Sy interprète le caractère de ___.',o:['Arsène Lupin','Maurice Leblanc','Assane Diop','Ludivine Sagnier'],a:2,e:'“Le personnage principal, Assane Diop, est joué par Omar Sy.” Maurice Leblanc is the writer. Ludivine Sagnier is another actress.'},
+{n:'1 (iv)',q:'Assane Diop, que fait-il dans cette série ?',o:['Il est malfaiteur qui commet des délits.','Il travaille dans une entreprise qui fait des cambriolages.','Il est écrivain.','Il fait partie de la distribution de cette série.'],a:0,e:'Assane is a modern gentleman burglar who follows Arsène Lupin to take revenge. So he commits crimes. Option (d) is true of the actor, not of what the character does. Note: this one is a little ambiguous, so my answer is the best fit.'},
+{n:'1 (v)',q:'Cette série est reconnue surtout à l’étranger grâce ___.',o:['à la publicité.','au tournage reflétant le style français.','à ce site NETFLIX.','à l’écrivain Maurice Leblanc.'],a:1,e:'The text says the sets and the style give a “French touch” which is successful abroad. That is the style of the filming.'}]},
+{id:'v',tab:'Everyday French',sub:'Q2–Q6 · 5 marks',intro:'Short everyday sentences. Think about the situation: a job, laundry, shopping, a train.',qs:[
+{n:'2',q:'“Il se présente pour le poste de secrétaire.” Que veut-il faire ?',o:['offrir un cadeau à sa secrétaire.','obtenir un emploi de secrétaire.','dire son nom à sa secrétaire.','déposer un colis à une secrétaire.'],a:1,e:'Se présenter pour un poste = to apply for a job. Un poste = un emploi.'},
+{n:'3',q:'Pour laver le linge, il me faut ___.',o:['de la lessive.','du liquide vaisselle','du savon.','du crème solaire.'],a:0,e:'La lessive is washing powder, for clothes (le linge). Liquide vaisselle is for dishes. Note: the printed option (d) “du crème” is also wrong because crème is feminine.'},
+{n:'4',q:'Il faut ___ les fruits avant de les payer.',o:['reposer','poids','peser','goûter'],a:2,e:'We weigh fruit before paying: peser. Poids is a noun (weight). Goûter = to taste.'},
+{n:'5',q:'Ceci est une photo d’___. (A SNCF ticket from Grenoble to Marseille)',o:['un carnet de voyage.','un billet de train.','une formule de voyage','un billet d’avion.'],a:1,e:'SNCF is the French railway and the ticket says Grenoble – Marseille, TGV, voiture, place assise. It is un billet de train.'},
+{n:'6',q:'“Vouloir c’est pouvoir” cela veut dire…',o:['rien à perdre.','que c’est si facile.','que le succès est un cauchemar.','quand on veut faire quelque chose, on peut, le faire.'],a:3,e:'Vouloir c’est pouvoir = where there is a will there is a way. If you want to do something, you can do it.'}]},
+{id:'g',tab:'Grammar',sub:'Q7–Q22 · 20 marks',intro:'Verbs, relative pronouns, other pronouns, the negative, questions, adjectives, prepositions and the comparative. Read each question’s explanation after you check.',qs:[
+{n:'7 (i)',q:'L’année dernière, Isabelle et sa famille (i) ___ en vacances au bord de la mer.',o:['est allée','est allé','étaient allées','iront'],a:0,e:'L’année dernière = a finished past action: passé composé. Aller takes être and agrees with the subject. “Est allée” agrees with Isabelle. Careful: “Isabelle et sa famille” is plural, so “sont allés” would be the usual form, but it is not offered. Of the four, “est allée” is the only passé composé with a feminine subject. This item is a little flawed.'},
+{n:'7 (ii)',q:'Il (ii) ___ très beau.',o:['faisait','a fait','font','fera'],a:0,e:'The weather in the past is a description: imparfait. Il faisait beau.'},
+{n:'7 (iii)',q:'… et ils s’y (iii) ___.',o:['sont amusés','est amusé','amuse','amuseront'],a:0,e:'Ils = plural, past, reflexive verb with être: ils se sont amusés. “Sont amusés” is the only plural passé composé.'},
+{n:'7 (iv)',q:'Chaque matin tout le monde (iv) ___ à la plage.',o:['allait','est allé','sont allées','va aller'],a:0,e:'Chaque matin = a habit in the past: imparfait. Tout le monde allait à la plage.'},
+{n:'7 (v)',q:'Ils (v) ___ dans la mer.',o:['nageaient','ont nagé','nage','nagera'],a:0,e:'Another habit in the past (swimming every morning): imparfait. Ils nageaient. Note: the e after g keeps the sound soft: nageaient.'},
+{n:'8',q:'Nous produisons beaucoup de déchets ___.',o:['où seulement la moitié est recyclée.','que la plupart sont produits par les humains.','dont seulement la moitié est recyclée.','qui la plupart sont produits par les humains.'],a:2,e:'La moitié DES déchets is recycled, so we use dont (de + noun). “Où” is for a place, “que” and “qui” do not fit the structure.'},
+{n:'9',q:'Il est mort l’année ___ tu es parti au Canada.',o:['qui','que','où','dont'],a:2,e:'For a time (l’année, le jour, le moment) use où: l’année où tu es parti.'},
+{n:'10',q:'Remplacez le nom par un pronom : Achetez-moi ce joli collier !',o:['Me l’achetez !','Achetez- moi le !','Achetez-en moi !','Achetez-le moi !'],a:3,e:'In a positive command the pronouns come after the verb with hyphens: Achetez-le-moi. The direct object (le) comes before the indirect one (moi). Option (a) is not a command form.'},
+{n:'11',q:'Remplacez le nom par un pronom : Elle a prêté sa robe rouge à son amie.',o:['Elle la lui a prêtée.','Elle lui a prêtée.','Elle l’a prêté.','Elle lui en a prêté.'],a:0,e:'Sa robe = la (feminine direct object), à son amie = lui. Order: la lui. The participle agrees with la: prêtée.'},
+{n:'12',q:'– Veux-tu du thé vert ? – Oui, je vais ___ prendre une tasse.',o:['y','en','le','du'],a:1,e:'Du thé = a part of something: en. Je vais en prendre une tasse.'},
+{n:'13',q:'Répondez au négatif : Est-il encore au bureau ?',o:['Non, Il n’est pas encore au bureau.','Non, Il n’est pas au bureau.','Non, il n’est plus au bureau.','Non, il n’était pas au bureau.'],a:2,e:'Encore (still) becomes ne … plus (no longer). Il n’est plus au bureau.'},
+{n:'14',q:'Mettez la phrase au négatif : Le soir, elle mange des tartes et des crêpes.',o:['Le soir, elle ne mange pas des tartes et des crêpes.','Le soir, elle ne mange ni tartes ni crêpes.','Le soir, elle ne mange pas de tartes et de crêpes.','Le soir, elle ne mange pas les tartes et les crêpes.'],a:2,e:'After a negative, des becomes de: ne mange pas de tartes et de crêpes. Note: “ne … ni … ni” (b) is also correct French, so this item is arguable. The expected answer is (c).'},
+{n:'15',q:'Posez la question : Je fais du 40.',o:['Tu fais combien ?','Qu’est-ce que tu fais ?','Combien pèses-tu ?','Quelle taille fais-tu ?'],a:3,e:'Je fais du 40 is a clothes or shoe size. The question is Quelle taille fais-tu ? (or Quelle pointure ? for shoes).'},
+{n:'16',q:'Posez la question : On est mardi… le 16 juillet.',o:['Quel jour sommes-nous ?','C’était quelle date ?','Quelle jour aujourd’hui ?','C’est quoi, le date ?'],a:0,e:'Quel jour sommes-nous ? asks for the day and date. (c) is wrong because jour is masculine (quel jour). (d) is wrong because date is feminine (la date). (b) is in the past.'},
+{n:'17',q:'J’espère que votre semaine commence ___.',o:['bon','bonne','meilleure','bien'],a:3,e:'Commence is a verb, so we need an adverb: bien. Bon, bonne and meilleure are adjectives.'},
+{n:'18',q:'Il gèle et vous sortez sans vêtements ___.',o:['chauds','froids','spéciaux','décontractés'],a:0,e:'It is freezing, so going out without warm clothes: sans vêtements chauds.'},
+{n:'19',q:'La banque est ___ l’école et le supermarché.',o:['entre','à côté','à gauche','contre'],a:0,e:'Between two places: entre … et …'},
+{n:'20',q:'La route va ___ la forêt.',o:['à droite','à côté','entre','à travers'],a:3,e:'À travers = through. La route va à travers la forêt. The others need a “de” or a second place.'},
+{n:'21',q:'Elle écrit très bien. Son écriture est une des ___ dans sa classe.',o:['mieux','pire','meilleures','bonne'],a:2,e:'Une des + plural: les meilleures (the best), an adjective agreeing with écritures. Mieux is an adverb.'},
+{n:'22',q:'C’est Ram qui court ___.',o:['le très vite','le plus vite','plus vite que','la plus vite'],a:1,e:'The superlative of an adverb is always le plus + adverb: le plus vite. “La” is wrong because the adverb never changes.'}]},
+{id:'d',tab:'Dialogues',sub:'Q23–Q29 · 10 marks',intro:'Read the whole conversation first. Choose the line that fits the missing one, or the missing word.',qs:[
+{n:'23',q:'A : Bonjour, est-ce qu’on fait la réservation ici ?\nB : Oui, monsieur. Bonjour.\nC : ___\nD : Aller simple ou aller retour ?\nE : Non, aller retour, merci. Combien ça fait ?\nF : 35 € 45, monsieur.\nG : Voici un billet de 50. Quel quai ?\nH : Voilà votre monnaie. Quai 21. Bon voyage. N’oubliez pas de composter le billet.',o:['Est-ce qu’il y a un train pour Lyon, s’il vous plaît ?','Vous pouvez me dire à quelle heure part le train pour Lyon s’il vous plaît ?','Un billet pour Lyon, s’il vous plaît.','Je peux réserver un billet pour Lyon, s’il vous plaît ?'],a:2,e:'D then asks aller simple ou aller retour, which means C has just asked for a ticket: Un billet pour Lyon, s’il vous plaît.'},
+{n:'24',q:'A : Je veux un quotidien comme « L’Humanité ». Avez-vous aussi des journaux du soir ?\nB : Bien sûr monsieur ! Lequel voulez-vous ? « France-Soir » ?\nA : ___\nB : Voilà monsieur !',o:['Non, je ne le veux pas.','Non, « Le Monde ». Je veux aussi un hebdomadaire comme « France-Dimanche ».','Non, je n’aime pas du tout les journaux du soir.','Je vais vous donner « Le Figaro ».'],a:1,e:'B says “Voilà monsieur !”, so A has named what he wants. The only reply that names a newspaper and adds a request is (b). (a) and (c) refuse, and in (d) the customer would be giving the paper.'},
+{n:'25',q:'A : Fait-il froid à Marseille ?\nB : Non, il ne fait pas très froid à Marseille. Marseille a un ___ méditerranéen.\nC : Le climat méditerranéen se trouve près de la mer Méditerranée ? Il fait chaud en été et l’hiver est très doux.',o:['climat','averses','orages','brumes et brouillards'],a:0,e:'Line C repeats “Le climat méditerranéen”. A climate is a long-term weather pattern. The other words are single weather events.'},
+{n:'26',q:'A : Bonjour monsieur ! Je voudrais un visa pour aller en France.\nB : Bonjour ! D’abord, vous devez remplir un formulaire.\nA : D’accord. Et puis je dois aller au Consulat avec mes ___ ?\nB : Oui. Vous devez déposer votre dossier au responsable de la section.',o:['formulaire','dossier','papiers','complet'],a:2,e:'“Mes” is plural, so the noun must be plural: mes papiers (my documents). Formulaire and dossier are singular, and complet is an adjective.'},
+{n:'27',q:'A : Vous travaillez beaucoup ces jours-ci ?\nB : ___\nA : Est-ce que vous cherchez un autre travail ?\nB : Non, je ne suis pas motivée.',o:['Oui, à l’heure actuelle, je ne veux pas travailler.','Non, je profite de ma retraite. Je préfère rester à la maison.','Je travaille, mais pas beaucoup. Je n’aime pas mon travail.','Non, je suis un régime équilibré.'],a:1,e:'The next question asks if she is looking for another job, which fits someone who does not work: she is enjoying her retirement. (a) starts with Oui but says the opposite. (c) would not lead to “another job”. (d) is nonsense (“I am a balanced diet”).'},
+{n:'28 (i)',q:'Une conversation téléphonique\nMaman de Niki : Allo qui (i) ___ ?\nThérèse : Allo Bonjour ! C’est Thérèse, est-ce que Niki est là ?',o:['est à l’appareil ?','êtes-vous ?','appelle ?','est là ?'],a:0,e:'On the phone, we say Qui est à l’appareil ? (Who is speaking?).'},
+{n:'28 (ii)',q:'Maman de Niki : Ah ! Bonjour Thérèse. Désolée (ii) ___.',o:['Je ne la connais pas','Je ne veux pas','Je ne sais pas','Elle n’est pas là'],a:3,e:'Thérèse asked if Niki is there, and the mother already knows Thérèse, so she says Niki is not at home: Elle n’est pas là.'},
+{n:'28 (iii)',q:'Thérèse : Ça ne fait rien. Je (iii) ___. Au revoir Madame !',o:['la connais','la rappelle plus tard','ne sais pas','ne lui parle pas'],a:1,e:'Ça ne fait rien (it does not matter), I will call her back later: je la rappelle plus tard.'},
+{n:'29 (i)',q:'Au magasin\nLe marchand : Bonjour Madame ! Vous désirez ?\nLa cliente : Bonjour Monsieur ! Je voudrais une (i) ___ et une bouteille de lait.',o:['verre','kilo','douzaine d’œufs','assistante'],a:2,e:'Une + feminine noun: une douzaine d’œufs (a dozen eggs). Verre and kilo are masculine, and an assistante does not belong in a shop list.'},
+{n:'29 (ii)',q:'La cliente : Avez-vous une botte d’asperges et des oranges mûres ?\nLe marchand : Oui Bien sûr. Ça vient juste d’arriver. Voilà. (ii) ___ ?\nLa cliente : Pour finir, je prends deux livres de glace vanille.',o:['quoi d’autre ?','qui d’autre ?','pourquoi vous voulez ?','Qu’est-ce que vous voulez ?'],a:0,e:'The shopkeeper hands over the goods and asks if she needs anything else: Quoi d’autre ? She answers with one more thing (“pour finir”).'}]}
+];
+var st={};  /* st[tabId]={picked:{idx:optIndex},done:bool} */
+var cur=0;
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function score(t){var s=st[t.id]||{picked:{}},c=0;t.qs.forEach(function(q,i){if(s.picked[i]===q.a)c++});return c}
+function total(){var a=0,b=0;T.forEach(function(t){a+=score(t);b+=t.qs.length});return[a,b]}
+function tabs(){var h='';T.forEach(function(t,i){var s=st[t.id];h+='<button class="tab" role="tab" aria-selected="'+(i===cur)+'" data-i="'+i+'">'+t.tab+'<small>'+(s&&s.done?score(t)+'/'+t.qs.length:t.qs.length+' q')+'</small></button>'});
+h+='<button class="tab" role="tab" aria-selected="'+(cur===T.length)+'" data-i="'+T.length+'">Result</button>';document.getElementById('tabs').innerHTML=h}
+function view(){var v=document.getElementById('view');
+ if(cur===T.length){var r=total(),done=T.every(function(t){return st[t.id]&&st[t.id].done});
+  var h='<div class="card"><h2>Your result</h2><p class="score">'+r[0]+' / '+r[1]+'</p><p class="muted">'+(done?'You have checked every section.':'Check every section to see the full result.')+'</p><table class="tbl"><tr><th>Section</th><th>Marks</th></tr>';
+  T.forEach(function(t){var s=st[t.id];h+='<tr><td>'+t.tab+' <span class="muted">'+t.sub+'</span></td><td>'+(s&&s.done?score(t)+' / '+t.qs.length:'not checked')+'</td></tr>'});
+  h+='</table><p class="muted">Reading 5, everyday French 5, grammar 20 and dialogues 10: 40 marks in all, 1 mark for each question.</p></div>';
+  h+='<div class="card"><h3>Tips for the multiple choice paper</h3><ul class="tight"><li>Read the whole sentence, then the options. Cross out the two that are clearly wrong.</li><li>Look for the clue word: <i>hier, chaque matin, demain</i> for tenses; <i>mes, ses</i> for plural; a masculine or feminine noun for adjectives.</li><li>For a dialogue, read the lines before and after the gap. The missing line must answer one and lead to the other.</li><li>Never leave a question empty: there is no negative marking.</li></ul></div>';
+  v.innerHTML=h;return}
+ var t=T[cur],s=st[t.id]||(st[t.id]={picked:{},done:false});
+ var h='<div class="card"><h2>'+t.tab+' <span class="muted" style="font-size:.9rem;font-weight:500">'+t.sub+'</span></h2><p class="muted">'+t.intro+'</p>';
+ if(t.pass){h+='<details open><summary><b>Read the text</b></summary><div class="pass">'+PASSAGE.map(function(p){return '<p>'+p+'</p>'}).join('')+'</div></details>';
+  h+='<details><summary><b>Word help</b></summary><table class="tbl">'+GLOSS.map(function(g){return '<tr><td class="fr">'+g[0]+'</td><td class="en">'+g[1]+'</td></tr>'}).join('')+'</table></details>'}
+ t.qs.forEach(function(q,i){var p=s.picked[i];h+='<div class="q'+(s.done?' done':'')+'" data-q="'+i+'"><div class="n">Question '+q.n+'</div><div class="st">'+esc(q.q)+'</div>';
+  q.o.forEach(function(o,k){var cl='opt';if(s.done){if(k===q.a)cl+=' right';else if(k===p)cl+=' wrong'}
+   h+='<label class="'+cl+'"><input type="radio" name="q'+i+'" value="'+k+'"'+(p===k?' checked':'')+(s.done?' disabled':'')+'><span class="fr">('+'abcd'[k]+') '+esc(o)+'</span></label>'});
+  if(s.done){h+='<div class="ex"><b>'+(p===q.a?'Correct. ':(p==null?'Not answered. ':'Not quite. '))+'Answer: ('+'abcd'[q.a]+')</b><br>'+esc(q.e)+'</div>'}
+  h+='</div>'});
+ h+='<div class="row">'+(s.done?'<button class="btn" id="redo">Try this section again</button><span class="score" style="align-self:center">'+score(t)+' / '+t.qs.length+'</span>':'<button class="btn p" id="chk">Check my answers</button>')+'</div></div>';
+ v.innerHTML=h}
+function render(){tabs();view()}
+document.addEventListener('click',function(e){var b=e.target.closest('.tab');if(b){cur=+b.dataset.i;render();window.scrollTo(0,0);return}
+ if(e.target.id==='chk'){var s=st[T[cur].id];s.done=true;render();document.querySelector('.q').scrollIntoView();return}
+ if(e.target.id==='redo'){st[T[cur].id]={picked:{},done:false};render();return}});
+document.addEventListener('change',function(e){if(e.target.type==='radio'){var q=e.target.closest('.q');st[T[cur].id].picked[+q.dataset.q]=+e.target.value}});
+render();
+</script></body></html>
