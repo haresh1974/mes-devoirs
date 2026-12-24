@@ -11260,5 +11260,58 @@
     "url": "/resources/translation-en-fr/#24",
     "access": "open",
     "added": "2026-12-24"
+  },
+  {
+    "id": "bp-icse-2017",
+    "title": "ICSE 2017 board paper",
+    "desc": "The real board paper of 80 marks. Composition with a picture, letter, reading with answer key, grammar with every mistake explained, translations and a dialogue.",
+    "group": "Board papers (ICSE): ICSE 2017",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/board-papers/icse-2017/",
+    "access": "open",
+    "added": "2026-12-24"
+  },
+  {
+    "id": "rc-54",
+    "title": "Passage 54: Catherine : la vie en pension",
+    "desc": "ICSE 2017 board paper.",
+    "group": "Reading comprehension (ICSE)",
+    "skill": "Reading",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/teacher/icse-comprehensions/#p-54",
+    "access": "assigned",
+    "added": "2026-12-24"
+  },
+  {
+    "id": "tr-fe-olympiques",
+    "title": "Le français et les Jeux Olympiques",
+    "desc": "Why French is the language of the Olympic Games: Pierre de Coubertin and the first committee (ICSE 2017).",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#olympiques",
+    "access": "open"
+  },
+  {
+    "id": "tr-ef-25",
+    "title": "Les vacances d’hiver au Cachemire",
+    "desc": "A family trip to Kashmir: weather, snow, skiing and a brave fall (ICSE 2017).",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#25",
+    "access": "open",
+    "added": "2026-12-24"
   }
 ]
