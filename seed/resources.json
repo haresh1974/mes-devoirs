@@ -11967,5 +11967,96 @@
     "url": "/resources/grammar-practice/tests/all-topics-30/",
     "access": "open",
     "added": "2026-12-26"
+  },
+  {
+    "id": "gp-pcimp",
+    "title": "Passé composé or imparfait",
+    "desc": "Rule, then 5 sets: stories, a dialogue and 20 sentences. Type the verbs; the reason for every answer.",
+    "group": "Grammar practice: Practice by topic",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/grammar-practice/pc-imparfait/",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "gp-reflexive",
+    "title": "Reflexive verbs in different tenses",
+    "desc": "Rule, then 4 sets. Type the verb with its reflexive pronoun; the reason for every answer.",
+    "group": "Grammar practice: Practice by topic",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/grammar-practice/reflexive-verbs/",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "gp-mixedverbs",
+    "title": "Mixed verbs: choose the tense",
+    "desc": "Explanation and video, then 5 sets of typed verb exercises with reasons.",
+    "group": "Grammar practice: Practice by topic",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/grammar-practice/mixed-verbs/",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "gp-si",
+    "title": "Sentences with si (if)",
+    "desc": "Rule, then 3 sets of 12 sentences. si + présent, si + imparfait, with reasons.",
+    "group": "Grammar practice: Practice by topic",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/grammar-practice/si-clauses/",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "gp-pronouns",
+    "title": "Replacing words with pronouns",
+    "desc": "Explanation and video, then 5 sets of 12 sentences. Type the sentence with pronouns; the reason for every answer.",
+    "group": "Grammar practice: Practice by topic",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/grammar-practice/pronouns/",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "gp-negatives",
+    "title": "Putting sentences in the negative",
+    "desc": "Explanation and video, then 4 sets of 12 sentences with reasons.",
+    "group": "Grammar practice: Practice by topic",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/grammar-practice/negatives/",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "gp-findquestion",
+    "title": "Finding the question",
+    "desc": "Explanation and video, then 5 sets of 12. Choose the question for the underlined words.",
+    "group": "Grammar practice: Practice by topic",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/grammar-practice/finding-the-question/",
+    "access": "open",
+    "added": "2026-12-26"
   }
 ]

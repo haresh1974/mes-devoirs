@@ -34,9 +34,9 @@ function qHtml(set,it,i){
     return h+'</div></div><div class="rv" id="rv'+i+'"></div></div>';
   }
   if(it.t==='write'){
-    return h+'<div class="q" id="q'+i+'"><div class="qh"><span class="qn">'+n+'</span><div class="qt">'+esc(it.stem)+'<br><input type="text" class="gap wide" data-u="'+i+'.0" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer"></div></div><div class="rv" id="rv'+i+'"></div></div>';
+    return h+'<div class="q" id="q'+i+'"><div class="qh"><span class="qn">'+n+'</span><div class="qt">'+esc(it.stem).replace(/\[\[(.*?)\]\]/g,'<u>$1</u>')+'<br><input type="text" class="gap wide" data-u="'+i+'.0" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer"></div></div><div class="rv" id="rv'+i+'"></div></div>';
   }
-  h+='<div class="q" id="q'+i+'"><div class="qh"><span class="qn">'+n+'</span><div class="qt">'+esc(it.stem)+'</div></div><div class="opts">';
+  h+='<div class="q" id="q'+i+'"><div class="qh"><span class="qn">'+n+'</span><div class="qt">'+esc(it.stem).replace(/\[\[(.*?)\]\]/g,'<u>$1</u>')+'</div></div><div class="opts">';
   it.opts.forEach(function(o,j){h+='<label class="opt" data-o="'+i+'.0.'+j+'"><input type="radio" name="m'+i+'" data-u="'+i+'.0" value="'+j+'"><span>'+esc(o)+'<span class="why"></span></span></label>'});
   return h+'</div><div class="rv" id="rv'+i+'"></div></div>';
 }
