@@ -4162,7 +4162,7 @@
     "id": "gr-a",
     "title": "Grammar Test 1",
     "desc": "Tenses, pronouns, comparatives, relative pronouns, negation",
-    "group": "Grammar tests",
+    "group": "Grammar practice: Tests",
     "skill": "Grammar",
     "boards": [
       "ICSE"
@@ -4175,7 +4175,7 @@
     "id": "gr-b",
     "title": "Grammar Test 2",
     "desc": "Tenses, finding the question, prepositions, adjectives and adverbs, vocabulary",
-    "group": "Grammar tests",
+    "group": "Grammar practice: Tests",
     "skill": "Grammar",
     "boards": [
       "ICSE"
@@ -4188,7 +4188,7 @@
     "id": "gr-c",
     "title": "Grammar Test 3",
     "desc": "Tenses, pronouns, comparatives, relative pronouns, negation",
-    "group": "Grammar tests",
+    "group": "Grammar practice: Tests",
     "skill": "Grammar",
     "boards": [
       "ICSE"
@@ -4201,7 +4201,7 @@
     "id": "gr-d",
     "title": "Grammar Test 4",
     "desc": "Tenses, pronouns, comparatives, relative pronouns, negation",
-    "group": "Grammar tests",
+    "group": "Grammar practice: Tests",
     "skill": "Grammar",
     "boards": [
       "ICSE"
@@ -4214,7 +4214,7 @@
     "id": "gr-e",
     "title": "Grammar Test 5",
     "desc": "Future tenses, pronouns, comparatives, relative pronouns, negation",
-    "group": "Grammar tests",
+    "group": "Grammar practice: Tests",
     "skill": "Grammar",
     "boards": [
       "ICSE"
@@ -4227,7 +4227,7 @@
     "id": "gr-f",
     "title": "Grammar Test 6",
     "desc": "Tenses, pronouns, comparatives, relative pronouns, negation",
-    "group": "Grammar tests",
+    "group": "Grammar practice: Tests",
     "skill": "Grammar",
     "boards": [
       "ICSE"
@@ -4240,7 +4240,7 @@
     "id": "gr-g",
     "title": "Grammar Test 7",
     "desc": "40 marks · tenses, pronouns, comparatives, relative pronouns, negation, questions, prepositions, demonstratives, possessives and imperative",
-    "group": "Grammar tests",
+    "group": "Grammar practice: Tests",
     "skill": "Grammar",
     "boards": [
       "ICSE"
@@ -4253,7 +4253,7 @@
     "id": "gr-h",
     "title": "Grammar Test 8",
     "desc": "40 marks · tenses, pronouns, comparatives, relative pronouns, negation, questions, prepositions, demonstratives, possessives and imperative",
-    "group": "Grammar tests",
+    "group": "Grammar practice: Tests",
     "skill": "Grammar",
     "boards": [
       "ICSE"
@@ -4266,7 +4266,7 @@
     "id": "gr-i",
     "title": "Grammar Test 9",
     "desc": "40 marks · tenses, pronouns, comparatives, relative pronouns, negation, questions, prepositions, demonstratives, possessives and imperative",
-    "group": "Grammar tests",
+    "group": "Grammar practice: Tests",
     "skill": "Grammar",
     "boards": [
       "ICSE"
@@ -4279,7 +4279,7 @@
     "id": "gr-j",
     "title": "Grammar Test 10",
     "desc": "40 marks · tenses, pronouns, comparatives, relative pronouns, negation, questions, prepositions, demonstratives, possessives and imperative",
-    "group": "Grammar tests",
+    "group": "Grammar practice: Tests",
     "skill": "Grammar",
     "boards": [
       "ICSE"
@@ -4292,7 +4292,7 @@
     "id": "gr-k",
     "title": "Grammar Test 11",
     "desc": "40 marks · tenses, pronouns, comparatives, relative pronouns, negation, questions, prepositions, demonstratives, possessives and imperative",
-    "group": "Grammar tests",
+    "group": "Grammar practice: Tests",
     "skill": "Grammar",
     "boards": [
       "ICSE"
@@ -4305,7 +4305,7 @@
     "id": "gr-l",
     "title": "Grammar Test 12",
     "desc": "40 marks · tenses, pronouns, comparatives, relative pronouns, negation, questions, prepositions, demonstratives, possessives and imperative",
-    "group": "Grammar tests",
+    "group": "Grammar practice: Tests",
     "skill": "Grammar",
     "boards": [
       "ICSE"
@@ -4318,7 +4318,7 @@
     "id": "gr-m",
     "title": "Grammar Test 13",
     "desc": "40 marks · tenses, pronouns, comparatives, relative pronouns, negation, questions, prepositions, demonstratives, possessives and imperative",
-    "group": "Grammar tests",
+    "group": "Grammar practice: Tests",
     "skill": "Grammar",
     "boards": [
       "ICSE"
@@ -4331,7 +4331,7 @@
     "id": "gr-n",
     "title": "Grammar Test 14",
     "desc": "40 marks · tenses, pronouns, comparatives, relative pronouns, negation, questions, prepositions, demonstratives, possessives and imperative",
-    "group": "Grammar tests",
+    "group": "Grammar practice: Tests",
     "skill": "Grammar",
     "boards": [
       "ICSE"
@@ -4344,7 +4344,7 @@
     "id": "gr-slip4",
     "title": "Grammar Test 15: Guided paper (online)",
     "desc": "Step by step: read the notes, pass the 10-question check, then solve each section with marks. Translations with correction levels.",
-    "group": "Grammar tests",
+    "group": "Grammar practice: Tests",
     "skill": "Grammar",
     "boards": [
       "ICSE",
@@ -11668,5 +11668,31 @@
     "url": "/resources/board-papers/icse-1995/",
     "access": "open",
     "added": "2026-12-24"
+  },
+  {
+    "id": "gp-tenses",
+    "title": "Verb tenses",
+    "desc": "Explanation and video, then 17 sets of tense exercises from the booklet. Right answer and the reason for every choice.",
+    "group": "Grammar practice: Practice by topic",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/grammar-practice/verb-tenses/",
+    "access": "open",
+    "added": "2026-12-25"
+  },
+  {
+    "id": "gp-comparing",
+    "title": "Comparing: plus, moins, aussi, le meilleur",
+    "desc": "Explanation and video, then 5 sets of comparative and superlative exercises from the booklet, with reasons.",
+    "group": "Grammar practice: Practice by topic",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/grammar-practice/comparing/",
+    "access": "open",
+    "added": "2026-12-25"
   }
 ]
