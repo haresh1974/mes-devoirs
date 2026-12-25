@@ -13734,5 +13734,33 @@
     "url": "/resources/translation-en-fr/#78",
     "access": "open",
     "added": "2026-12-26"
+  },
+  {
+    "id": "tr-ef-79",
+    "title": "Sentences: doctors, animals and medicine",
+    "desc": "Five sentences: doctors, animals, apples, the pharmacy.",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#79",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-fe-p701",
+    "title": "Sentences: past tenses",
+    "desc": "Five sentences with passé composé and imparfait.",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#p701",
+    "access": "open",
+    "added": "2026-12-26"
   }
 ]
