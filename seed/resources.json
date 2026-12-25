@@ -11672,7 +11672,7 @@
   {
     "id": "gp-tenses",
     "title": "Verb tenses",
-    "desc": "Explanation and video, then 17 sets of tense exercises from the booklet. Right answer and the reason for every choice.",
+    "desc": "Explanation and video, then 18 sets of tense exercises from the booklet. Right answer and the reason for every choice.",
     "group": "Grammar practice: Practice by topic",
     "skill": "Grammar",
     "boards": [
@@ -11694,5 +11694,278 @@
     "url": "/resources/grammar-practice/comparing/",
     "access": "open",
     "added": "2026-12-25"
+  },
+  {
+    "id": "gp-relatives",
+    "title": "Relative pronouns: qui, que, dont, où",
+    "desc": "Explanation and video, then 9 sets of relative pronoun exercises, with the reason for every answer.",
+    "group": "Grammar practice: Practice by topic",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/grammar-practice/relative-pronouns/",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "gp-alltopics-1",
+    "title": "All topics test 1",
+    "desc": "Mixed grammar test, 16 questions: tenses, pronouns, negatives, relative pronouns and comparing. Answers and reasons after you check.",
+    "group": "Grammar practice: Tests",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/grammar-practice/tests/all-topics-1/",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "gp-alltopics-2",
+    "title": "All topics test 2",
+    "desc": "Mixed grammar test, 15 questions: tenses, pronouns, negatives, relative pronouns and comparing. Answers and reasons after you check.",
+    "group": "Grammar practice: Tests",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/grammar-practice/tests/all-topics-2/",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "gp-alltopics-3",
+    "title": "All topics test 3",
+    "desc": "Mixed grammar test, 15 questions: tenses, pronouns, negatives, relative pronouns and comparing. Answers and reasons after you check.",
+    "group": "Grammar practice: Tests",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/grammar-practice/tests/all-topics-3/",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "gp-alltopics-4",
+    "title": "All topics test 4",
+    "desc": "Mixed grammar test, 15 questions: tenses, pronouns, negatives, relative pronouns and comparing. Answers and reasons after you check.",
+    "group": "Grammar practice: Tests",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/grammar-practice/tests/all-topics-4/",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "gp-alltopics-5",
+    "title": "All topics test 5",
+    "desc": "Mixed grammar test, 15 questions: tenses, pronouns, negatives, relative pronouns and comparing. Answers and reasons after you check.",
+    "group": "Grammar practice: Tests",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/grammar-practice/tests/all-topics-5/",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "gp-alltopics-6",
+    "title": "All topics test 6",
+    "desc": "Mixed grammar test, 15 questions: tenses, pronouns, negatives, relative pronouns and comparing. Answers and reasons after you check.",
+    "group": "Grammar practice: Tests",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/grammar-practice/tests/all-topics-6/",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "gp-alltopics-7",
+    "title": "All topics test 7",
+    "desc": "Mixed grammar test, 15 questions: tenses, pronouns, negatives, relative pronouns and comparing. Answers and reasons after you check.",
+    "group": "Grammar practice: Tests",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/grammar-practice/tests/all-topics-7/",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "gp-alltopics-8",
+    "title": "All topics test 8",
+    "desc": "Mixed grammar test, 15 questions: tenses, pronouns, negatives, relative pronouns and comparing. Answers and reasons after you check.",
+    "group": "Grammar practice: Tests",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/grammar-practice/tests/all-topics-8/",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "gp-alltopics-9",
+    "title": "All topics test 9",
+    "desc": "Mixed grammar test, 15 questions: tenses, pronouns, negatives, relative pronouns and comparing. Answers and reasons after you check.",
+    "group": "Grammar practice: Tests",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/grammar-practice/tests/all-topics-9/",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "gp-alltopics-10",
+    "title": "All topics test 10",
+    "desc": "Mixed grammar test, 15 questions: tenses, pronouns, negatives, relative pronouns and comparing. Answers and reasons after you check.",
+    "group": "Grammar practice: Tests",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/grammar-practice/tests/all-topics-10/",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "gp-alltopics-21",
+    "title": "All topics test 21",
+    "desc": "Mixed grammar test, 15 questions: tenses, pronouns, negatives, relative pronouns and comparing. Answers and reasons after you check.",
+    "group": "Grammar practice: Tests",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/grammar-practice/tests/all-topics-21/",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "gp-alltopics-22",
+    "title": "All topics test 22",
+    "desc": "Mixed grammar test, 15 questions: tenses, pronouns, negatives, relative pronouns and comparing. Answers and reasons after you check.",
+    "group": "Grammar practice: Tests",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/grammar-practice/tests/all-topics-22/",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "gp-alltopics-23",
+    "title": "All topics test 23",
+    "desc": "Mixed grammar test, 15 questions: tenses, pronouns, negatives, relative pronouns and comparing. Answers and reasons after you check.",
+    "group": "Grammar practice: Tests",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/grammar-practice/tests/all-topics-23/",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "gp-alltopics-24",
+    "title": "All topics test 24",
+    "desc": "Mixed grammar test, 15 questions: tenses, pronouns, negatives, relative pronouns and comparing. Answers and reasons after you check.",
+    "group": "Grammar practice: Tests",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/grammar-practice/tests/all-topics-24/",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "gp-alltopics-25",
+    "title": "All topics test 25",
+    "desc": "Mixed grammar test, 16 questions: tenses, pronouns, negatives, relative pronouns and comparing. Answers and reasons after you check.",
+    "group": "Grammar practice: Tests",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/grammar-practice/tests/all-topics-25/",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "gp-alltopics-26",
+    "title": "All topics test 26",
+    "desc": "Mixed grammar test, 15 questions: tenses, pronouns, negatives, relative pronouns and comparing. Answers and reasons after you check.",
+    "group": "Grammar practice: Tests",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/grammar-practice/tests/all-topics-26/",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "gp-alltopics-27",
+    "title": "All topics test 27",
+    "desc": "Mixed grammar test, 15 questions: tenses, pronouns, negatives, relative pronouns and comparing. Answers and reasons after you check.",
+    "group": "Grammar practice: Tests",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/grammar-practice/tests/all-topics-27/",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "gp-alltopics-28",
+    "title": "All topics test 28",
+    "desc": "Mixed grammar test, 15 questions: tenses, pronouns, negatives, relative pronouns and comparing. Answers and reasons after you check.",
+    "group": "Grammar practice: Tests",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/grammar-practice/tests/all-topics-28/",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "gp-alltopics-29",
+    "title": "All topics test 29",
+    "desc": "Mixed grammar test, 16 questions: tenses, pronouns, negatives, relative pronouns and comparing. Answers and reasons after you check.",
+    "group": "Grammar practice: Tests",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/grammar-practice/tests/all-topics-29/",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "gp-alltopics-30",
+    "title": "All topics test 30",
+    "desc": "Mixed grammar test, 20 questions: tenses, pronouns, negatives, relative pronouns and comparing. Answers and reasons after you check.",
+    "group": "Grammar practice: Tests",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/grammar-practice/tests/all-topics-30/",
+    "access": "open",
+    "added": "2026-12-26"
   }
 ]
