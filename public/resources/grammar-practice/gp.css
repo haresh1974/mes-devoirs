@@ -59,3 +59,9 @@ a.tile:hover{border-color:var(--blue)}a.tile b{font:800 1.15rem 'Bricolage Grote
 .gap{font:600 1rem Figtree,system-ui,sans-serif;border:0;border-bottom:2px solid var(--blue);background:transparent;color:var(--ink);padding:2px 4px;border-radius:0;max-width:100%}
 .gap.wide{width:100%;margin-top:6px;border:2px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--surface)}
 .gap.ok{border-color:var(--ok);background:var(--okbg)}.gap.bad{border-color:var(--red);background:var(--badbg)}
+
+#accbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:none;flex-wrap:wrap;justify-content:center;gap:5px;padding:7px 8px calc(7px + env(safe-area-inset-bottom));background:#fff;border-top:2px solid #cfd6e6;box-shadow:0 -4px 14px rgba(0,0,0,.12)}
+#accbar.on{display:flex}
+#accbar button{min-width:34px;height:40px;border:1.5px solid #b9c3dc;background:#f4f6fc;border-radius:9px;font:600 19px Figtree,system-ui,sans-serif;padding:0 7px;color:#14213d}
+#accbar button[aria-pressed="true"]{background:#1F46A8;color:#fff;border-color:#1F46A8}
+body{padding-bottom:0}body:has(#accbar.on){padding-bottom:130px}

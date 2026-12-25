@@ -152,3 +152,22 @@ function fix(){
 }
 render();
 })();
+
+/* French letters bar: tap a letter to put it in the box you are typing in */
+(function(){
+  var last=null,caps=false,L='àâçéèêëîïôùûüœæ«»’'.split('');
+  var bar=document.createElement('div');bar.id='accbar';bar.setAttribute('role','group');bar.setAttribute('aria-label','French letters');
+  function paint(){bar.innerHTML='<button type="button" data-k="shift" aria-pressed="'+caps+'" aria-label="Capital letters">⇧</button>'+L.map(function(c){return '<button type="button" data-k="'+c+'">'+(caps?c.toUpperCase():c)+'</button>'}).join('')}
+  paint();
+  document.addEventListener('focusin',function(e){var t=e.target;if(t&&t.tagName==='INPUT'&&t.type==='text'){last=t;bar.classList.add('on')}});
+  bar.addEventListener('pointerdown',function(e){e.preventDefault()});
+  bar.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    if(b.dataset.k==='shift'){caps=!caps;paint();return}
+    if(!last||last.disabled)return;
+    var ch=caps?b.dataset.k.toUpperCase():b.dataset.k,v=last.value,a=last.selectionStart==null?v.length:last.selectionStart,z=last.selectionEnd==null?a:last.selectionEnd;
+    last.value=v.slice(0,a)+ch+v.slice(z);last.focus();var p=a+ch.length;try{last.setSelectionRange(p,p)}catch(x){}
+    last.dispatchEvent(new Event('input',{bubbles:true}));
+  });
+  document.body.appendChild(bar);
+})();
