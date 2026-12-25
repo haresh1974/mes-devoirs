@@ -12023,7 +12023,7 @@
   {
     "id": "gp-pronouns",
     "title": "Replacing words with pronouns",
-    "desc": "Explanation and video, then 5 sets of 12 sentences. Type the sentence with pronouns; the reason for every answer.",
+    "desc": "Explanation and video, then 16 sets: object pronouns, double pronouns, en and y, mixed. Type the sentence; the reason for every answer.",
     "group": "Grammar practice: Practice by topic",
     "skill": "Grammar",
     "boards": [
@@ -12036,7 +12036,7 @@
   {
     "id": "gp-negatives",
     "title": "Putting sentences in the negative",
-    "desc": "Explanation and video, then 4 sets of 12 sentences with reasons.",
+    "desc": "Explanation and video, then 6 sets with reasons.",
     "group": "Grammar practice: Practice by topic",
     "skill": "Grammar",
     "boards": [
@@ -12134,6 +12134,162 @@
       "ICSE"
     ],
     "url": "/resources/grammar-practice/tests/final-practice-6/",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "gp-present-tense",
+    "title": "The present tense",
+    "desc": "Regular and irregular verbs. 14 sets. Explanation first, then exercises with the right answer and the reason.",
+    "group": "Grammar practice: Practice by topic",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/grammar-practice/present-tense/",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "gp-past-tenses",
+    "title": "Past tenses",
+    "desc": "Passé composé, imparfait and passé récent. 7 sets. Explanation first, then exercises with the right answer and the reason.",
+    "group": "Grammar practice: Practice by topic",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/grammar-practice/past-tenses/",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "gp-future-tenses",
+    "title": "Future tenses",
+    "desc": "Futur simple and futur proche. 5 sets. Explanation first, then exercises with the right answer and the reason.",
+    "group": "Grammar practice: Practice by topic",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/grammar-practice/future-tenses/",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "gp-imperative",
+    "title": "The imperative",
+    "desc": "Orders and advice: tu, nous, vous. 4 sets. Explanation first, then exercises with the right answer and the reason.",
+    "group": "Grammar practice: Practice by topic",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/grammar-practice/imperative/",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "gp-all-tenses",
+    "title": "All tenses mixed",
+    "desc": "Choose the right tense for each sentence. 8 sets. Explanation first, then exercises with the right answer and the reason.",
+    "group": "Grammar practice: Practice by topic",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/grammar-practice/all-tenses/",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "gp-feminine-forms",
+    "title": "Feminine forms",
+    "desc": "Rewrite the sentence with a woman or a girl. 3 sets. Explanation first, then exercises with the right answer and the reason.",
+    "group": "Grammar practice: Practice by topic",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/grammar-practice/feminine-forms/",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "gp-plurals",
+    "title": "Plurals",
+    "desc": "Rewrite the whole sentence in the plural. 3 sets. Explanation first, then exercises with the right answer and the reason.",
+    "group": "Grammar practice: Practice by topic",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/grammar-practice/plurals/",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "gp-adjectives",
+    "title": "Adjectives",
+    "desc": "Qualifying, possessive, demonstrative, interrogative. 7 sets. Explanation first, then exercises with the right answer and the reason.",
+    "group": "Grammar practice: Practice by topic",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/grammar-practice/adjectives/",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "gp-articles",
+    "title": "Articles",
+    "desc": "un, le, au, du: indefinite, definite, contracted, partitive. 8 sets. Explanation first, then exercises with the right answer and the reason.",
+    "group": "Grammar practice: Practice by topic",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/grammar-practice/articles/",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "gp-prepositions",
+    "title": "Prepositions",
+    "desc": "à, en, dans, chez, sur, sous, avec. 2 sets. Explanation first, then exercises with the right answer and the reason.",
+    "group": "Grammar practice: Practice by topic",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/grammar-practice/prepositions/",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "gp-cest-voici-il-y-a",
+    "title": "C'est, ce sont, voici, il y a",
+    "desc": "Presenting and pointing out. 2 sets. Explanation first, then exercises with the right answer and the reason.",
+    "group": "Grammar practice: Practice by topic",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/grammar-practice/cest-voici-il-y-a/",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "gp-question-words",
+    "title": "Question words",
+    "desc": "qui, que, quand, où, comment, combien. 2 sets. Explanation first, then exercises with the right answer and the reason.",
+    "group": "Grammar practice: Practice by topic",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/grammar-practice/question-words/",
     "access": "open",
     "added": "2026-12-26"
   }
