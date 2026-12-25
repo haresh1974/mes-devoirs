@@ -11685,7 +11685,7 @@
   {
     "id": "gp-comparing",
     "title": "Comparing: plus, moins, aussi, le meilleur",
-    "desc": "Explanation and video, then 5 sets of comparative and superlative exercises from the booklet, with reasons.",
+    "desc": "Explanation, then 13 sets: the booklet sets and the workbook (plus, moins, aussi, plus de, mieux/meilleur), with reasons.",
     "group": "Grammar practice: Practice by topic",
     "skill": "Grammar",
     "boards": [
@@ -12290,6 +12290,552 @@
       "ICSE"
     ],
     "url": "/resources/grammar-practice/question-words/",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-fe-tri01",
+    "title": "Tricolore: Mon père a trouvé du travail",
+    "desc": "Martin writes about his parents’ jobs.",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#tri01",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-fe-tri02",
+    "title": "Tricolore: Les animaux domestiques",
+    "desc": "Three young people and their pets.",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#tri02",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-fe-tri03",
+    "title": "Tricolore: Londres et la circulation",
+    "desc": "How London tackled traffic and pollution.",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#tri03",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-fe-tri04",
+    "title": "Tricolore: La quantité de nos déchets",
+    "desc": "Waste, sorting and recycling.",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#tri04",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-fe-tri05",
+    "title": "Tricolore: Vélib’",
+    "desc": "Bike hire in Paris.",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#tri05",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-fe-tri06",
+    "title": "Tricolore: La pollution",
+    "desc": "Cars, trucks and other pollution.",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#tri06",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-fe-tri07",
+    "title": "Tricolore: Un stage en entreprise",
+    "desc": "Replying to an offer of an internship.",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#tri07",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-fe-tri08",
+    "title": "Tricolore: Un week-end fatigant",
+    "desc": "A wedding weekend.",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#tri08",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-fe-tri09",
+    "title": "Tricolore: Mélissa et Julien",
+    "desc": "Young French people and work.",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#tri09",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-fe-tri10",
+    "title": "Tricolore: Mon stage au supermarché",
+    "desc": "Work experience in a supermarket.",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#tri10",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-fe-tri11",
+    "title": "Tricolore: Le monde du travail",
+    "desc": "Young people before working life.",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#tri11",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-fe-tri12",
+    "title": "Tricolore: Je suis en bonne forme",
+    "desc": "Staying in good health.",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#tri12",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-fe-tri13",
+    "title": "Tricolore: Manger équilibré",
+    "desc": "Eating a balanced diet.",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#tri13",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-fe-tri14",
+    "title": "Tricolore: Heureux, mais stressés",
+    "desc": "A survey of young people’s health.",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#tri14",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-fe-tri15",
+    "title": "Tricolore: Un accident à Toul",
+    "desc": "A traffic accident with a happy end.",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#tri15",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-fe-tri16",
+    "title": "Tricolore: La santé et l’été",
+    "desc": "Sun, summer and health.",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#tri16",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-fe-tri17",
+    "title": "Tricolore: Mes vacances à Marseille",
+    "desc": "A kayak course and a holiday.",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#tri17",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-fe-tri18",
+    "title": "Tricolore: Un problème à Noël",
+    "desc": "Trouble during the Christmas holidays.",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#tri18",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-fe-tri19",
+    "title": "Tricolore: Une carte postale",
+    "desc": "Arriving on holiday.",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#tri19",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-fe-tri20",
+    "title": "Tricolore: On parle des vacances",
+    "desc": "What do you usually do during the holidays?",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#tri20",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-ef-33",
+    "title": "Tricolore: France, a holiday destination",
+    "desc": "English text to translate into French: Facts about tourism in France.",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#33",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-ef-34",
+    "title": "Tricolore: Television and free time",
+    "desc": "English text to translate into French: Favourite TV programmes and other hobbies.",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#34",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-ef-35",
+    "title": "Tricolore: Cinema in France",
+    "desc": "English text to translate into French: Young people, films and the César awards.",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#35",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-ef-36",
+    "title": "Tricolore: Charlotte’s email about music",
+    "desc": "English text to translate into French: A letter to a pen friend: music and the Fête de la Musique.",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#36",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-ef-37",
+    "title": "Tricolore: Fast food",
+    "desc": "English text to translate into French: Why fast-food restaurants are popular.",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#37",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-ef-38",
+    "title": "Tricolore: An evening at the restaurant",
+    "desc": "English text to translate into French: An email to Olivier about a meal out.",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#38",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-ef-39",
+    "title": "Tricolore: Picnics",
+    "desc": "English text to translate into French: Two opinions about picnics.",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#39",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-ef-40",
+    "title": "Tricolore: Eat the rainbow",
+    "desc": "English text to translate into French: Colours of fruit and vegetables and health.",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#40",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-ef-41",
+    "title": "Tricolore: Typical meals",
+    "desc": "English text to translate into French: Meals at home in different places.",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#41",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-ef-42",
+    "title": "Tricolore: Our school",
+    "desc": "English text to translate into French: Isaac Newton International School.",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#42",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-ef-43",
+    "title": "Tricolore: At school in Asia",
+    "desc": "English text to translate into French: A school year in Laos.",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#43",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-ef-44",
+    "title": "Tricolore: A school day",
+    "desc": "English text to translate into French: Morning routine and the school day.",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#44",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-ef-45",
+    "title": "Tricolore: Four children, four schools",
+    "desc": "English text to translate into French: School in a family of four children.",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#45",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-ef-46",
+    "title": "Tricolore: The year ahead",
+    "desc": "English text to translate into French: Plans and memories across one year.",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#46",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-ef-47",
+    "title": "Tricolore: My stay in France",
+    "desc": "English text to translate into French: A holiday with a French family.",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#47",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-ef-48",
+    "title": "Tricolore: Welcome to Martinique",
+    "desc": "English text to translate into French: A tourist guide to the island.",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#48",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-ef-49",
+    "title": "Tricolore: The city and the country",
+    "desc": "English text to translate into French: Four views on life in town and country.",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#49",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-ef-50",
+    "title": "Tricolore: Lyon",
+    "desc": "English text to translate into French: A tourist guide to Lyon.",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#50",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-ef-51",
+    "title": "Tricolore: Computers at home",
+    "desc": "English text to translate into French: Using the computer and the internet.",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#51",
     "access": "open",
     "added": "2026-12-26"
   }
