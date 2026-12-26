@@ -104,6 +104,7 @@ function render(){
     if(G.rule)h+='<div class="rule" id="rule">'+G.rule+'</div>';
     h+='</section>';
   }
+  if(G.guides){h+='<section class="card" id="guides"><h2>Need a reminder?</h2>'+(G.guides_note?'<p class="gnote">'+esc(G.guides_note)+'</p>':'')+'<div class="gtiles">';G.guides.forEach(function(g){h+='<details class="gt"><summary><b>'+esc(g.title)+'</b><small>'+esc(g.sub||'')+'</small></summary>'+g.html+'</details>'});h+='</div></section>'}
   h+='<section class="card" id="ex"><h2>'+(G.sets.length>1?'Exercises':esc(set.title))+'</h2>';
   if(G.sets.length>1){
     h+='<div class="chips" role="tablist">';

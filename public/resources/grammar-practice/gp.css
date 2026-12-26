@@ -82,3 +82,17 @@ body{padding-bottom:0}body:has(#accbar.on){padding-bottom:130px}
 .btn.sm{padding:6px 12px;font-size:.9rem}
 
 .chips .gh{flex:0 0 100%;width:100%;font-weight:700;color:#1d3a8a;margin:.6rem 0 .1rem;font-size:.95rem}
+
+.gnote{margin:.1rem 0 .7rem;color:#3d3a33}
+.gtiles{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+.gt{min-width:0}
+.gt .tw{overflow-x:auto}
+.gt{border:2px solid #bcd0ee;border-radius:14px;background:#f4f8ff}
+.gt[open]{background:#fff}
+.gt summary{cursor:pointer;list-style:none;padding:10px 14px;display:flex;flex-direction:column}
+.gt summary::-webkit-details-marker{display:none}
+.gt summary b{font-size:1.05rem;color:#14224a}
+.gt summary small{color:#5a6b8c}
+.gt summary::after{content:'Open';align-self:flex-end;margin-top:-34px;background:#1d3a8a;color:#fff;border-radius:999px;padding:3px 12px;font-size:.85rem}
+.gt[open] summary::after{content:'Close'}
+.gt>.rule{margin:0 8px 8px}
