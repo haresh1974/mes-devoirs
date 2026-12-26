@@ -13749,5 +13749,369 @@
     "url": "/resources/translation-fr-en/#p701",
     "access": "open",
     "added": "2026-12-26"
+  },
+  {
+    "id": "tr-ef-80",
+    "title": "Sentences: object pronouns (1)",
+    "desc": "Six sentences with le, la, les, lui, leur, y and en.",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#80",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-ef-81",
+    "title": "Sentences: two pronouns together",
+    "desc": "Five sentences with two pronouns in a row.",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#81",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-ef-82",
+    "title": "Sentences: reflexive verbs (1)",
+    "desc": "Six everyday sentences with pronominal verbs.",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#82",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-ef-83",
+    "title": "Sentences: reflexive verbs (2)",
+    "desc": "Seven sentences: present, passé composé, commands.",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#83",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-ef-84",
+    "title": "Sentences: disjunctive pronouns",
+    "desc": "Eleven sentences with moi, toi, lui, elle, nous, eux.",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#84",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-ef-85",
+    "title": "Sentences: possessive pronouns",
+    "desc": "Eight sentences with le mien, la tienne, les siens…",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#85",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-ef-86",
+    "title": "Sentences: demonstrative pronouns (1)",
+    "desc": "Eight sentences with celui, celle, ceux, celles, cela, ça.",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#86",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-ef-87",
+    "title": "Sentences: demonstrative pronouns (2)",
+    "desc": "Nine more sentences: celui de, celui que, ceci.",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#87",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-ef-88",
+    "title": "Sentences: relative pronouns",
+    "desc": "Eight sentences with qui, que, où, dont, lequel.",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#88",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-ef-89",
+    "title": "Sentences: questions with pronouns",
+    "desc": "Fourteen questions: who, what, which one.",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#89",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-ef-90",
+    "title": "Sentences: indefinite pronouns and on",
+    "desc": "Fourteen sentences: someone, nobody, nothing, each, all.",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#90",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-ef-91",
+    "title": "Sentences: all the pronouns together",
+    "desc": "Eight sentences, each with more than one kind of pronoun.",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#91",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-ef-92",
+    "title": "Sentences: more mixed pronouns",
+    "desc": "Nine sentences: he, she, it and they, gifts, and who’s who.",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#92",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-fe-pr1",
+    "title": "Sentences: object pronouns (1)",
+    "desc": "Six sentences with le, la, les, lui, leur, y and en.",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#pr1",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-fe-pr2",
+    "title": "Sentences: two pronouns together",
+    "desc": "Five sentences with two pronouns in a row.",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#pr2",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-fe-pr3",
+    "title": "Sentences: reflexive verbs (1)",
+    "desc": "Six everyday sentences with pronominal verbs.",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#pr3",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-fe-pr4",
+    "title": "Sentences: reflexive verbs (2)",
+    "desc": "Seven sentences: present, passé composé, commands.",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#pr4",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-fe-pr5",
+    "title": "Sentences: disjunctive pronouns",
+    "desc": "Eleven sentences with moi, toi, lui, elle, nous, eux.",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#pr5",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-fe-pr6",
+    "title": "Sentences: possessive pronouns",
+    "desc": "Eight sentences with le mien, la tienne, les siens…",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#pr6",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-fe-pr7",
+    "title": "Sentences: demonstrative pronouns (1)",
+    "desc": "Eight sentences with celui, celle, ceux, celles, cela, ça.",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#pr7",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-fe-pr8",
+    "title": "Sentences: demonstrative pronouns (2)",
+    "desc": "Nine more sentences: celui de, celui que, ceci.",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#pr8",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-fe-pr9",
+    "title": "Sentences: relative pronouns",
+    "desc": "Eight sentences with qui, que, où, dont, lequel.",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#pr9",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-fe-pr10",
+    "title": "Sentences: questions with pronouns",
+    "desc": "Fourteen questions: who, what, which one.",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#pr10",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-fe-pr11",
+    "title": "Sentences: indefinite pronouns and on",
+    "desc": "Fourteen sentences: someone, nobody, nothing, each, all.",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#pr11",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-fe-pr12",
+    "title": "Sentences: all the pronouns together",
+    "desc": "Eight sentences, each with more than one kind of pronoun.",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#pr12",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
+    "id": "tr-fe-pr13",
+    "title": "Sentences: more mixed pronouns",
+    "desc": "Nine sentences: he, she, it and they, gifts, and who’s who.",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#pr13",
+    "access": "open",
+    "added": "2026-12-26"
   }
 ]
