@@ -11,6 +11,60 @@ var G=window.GP,app=document.getElementById('app');
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
 function norm(s){return String(s).toLowerCase().replace(/[’‘`´]/g,"'").replace(/\u00a0/g,' ').replace(/\s+/g,' ').replace(/\s*([?!:;,.])/g,'$1').replace(/[.!?\s]+$/,'').trim()}
+
+/* Word meanings (opt-in): a lesson that loads words.js (window.GPW) gets hover/tap meanings and orange chunk groups */
+var W=window.GPW||null,CH=[];
+function nk(s){return s.toLowerCase().replace(/[’‘]/g,"'")}
+var TOK=/aujourd['’]hui|[^\W\d_]+(?:-[^\W\d_]+)*['’]?/gi;
+function wt(text){
+  if(!W)return esc(text);
+  var low=nk(text),cov=[],hit={},i;
+  (W.chunks||[]).forEach(function(c,ci){var ph=nk(c[0]),from=0,at;
+    while((at=low.indexOf(ph,from))>-1){var end=at+ph.length,ok=true;
+      for(i=at;i<end;i++)if(cov[i]!=null){ok=false;break}
+      if(ok)for(i=at;i<end;i++)cov[i]=ci;
+      from=end}});
+  var out='',last=0,m;TOK.lastIndex=0;
+  while((m=TOK.exec(text))){
+    out+=esc(text.slice(last,m.index));last=m.index+m[0].length;
+    var k=nk(m[0]),g=W.gloss[k]||W.gloss[k.replace(/'$/,'')],c=cov[m.index];
+    if(g||c!=null)out+='<span class="w'+(c!=null?' ck':'')+'" data-k="'+esc(k)+'"'+(c!=null?' data-c="'+c+'"':'')+' tabindex="0">'+esc(m[0])+'</span>';
+    else out+=esc(m[0]);
+  }
+  return out+esc(text.slice(last));
+}
+function vt(form,hint){
+  if(!W)return esc(form);
+  var k=nk(form),v=W.verbs&&W.verbs[k];
+  if(!v)return wt(form);
+  return '<span class="w vb" data-v="'+esc(v)+'" data-k="'+esc(k)+'" tabindex="0">'+esc(form)+'</span>';
+}
+function ht(h){
+  if(!W)return esc(h);
+  var v=W.inf&&W.inf[nk(h)];
+  return v?'<span class="w" data-v="'+esc(v)+'" data-k="'+esc(nk(h))+'" tabindex="0">'+esc(h)+'</span>':esc(h);
+}
+(function(){
+  if(!W)return;
+  var tip=document.createElement('div');tip.id='gpop';tip.setAttribute('role','tooltip');tip.hidden=true;document.body.appendChild(tip);
+  var cur=null;
+  function show(t){
+    var k=t.dataset.k,mean=t.dataset.v||W.gloss[k]||W.gloss[(k||'').replace(/'$/,'')],h='<b>'+esc(t.textContent)+'</b>';
+    if(mean){var m=String(mean),j=m.indexOf(': ');if(j>0&&!t.dataset.v)m=m.slice(j+2);h+='<div>'+esc(m)+'</div>'}
+    if(t.dataset.c!=null){var c=W.chunks[+t.dataset.c];h+='<div class="ckrow">Read these words together: « '+esc(c[0])+' » = '+esc(c[1])+'</div>'}
+    tip.innerHTML=h;tip.hidden=false;
+    var r=t.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight,x=Math.max(8,Math.min(r.left,window.innerWidth-tw-8)),y=r.top-th-8;
+    if(y<8)y=r.bottom+8;
+    tip.style.left=x+'px';tip.style.top=y+'px';
+    if(cur)cur.classList.remove('sel');cur=t;t.classList.add('sel');
+  }
+  function hide(){tip.hidden=true;if(cur){cur.classList.remove('sel');cur=null}}
+  document.addEventListener('mouseover',function(e){var t=e.target.closest&&e.target.closest('.w');if(t)show(t);else if(!e.target.closest('#gpop'))hide()});
+  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.w');if(t)show(t);else if(!e.target.closest('#gpop'))hide()});
+  document.addEventListener('focusin',function(e){var t=e.target.closest&&e.target.closest('.w');if(t)show(t)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')hide()});
+  window.addEventListener('scroll',hide,true);
+})();
 var KEY='gp-best-'+G.slug,best=store(KEY)||{},cur=0,state={};
 function units(set){var u=[];set.items.forEach(function(it,i){
   if(it.t==='story'||it.t==='fill')it.blanks.forEach(function(b,k){u.push({it:it,i:i,k:k,b:b,id:i+'.'+k,kind:it.t==='story'?'sel':'txt'})});
@@ -21,7 +75,7 @@ function gapHtml(it,i,k){
   if(it.t==='story'){
     var h='<select data-u="'+id+'" aria-label="Gap '+(k+1)+'"><option value="">…</option>';
     b.opts.forEach(function(o,j){h+='<option value="'+j+'">'+esc(o)+'</option>'});
-    return h+'</select>'+(b.hint?' <i>('+esc(b.hint)+')</i>':'');
+    return h+'</select>'+(b.hint?' <i>('+ht(b.hint)+')</i>':'');
   }
   var w=Math.max(6,Math.min(26,(b.ans[0]||'').length+2));
   return '<input type="text" class="gap" data-u="'+id+'" size="'+w+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Gap '+(k+1)+'">'+(b.hint?' <i>('+esc(b.hint)+')</i>':'');
@@ -30,7 +84,7 @@ function qHtml(set,it,i){
   var n=i+1,h=it.head?'<div class="sec">'+esc(it.head)+'</div>':'';
   if(it.t==='story'||it.t==='fill'){
     h+='<div class="q" id="q'+i+'"><div class="qh"><span class="qn">'+n+'</span><div class="qt">';
-    it.parts.forEach(function(p,k){h+=esc(p);if(k<it.blanks.length)h+=gapHtml(it,i,k)});
+    it.parts.forEach(function(p,k){h+=wt(p);if(k<it.blanks.length)h+=gapHtml(it,i,k)});
     return h+'</div></div><div class="rv" id="rv'+i+'"></div></div>';
   }
   if(it.t==='write'){
@@ -43,6 +97,7 @@ function qHtml(set,it,i){
 function render(){
   var set=G.sets[cur],h='';
   h+='<h1>'+esc(G.title)+'</h1><p class="lead">'+esc(G.sub||'')+'</p>';
+  if(W)h+='<p class="wnote">Hover over a word (or tap it on a phone) to see what it means. Words with an orange line under them go together: the pop-up shows the meaning of the whole group. After you press Check, tap the correct verb to see its tense and meaning.</p>';
   if(G.rule||G.video){
     h+='<section class="card pre" id="pre"><h2>Before you start</h2>'+(G.short?'<p class="short">'+G.short+'</p>':'');
     if(G.video)h+='<video controls preload="none" playsinline src="'+G.video.src+'" aria-label="'+esc(G.video.title||'Lesson')+'"></video>';
@@ -123,8 +178,8 @@ function paint(us){
         else h+='<div class="r w">✗ <b>Not quite.</b> The right answer is: <b>'+esc(b.opts[b.ans])+'</b>'+ruleBtn()+'</div>';
       }else if(u.kind==='sel'){
         var s=document.querySelector('select[data-u="'+u.id+'"]');s.disabled=true;s.className=st.ok?'ok':'bad';
-        if(st.ok)h+='<div class="r g">✓ '+label+'<b>'+esc(b.opts[st.v])+'</b> — '+esc(b.why[st.v])+'</div>';
-        else h+='<div class="r w">✗ '+label+'You chose <b>'+esc(b.opts[st.v])+'</b>. '+esc(b.why[st.v])+'<br>✓ Correct: <b>'+esc(b.opts[b.ans])+'</b> — '+esc(b.why[b.ans])+ruleBtn()+'</div>';
+        if(st.ok)h+='<div class="r g">✓ '+label+'<b>'+vt(b.opts[st.v])+'</b> — '+esc(b.why[st.v])+'</div>';
+        else h+='<div class="r w">✗ '+label+'You chose <b>'+vt(b.opts[st.v])+'</b>. '+esc(b.why[st.v])+'<br>✓ Correct: <b>'+vt(b.opts[b.ans])+'</b> — '+esc(b.why[b.ans])+ruleBtn()+'</div>';
       }else{
         var inp2=document.querySelector('[data-u="'+u.id+'"]');inp2.disabled=true;inp2.className=inp2.className.replace(/ ?(ok|bad)/g,'')+(st.ok?' ok':' bad');
         var ans=b.ans[0],why=b.why?esc(b.why):'';

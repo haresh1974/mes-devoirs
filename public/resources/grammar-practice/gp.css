@@ -65,3 +65,13 @@ a.tile:hover{border-color:var(--blue)}a.tile b{font:800 1.15rem 'Bricolage Grote
 #accbar button{min-width:34px;height:40px;border:1.5px solid #b9c3dc;background:#f4f6fc;border-radius:9px;font:600 19px Figtree,system-ui,sans-serif;padding:0 7px;color:#14213d}
 #accbar button[aria-pressed="true"]{background:#1F46A8;color:#fff;border-color:#1F46A8}
 body{padding-bottom:0}body:has(#accbar.on){padding-bottom:130px}
+
+/* word meanings */
+.w{cursor:pointer;border-radius:3px}
+.w:hover,.w.sel{background:#fde9d7}
+.w.ck{text-decoration:underline;text-decoration-color:#e8710a;text-decoration-thickness:2px;text-underline-offset:3px}
+.w.vb{border-bottom:2px dotted #2a7f62}
+#gpop{position:fixed;z-index:60;max-width:min(300px,calc(100vw - 16px));background:#fff;border:1px solid #d9c9b4;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.18);padding:8px 11px;font-size:.95rem;line-height:1.35;color:#222;pointer-events:auto}
+#gpop[hidden]{display:none}
+#gpop .ckrow{margin-top:5px;padding-top:5px;border-top:1px dashed #e8710a;color:#8a4300;font-size:.9rem}
+.wnote{font-size:.9rem;color:#6b5a48;margin:.2rem 0 .6rem}
