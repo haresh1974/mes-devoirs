@@ -41,8 +41,8 @@ function vt(form,hint){
 }
 function ht(h){
   if(!W)return esc(h);
-  var v=W.inf&&W.inf[nk(h)];
-  return v?'<span class="w" data-v="'+esc(v)+'" data-k="'+esc(nk(h))+'" tabindex="0">'+esc(h)+'</span>':esc(h);
+  var m=h.split(/\s[–-]\s/),b=m[0].trim(),v=W.inf&&(W.inf[nk(b)]||W.inf[nk(b).replace(/^se /,'se ')]),rest=h.slice(h.indexOf(b)+b.length);
+  return v?'<span class="w" data-v="'+esc(v)+'" data-k="'+esc(nk(b))+'" tabindex="0">'+esc(b)+'</span>'+esc(rest):esc(h);
 }
 (function(){
   if(!W)return;
@@ -78,7 +78,7 @@ function gapHtml(it,i,k){
     return h+'</select>'+(b.hint?' <i>('+ht(b.hint)+')</i>':'');
   }
   var w=Math.max(6,Math.min(26,(b.ans[0]||'').length+2));
-  return '<input type="text" class="gap" data-u="'+id+'" size="'+w+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Gap '+(k+1)+'">'+(b.hint?' <i>('+esc(b.hint)+')</i>':'');
+  return '<input type="text" class="gap" data-u="'+id+'" size="'+w+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Gap '+(k+1)+'">'+(b.hint?' <i>('+ht(b.hint)+')</i>':'');
 }
 function qHtml(set,it,i){
   var n=i+1,h=it.head?'<div class="sec">'+esc(it.head)+'</div>':'';
@@ -183,8 +183,8 @@ function paint(us){
       }else{
         var inp2=document.querySelector('[data-u="'+u.id+'"]');inp2.disabled=true;inp2.className=inp2.className.replace(/ ?(ok|bad)/g,'')+(st.ok?' ok':' bad');
         var ans=b.ans[0],why=b.why?esc(b.why):'';
-        if(st.ok)h+='<div class="r g">✓ '+label+'<b>'+esc(st.v.trim())+'</b>'+(why?' — '+why:'')+(b.ans.length>1?'<br>Also accepted: '+b.ans.slice(1).map(esc).join(' · '):'')+'</div>';
-        else h+='<div class="r w">✗ '+label+'You wrote <b>'+esc(st.v.trim())+'</b>.<br>✓ Correct: <b>'+esc(ans)+'</b>'+(b.ans.length>1?'<br>Also accepted: '+b.ans.slice(1).map(esc).join(' · '):'')+(why?'<br>'+why:'')+(u.kind==='wr'&&b.note?'<br><i>'+esc(b.note)+'</i>':'')+(u.kind==='wr'?'<br><i>If your sentence is different but says the same thing correctly, compare it word by word with the model answer.</i>':'')+ruleBtn()+'</div>';
+        if(st.ok)h+='<div class="r g">✓ '+label+'<b>'+vt(st.v.trim())+'</b>'+(why?' — '+why:'')+(b.ans.length>1?'<br>Also accepted: '+b.ans.slice(1).map(esc).join(' · '):'')+'</div>';
+        else h+='<div class="r w">✗ '+label+'You wrote <b>'+esc(st.v.trim())+'</b>.<br>✓ Correct: <b>'+vt(ans)+'</b>'+(b.ans.length>1?'<br>Also accepted: '+b.ans.slice(1).map(esc).join(' · '):'')+(why?'<br>'+why:'')+(u.kind==='wr'&&b.note?'<br><i>'+esc(b.note)+'</i>':'')+(u.kind==='wr'?'<br><i>If your sentence is different but says the same thing correctly, compare it word by word with the model answer.</i>':'')+ruleBtn()+'</div>';
       }
     });
     document.getElementById('rv'+i).innerHTML=h;
