@@ -75,3 +75,8 @@ body{padding-bottom:0}body:has(#accbar.on){padding-bottom:130px}
 #gpop[hidden]{display:none}
 #gpop .ckrow{margin-top:5px;padding-top:5px;border-top:1px dashed #e8710a;color:#8a4300;font-size:.9rem}
 .wnote{font-size:.9rem;color:#6b5a48;margin:.2rem 0 .6rem}
+
+.pbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:.2rem 0 1rem}
+.pbar .pmsg{color:#b3261e;font-size:.9rem}
+.pscore{background:#f6f1e7;border-radius:8px;padding:8px 10px;margin:.4rem 0;font-size:.95rem}
+.btn.sm{padding:6px 12px;font-size:.9rem}

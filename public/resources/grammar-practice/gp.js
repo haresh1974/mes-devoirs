@@ -111,8 +111,8 @@ function render(){
     h+='</div>';
   }
   h+='<p class="best">'+esc(set.note||('The questions are the ones in your booklet (pages '+set.pages+'). Answer all of them, then press Check.'))+'</p><div id="qs">';
-  set.items.forEach(function(it,i){h+=qHtml(set,it,i)});
-  h+='</div><div class="msg" id="msg"></div><div id="score"></div><button class="btn" id="chk">Check my answers</button><div id="after"></div></section>';
+  set.items.forEach(function(it,i){h+=qHtml(set,it,i);if(set.per)h+='<div class="pbar" id="pb'+i+'"><span class="pmsg" id="pm'+i+'"></span><button class="btn sm" data-pc="'+i+'">Check this passage</button></div>'});
+  h+='</div><div class="msg" id="msg"></div><div id="score"></div>'+(set.per?'':'<button class="btn" id="chk">Check my answers</button>')+'<div id="after"></div></section>';
   if(G.footer!==false)h+='<p class="note">'+(G.footer||'Answers come from your teacher\'s answer files where they exist. Spot a mistake? Tell Haresh Sir.')+'</p>';
   app.innerHTML=h;state={};bind();
 }
@@ -132,6 +132,8 @@ function bind(){
     var t=e.target.closest('[data-set]');if(t){cur=+t.dataset.set;render();go('ex');return}
     if(e.target.id==='chk'){check();return}
     var a=e.target.dataset.act;
+    var pc=e.target.dataset.pc;if(pc!=null){checkItem(+pc);return}
+    var pf=e.target.dataset.pfix;if(pf!=null){fixItem(+pf);return}
     if(a==='fix'){fix();return}
     if(a==='again'){render();go('ex');return}
     if(a==='next'){cur=Math.min(G.sets.length-1,cur+1);render();go('ex');return}
@@ -161,6 +163,42 @@ function check(){
   a+='<button class="btn ghost" data-act="again">Do this set again</button>';
   document.getElementById('after').innerHTML=a;
   sc.scrollIntoView({block:'center',behavior:'smooth'});
+}
+
+function tally(){
+  var set=G.sets[cur],us=units(set),right=0,tot=0,doneItems=0,n=set.items.length;
+  set.items.forEach(function(it,i){var mine=us.filter(function(u){return u.i===i}),d=mine.every(function(u){return state[u.id]&&state[u.id].done});if(d){doneItems++;mine.forEach(function(u){tot++;if(state[u.id].ok)right++})}});
+  var sc=document.getElementById('score'),af=document.getElementById('after');
+  if(!doneItems){sc.innerHTML='';af.innerHTML='';return}
+  sc.innerHTML='<div class="score"><b>'+right+' / '+tot+'</b><br>'+doneItems+' of '+n+' passages checked so far.'+(doneItems===n?(right===tot?' Perfect. Every answer is right.':' Look at the reasons for the ones you missed.'):'')+'</div>';
+  var a='';
+  if(doneItems===n){
+    if(best[cur]==null||parseInt(best[cur])<right){best[cur]=right+'/'+tot;store(KEY,best)}
+    if(cur<G.sets.length-1)a+='<button class="btn" data-act="next">Next set</button>';
+    a+='<button class="btn ghost" data-act="again">Do this set again</button>';
+  }
+  af.innerHTML=a;
+}
+function checkItem(i){
+  var set=G.sets[cur],us=units(set).filter(function(u){return u.i===i}),missing=us.filter(function(u){return !(state[u.id]&&state[u.id].done&&state[u.id].ok)&&getVal(u)===null});
+  var pm=document.getElementById('pm'+i);
+  if(missing.length){pm.textContent='Answer every gap in this passage first ('+missing.length+' left).';var el=document.querySelector('[data-u="'+missing[0].id+'"]');if(el)el.scrollIntoView({block:'center',behavior:'smooth'});return}
+  pm.textContent='';var right=0;
+  us.forEach(function(u){var v=getVal(u),ok=isOk(u,v);state[u.id]={done:1,ok:ok,v:v};if(ok)right++});
+  paint(us);
+  var rv=document.getElementById('rv'+i),line=right===us.length?'Perfect. Every gap in this passage is right.':'Read the reasons below for the gaps you missed.';
+  rv.insertAdjacentHTML('afterbegin','<div class="pscore"><b>Passage '+(i+1)+': '+right+' / '+us.length+'</b> '+line+(right<us.length?' <button class="btn sm" data-pfix="'+i+'">Try the missed gaps again</button>':'')+'</div>');
+  document.getElementById('pb'+i).style.display='none';
+  tally();
+}
+function fixItem(i){
+  var set=G.sets[cur],us=units(set).filter(function(u){return u.i===i});
+  us.forEach(function(u){var st=state[u.id];if(!st||st.ok)return;var s=document.querySelector('[data-u="'+u.id+'"]');s.disabled=false;s.value='';s.className=s.className.replace(/ ?(ok|bad)/g,'');state[u.id]={done:0}});
+  var rv=document.getElementById('rv'+i);rv.innerHTML='';
+  paint(us.filter(function(u){return state[u.id]&&state[u.id].ok}));
+  var pb=document.getElementById('pb'+i);pb.style.display='';pb.querySelector('button').textContent='Check this passage again';
+  tally();
+  var f=document.querySelector('#q'+i+' select:not(:disabled)');if(f)f.scrollIntoView({block:'center',behavior:'smooth'});
 }
 function ruleBtn(){return G.rule?'<br><button class="btn ghost sm" data-act="rule">Remind me of the rule</button>':''}
 function paint(us){
