@@ -116,7 +116,7 @@ var RP_GOAL = 120, RP_CAP = 180, TH_GOAL = 240, TH_CAP = 260, EXTRA_BELOW = 210;
 var SIL_WARN = 10000, SIL_STOP = 16000;
 var WHYRE = /parce\s*qu|\bcar\b|puisque|à cause|c['’]est pour|pour que|grâce à/i;
 var IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-var TL = {}; TH.forEach(function (t) { TL[t.n] = t.label; });
+var TL = {}, SESS = {}; TH.forEach(function (t) { TL[t.n] = t.label; SESS[t.n] = t.sess; });
 var TCAT = [];
 TH.forEach(function (t) { if (TCAT.indexOf(t.cat) < 0) TCAT.push(t.cat); });
 var CORD = ['Start here', 'Travel and transport', 'Communication and technology', 'Nature and environment', 'Education', 'Countries and languages', 'Culture and festivals', 'Health, food and drink', 'Home and daily routine', 'Leisure, sport and media', 'Shopping and clothes', 'My town and region', 'Family and friends', 'Work'];
@@ -259,7 +259,7 @@ function buildPlan() {
 }
 function segLabel(p) {
   if (p.type === 'rp') { var m = cardMeta(p.sel); return 'Role play · ' + m.s.label + ' · Card ' + p.sel.n; }
-  return 'Topic conversation · Speaking ' + p.n + ' · ' + TL[p.n];
+  return 'Topic conversation · ' + SESS[p.n] + ' · ' + TL[p.n];
 }
 
 /* ---------- audio playback ---------- */
@@ -656,7 +656,7 @@ function drawPick(main) {
         if (i >= 0) S.ths.splice(i, 1);
         else { if (S.ths.length >= nTh) S.ths.shift(); S.ths.push(t.n); }
         draw();
-      } }, E('b', {}, 'Speaking ' + t.n + (on && nTh === 2 ? '  (topic ' + (pos + 1) + ')' : '')), E('span', {}, TL[t.n]));
+      } }, E('b', {}, SESS[t.n] + (on && nTh === 2 ? '  (topic ' + (pos + 1) + ')' : '')), E('span', {}, TL[t.n]));
     })));
     main.append(tc);
   }
@@ -698,7 +698,7 @@ function drawMic(main) {
 function drawRun(main) {
   var G = R.G, p = G.p;
   main.append(E('div', { class: 'zone' }, 'Part ' + (R.si + 1) + ' of ' + R.plan.length + ' · ' + (p.type === 'rp' ? 'Role play' : 'Topic conversation ' + p.which)));
-  main.append(E('h2', {}, p.type === 'rp' ? 'Role play' : 'Speaking ' + p.n + ' · ' + TL[p.n]));
+  main.append(E('h2', {}, p.type === 'rp' ? 'Role play' : SESS[p.n] + ' · ' + TL[p.n]));
   if (G.state === 'loading') { main.append(E('p', { class: 'phase' }, 'Loading the examiner’s audio…')); return; }
   if (G.state === 'error') { main.append(E('p', { class: 'notice' }, 'Could not load this part (' + G.err + '). Check your connection and try again.'), E('button', { class: 'btn', type: 'button', onclick: quit }, 'Back to start')); return; }
   if (p.type === 'rp' && G.card) {
