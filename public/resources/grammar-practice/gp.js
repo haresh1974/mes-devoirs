@@ -202,6 +202,30 @@ function fixItem(i){
   tally();
   var f=document.querySelector('#q'+i+' select:not(:disabled)');if(f)f.scrollIntoView({block:'center',behavior:'smooth'});
 }
+/* Typed answers: say what is wrong. Compares the learner's words with the closest accepted answer. */
+function tk(s){return norm(s).replace(/'/g,"' ").replace(/-/g,' - ').split(/ +/).filter(Boolean)}
+function nac(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function lcsMark(a,b){var n=a.length,m=b.length,d=[],i,j;for(i=0;i<=n;i++){d[i]=[];for(j=0;j<=m;j++)d[i][j]=0}
+  for(i=1;i<=n;i++)for(j=1;j<=m;j++)d[i][j]=a[i-1]===b[j-1]?d[i-1][j-1]+1:Math.max(d[i-1][j],d[i][j-1]);
+  var ka={},kb={};i=n;j=m;while(i>0&&j>0){if(a[i-1]===b[j-1]){ka[i-1]=1;kb[j-1]=1;i--;j--}else if(d[i-1][j]>=d[i][j-1])i--;else j--}
+  return {ka:ka,kb:kb,len:d[n][m]}}
+function diag(v,b){
+  var x=norm(v),ans=b.ans,out=[],i;
+  for(i=0;i<ans.length;i++)if(nac(norm(ans[i]))===nac(x)){return '<div class="dg">Your words are right, but check the <b>accents</b> (é è à ç ô…). Compare letter by letter with the model.</div>'}
+  var ut=tk(v),bestA=null,bestM=null;
+  ans.forEach(function(a){var at=tk(a),m=lcsMark(ut,at);if(!bestM||m.len>bestM.len){bestM=m;bestA=at}});
+  if(bestA&&ut.slice().sort().join('|')===bestA.slice().sort().join('|'))out.push('You used the right words, but the <b>order</b> is wrong.');
+  else{
+    var miss=[],extra=[];
+    bestA.forEach(function(w,k){if(!bestM.kb[k]&&w!=='-')miss.push(w)});
+    ut.forEach(function(w,k){if(!bestM.ka[k]&&w!=='-')extra.push(w)});
+    if(miss.length)out.push('Missing or different: <b>'+miss.map(esc).join(' · ')+'</b>');
+    if(extra.length)out.push('Not needed or wrong: <b>'+extra.map(esc).join(' · ')+'</b>');
+    if(!miss.length&&!extra.length)out.push('Check the hyphens and apostrophes: they matter in French (Donne-la-moi, l\u2019, m\u2019).');
+  }
+  var seenE={},nE=0;(b.errs||[]).forEach(function(e){try{if(nE<2&&!seenE[e[1]]&&new RegExp(e[0]).test(x)){seenE[e[1]]=1;nE++;out.push(esc(e[1]))}}catch(z){}});
+  return out.length?'<div class="dg">'+out.join('<br>')+'</div>':'';
+}
 function ruleBtn(){return G.rule?'<br><button class="btn ghost sm" data-act="rule">Remind me of the rule</button>':''}
 function paint(us){
   var set=G.sets[cur],byItem={};
@@ -224,7 +248,7 @@ function paint(us){
         var inp2=document.querySelector('[data-u="'+u.id+'"]');inp2.disabled=true;inp2.className=inp2.className.replace(/ ?(ok|bad)/g,'')+(st.ok?' ok':' bad');
         var ans=b.ans[0],why=b.why?esc(b.why):'';
         if(st.ok)h+='<div class="r g">✓ '+label+'<b>'+vt(st.v.trim())+'</b>'+(why?' — '+why:'')+(b.ans.length>1?'<br>Also accepted: '+b.ans.slice(1).map(esc).join(' · '):'')+'</div>';
-        else h+='<div class="r w">✗ '+label+'You wrote <b>'+esc(st.v.trim())+'</b>.<br>✓ Correct: <b>'+vt(ans)+'</b>'+(b.ans.length>1?'<br>Also accepted: '+b.ans.slice(1).map(esc).join(' · '):'')+(why?'<br>'+why:'')+(u.kind==='wr'&&b.note?'<br><i>'+esc(b.note)+'</i>':'')+(u.kind==='wr'?'<br><i>If your sentence is different but says the same thing correctly, compare it word by word with the model answer.</i>':'')+ruleBtn()+'</div>';
+        else h+='<div class="r w">✗ '+label+'You wrote <b>'+esc(st.v.trim())+'</b>.<br>✓ Correct: <b>'+vt(ans)+'</b>'+(b.ans.length>1?'<br>Also accepted: '+b.ans.slice(1).map(esc).join(' · '):'')+(why?'<br>'+why:'')+(u.kind==='wr'?diag(st.v,b):'')+(u.kind==='wr'&&b.note?'<br><i>'+esc(b.note)+'</i>':'')+(u.kind==='wr'?'<br><i>If your sentence is different but still correct, compare it word by word with the model answer.</i>':'')+ruleBtn()+'</div>';
       }
     });
     document.getElementById('rv'+i).innerHTML=h;

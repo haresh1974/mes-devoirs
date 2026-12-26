@@ -96,3 +96,10 @@ body{padding-bottom:0}body:has(#accbar.on){padding-bottom:130px}
 .gt summary::after{content:'Open';align-self:flex-end;margin-top:-34px;background:#1d3a8a;color:#fff;border-radius:999px;padding:3px 12px;font-size:.85rem}
 .gt[open] summary::after{content:'Close'}
 .gt>.rule{margin:0 8px 8px}
+
+.dg{margin:6px 0;padding:6px 10px;border-left:3px solid #e67e22;background:#fff6ec;border-radius:4px;font-size:.95em}
+.q input.gap.wide{width:100%;max-width:100%;box-sizing:border-box}
+
+.gt>p,.gt>.tw,.gt>.rule{margin-left:12px;margin-right:12px}
+.gt>p:first-of-type{margin-top:10px}
+.gt>*:last-child{margin-bottom:12px}
