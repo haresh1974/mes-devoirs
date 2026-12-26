@@ -107,7 +107,7 @@ function render(){
   h+='<section class="card" id="ex"><h2>'+(G.sets.length>1?'Exercises':esc(set.title))+'</h2>';
   if(G.sets.length>1){
     h+='<div class="chips" role="tablist">';
-    G.sets.forEach(function(s,i){var bs=best[i];h+='<button class="chip'+(i===cur?' on':'')+'" data-set="'+i+'">'+esc(s.title)+'<small>'+esc(s.sub||('pp. '+s.pages))+(bs!=null?' · '+bs:'')+'</small></button>'});
+    var lastG=null;G.sets.forEach(function(s,i){if(s.group&&s.group!==lastG){lastG=s.group;h+='<div class="gh">'+esc(s.group)+'</div>'}var bs=best[i];h+='<button class="chip'+(i===cur?' on':'')+'" data-set="'+i+'">'+esc(s.title)+'<small>'+esc(s.sub||('pp. '+s.pages))+(bs!=null?' · '+bs:'')+'</small></button>'});
     h+='</div>';
   }
   h+='<p class="best">'+esc(set.note||('The questions are the ones in your booklet (pages '+set.pages+'). Answer all of them, then press Check.'))+'</p><div id="qs">';

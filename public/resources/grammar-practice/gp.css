@@ -80,3 +80,5 @@ body{padding-bottom:0}body:has(#accbar.on){padding-bottom:130px}
 .pbar .pmsg{color:#b3261e;font-size:.9rem}
 .pscore{background:#f6f1e7;border-radius:8px;padding:8px 10px;margin:.4rem 0;font-size:.95rem}
 .btn.sm{padding:6px 12px;font-size:.9rem}
+
+.chips .gh{flex:0 0 100%;width:100%;font-weight:700;color:#1d3a8a;margin:.6rem 0 .1rem;font-size:.95rem}

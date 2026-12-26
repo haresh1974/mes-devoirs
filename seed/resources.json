@@ -11671,16 +11671,16 @@
   },
   {
     "id": "gp-tenses",
-    "title": "Verb tenses",
-    "desc": "Explanation and video, then 18 sets of tense exercises from the booklet. Right answer and the reason for every choice.",
+    "title": "Choose the right tense",
+    "desc": "Explanation and video, then 33 sets: 10 themed sets of passages (check after each passage), 5 sets of sentences with time clues, and 18 booklet sets. Multiple choice with the reason for every option; hover for word meanings.",
     "group": "Grammar practice: Practice by topic",
     "skill": "Grammar",
     "boards": [
       "ICSE"
     ],
-    "url": "/resources/grammar-practice/verb-tenses/",
+    "url": "/resources/grammar-practice/choose-the-tense/",
     "access": "open",
-    "added": "2026-12-25"
+    "added": "2026-12-26"
   },
   {
     "id": "gp-comparing",
@@ -11991,19 +11991,6 @@
       "ICSE"
     ],
     "url": "/resources/grammar-practice/reflexive-verbs/",
-    "access": "open",
-    "added": "2026-12-26"
-  },
-  {
-    "id": "gp-mixedverbs",
-    "title": "Mixed verbs: choose the tense",
-    "desc": "Explanation and video, then 5 sets of sentences and 10 sets of passages (4 each). Choose the right verb; check each passage and see your mistakes explained. Hover for word meanings.",
-    "group": "Grammar practice: Practice by topic",
-    "skill": "Grammar",
-    "boards": [
-      "ICSE"
-    ],
-    "url": "/resources/grammar-practice/mixed-verbs/",
     "access": "open",
     "added": "2026-12-26"
   },
