@@ -1781,8 +1781,8 @@
   },
   {
     "id": "sp-100",
-    "title": "June 2026: Les fêtes et la culture",
-    "desc": "Les fêtes et la culture · Comment s’appelle la fête la plus importante de ton pays ? …",
+    "title": "June 2026: La culture, les coutumes et les fêtes",
+    "desc": "La culture, les coutumes et les fêtes · Comment s’appelle la fête la plus importante de ton pays ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -1793,8 +1793,8 @@
   },
   {
     "id": "sp-101",
-    "title": "June 2026: La maison et la vie quotidienne",
-    "desc": "La maison et la vie quotidienne · De quelle couleur est ta chambre ? …",
+    "title": "June 2026: À la maison",
+    "desc": "À la maison · De quelle couleur est ta chambre ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -1805,8 +1805,8 @@
   },
   {
     "id": "sp-102",
-    "title": "June 2026: Les loisirs et les médias",
-    "desc": "Les loisirs et les médias · D’habitude, quand écoutes-tu de la musique ? …",
+    "title": "June 2026: Les loisirs",
+    "desc": "Les loisirs · D’habitude, quand écoutes-tu de la musique ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -1817,8 +1817,8 @@
   },
   {
     "id": "sp-104",
-    "title": "June 2026: Ma ville et ma région",
-    "desc": "Ma ville et ma région · Où habites-tu ? …",
+    "title": "June 2026: Ma région et mon pays",
+    "desc": "Ma région et mon pays · Où habites-tu ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -1829,8 +1829,8 @@
   },
   {
     "id": "sp-113",
-    "title": "June 2026: La nature et l’environnement",
-    "desc": "La nature et l’environnement · Dans quel pays habites-tu ? …",
+    "title": "June 2026: Le monde naturel et l’environnement",
+    "desc": "Le monde naturel et l’environnement · Dans quel pays habites-tu ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -1841,8 +1841,8 @@
   },
   {
     "id": "sp-117",
-    "title": "June 2026: L’éducation",
-    "desc": "L’éducation · Cette année, tu étudies quelles matières scolaires ? …",
+    "title": "June 2026: L’éducation et le travail",
+    "desc": "L’éducation et le travail · Cette année, tu étudies quelles matières scolaires ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -1877,8 +1877,8 @@
   },
   {
     "id": "sp-99",
-    "title": "March 2026: Les fêtes et la culture",
-    "desc": "Les fêtes et la culture · Quelle(s) fête(s) célèbres-tu avec tes amis ? …",
+    "title": "March 2026: Les coutumes et les fêtes",
+    "desc": "Les coutumes et les fêtes · Quelle(s) fête(s) célèbres-tu avec tes amis ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -1889,8 +1889,8 @@
   },
   {
     "id": "sp-106",
-    "title": "March 2026: La famille et les amis",
-    "desc": "La famille et les amis · Quel âge as-tu ? …",
+    "title": "March 2026: Moi, ma famille et mes amis",
+    "desc": "Moi, ma famille et mes amis · Quel âge as-tu ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -1901,8 +1901,8 @@
   },
   {
     "id": "sp-108",
-    "title": "March 2026: Les voyages et les vacances",
-    "desc": "Les voyages et les vacances · Comment vas-tu au collège d’habitude ? …",
+    "title": "March 2026: Les voyages et les transports",
+    "desc": "Les voyages et les transports · Comment vas-tu au collège d’habitude ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -1913,8 +1913,8 @@
   },
   {
     "id": "sp-112",
-    "title": "March 2026: La nature et l’environnement",
-    "desc": "La nature et l’environnement · Quel temps fait-il aujourd’hui ? …",
+    "title": "March 2026: Les pays et le climat",
+    "desc": "Les pays et le climat · Quel temps fait-il aujourd’hui ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -1949,8 +1949,8 @@
   },
   {
     "id": "sp-103",
-    "title": "November 2025: Les loisirs et les médias",
-    "desc": "Les loisirs et les médias · Quand est-ce que tu fais du sport d’habitude ? …",
+    "title": "November 2025: Le sport",
+    "desc": "Le sport · Quand est-ce que tu fais du sport d’habitude ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -1973,8 +1973,8 @@
   },
   {
     "id": "sp-109",
-    "title": "November 2025: Les voyages et les vacances",
-    "desc": "Les voyages et les vacances · Qui conduit une voiture dans ta famille ? …",
+    "title": "November 2025: Les transports",
+    "desc": "Les transports · Qui conduit une voiture dans ta famille ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -1985,8 +1985,8 @@
   },
   {
     "id": "sp-110",
-    "title": "November 2025: Les voyages et les vacances",
-    "desc": "Les voyages et les vacances · Combien de semaines durent tes grandes vacances ? …",
+    "title": "November 2025: Le tourisme",
+    "desc": "Le tourisme · Combien de semaines durent tes grandes vacances ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -1997,8 +1997,8 @@
   },
   {
     "id": "sp-114",
-    "title": "November 2025: La nature et l’environnement",
-    "desc": "La nature et l’environnement · Dans quel pays habites-tu ? …",
+    "title": "November 2025: Le monde naturel et l’environnement",
+    "desc": "Le monde naturel et l’environnement · Dans quel pays habites-tu ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -2009,8 +2009,8 @@
   },
   {
     "id": "sp-118",
-    "title": "November 2025: L’éducation",
-    "desc": "L’éducation · Quand fais-tu tes devoirs ? …",
+    "title": "November 2025: L’éducation et le travail",
+    "desc": "L’éducation et le travail · Quand fais-tu tes devoirs ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -2033,8 +2033,8 @@
   },
   {
     "id": "sp-95",
-    "title": "June 2025: Manger et boire",
-    "desc": "Manger et boire · Où se trouve ton restaurant préféré ? …",
+    "title": "June 2025: La nourriture et la forme",
+    "desc": "La nourriture et la forme · Où se trouve ton restaurant préféré ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -2045,8 +2045,8 @@
   },
   {
     "id": "sp-97",
-    "title": "June 2025: Les pays et les langues",
-    "desc": "Les pays et les langues · Tu es de quelle nationalité ? …",
+    "title": "June 2025: Les pays",
+    "desc": "Les pays · Tu es de quelle nationalité ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -2057,8 +2057,8 @@
   },
   {
     "id": "sp-98",
-    "title": "June 2025: Les pays et les langues",
-    "desc": "Les pays et les langues · Tu parles quelles langues ? …",
+    "title": "June 2025: Les langues",
+    "desc": "Les langues · Tu parles quelles langues ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -2069,8 +2069,8 @@
   },
   {
     "id": "sp-107",
-    "title": "June 2025: La famille et les amis",
-    "desc": "La famille et les amis · Comment s’appelle ton meilleur ami / ta meilleure amie ? …",
+    "title": "June 2025: Mon ami(e)",
+    "desc": "Mon ami(e) · Comment s’appelle ton meilleur ami / ta meilleure amie ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -2105,7 +2105,7 @@
   },
   {
     "id": "sp-8",
-    "title": "March 2025: La communication et la technologie (4)",
+    "title": "March 2025: La communication et la technologie",
     "desc": "La communication et la technologie (4): practice, unjumble and speaking test",
     "group": "IGCSE speaking",
     "skill": "Speaking",
@@ -2117,7 +2117,7 @@
   },
   {
     "id": "sp-16",
-    "title": "March 2025: Environnement 5",
+    "title": "March 2025: Les pays, le climat et l’environnement",
     "desc": "Environnement 5: practice, unjumble and speaking test",
     "group": "IGCSE speaking",
     "skill": "Speaking",
@@ -2141,8 +2141,8 @@
   },
   {
     "id": "sp-66",
-    "title": "March 2025: La maison et la vie quotidienne",
-    "desc": "La maison et la vie quotidienne · Dans quelle pièce manges-tu ton petit déjeuner chez toi ? …",
+    "title": "March 2025: La maison et la routine quotidienne",
+    "desc": "La maison et la routine quotidienne · Dans quelle pièce manges-tu ton petit déjeuner chez toi ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -2153,8 +2153,8 @@
   },
   {
     "id": "sp-74",
-    "title": "March 2025: Les loisirs et les médias",
-    "desc": "Les loisirs et les médias · Quels sports fais-tu régulièrement ? …",
+    "title": "March 2025: Les loisirs",
+    "desc": "Les loisirs · Quels sports fais-tu régulièrement ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -2164,21 +2164,9 @@
     "access": "open"
   },
   {
-    "id": "sp-82",
-    "title": "March 2025: La famille et les amis",
-    "desc": "La famille et les amis · De quelle couleur sont tes yeux ? …",
-    "group": "IGCSE speaking",
-    "skill": "Speaking",
-    "boards": [
-      "IGCSE"
-    ],
-    "url": "/resources/igcse-speaking/speaking82.html",
-    "access": "open"
-  },
-  {
     "id": "sp-88",
-    "title": "March 2025: Les voyages et les vacances",
-    "desc": "Les voyages et les vacances · Quand pars-tu en vacances chaque année ? …",
+    "title": "March 2025: Les vacances",
+    "desc": "Les vacances · Quand pars-tu en vacances chaque année ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -2188,8 +2176,20 @@
     "access": "open"
   },
   {
+    "id": "sp-119",
+    "title": "March 2025: Manger et boire",
+    "desc": "Manger et boire · Quel est ton plat préféré ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking119.html",
+    "access": "open"
+  },
+  {
     "id": "sp-15",
-    "title": "November 2024: Environnement 4",
+    "title": "November 2024: L’environnement",
     "desc": "Environnement 4: practice, unjumble and speaking test",
     "group": "IGCSE speaking",
     "skill": "Speaking",
@@ -2213,8 +2213,8 @@
   },
   {
     "id": "sp-39",
-    "title": "November 2024: La santé et la forme",
-    "desc": "La santé et la forme · Qu’est-ce que tu manges au petit déjeuner ? …",
+    "title": "November 2024: La santé",
+    "desc": "La santé · Qu’est-ce que tu manges au petit déjeuner ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -2225,8 +2225,8 @@
   },
   {
     "id": "sp-49",
-    "title": "November 2024: Les pays et les langues",
-    "desc": "Les pays et les langues · Tu viens de quel pays ? …",
+    "title": "November 2024: Les pays",
+    "desc": "Les pays · Tu viens de quel pays ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -2237,8 +2237,8 @@
   },
   {
     "id": "sp-57",
-    "title": "November 2024: Les fêtes et la culture",
-    "desc": "Les fêtes et la culture · Quelles fêtes est-ce que tu célèbres en famille ? …",
+    "title": "November 2024: La culture, les coutumes et les fêtes",
+    "desc": "La culture, les coutumes et les fêtes · Quelles fêtes est-ce que tu célèbres en famille ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -2249,8 +2249,8 @@
   },
   {
     "id": "sp-65",
-    "title": "November 2024: La maison et la vie quotidienne",
-    "desc": "La maison et la vie quotidienne · Combien de pièces y a-t-il chez toi ? …",
+    "title": "November 2024: À la maison",
+    "desc": "À la maison · Combien de pièces y a-t-il chez toi ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -2261,8 +2261,8 @@
   },
   {
     "id": "sp-69",
-    "title": "November 2024: Les loisirs et les médias",
-    "desc": "Les loisirs et les médias · Combien de télévisions y a-t-il chez toi ? …",
+    "title": "November 2024: La télévision",
+    "desc": "La télévision · Combien de télévisions y a-t-il chez toi ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -2273,7 +2273,7 @@
   },
   {
     "id": "sp-14",
-    "title": "June 2024: Environnement 3",
+    "title": "June 2024: Le monde naturel et l’environnement",
     "desc": "Environnement 3: practice, unjumble and speaking test",
     "group": "IGCSE speaking",
     "skill": "Speaking",
@@ -2285,8 +2285,8 @@
   },
   {
     "id": "sp-19",
-    "title": "June 2024: L’éducation",
-    "desc": "L’éducation · Le matin, l’école commence à quelle heure ? …",
+    "title": "June 2024: L’éducation et le travail",
+    "desc": "L’éducation et le travail · Le matin, l’école commence à quelle heure ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -2309,8 +2309,8 @@
   },
   {
     "id": "sp-38",
-    "title": "June 2024: La santé et la forme",
-    "desc": "La santé et la forme · D’habitude, qu’est-ce que tu manges pour le déjeuner ? …",
+    "title": "June 2024: La santé",
+    "desc": "La santé · D’habitude, qu’est-ce que tu manges pour le déjeuner ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -2321,8 +2321,8 @@
   },
   {
     "id": "sp-64",
-    "title": "June 2024: La maison et la vie quotidienne",
-    "desc": "La maison et la vie quotidienne · Qui fait la cuisine chez toi ? …",
+    "title": "June 2024: À la maison",
+    "desc": "À la maison · Qui fait la cuisine chez toi ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -2333,8 +2333,8 @@
   },
   {
     "id": "sp-73",
-    "title": "June 2024: Les loisirs et les médias",
-    "desc": "Les loisirs et les médias · Quel est ton passe-temps préféré ? …",
+    "title": "June 2024: Les loisirs",
+    "desc": "Les loisirs · Quel est ton passe-temps préféré ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -2345,8 +2345,8 @@
   },
   {
     "id": "sp-87",
-    "title": "June 2024: Les voyages et les vacances",
-    "desc": "Les voyages et les vacances · Quand est-ce que tes vacances scolaires commencent cette année ? …",
+    "title": "June 2024: Les vacances",
+    "desc": "Les vacances · Quand est-ce que tes vacances scolaires commencent cette année ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -2357,7 +2357,7 @@
   },
   {
     "id": "sp-7",
-    "title": "March 2024: La communication et la technologie (3)",
+    "title": "March 2024: La communication et la technologie",
     "desc": "La communication et la technologie (3): practice, unjumble and speaking test",
     "group": "IGCSE speaking",
     "skill": "Speaking",
@@ -2393,8 +2393,8 @@
   },
   {
     "id": "sp-48",
-    "title": "March 2024: Les pays et les langues",
-    "desc": "Les pays et les langues · Combien de langues parles-tu ? …",
+    "title": "March 2024: Les langues",
+    "desc": "Les langues · Combien de langues parles-tu ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -2405,8 +2405,8 @@
   },
   {
     "id": "sp-68",
-    "title": "March 2024: Les loisirs et les médias",
-    "desc": "Les loisirs et les médias · Avec qui vas-tu au cinéma d’habitude ? …",
+    "title": "March 2024: Le cinéma",
+    "desc": "Le cinéma · Avec qui vas-tu au cinéma d’habitude ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -2417,8 +2417,8 @@
   },
   {
     "id": "sp-75",
-    "title": "March 2024: Les loisirs et les médias",
-    "desc": "Les loisirs et les médias · D’habitude, où écoutes-tu de la musique ? …",
+    "title": "March 2024: La musique",
+    "desc": "La musique · D’habitude, où écoutes-tu de la musique ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -2429,8 +2429,8 @@
   },
   {
     "id": "sp-90",
-    "title": "March 2024: Les voyages et les vacances",
-    "desc": "Les voyages et les vacances · Qui organise les vacances dans ta famille ? …",
+    "title": "March 2024: Le tourisme",
+    "desc": "Le tourisme · Qui organise les vacances dans ta famille ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -2441,7 +2441,7 @@
   },
   {
     "id": "sp-6",
-    "title": "November 2023: La communication et la technologie (2)",
+    "title": "November 2023: La communication et la technologie",
     "desc": "La communication et la technologie (2): practice, unjumble and speaking test",
     "group": "IGCSE speaking",
     "skill": "Speaking",
@@ -2489,8 +2489,8 @@
   },
   {
     "id": "sp-63",
-    "title": "November 2023: La maison et la vie quotidienne",
-    "desc": "La maison et la vie quotidienne · Qui prépare le petit déjeuner chez toi ? …",
+    "title": "November 2023: À la maison",
+    "desc": "À la maison · Qui prépare le petit déjeuner chez toi ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -2501,8 +2501,8 @@
   },
   {
     "id": "sp-67",
-    "title": "November 2023: Les loisirs et les médias",
-    "desc": "Les loisirs et les médias · Où se trouve le cinéma le plus proche de ta maison ? …",
+    "title": "November 2023: Le cinéma",
+    "desc": "Le cinéma · Où se trouve le cinéma le plus proche de ta maison ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -2513,8 +2513,8 @@
   },
   {
     "id": "sp-79",
-    "title": "November 2023: Ma ville et ma région",
-    "desc": "Ma ville et ma région · Où se trouve ta région ? …",
+    "title": "November 2023: Ma région",
+    "desc": "Ma région · Où se trouve ta région ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -2525,7 +2525,7 @@
   },
   {
     "id": "sp-2",
-    "title": "June 2023: Transports et voyages",
+    "title": "June 2023: Les transports et les voyages",
     "desc": "Practice and timed speaking test",
     "group": "IGCSE speaking",
     "skill": "Speaking",
@@ -2537,7 +2537,7 @@
   },
   {
     "id": "sp-11",
-    "title": "June 2023: Le monde naturel (2)",
+    "title": "June 2023: Le monde naturel",
     "desc": "Le monde naturel (2): practice, unjumble and speaking test",
     "group": "IGCSE speaking",
     "skill": "Speaking",
@@ -2561,8 +2561,8 @@
   },
   {
     "id": "sp-52",
-    "title": "June 2023: Les fêtes et la culture",
-    "desc": "Les fêtes et la culture · Quelle est ta fête préférée ? …",
+    "title": "June 2023: La culture, les coutumes et les fêtes",
+    "desc": "La culture, les coutumes et les fêtes · Quelle est ta fête préférée ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -2573,8 +2573,8 @@
   },
   {
     "id": "sp-59",
-    "title": "June 2023: La maison et la vie quotidienne",
-    "desc": "La maison et la vie quotidienne · D’habitude, à quelle heure te lèves-tu ? …",
+    "title": "June 2023: À la maison",
+    "desc": "À la maison · D’habitude, à quelle heure te lèves-tu ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -2585,8 +2585,8 @@
   },
   {
     "id": "sp-80",
-    "title": "June 2023: La famille et les amis",
-    "desc": "La famille et les amis · Combien de personnes y a-t-il dans ta famille ? …",
+    "title": "June 2023: Moi, ma famille et mes amis",
+    "desc": "Moi, ma famille et mes amis · Combien de personnes y a-t-il dans ta famille ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -2597,8 +2597,8 @@
   },
   {
     "id": "sp-85",
-    "title": "June 2023: Le travail et les projets d’avenir",
-    "desc": "Le travail et les projets d’avenir · Qui travaille dans ta famille ? …",
+    "title": "June 2023: Le travail",
+    "desc": "Le travail · Qui travaille dans ta famille ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -2621,8 +2621,8 @@
   },
   {
     "id": "sp-18",
-    "title": "March 2023: L’éducation",
-    "desc": "L’éducation · À l’école, tes cours commencent à quelle heure ? …",
+    "title": "March 2023: L’éducation et le travail",
+    "desc": "L’éducation et le travail · À l’école, tes cours commencent à quelle heure ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -2669,8 +2669,8 @@
   },
   {
     "id": "sp-55",
-    "title": "March 2023: Les fêtes et la culture",
-    "desc": "Les fêtes et la culture · Quelle est ta fête préférée ? …",
+    "title": "March 2023: Les coutumes et les fêtes",
+    "desc": "Les coutumes et les fêtes · Quelle est ta fête préférée ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -2681,8 +2681,8 @@
   },
   {
     "id": "sp-61",
-    "title": "March 2023: La maison et la vie quotidienne",
-    "desc": "La maison et la vie quotidienne · Il y a combien de pièces dans ta maison ou ton appartement ? …",
+    "title": "March 2023: À la maison",
+    "desc": "À la maison · Il y a combien de pièces dans ta maison ou ton appartement ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -2705,8 +2705,8 @@
   },
   {
     "id": "sp-46",
-    "title": "November 2022: Les pays et les langues",
-    "desc": "Les pays et les langues · Comment s’appelle le pays où tu habites ? …",
+    "title": "November 2022: Les pays, les nationalités et les langues",
+    "desc": "Les pays, les nationalités et les langues · Comment s’appelle le pays où tu habites ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -2717,8 +2717,8 @@
   },
   {
     "id": "sp-56",
-    "title": "November 2022: Les fêtes et la culture",
-    "desc": "Les fêtes et la culture · C’est quand ton anniversaire ? …",
+    "title": "November 2022: La culture, les coutumes et les fêtes",
+    "desc": "La culture, les coutumes et les fêtes · C’est quand ton anniversaire ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -2729,8 +2729,8 @@
   },
   {
     "id": "sp-62",
-    "title": "November 2022: La maison et la vie quotidienne",
-    "desc": "La maison et la vie quotidienne · Que fais-tu quand tu te lèves le matin ? …",
+    "title": "November 2022: À la maison",
+    "desc": "À la maison · Que fais-tu quand tu te lèves le matin ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -2741,8 +2741,8 @@
   },
   {
     "id": "sp-72",
-    "title": "November 2022: Les loisirs et les médias",
-    "desc": "Les loisirs et les médias · Le soir, dans quelle pièce est-ce que tu te reposes ? …",
+    "title": "November 2022: Les loisirs",
+    "desc": "Les loisirs · Le soir, dans quelle pièce est-ce que tu te reposes ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -2753,8 +2753,8 @@
   },
   {
     "id": "sp-78",
-    "title": "November 2022: Ma ville et ma région",
-    "desc": "Ma ville et ma région · Où habites-tu? …",
+    "title": "November 2022: L’environnement construit",
+    "desc": "L’environnement construit · Où habites-tu? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -2765,8 +2765,8 @@
   },
   {
     "id": "sp-86",
-    "title": "November 2022: Le travail et les projets d’avenir",
-    "desc": "Le travail et les projets d’avenir · Qui travaille dans ta famille ? …",
+    "title": "November 2022: Le travail",
+    "desc": "Le travail · Qui travaille dans ta famille ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -2777,7 +2777,7 @@
   },
   {
     "id": "sp-1",
-    "title": "June 2022: Voyages et transports",
+    "title": "June 2022: Les voyages et les transports",
     "desc": "Voyages et transports: order, fill, listen, write",
     "group": "IGCSE speaking",
     "skill": "Speaking",
@@ -2801,7 +2801,7 @@
   },
   {
     "id": "sp-9",
-    "title": "June 2022: Le monde naturel et l’environnement",
+    "title": "June 2022: Le monde naturel, l’environnement, le climat et le temps",
     "desc": "Le monde naturel et l’environnement: practice, unjumble and speaking test",
     "group": "IGCSE speaking",
     "skill": "Speaking",
@@ -2849,8 +2849,8 @@
   },
   {
     "id": "sp-89",
-    "title": "June 2022: Les voyages et les vacances",
-    "desc": "Les voyages et les vacances · D’habitude, quand pars-tu en vacances ? …",
+    "title": "June 2022: Le tourisme",
+    "desc": "Le tourisme · D’habitude, quand pars-tu en vacances ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -2861,7 +2861,7 @@
   },
   {
     "id": "sp-3",
-    "title": "March 2022: Voyages et transports",
+    "title": "March 2022: Les voyages et les transports",
     "desc": "Voyages et transports: practice and timed speaking test",
     "group": "IGCSE speaking",
     "skill": "Speaking",
@@ -2873,8 +2873,8 @@
   },
   {
     "id": "sp-17",
-    "title": "March 2022: L’éducation",
-    "desc": "L’éducation · Où fais-tu tes devoirs d’habitude ? …",
+    "title": "March 2022: L’éducation et le travail",
+    "desc": "L’éducation et le travail · Où fais-tu tes devoirs d’habitude ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -2885,8 +2885,8 @@
   },
   {
     "id": "sp-28",
-    "title": "March 2022: Les courses",
-    "desc": "Les courses · Où vas-tu d’habitude pour acheter de la nourriture ? …",
+    "title": "March 2022: L’environnement construit — les bâtiments et les services",
+    "desc": "L’environnement construit — les bâtiments et les services · Où vas-tu d’habitude pour acheter de la nourriture ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -2897,8 +2897,8 @@
   },
   {
     "id": "sp-50",
-    "title": "March 2022: Les pays et les langues",
-    "desc": "Les pays et les langues · Quelle est ta nationalité ? …",
+    "title": "March 2022: Les lieux",
+    "desc": "Les lieux · Quelle est ta nationalité ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -2909,8 +2909,8 @@
   },
   {
     "id": "sp-54",
-    "title": "March 2022: Les fêtes et la culture",
-    "desc": "Les fêtes et la culture · Combien de fêtes célèbres-tu chaque année ? …",
+    "title": "March 2022: Les fêtes",
+    "desc": "Les fêtes · Combien de fêtes célèbres-tu chaque année ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -2921,8 +2921,8 @@
   },
   {
     "id": "sp-81",
-    "title": "March 2022: La famille et les amis",
-    "desc": "La famille et les amis · Comment s’appelle ton/ta meilleur(e) ami(e) ? …",
+    "title": "March 2022: Moi, ma famille et mes amis",
+    "desc": "Moi, ma famille et mes amis · Comment s’appelle ton/ta meilleur(e) ami(e) ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -2932,8 +2932,20 @@
     "access": "open"
   },
   {
+    "id": "sp-82",
+    "title": "March 2022: Moi et mes amis",
+    "desc": "Moi et mes amis · De quelle couleur sont tes yeux ? …",
+    "group": "IGCSE speaking",
+    "skill": "Speaking",
+    "boards": [
+      "IGCSE"
+    ],
+    "url": "/resources/igcse-speaking/speaking82.html",
+    "access": "open"
+  },
+  {
     "id": "sp-13",
-    "title": "November 2021: Environnement 2",
+    "title": "November 2021: Le monde naturel et l’environnement",
     "desc": "Environnement 2: practice, unjumble and speaking test",
     "group": "IGCSE speaking",
     "skill": "Speaking",
@@ -2957,8 +2969,8 @@
   },
   {
     "id": "sp-29",
-    "title": "November 2021: Les courses",
-    "desc": "Les courses · Quand fais-tu des courses en ville ? …",
+    "title": "November 2021: L’environnement construit — les courses",
+    "desc": "L’environnement construit — les courses · Quand fais-tu des courses en ville ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -2981,8 +2993,8 @@
   },
   {
     "id": "sp-45",
-    "title": "November 2021: Les pays et les langues",
-    "desc": "Les pays et les langues · Tu es de quelle nationalité ? …",
+    "title": "November 2021: Les pays, les nationalités et les langues",
+    "desc": "Les pays, les nationalités et les langues · Tu es de quelle nationalité ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -2993,8 +3005,8 @@
   },
   {
     "id": "sp-76",
-    "title": "November 2021: Les loisirs et les médias",
-    "desc": "Les loisirs et les médias · Où est-ce que tu fais du sport ? …",
+    "title": "November 2021: Le sport",
+    "desc": "Le sport · Où est-ce que tu fais du sport ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -3005,8 +3017,8 @@
   },
   {
     "id": "sp-83",
-    "title": "November 2021: La famille et les amis",
-    "desc": "La famille et les amis · Comment s’appelle ton meilleur ou ta meilleure ami(e) ? …",
+    "title": "November 2021: Les amis",
+    "desc": "Les amis · Comment s’appelle ton meilleur ou ta meilleure ami(e) ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -3041,8 +3053,8 @@
   },
   {
     "id": "sp-51",
-    "title": "June 2021: Les fêtes et la culture",
-    "desc": "Les fêtes et la culture · C’est quand ton anniversaire ? …",
+    "title": "June 2021: La culture, les coutumes et les fêtes",
+    "desc": "La culture, les coutumes et les fêtes · C’est quand ton anniversaire ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -3053,8 +3065,8 @@
   },
   {
     "id": "sp-58",
-    "title": "June 2021: La maison et la vie quotidienne",
-    "desc": "La maison et la vie quotidienne · Combien de personnes habitent chez toi ? …",
+    "title": "June 2021: À la maison",
+    "desc": "À la maison · Combien de personnes habitent chez toi ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -3065,8 +3077,8 @@
   },
   {
     "id": "sp-70",
-    "title": "June 2021: Les loisirs et les médias",
-    "desc": "Les loisirs et les médias · Qu’est-ce que tu fais souvent comme passe-temps ? …",
+    "title": "June 2021: Les loisirs",
+    "desc": "Les loisirs · Qu’est-ce que tu fais souvent comme passe-temps ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -3077,8 +3089,8 @@
   },
   {
     "id": "sp-77",
-    "title": "June 2021: Ma ville et ma région",
-    "desc": "Ma ville et ma région · Dans quel pays habites-tu ? …",
+    "title": "June 2021: L’environnement construit",
+    "desc": "L’environnement construit · Dans quel pays habites-tu ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -3089,8 +3101,8 @@
   },
   {
     "id": "sp-84",
-    "title": "June 2021: Le travail et les projets d’avenir",
-    "desc": "Le travail et les projets d’avenir · Qui travaille dans ta famille ? …",
+    "title": "June 2021: Le travail",
+    "desc": "Le travail · Qui travaille dans ta famille ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -3101,7 +3113,7 @@
   },
   {
     "id": "sp-12",
-    "title": "March 2021: Environnement 1",
+    "title": "March 2021: Le monde naturel et l’environnement",
     "desc": "Environnement 1: practice, unjumble and speaking test",
     "group": "IGCSE speaking",
     "skill": "Speaking",
@@ -3149,8 +3161,8 @@
   },
   {
     "id": "sp-53",
-    "title": "March 2021: Les fêtes et la culture",
-    "desc": "Les fêtes et la culture · Quelle est la date de ton anniversaire ? …",
+    "title": "March 2021: Les fêtes",
+    "desc": "Les fêtes · Quelle est la date de ton anniversaire ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -3161,8 +3173,8 @@
   },
   {
     "id": "sp-60",
-    "title": "March 2021: La maison et la vie quotidienne",
-    "desc": "La maison et la vie quotidienne · Qui habite chez toi ? …",
+    "title": "March 2021: À la maison",
+    "desc": "À la maison · Qui habite chez toi ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
@@ -3173,8 +3185,8 @@
   },
   {
     "id": "sp-71",
-    "title": "March 2021: Les loisirs et les médias",
-    "desc": "Les loisirs et les médias · Qu’est-ce que tu fais le soir pour te relaxer ? …",
+    "title": "March 2021: Les loisirs",
+    "desc": "Les loisirs · Qu’est-ce que tu fais le soir pour te relaxer ? …",
     "group": "IGCSE speaking",
     "skill": "Speaking",
     "boards": [
