@@ -10872,6 +10872,20 @@
     "access": "open"
   },
   {
+    "id": "g9fr-pronom-y",
+    "handin": true,
+    "scored": true,
+    "title": "Le pronom y (rules, position, exercises)",
+    "desc": "Everything for the pronom y: what it replaces and where it goes (one verb, two verbs, passé composé, négation, futur). Thirteen exercise sets (A–M) from the school jobsheets, a crossword and a dictation, and three short tests that unlock in order. Your scores can be sent to Sir at the end.",
+    "group": "Grade 9_Final_Revision: Le pronom y",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/grade-9-pronom-y/",
+    "access": "open"
+  },
+  {
     "id": "g6v-bibliotheque",
     "title": "Une visite à la bibliothèque",
     "desc": "Chapter 8 revision: library vocabulary, common questions and est-ce que. Flashcards, spelling, dictation, matching, unscrambling and picture quizzes.",

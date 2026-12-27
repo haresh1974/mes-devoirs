@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grade 9_Final_Revision · Le pronom y</title>
+<style>
+:root{--navy:#1b4f72;--orange:#f59e42;--bg:#e3eef9;--card:#ffffff;--ink:#222a31;--mute:#5d6b76;--line:#c9d6e2;--ok:#d5e8c4;--okb:#3c8d40;--okt:#1e7b3a;--bad:#f9d5d9;--badb:#c0504d;--hint:#fff2b3;--chip:#d6e6f5}
+:root:not([data-theme="light"]){color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10202d;--card:#18303f;--ink:#e8eff5;--mute:#9db1c0;--line:#2f4a5c;--ok:#21452c;--okb:#5fbf6a;--okt:#a8e6b0;--bad:#4a2327;--badb:#e07a76;--hint:#4a4120;--chip:#24475f;--navy:#7fb6dd;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10202d;--card:#18303f;--ink:#e8eff5;--mute:#9db1c0;--line:#2f4a5c;--ok:#21452c;--okb:#5fbf6a;--okt:#a8e6b0;--bad:#4a2327;--badb:#e07a76;--hint:#4a4120;--chip:#24475f;--navy:#7fb6dd;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 "Trebuchet MS",Verdana,system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head><body>
+<style>
+header{background:var(--navy);color:#fff;padding:12px 16px}
+:root[data-theme="dark"] header{color:#10202d}
+.hin{max-width:1000px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.brand{font-weight:700;font-size:19px}.brand small{display:block;font-weight:400;font-size:13px;opacity:.85}
+.who{display:flex;gap:8px;align-items:center;font-size:14px}
+.who input{padding:6px 10px;border-radius:8px;border:2px solid var(--orange);font:inherit;width:170px;background:#fff;color:#222}
+.tabs{max-width:1000px;margin:14px auto 0;padding:0 16px;display:flex;gap:8px}
+.tab{flex:1;padding:12px;border:2px solid var(--navy);border-radius:12px;background:var(--card);color:var(--navy);font:700 17px inherit;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--navy);color:#fff}
+:root[data-theme="dark"] .tab[aria-selected="true"]{color:#10202d}
+main{max-width:1000px;margin:14px auto 60px;padding:0 16px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+h2{margin:0 0 4px;font-size:23px;color:var(--navy)}h3{margin:16px 0 6px;font-size:18px;color:var(--navy)}
+.sub{color:var(--mute);font-size:15px;margin:0 0 10px}
+.bar{height:12px;border-radius:8px;background:var(--line);overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--okb);width:0;transition:width .3s}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.chip{border:2px solid var(--line);border-radius:12px;background:var(--card);padding:8px 10px;text-align:left;cursor:pointer;font:inherit;color:var(--ink);display:flex;gap:8px;align-items:center}
+.chip b{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:8px;background:var(--chip);color:var(--navy)}
+.chip span{font-size:14px;line-height:1.2}.chip.cur{border-color:var(--orange);box-shadow:0 0 0 2px var(--orange)}.chip.done{background:var(--ok);border-color:var(--okb)}.chip.done b{background:var(--okb);color:#fff}
+.part{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:12px 0 6px}
+.btn{border:0;border-radius:10px;padding:10px 16px;background:var(--orange);color:#222;font:700 16px inherit;cursor:pointer}.btn.sec{background:var(--chip);color:var(--navy)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gtxt{line-height:2.5}.gtxt .p{margin:0 0 10px;padding:8px 12px;border-radius:10px}
+input.g,select.g{font:inherit;padding:2px 6px;border:2px solid var(--line);border-bottom-color:var(--navy);border-radius:6px;background:var(--card);color:var(--ink);text-align:center;min-width:60px}
+input.g.ok,select.g.ok,input.t.ok{background:var(--ok);border-color:var(--okb);color:var(--okt);font-weight:700}
+input.g.no,input.t.no,select.g.no{background:var(--bad);border-color:var(--badb)}
+.hint{font-size:13px;color:var(--mute);font-style:italic;margin:0 6px 0 3px}
+.n{font-size:12px;font-weight:700;color:var(--navy);vertical-align:super}
+input.t,textarea.t{font:inherit;width:100%;padding:8px 10px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+textarea.t{min-height:90px;resize:vertical}
+.q{display:grid;gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}.q:last-child{border:0}
+.q .lab{font-weight:700}.q .en{color:var(--mute);font-style:italic;font-size:15px}
+.opt{border:2px solid var(--line);background:var(--card);border-radius:10px;padding:6px 14px;font:inherit;cursor:pointer;color:var(--ink)}.opt.ok{background:var(--ok);border-color:var(--okb);color:var(--okt);font-weight:700}.opt.no{background:var(--bad);border-color:var(--badb)}
+.note{padding:10px 12px;border-radius:10px;background:var(--hint);font-size:15px}.note.ok{background:var(--ok);color:var(--okt)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:640px){.two{grid-template-columns:1fr}}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl td,.tbl th{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}.tbl th{background:var(--chip);color:var(--navy)}
+.flow{display:grid;grid-template-columns:150px 1fr;gap:8px;margin:6px 0;align-items:stretch}.flow .l{font-size:14px;text-align:right;padding-right:8px;border-right:5px solid var(--c);}.flow .l b{display:block;color:var(--c)}.flow .r{padding:8px 12px;border-radius:8px;background:var(--bgc)}
+@media(max-width:600px){.flow{grid-template-columns:1fr}.flow .l{text-align:left;border:0}}
+.cwwrap{overflow-x:auto;padding-bottom:6px}.cw{display:grid;gap:0;width:max-content}.cw div{width:36px;height:36px}.cw input{width:36px;height:36px;border:1.5px solid #333;text-align:center;font:700 19px inherit;text-transform:uppercase;padding:0;background:#fff;color:#111;border-radius:0}.cw input.ok{background:#bfe3b4}.cw input:focus{outline:3px solid var(--orange);z-index:2;position:relative}.cw .c{position:relative}.cw .c i{position:absolute;top:1px;left:3px;font:700 10px/1 inherit;color:#1b4f72;pointer-events:none;font-style:normal;z-index:3}
+.clues{columns:2;gap:20px;font-size:15px}@media(max-width:600px){.clues{columns:1}}.clues li{cursor:pointer;margin:2px 0}.clues li.ok{color:var(--okt);text-decoration:line-through}
+.errp{line-height:2.1;padding:10px 14px;border-left:5px solid var(--navy);margin:8px 0;background:var(--card)}.w{cursor:pointer;border-radius:5px;padding:1px 2px}.w:hover{background:var(--hint)}.w.found{background:var(--hint);outline:2px solid var(--orange)}.w.fix{background:var(--ok)}.w.miss{background:var(--bad)}
+.lock{opacity:.6}.big{font-size:30px;font-weight:700;color:var(--navy)}
+.badge{display:inline-block;padding:2px 10px;border-radius:20px;font-size:13px;font-weight:700;background:var(--chip);color:var(--navy)}.badge.t{background:var(--hint);color:#5a4a00}.badge.g{background:var(--ok);color:var(--okt)}
+.ladder div{padding:8px 12px;margin:3px 0;border-radius:8px;font-weight:700}
+#vov{position:fixed;inset:0;background:rgba(15,30,50,.88);z-index:80;display:none;flex-direction:column}#vov .bar2{display:flex;gap:10px;align-items:center;padding:10px 14px;color:#fff;font-weight:700}#vov .sc{flex:1;overflow:auto;padding:0 10px 14px}#vov img{display:block;max-width:100%;background:#fff;border-radius:8px;cursor:zoom-in}#vov img.big{max-width:none;width:1371px;cursor:zoom-out}
+.timer{font:700 34px inherit;color:var(--navy)}
+.mod{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;place-items:center;z-index:50;padding:16px}.mod.on{display:grid}.mod .card{max-width:440px;text-align:center}
+.pre{white-space:pre-wrap;font:14px/1.5 ui-monospace,Menlo,monospace;background:var(--card);border:2px dashed var(--line);border-radius:10px;padding:10px;max-height:260px;overflow:auto}
+.end{color:#c0504d;font-weight:700}.stem{color:var(--navy);font-weight:700}.fr{font-style:italic}.tile{border:2px solid var(--navy);background:var(--chip);color:var(--navy);border-radius:10px;padding:5px 10px;font:inherit;cursor:pointer;margin:3px}.ans{min-height:48px;border:2px dashed var(--line);border-radius:10px;padding:6px;margin:6px 0}.ans.ok{border-color:var(--okb);background:var(--ok)}.tblw{overflow-x:auto}
+</style>
+<header><div class="hin"><div class="brand"><a href="/resources/" style="color:#fff;text-decoration:none;font-size:13px;display:block;opacity:.85">← Resources</a>Learn French with Haresh Sir<small>Le pronom y : règles, exercices, tests</small></div>
+<div class="who"><label for="nm">Name</label><input id="nm" autocomplete="off" placeholder="Your name"><label class="row" style="gap:4px"><input type="checkbox" id="prev"> teacher preview</label></div></div></header>
+<div class="tabs" role="tablist"><button class="tab" role="tab" id="tabN" aria-selected="false">📘 Notes</button><button class="tab" role="tab" id="tabP" aria-selected="true">Practice</button><button class="tab" role="tab" id="tabT" aria-selected="false">Tests</button></div>
+<main id="main"></main>
+<div class="mod" id="mod"><div class="card"><h2 id="modT"></h2><p id="modB"></p><button class="btn" id="modOk">OK</button></div></div>
+<script>
+// ======== helpers ========
+const $=(s,e=document)=>e.querySelector(s);
+function h(tag,a,...k){const e=document.createElement(tag);if(a)for(const[x,v]of Object.entries(a)){if(x==='class')e.className=v;else if(x==='html')e.innerHTML=v;else if(x.startsWith('on'))e.addEventListener(x.slice(2),v);else if(v!==false&&v!=null)e.setAttribute(x,v===true?'':v)}k.flat().forEach(c=>{if(c==null||c===false)return;e.append(c.nodeType?c:document.createTextNode(c))});return e}
+const norm=s=>String(s).toLowerCase().replace(/œ/g,'oe').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’‘`´]/g,"'").replace(/[^a-z0-9' ]/g,'').replace(/\s+/g,' ').trim();
+const rawn=s=>String(s).toLowerCase().replace(/[’‘`´]/g,"'").replace(/\s+/g,' ').trim();
+const curl=s=>s.replace(/'/g,'’');
+let AC;function beep(ok){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;(ok?[660,880]:[220]).forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(.12,t+i*.1);g.gain.exponentialRampToValueAtTime(.001,t+i*.1+.18);o.connect(g).connect(AC.destination);o.start(t+i*.1);o.stop(t+i*.1+.2)})}catch(e){}}
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuf(a,seed){const r=rng(seed),b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+// ======== state ========
+let S={name:'',solved:{},free:{},tests:{},text:{}};
+try{const x=localStorage.getItem('fwh_py1');if(x)S=Object.assign(S,JSON.parse(x))}catch(e){}
+const save=()=>{try{localStorage.setItem('fwh_py1',JSON.stringify(S))}catch(e){}};
+const isSolved=k=>!!S.solved[k];
+function solve(k,quiet){if(!S.solved[k]){S.solved[k]=1;save();if(!quiet)beep(true);refreshProgress()}}// ======== answer matching ========
+function judge(val,ans){ // returns 'ok' | 'acc' (accents differ) | ''
+  if(rawn(val)===rawn(ans))return 'ok';
+  if(norm(val)===norm(ans)&&norm(val)!=='')return 'acc';return ''}
+function typed(inp,ans,onok,accepted=[]){ // instant check for an <input>
+  const all=[ans,...accepted];
+  const run=()=>{if(inp.disabled)return;const v=inp.value;if(!v){inp.className=inp.className.replace(/ ?(ok|no)/g,'');return}
+    for(const a of all){const j=judge(v,a);if(j){inp.value=a;inp.classList.remove('no');inp.classList.add('ok');inp.disabled=true;onok&&onok(j==='acc');return}}
+    const long=norm(v).length>=norm(ans).length;inp.classList.toggle('no',long)};
+  inp.addEventListener('input',run);inp.addEventListener('keydown',e=>{if(e.key==='Enter'){run();if(!inp.classList.contains('ok')){inp.classList.add('no');beep(false)}}});
+  return run}
+function showAns(inp,ans){inp.value=ans;inp.classList.remove('no');inp.classList.add('ok');inp.disabled=true}
+// ======== SECTION REGISTRY ========
+const SECS=[];const add=s=>SECS.push(s);
+const dots=(n)=>'_'.repeat(n);
+function toast(t){const x=$('#toast')||h('div',{id:'toast',style:'position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;z-index:60;display:none;max-width:90%'});if(!x.parentNode)document.body.append(x);x.textContent=t;x.style.display='block';clearTimeout(x._t);x._t=setTimeout(()=>x.style.display='none',2600)}
+function qrow(k,label,en,ans,accepted){const inp=h('input',{class:'t',autocomplete:'off',autocapitalize:'off',spellcheck:'false','aria-label':en||label});
+  typed(inp,ans,acc=>{solve(k);if(acc)toast('Check the accents: '+ans)},accepted||[]);if(isSolved(k))showAns(inp,ans);
+  return h('div',{class:'q'},h('div',null,h('span',{class:'lab'},label),en?h('span',{class:'en'},'  ('+en+')'):null),inp)}
+
+
+// ======== SECTIONS ========
+// ---- Pronom y: rule pages
+var YDEMO=[["Je vais à Paris en train.","J'y vais en train.","à Paris"],["Il va au travail à pied.","Il y va à pied.","au travail"],["Elle pense à son examen.","Elle y pense.","à son examen"],["Le chat dort sur le canapé.","Le chat y dort.","sur le canapé"],["Le ballon est sous la table.","Le ballon y est.","sous la table"],["Il se cache derrière la porte.","Il s'y cache.","derrière la porte"],["Les enfants jouent devant l'école.","Les enfants y jouent.","devant l'école"],["Nous mangeons chez Paul.","Nous y mangeons.","chez Paul"],["Je fais mes devoirs dans ma chambre.","J'y fais mes devoirs.","dans ma chambre"],["Ils habitent en France.","Ils y habitent.","en France"]];
+function renderRules(){
+  var opts=YDEMO.map(function(d,i){return '<option value="'+i+'">'+d[0]+'</option>'}).join("");
+  return '<div class="card"><h2>Le pronom y : les règles</h2><p class="sub">Grade 9 · Jobsheets 1 and 2 · textbook p.73 and p.85 · used with every tense in the Term 1 grammar question</p>'+
+  '<h3>1. What does y do?</h3><div class="note ok"><b>y = “there”.</b> It replaces a <b>place or a thing (not a person)</b> that comes after a preposition, so that we do not repeat it. It is also called <i>le pronom de lieu</i>.</div>'+
+  '<h3>2. What does y replace?</h3><div class="tblw"><table class="tbl"><tr><th>Introduced by</th><th>Example</th></tr>'+
+  '<tr><td><b>à, au, à la, à l\', aux</b> + a place or a <b>thing (non-living)</b></td><td class="fr">Je vais <b>au collège</b> → J\'y vais.<br>Elle pense <b>à son examen</b> → Elle y pense.<br>Il répond <b>à la question</b> → Il y répond.</td></tr>'+
+  '<tr><td><b>en</b> + country / place</td><td class="fr">Ils habitent <b>en France</b> → Ils y habitent.</td></tr>'+
+  '<tr><td><b>dans</b> (in)</td><td class="fr">Je fais mes devoirs <b>dans ma chambre</b> → J\'y fais mes devoirs.</td></tr>'+
+  '<tr><td><b>sur</b> (on) · <b>sous</b> (under)</td><td class="fr">Le chat dort <b>sur le canapé</b> → Le chat y dort.<br>Le ballon est <b>sous la table</b> → Le ballon y est.</td></tr>'+
+  '<tr><td><b>devant</b> (in front of) · <b>derrière</b> (behind)</td><td class="fr">Les enfants jouent <b>devant l\'école</b> → Ils y jouent.<br>Il se cache <b>derrière la porte</b> → Il s\'y cache.</td></tr>'+
+  '<tr><td><b>chez</b> (at someone\'s place) · <b>entre</b>, <b>vers</b> … and other prepositions of place</td><td class="fr">Nous mangeons <b>chez Paul</b> → Nous y mangeons.<br>Il aime aller <b>chez le dentiste</b> → Il aime y aller.</td></tr></table></div>'+
+  '<ul><li>Only the <b>preposition + place/thing</b> goes. The rest of the sentence stays: <span class="fr">Il va au travail à pied → Il y va à pied.</span></li><li>With <i>je</i> it becomes <b>j\'y</b>. With the others: <span class="fr">tu y, il y, elle y, on y, nous y, vous y, ils y.</span></li><li>You must write y in French, even if the English “there” is sometimes left out.</li></ul>'+
+  '<h3>3. Try it</h3><div class="row"><select id="cv" style="font:inherit;padding:6px;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--ink);max-width:100%">'+opts+'</select></div><div class="note" id="ct" style="margin-top:8px"></div>'+
+  '<h3>4. Careful !</h3><ul><li><b>y is not <i>il y a</i>.</b> Il y a = there is / there are. Il y aura = there will be. That y is a different job.</li><li>y is always <b>before</b> a verb: never at the end of the sentence.</li></ul></div>'}
+function renderStems(){
+  var rows=[["Present (one verb)","before the verb","Je vais au collège → <b>J\'y</b> vais.<br>Nous mangeons à la cantine → Nous <b>y</b> mangeons."],
+  ["Two verbs","before the infinitive","On peut aller à Londres → On peut <b>y</b> aller.<br>Il veut faire ses courses au centre commercial → Il veut <b>y</b> faire ses courses.<br>Je vais acheter mes CDs en ville → Je vais <b>y</b> acheter mes CDs."],
+  ["Passé composé","before the auxiliary (avoir / être)","Tu es allé à Lyon ? → Tu <b>y</b> es allé ?<br>Nous avons voyagé en Inde → Nous <b>y</b> avons voyagé.<br>(With être, the participle still agrees: Elle y est allée.)"],
+  ["Futur proche","before the infinitive","Je vais aller à Goa → Je vais <b>y</b> aller."],
+  ["Futur simple","before the verb","J\'irai à Paris → <b>J\'y</b> irai.<br>Nous resterons à l\'hôtel → Nous <b>y</b> resterons."],
+  ["Reflexive verbs","before the reflexive verb","Je me suis habillé dans ma chambre → Je <b>m\'y</b> suis habillé."],
+  ["Negative","ne … y … pas, the whole group before the verb","Je ne vais pas au collège → Je <b>n\'y</b> vais pas.<br>Il n\'est jamais allé au musée → Il <b>n\'y</b> est jamais allé.<br>Je ne veux pas aller à Paris → Je ne veux pas <b>y</b> aller."]];
+  var tr=rows.map(function(r){return '<tr><td><b>'+r[0]+'</b></td><td><span class="sv">'+r[1]+'</span></td><td class="fr">'+r[2]+'</td></tr>'}).join("");
+  return '<div class="card"><h2>Où met-on y ?</h2><p class="sub">The golden rule: y goes <b>straight before the verb it belongs to</b>.</p><div class="tblw"><table class="tbl"><tr><th>Case</th><th>Where is y?</th><th>Examples</th></tr>'+tr+'</table></div>'+
+  '<div class="note ok" style="margin-top:10px"><b>Short test.</b> Hide the first column: can you say where y goes for each case?</div><div class="row"><button class="btn" id="hide">Hide the “Where is y?” column</button><button class="btn sec" id="showall">Show it again</button></div>'+
+  '<h3>Quick answers (from Jobsheet 1)</h3><ul><li><span class="fr">Comment vas-tu au collège ? → J\'y vais en bus.</span></li><li><span class="fr">Qu\'est-ce que tu mets dans ton cartable ? → J\'y mets des cahiers.</span></li><li><span class="fr">Est-ce que tu aimes aller chez le dentiste ? → J\'aime y aller.</span></li></ul></div>'}
+var YWORDS=[];
+
+function readSec(id,letter,title,sub,html,after){add({id,part:1,letter,title,total:1,render(el,api){
+  el.append(h('p',{class:'sub'},sub));const d=h('div',{html});el.append(d);if(after)after(d);
+  el.append(h('div',{class:'row',style:'margin-top:12px'},h('button',{class:'btn',onclick:()=>{solve(id+':1');api.refresh()}},isSolved(id+':1')?'✔ Read':'I have read it')))}})}
+function rulesAfter(d){
+  var sel=d.querySelector('#cv'),ct=d.querySelector('#ct');var f=function(){var x=YDEMO[+sel.value];ct.innerHTML=x[0]+' <b>→</b> <b>'+x[1]+'</b><br><span class="hint">y replaces: '+x[2]+'</span>'};sel.onchange=f;f()}
+function stemsAfter(d){}
+readSec('R1','R1','Les règles','Read the rules, then try the sentence box. Then press the button.',renderRules(),rulesAfter);
+function stemsAfter2(d){
+  d.querySelector('#hide').onclick=function(){d.querySelectorAll('.sv').forEach(function(s){s.dataset.t=s.dataset.t||s.textContent;s.textContent='?';s.style.cursor='pointer';s.onclick=function(){s.textContent=s.dataset.t}})};
+  d.querySelector('#showall').onclick=function(){d.querySelectorAll('.sv').forEach(function(s){if(s.dataset.t)s.textContent=s.dataset.t})}}
+readSec('R2','R2','Où met-on y ?','Learn where y goes. Press “Hide” to test yourself, then press the button.',renderStems(),stemsAfter2);
+function renderNotes(el){const a=h('div',{html:renderRules()});el.append(a);rulesAfter(a);const b=h('div',{html:renderStems()});el.append(b);stemsAfter2(b);el.append(h('div',{class:'row',style:'margin:14px 0'},h('button',{class:'btn',onclick:()=>{tab='P';renderMain();window.scrollTo(0,0)}},'Start practising ▶')))}
+// ---- exercise data (same as the preview)
+function place(c,w,i){var a=w.slice(),p=(i*3+1)%(w.length+1);a.splice(p,0,c);return{o:a,a:p}}
+var EX=[];
+EX.push({id:"A",t:"Quels mots y remplace-t-il ?",d:"Choose the words that y would replace (preposition + place or thing).",kind:"mcq",items:(function(){var d=[["Je vais au cinéma le samedi.","au cinéma",["le samedi","Je vais","cinéma le"]],["Le chat dort sur le canapé.","sur le canapé",["Le chat","dort sur","le canapé dort"]],["Le ballon est sous la table.","sous la table",["Le ballon","est sous","ballon est"]],["Il se cache derrière la porte.","derrière la porte",["Il se cache","se cache","la porte il"]],["Les enfants jouent devant l'école.","devant l'école",["Les enfants","jouent devant","enfants jouent"]],["Elle pense à son examen.","à son examen",["Elle pense","pense","son examen elle"]],["Nous mangeons chez Paul ce soir.","chez Paul",["ce soir","Nous mangeons","Paul ce"]],["Il répond à la question du prof.","à la question",["du prof","Il répond","question du"]],["Ils habitent en France depuis un an.","en France",["depuis un an","Ils habitent","habitent en"]],["Je fais mes devoirs dans ma chambre.","dans ma chambre",["mes devoirs","Je fais","fais mes"]]];return d.map(function(x,i){var p=place(x[1],x[2],i);return{q:x[0],o:p.o,a:p.a}})})()});
+EX.push({id:"B",t:"Vrai ou faux ?",d:"Check what you know about y. Tap True or False.",kind:"mcq",items:(function(){var T="True",F="False";var d=[["y can replace « au parc ».",T],["y can replace « sous la table ».",T],["y can replace « chez Paul ».",T],["y can replace « à son examen ».",T],["In « Il y va », y goes before the verb.",T],["We can write « Je vais y » at the end of a sentence.",F],["With je, we write « je y vais ».",F],["In the negative, we write « Je ne y vais pas ».",F],["With two verbs, y goes before the infinitive: « Il veut y aller ».",T],["In the passé composé, y goes after the participle: « Nous sommes allés y ».",F],["In « Je fais mes devoirs dans ma chambre », y replaces « dans ma chambre ».",T],["In « Il y a un parc », y is the pronoun that replaces a place.",F]];return d.map(function(x){return{q:x[0],o:[T,F],a:x[1]===T?0:1}})})()});
+EX.push({id:"C",t:"Où va y ?",d:"Tap the gap where y belongs. The place in brackets has already been replaced.",kind:"slot",items:[
+{s:"Elle va souvent.",x:"(à la piscine)",p:1,r:"Elle y va souvent."},{s:"Nous voulons aller demain.",x:"(au cinéma)",p:2,r:"Nous voulons y aller demain."},{s:"Ils sont allés hier.",x:"(chez le dentiste)",p:1,r:"Ils y sont allés hier."},{s:"Tu as bien dormi.",x:"(dans cette chambre)",p:1,r:"Tu y as bien dormi."},{s:"Il ne va jamais.",x:"(à l'école à pied)",p:2,r:"Il n'y va jamais."},{s:"Le chat dort.",x:"(sur le canapé)",p:2,r:"Le chat y dort."},{s:"Il va retourner demain.",x:"(à Paris)",p:2,r:"Il va y retourner demain."},{s:"On peut manger.",x:"(dans ce restaurant)",p:2,r:"On peut y manger."},{s:"Elle pense souvent.",x:"(à son examen)",p:1,r:"Elle y pense souvent."},{s:"Les enfants jouent.",x:"(devant l'école)",p:2,r:"Les enfants y jouent."},{s:"Nous sommes restés longtemps.",x:"(sous la tente)",p:1,r:"Nous y sommes restés longtemps."}]});
+EX.push({id:"D",t:"Remplace le lieu par y",d:"Rewrite the verb part of the sentence with y (Jobsheet 1, Q1). Type only what is missing after the arrow.",kind:"fill",items:[
+["Je vais à Paris en train et en bateau. → ",["J'y vais"]," en train et en bateau."],["Je vais aux États-Unis en avion. → ",["J'y vais"]," en avion."],["Il va au travail à pied. → ",["Il y va"]," à pied."],["On peut aller à la lune en vaisseau spatial. → On peut ",["y aller"]," en vaisseau spatial."],["Je fais mes devoirs dans ma chambre. → ",["J'y fais"]," mes devoirs."],["Elle choisit des livres à la bibliothèque. → ",["Elle y choisit"]," des livres."],["Je vais acheter mes CDs en ville. → Je vais ",["y acheter"]," mes CDs."],["Il veut faire ses courses au centre commercial. → Il veut ",["y faire"]," ses courses."],["Je vais souvent au magasin de jeux électroniques. → ",["J'y vais"]," souvent."],["Il faut acheter des médicaments à la pharmacie. → Il faut ",["y acheter"]," des médicaments."]]});
+EX.push({id:"E",t:"Où mettre y ?",d:"Choose the correct sentence. Think: one verb, two verbs, passé composé, négation.",kind:"mcq",items:(function(){var d=[["Je vais à Londres en avion.","J'y vais en avion.",["Je y vais en avion.","Je vais y en avion.","J'vais y en avion."]],["Il veut aller à la piscine.","Il veut y aller.",["Il y veut aller.","Il veut aller y.","Il veut y va."]],["Nous sommes allés au parc.","Nous y sommes allés.",["Nous sommes y allés.","Nous sommes allés y.","Nous y allés sommes."]],["On peut manger au restaurant.","On peut y manger.",["On y peut manger.","On peut manger y.","On peut y mange."]],["Tu as travaillé à la ferme.","Tu y as travaillé.",["Tu as y travaillé.","Tu as travaillé y.","Tu y travaillé as."]],["Elle va retourner à Paris.","Elle va y retourner.",["Elle y va retourner.","Elle va retourner y.","Elle va y retourne."]],["Je ne vais pas au collège.","Je n'y vais pas.",["Je ne y vais pas.","Je ne vais y pas.","Je n'vais y pas."]],["Il n'est jamais allé au musée.","Il n'y est jamais allé.",["Il ne y est jamais allé.","Il n'est y jamais allé.","Il n'est jamais allé y."]],["Vous resterez à l'hôtel.","Vous y resterez.",["Vous resterez y.","Y vous resterez.","Vous resterez y là."]],["Je m'habille dans ma chambre.","Je m'y habille.",["Je y m'habille.","Je m'habille y.","J'y m'habille."]]];return d.map(function(x,i){var p=place(x[1],x[2],i);return{q:x[0]+"  →  with y:",o:p.o,a:p.a}})})()});
+EX.push({id:"F",t:"Remets les mots dans l'ordre (1)",d:"Tap the words to build the sentence. y goes before the verb.",kind:"order",items:["J'y vais en bus.","Il y va à pied.","Nous y mangeons souvent.","Elle y choisit des livres.","Le chat y dort.","Ils y jouent le samedi.","On y trouve des animaux.","Vous y allez en avion."]});
+EX.push({id:"G",t:"Mini-dialogues",d:"Choose the best reply. It must use y in the right place.",kind:"mcq",items:(function(){var d=[["– Tu es déjà allé à Paris ?","Oui, j'y suis déjà allé.",["Oui, je suis y déjà allé.","Oui, j'ai y déjà allé.","Oui, je y suis déjà allé."]],["– Le chat est sous la table ?","Oui, il y est.",["Oui, il est y.","Oui, y il est.","Oui, il est là y."]],["– Tu penses à ton examen ?","Oui, j'y pense tout le temps.",["Oui, je pense y tout le temps.","Oui, j'pense y tout le temps.","Oui, je y pense tout le temps."]],["– Vous mangez chez Paul ce soir ?","Non, nous n'y mangeons pas.",["Non, nous ne mangeons y pas.","Non, nous ne y mangeons pas.","Non, nous n'mangeons y pas."]],["– Tu veux aller au cinéma samedi ?","Oui, je veux y aller.",["Oui, j'y veux aller.","Oui, je veux aller y.","Oui, je y veux aller."]],["– Tu as dormi dans cet hôtel ?","Oui, j'y ai dormi.",["Oui, j'ai y dormi.","Oui, je y ai dormi.","Oui, j'ai dormi y."]],["– Ils vont retourner en France ?","Oui, ils vont y retourner.",["Oui, ils y vont retourner.","Oui, ils vont retourner y.","Oui, ils vont y retournent."]],["– Elle répond à la lettre ?","Oui, elle y répond.",["Oui, y répond elle.","Oui, elle répond y.","Oui, y elle répond."]]];return d.map(function(x,i){var p=place(x[1],x[2],i);return{q:x[0],o:p.o,a:p.a}})})()});
+EX.push({id:"H",t:"Remets les mots dans l'ordre (2)",d:"Harder: two verbs, passé composé, négation, prepositions.",kind:"order",items:["Je veux y aller demain.","Nous y sommes allés hier.","Elle n'y va jamais.","Tu y es allé ?","Ils vont y manger.","Il s'y cache souvent.","Je ne veux pas y aller.","Le ballon y est resté."]});
+EX.push({id:"I",t:"Associe la question et la réponse",d:"Tap a question, then its answer. Pairs turn green.",kind:"match",items:[["Comment vas-tu au collège ?","J'y vais en vélo."],["Allez-vous souvent au cinéma ?","Oui, nous y allons assez souvent."],["Ton père travaille au garage ?","Oui, il y travaille depuis quatre ans."],["Qu'est-ce qu'on peut acheter à la librairie ?","On peut y acheter des livres."],["Pourquoi vas-tu au collège ?","J'y vais pour faire mes études."],["Tu es allé à une exposition ?","Oui, j'y suis allé."],["On va au stade ce soir ?","Oui, je veux bien y aller."],["Tu veux aller chez le dentiste ?","Non, je ne veux pas y aller."]]});
+EX.push({id:"J",t:"Chasse aux erreurs",d:"There are 8 mistakes: y missing or the wrong pronoun. Tap each wrong word and type the correction.",kind:"hunt",text:"Mon frère adore Paris. Il {la|y} va chaque été. Nous {allons|y allons} souvent aussi. L'année dernière, je {suis|y suis} allée en mars. || Ma sœur adore la piscine. Elle veut {aller|y aller} demain. Le collège est loin : je {ne|n'y} vais pas à pied. || Mes parents ont un jardin. Ils {ont|y ont} planté des fleurs. Mes amis aiment le parc. Ils {le|y} vont chaque dimanche. Mon père adore la plage. Nous {avons|y avons} passé les vacances."});
+EX.push({id:"K",t:"Traduis",d:"Choose the correct French (or English) translation (Jobsheet 1, Q3 and Q4).",kind:"mcq",items:(function(){var d=[["I love the museum. I go there every weekend.","J'adore le musée. J'y vais chaque week-end.",["J'adore le musée. Je vais là chaque week-end.","J'adore le musée. J'y vas chaque week-end.","J'adore le musée. Y je vais chaque week-end."]],["Ron is going to meet Harry at the café. They often meet there.","Ron va rencontrer Harry au café. Ils s'y retrouvent souvent.",["Ron va rencontrer Harry au café. Ils y s'retrouvent souvent.","Ron va rencontrer Harry au café. Ils retrouvent y souvent.","Ron va rencontrer Harry au café. Ils s'retrouvent y souvent."]],["The park is quite near. We went there a month ago.","Le parc est assez proche. Nous y sommes allés il y a un mois.",["Le parc est assez proche. Nous sommes y allés il y a un mois.","Le parc est assez proche. Nous y avons allé il y a un mois.","Le parc est assez proche. Nous allés y il y a un mois."]],["Your table is reserved there.","Votre table y est réservée.",["Votre table est y réservée.","Votre table est réservée y.","Y votre table est réservée."]],["Can I go there for the holidays?","Puis-je y aller pour les vacances ?",["Puis-je aller y pour les vacances ?","Y puis-je aller pour les vacances ?","Puis-je y vais pour les vacances ?"]],["J'y arrive dans deux minutes.","I am arriving there in two minutes.",["I arrived there two minutes ago.","I am leaving there in two minutes.","He is arriving there in two minutes."]],["Il y est allé pour étudier.","He went there to study.",["He is going there to study.","He will go there to study.","She went there to study."]],["Elle adore y aller chaque semaine.","She loves to go there every week.",["She loved going there last week.","She goes there every month.","He loves to go there every week."]],["Nous y avons voyagé il y a trois mois.","We travelled there three months ago.",["We are travelling there in three months.","We travelled there for three months.","They travelled there three months ago."]],["Lucille et Samuel préfèrent y manger.","Lucille and Samuel prefer to eat there.",["Lucille and Samuel prefer to eat at home.","Lucille and Samuel ate there yesterday.","Lucille prefers to eat there."]]];return d.map(function(x,i){var p=place(x[1],x[2],i);return{q:x[0],o:p.o,a:p.a}})})()});
+EX.push({id:"L",t:"Réécris avec y",d:"Choose the correct way to rewrite the sentence with y.",kind:"mcq",items:(function(){var d=[["Les enfants jouent devant l'école.","Les enfants y jouent.",["Les enfants jouent y.","Les enfants y jouent devant.","Les y enfants jouent."]],["Je range mes livres dans mon sac.","J'y range mes livres.",["Je range y mes livres.","Je y range mes livres.","Je range mes livres y."]],["Il se cache derrière la porte.","Il s'y cache.",["Il y se cache.","Il se cache y.","Il se y cache."]],["Le ballon est sous la table.","Le ballon y est.",["Le ballon est y.","Y le ballon est.","Le ballon est sous y."]],["Elle pense à son voyage.","Elle y pense.",["Elle pense y.","Elle y pense à.","Elle pense à y."]],["Nous dînons chez Paul ce soir.","Nous y dînons ce soir.",["Nous dînons y ce soir.","Nous dînons ce soir y.","Nous y chez dînons ce soir."]],["Ils vont jouer au parc.","Ils vont y jouer.",["Ils y vont jouer.","Ils vont jouer y.","Ils vont jouer au y."]],["Tu as laissé ton sac à la gare.","Tu y as laissé ton sac.",["Tu as y laissé ton sac.","Tu as laissé ton sac y.","Tu as laissé y ton sac."]],["Je n'aime pas manger dans ce restaurant.","Je n'aime pas y manger.",["Je n'y aime pas manger.","Je n'aime pas manger y.","Je ne y aime pas manger."]],["Elle n'est jamais allée en Chine.","Elle n'y est jamais allée.",["Elle n'est y jamais allée.","Elle n'est jamais allée y.","Elle ne y est jamais allée."]]];return d.map(function(x,i){var p=place(x[1],x[2],i+2);return{q:x[0],o:p.o,a:p.a}})})()});
+EX.push({id:"M",t:"Jeu des définitions : c'est où ?",d:"Write the place (Jobsheet 2, Q1). Choose from: le cinéma, le stade, la ferme, le restaurant italien, le jardin, l'école, la bibliothèque, la piscine, Paris, la boucherie, la boulangerie.",kind:"fill",items:[
+["On y vend du pain. → ",["la boulangerie","boulangerie"]],["On peut y acheter de la viande. → ",["la boucherie","boucherie"]],["J'y vais pour emprunter des livres et des cassettes. → ",["la bibliothèque","bibliothèque"]],["Nous y allons souvent pour faire de la natation. → ",["la piscine","piscine"]],["On y trouve des animaux comme les vaches et les moutons. → ",["la ferme","ferme"]],["Ma mère aime bien y travailler : elle adore le jardinage. → ",["le jardin","jardin"]],["On peut y voir la Tour Eiffel. → ",["Paris"]],["Les élèves n'aiment pas toujours y aller, mais c'est nécessaire. → ",["l'école","école"]],["On y va pour voir des films. → ",["le cinéma","cinéma"]],["Nous y sommes allés hier pour manger des pizzas. → ",["le restaurant italien","restaurant italien"]]]});
+EX.push({id:"N",t:"Associe la phrase et sa version avec y",d:"Tap a sentence, then the same sentence with y. Pairs turn green.",kind:"match",items:[["Je fais mes devoirs dans ma chambre.","J'y fais mes devoirs."],["Le chat dort sur le canapé.","Le chat y dort."],["Elle pense à son examen.","Elle y pense."],["Nous mangeons chez Paul.","Nous y mangeons."],["Ils habitent en France.","Ils y habitent."],["Il va retourner à Paris.","Il va y retourner."],["Nous sommes allés au stade.","Nous y sommes allés."],["Il n'est jamais allé au musée.","Il n'y est jamais allé."]]});
+
+function fillSec(e){var tot=0;e.items.forEach(function(it){it.forEach(function(p){if(Array.isArray(p))tot++})});
+ add({id:e.id,part:2,letter:e.id,title:e.t,total:tot,render(el){
+  el.append(h('p',{class:'sub'},e.d+' Answers turn green when right; accents are checked kindly.'));let n=0;const inputs=[];
+  e.items.forEach((it,i)=>{const row=h('div',{class:e.para?'gtxt':'q'});const wrap=e.para?h('div',{class:'p'}):row;if(!e.para)wrap.append(h('span',{class:'n'},(i+1)+' '));
+   it.forEach(p=>{if(typeof p==='string'){wrap.append(curl(p))}else{n++;const k=e.id+':'+n,a=p[0];
+     const inp=h('input',{class:'g',size:Math.max(8,a.length+1),autocomplete:'off',autocapitalize:'off',spellcheck:'false','aria-label':'answer '+n});
+     typed(inp,a,acc=>{solve(k);if(acc)toast('Right! Check the accents: '+a)},p.slice(1));if(isSolved(k))showAns(inp,a);inputs.push({inp,a});wrap.append(inp)}});
+   if(e.para)row.append(wrap);el.append(row)});
+  el.append(h('div',{class:'row',style:'margin-top:10px'},h('button',{class:'btn sec',onclick:()=>{const x=inputs.find(i=>!i.inp.disabled);if(x){x.inp.placeholder=x.a[0]+'…';x.inp.focus()}}},'Hint: first letter'),h('button',{class:'btn sec',onclick:()=>{inputs.forEach(x=>{if(!x.inp.disabled)showAns(x.inp,x.a)});beep(true)}},'Show all answers')))}})}
+function mcSec(e){add({id:e.id,part:2,letter:e.id,title:e.t,total:e.items.length,render(el){
+  el.append(h('p',{class:'sub'},e.d));
+  e.items.forEach((it,i)=>{const k=e.id+':'+(i+1);const row=h('div',{class:'q'},h('div',null,h('span',{class:'lab'},(i+1)+'  '+curl(it.q))),h('div',{class:'row'}));const r=row.lastChild;
+   it.o.forEach((o,j)=>{const b=h('button',{class:'opt'},curl(o));b.addEventListener('click',()=>{if(isSolved(k))return;if(j===it.a){b.classList.add('ok');r.querySelectorAll('.opt').forEach(x=>x.disabled=true);solve(k)}else{b.classList.add('no');beep(false);setTimeout(()=>b.classList.remove('no'),600)}});r.append(b);if(isSolved(k)&&j===it.a)b.classList.add('ok')});
+   if(isSolved(k))r.querySelectorAll('.opt').forEach(x=>x.disabled=true);el.append(row)})}})}
+function orderSec(e){add({id:e.id,part:2,letter:e.id,title:e.t,total:e.items.length,render(el){
+  el.append(h('p',{class:'sub'},e.d+' Tap a word to put it in the line; tap it again to take it out.'));
+  e.items.forEach((sen,i)=>{const k=e.id+':'+(i+1),target=curl(sen),words=target.split(' ');let pool=shuf(words.map((w,x)=>({w,x})),i*7+3),ans=[];if(pool.map(t=>t.w).join(' ')===target)pool.reverse();
+   const row=h('div',{class:'q'},h('span',{class:'n'},(i+1)+' ')),A=h('div',{class:'ans'}),P=h('div');row.append(A,P);
+   const draw=()=>{A.textContent='';P.textContent='';A.classList.remove('ok');
+    if(isSolved(k)){words.forEach(w=>A.append(h('span',{class:'tile',style:'cursor:default'},w)));A.classList.add('ok');return}
+    ans.forEach(t=>A.append(h('button',{class:'tile',onclick:()=>{ans=ans.filter(z=>z!==t);pool.push(t);draw()}},t.w)));
+    pool.forEach(t=>P.append(h('button',{class:'tile',style:'opacity:.85',onclick:()=>{pool=pool.filter(z=>z!==t);ans.push(t);draw();if(!pool.length){if(ans.map(z=>z.w).join(' ')===target){solve(k);draw()}else{beep(false);toast('Not quite. Tap a word to move it.')}}}},t.w)))};
+   draw();el.append(row)})}})}
+
+function slotSec(e){add({id:e.id,part:2,letter:e.id,title:e.t,total:e.items.length,render(el){
+  el.append(h('p',{class:'sub'},e.d));
+  e.items.forEach((it,i)=>{const k=e.id+':'+(i+1),words=curl(it.s).split(' ');const row=h('div',{class:'q'},h('span',{class:'n'},(i+1)+' '));
+    const line=h('div',{style:'line-height:2.4;margin:4px 0'});row.append(line,h('div',{class:'hint'},it.x));
+    const draw=()=>{line.textContent='';
+      if(isSolved(k)){line.append(h('span',{class:'tile',style:'cursor:default;border-color:var(--okb);background:var(--ok)'},curl(it.r)));return}
+      words.forEach((w,j)=>{if(j>0)line.append(h('button',{class:'tile','aria-label':'put y here',style:'padding:2px 8px;opacity:.7',onclick:()=>{if(j===it.p){solve(k);draw();api2()}else{beep(false);toast('Not there. y goes straight before its verb.')}}},'▾'));line.append(h('span',{style:'margin:0 3px'},w))})};
+    const api2=()=>{};draw();el.append(row)})}})}
+function matchSec(e){add({id:e.id,part:2,letter:e.id,title:e.t,total:e.items.length,render(el,api){
+  el.append(h('p',{class:'sub'},e.d));let selL=null;
+  const rights=shuf(e.items.map((p,i)=>({t:curl(p[1]),i})),e.id.charCodeAt(0));
+  const doneBox=h('div'),L=h('div'),R=h('div');
+  const draw=()=>{doneBox.textContent='';L.textContent='';R.textContent='';
+    e.items.forEach((p,i)=>{const k=e.id+':'+(i+1);if(isSolved(k))doneBox.append(h('div',{class:'q',style:'border-left:5px solid var(--okb);padding-left:8px'},curl(p[0]),h('b',null,'  →  '+curl(p[1]))))});
+    e.items.forEach((p,i)=>{const k=e.id+':'+(i+1);if(isSolved(k))return;L.append(h('button',{class:'opt'+(selL===i?' sel':''),style:'display:block;width:100%;text-align:left;margin:4px 0'+(selL===i?';border-color:var(--orange);box-shadow:0 0 0 2px var(--orange)':''),onclick:()=>{selL=i;draw()}},curl(p[0])))});
+    rights.forEach(r=>{const k=e.id+':'+(r.i+1);if(isSolved(k))return;R.append(h('button',{class:'opt',style:'display:block;width:100%;text-align:left;margin:4px 0',onclick:()=>{if(selL===null){toast('Tap a question first.');return}if(selL===r.i){solve(e.id+':'+(r.i+1));selL=null;beep(true);draw();api.refresh()}else{beep(false);toast('Not a match. Try another.')}}},r.t))})};
+  el.append(doneBox,h('div',{class:'q'},h('b',null,'1. Tap here'),L),h('div',{class:'q'},h('b',null,'2. Then its match'),R));draw()}})}
+var HUNT_PARAS=[];
+
+
+const BYID={};EX.forEach(function(e){BYID[e.id]=e});
+function reg(id){var e=BYID[id];if(e.kind==='fill')fillSec(e);else if(e.kind==='mcq')mcSec(e);else if(e.kind==='order')orderSec(e);else if(e.kind==='slot')slotSec(e);else if(e.kind==='match')matchSec(e)}
+'A B C D E F G H I'.split(' ').forEach(reg);
+HUNT_PARAS=BYID.J.text.split('||').map(function(p){return p.trim().replace(/\{([^|}]+)\|([^}]+)\}/g,'[[$1|$2]]')});
+// ---- D error hunt
+const ERRP=HUNT_PARAS;
+add({id:'J',part:2,letter:'J',title:'Chasse aux erreurs',total:8,render(el,api){
+  el.append(h('p',{class:'sub'},'There are 8 mistakes in the three paragraphs. Tap a word you think is wrong. If you are right, type the correction.'));let n=0;
+  ERRP.forEach((p,pi)=>{const box=h('div',{class:'errp'});const fixes=h('div');
+    const parts=p.split(/(\[\[[^\]]+\]\])/).filter(Boolean);
+    parts.forEach(seg=>{const m=seg.match(/^\[\[([^|]+)\|([^\]]+)\]\]$/);
+      if(m){n++;const k=`J:${n}`;const sp=h('span',{class:'w'},m[1]);box.append(sp,' ');
+        const open=()=>{if(sp._o)return;sp._o=1;sp.classList.add('found');const inp=h('input',{class:'t',style:'max-width:260px',autocomplete:'off',autocapitalize:'off',spellcheck:'false','aria-label':'correction for '+m[1]});
+          typed(inp,m[2],()=>{solve(k);sp.classList.remove('found');sp.classList.add('fix')});
+          fixes.append(h('div',{class:'row',style:'margin:4px 0'},h('b',null,m[1]+'  →'),inp));
+          if(isSolved(k)){showAns(inp,m[2]);sp.classList.remove('found');sp.classList.add('fix')}else inp.focus()};
+        sp.addEventListener('click',open);if(isSolved(k))open()}
+      else seg.split(/(\s+)/).forEach(w=>{if(!w.trim()){box.append(w);return}const sp=h('span',{class:'w'},w);sp.addEventListener('click',()=>{sp.classList.add('miss');beep(false);setTimeout(()=>sp.classList.remove('miss'),700)});box.append(sp)})});
+    el.append(h('h3',null,'Paragraphe '+(pi+1)),box,fixes)})}});
+'K L M N'.split(' ').forEach(reg);
+// ---- P dictation
+const DI=["J'y vais en bus tous les jours.","Nous y sommes allés hier soir.","Elle veut y travailler le samedi.","Il n'y va jamais à pied.","On peut y acheter du pain.","Ils y ont mangé une pizza."];
+add({id:'O',part:2,letter:'O',title:'Dictée',total:6,render(el){
+  el.append(h('p',{class:'sub'},'Press Listen, then type what you hear. You can listen as many times as you like. Accents are checked kindly.'));
+  const ok=!!window.speechSynthesis;if(!ok)el.append(h('div',{class:'note'},'Your browser has no voice. Ask your teacher to read the sentences, or use the text below each line.'));
+  DI.forEach((s,i)=>{const q=qrow('O:'+(i+1),'Sentence '+(i+1),null,curl(s));const lb=h('button',{class:'btn sec',style:'margin-right:8px',onclick:()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang='fr-FR';u.rate=.8;speechSynthesis.speak(u)}catch(e){}}},'Listen');q.insertBefore(lb,q.lastChild);el.append(q)})}});
+// ======== TESTS ========
+const SP="Paris est une ville magnifique. Cet été, ma famille et moi, nous {1} en train. Mon père adore la Tour Eiffel : il {2} deux fois. Ma sœur aime les musées ; elle veut {3} l’année prochaine. Il y a un petit café près de l’hôtel. Nous {4} chaque matin. Moi, je n’aime pas les grands magasins : je {5} jamais. Mes cousins habitent à Lyon, mais nous ne {6} pas souvent. Si tu veux, tu peux {7} avec nous. À la boutique du musée, j’{8} un livre. Ils sont à l’hôtel ? Oui, ils {9} depuis hier. Demain, nous {10} en bateau-mouche.";
+const SPA=['y sommes allés','y est monté','y retourner','y mangeons',"n’y vais",'y allons','y venir','y ai acheté','y sont','y irons'];
+const SPACC={1:['y sommes allées'],4:['y avons mangé'],5:['n’y vais'],8:['y ai acheté']};
+const T=[
+{id:'T1',title:'Test 1 · Les formes',mins:12,items:[
+ ...[["Je pense à mon examen.","J’y pense."],["Les enfants jouent devant l’école.","Les enfants y jouent."],["Elle mange au restaurant.","Elle y mange."],["Le chat dort sur le canapé.","Le chat y dort."],["Le ballon est sous la table.","Le ballon y est."],["Je veux aller à Paris.","Je veux y aller."],["Il va acheter du pain à la boulangerie.","Il va y acheter du pain."],["Nous sommes allés au stade.","Nous y sommes allés.",['Nous y sommes allées.']],["Elle est allée à l’école.","Elle y est allée."],["Je ne vais pas au collège en bus.","Je n’y vais pas en bus."],["Ils n’ont jamais mangé dans ce restaurant.","Ils n’y ont jamais mangé."],["Tu peux aller à la bibliothèque.","Tu peux y aller."]].map(x=>({k:'type',q:x[0]+'  →  ',a:x[1],acc:x[2]||[],h:'Replace the place with y'})),
+ ...[["Choose the correct sentence: je vais au collège en bus.",['Je y vais en bus.','J’y vais en bus.','Je vais y en bus.','J’vais y en bus.'],'J’y vais en bus.'],["Choose the correct sentence: il veut aller à la piscine.",['Il y veut aller.','Il veut aller y.','Il veut y aller.','Il veut y va.'],'Il veut y aller.'],["Choose the correct sentence: nous sommes allés au parc.",['Nous sommes y allés.','Nous y sommes allés.','Nous sommes allés y.','Nous y allés sommes.'],'Nous y sommes allés.'],["Choose the correct sentence: je ne vais jamais au stade.",['Je ne vais y jamais.','Je ne y vais jamais.','Je n’y vais jamais.','Je n’vais y jamais.'],'Je n’y vais jamais.'],["Choose the correct sentence: on peut manger au restaurant.",['On y peut manger.','On peut manger y.','On peut y mange.','On peut y manger.'],'On peut y manger.'],["Choose the correct sentence: elle a travaillé à la ferme.",['Elle a y travaillé.','Elle y a travaillé.','Elle a travaillé y.','Elle y travaillé a.'],'Elle y a travaillé.'],["Choose the correct sentence: j’irai à Paris demain.",['Je irai y demain.','J’irai y demain.','Je y irai demain.','J’y irai demain.'],'J’y irai demain.'],["Choose the correct sentence: elle va retourner à Paris.",['Elle y va retourner.','Elle va y retourner.','Elle va retourner y.','Elle va y retourne.'],'Elle va y retourner.']].map(x=>({k:'mc',q:x[0],o:x[1],a:x[2],h:'Choose'}))]},
+{id:'T2',title:'Test 2 · Phrases et erreurs',mins:15,items:[
+ ...[["Nous mangeons souvent au restaurant. What does y replace?",['souvent','au restaurant','Nous mangeons','mangeons souvent'],'au restaurant'],["Le livre est sous la table. What does y replace?",['Le livre','est sous','sous la table','est'],'sous la table'],["Elle fait ses devoirs dans sa chambre. What does y replace?",['dans sa chambre','Elle fait','ses devoirs','fait ses'],'dans sa chambre'],["Tu es allé à Lyon ? Where is y in the answer?",['Je suis y allé.','J’y suis allé.','Je suis allé y.','Y je suis allé.'],'J’y suis allé.'],["Which sentence is the negative with y?",['Je ne vais y pas.','Je n’y vais pas.','Je ne y vais pas.','Je y ne vais pas.'],'Je n’y vais pas.']].map(x=>({k:'mc',q:x[0],o:x[1],a:x[2],h:'Choose'})),
+ ...[["Je y vais en bus.","J’y vais en bus."],["Nous sommes allés y hier.","Nous y sommes allés hier."],["Il veut aller y demain.","Il veut y aller demain."],["Je ne vais y jamais.","Je n’y vais jamais."],["Elle la va en train.","Elle y va en train."]].map(x=>({k:'type',q:x[0],a:x[1],acc:[],h:'Type the corrected sentence'})),
+ ...[["Tu es allé au parc ? Oui, j’___ allé.","y suis"],["Vous allez à la piscine ? Non, nous n’___ pas (aller).","y allons"],["Elle a mangé à la cantine ? Non, elle n’___ jamais mangé.","y a"],["Ils voulaient aller au musée ? Oui, ils voulaient ___ aller.","y"],["Tu vas travailler au magasin ? Oui, je vais ___ travailler.","y"]].map(x=>({k:'type',q:x[0],a:x[1],acc:x[2]&&x[2].length>1?x[2]:[],h:'Write y and the verb part'})),
+ ...[["en bus y vais j’","J’y vais en bus."],["veux y je aller","Je veux y aller."],["y sommes nous allés hier","Nous y sommes allés hier."],["n’ jamais y elle va","Elle n’y va jamais."],["peut y on manger","On peut y manger."]].map((x,i)=>({k:'type',q:shuf(x[0].split(' '),70+i).join('  /  '),a:x[1],acc:[],h:'Put the words in order'}))]},
+{id:'T3',title:'Test 3 · Mon texte',mins:20,passage:SP,items:[...SPA.map((a,i)=>({k:'gap',n:i+1,a,acc:SPACC[i+1]||[]})),
+ ...[["Comment vas-tu au stade ? (à pied)","J’y vais à pied."],["Vous allez souvent au cinéma ? (oui, souvent)","Oui, nous y allons souvent."],["Il travaille au garage ? (oui, depuis quatre ans)","Oui, il y travaille depuis quatre ans."],["Tu es allé à Londres ? (oui)","Oui, j’y suis allé.",['Oui, j’y suis allée.']],["Qu’est-ce qu’on peut acheter à la librairie ? (des livres)","On peut y acheter des livres."]].map(x=>({k:'type',q:x[0],a:x[1],acc:x[2]||[],h:'Answer with y'})),
+ ...[["I love the museum. I go there every weekend.","J’adore le musée. J’y vais chaque week-end.",['J’adore le musée. J’y vais chaque weekend.','J’adore le musée. J’y vais tous les week-ends.']],["We went there a month ago.","Nous y sommes allés il y a un mois.",['Nous y sommes allées il y a un mois.']],["Can I go there for the holidays?","Puis-je y aller pour les vacances ?",['Est-ce que je peux y aller pour les vacances ?','Je peux y aller pour les vacances ?']],["They often eat there.","Ils y mangent souvent.",['Elles y mangent souvent.']],["Your table is reserved there.","Votre table y est réservée.",['Ta table y est réservée.']]].map(x=>({k:'type',q:x[0],a:x[1],acc:x[2]||[],h:'Translate into French'}))]}
+];
+
+T.forEach(t=>{t.items.forEach(i=>{if(i.a){i.a=curl(i.a);i.acc=(i.acc||[]).map(curl);if(i.q&&i.k!=='mc')i.q=curl(i.q)}else if(i.q)i.q=curl(i.q)});t.max=t.items.reduce((s,i)=>s+(i.marks||1),0)});
+const TA={},TS={};let strikes=0,runT=null,timerI=null;
+const practiceTotal=()=>SECS.reduce((s,x)=>s+(x.optional?0:x.total),0);
+const secCount=s=>Object.keys(S.solved).filter(k=>k.startsWith(s.id+':')).length;
+const secDone=s=>!!s.optional||secCount(s)>=s.total;
+const practiceDone=()=>SECS.every(secDone);
+const preview=()=>$('#prev').checked;
+const canOpen=i=>preview()||SECS.slice(0,i).every(secDone);
+const firstOpen=()=>{const j=SECS.findIndex(x=>!secDone(x));return j<0?SECS.length-1:j};
+const testUnlocked=i=>preview()||(i===0?practiceDone():!!(S.tests[T[i-1].id]&&S.tests[T[i-1].id].submitted));
+function mark(t,ans){let sc=0;const det=t.items.map((it,i)=>{const v=(ans[i]||'').trim();if(it.k==='free')return{ok:null,v};
+  let ok=false,acc=false;if(it.k==='mc')ok=v===it.a;else for(const a of [it.a,...it.acc]){const j=judge(v,a);if(j){ok=true;acc=j==='acc';break}}if(ok)sc++;return{ok,acc,v}});return{sc,det}}
+function submitTest(t,why){if(S.tests[t.id]&&S.tests[t.id].submitted)return;clearInterval(timerI);runT=null;const ans=TA[t.id]||S.tests[t.id]?.ans||{};const m=mark(t,ans);
+  S.tests[t.id]={submitted:1,score:m.sc,max:t.max,auto:t.items.some(i=>i.k==='free')?t.max-t.items.filter(i=>i.k==='free').reduce((s,i)=>s+i.marks,0):t.max,ans,det:m.det,why:why||'',strikes,at:new Date().toLocaleString()};save();renderMain()}
+function fmt(sec){return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')}
+function renderTests(el){
+  el.append(h('div',{class:'card'},h('h2',null,'Tests'),h('p',{class:'sub'},'Each test has 20 marks, one attempt, no hints and no green ticks while you write. Test 1 opens when the whole Practice is finished. Each next test opens after you submit the one before.')));
+  T.forEach((t,i)=>{const r=S.tests[t.id],open=testUnlocked(i);const b=h('div',{class:'card'+(open?'':' lock')});
+    b.append(h('div',{class:'row'},h('h2',{style:'margin:0;flex:1'},t.title),r&&r.submitted?h('span',{class:'badge g'},'Done · '+r.score+'/'+r.auto+(r.auto<r.max?' + teacher':'')):open?h('span',{class:'badge t'},'Open'):h('span',{class:'badge'},'Locked')));
+    b.append(h('p',{class:'sub'},t.max+' marks · about '+t.mins+' minutes'+(open||r?'':' · '+(i===0?'finish the Practice to unlock':'submit '+T[i-1].title.split(' · ')[0]+' to unlock'))));
+    if(open||r)b.append(h('button',{class:'btn',onclick:()=>{S.view='T:'+t.id;save();renderMain()}},r&&r.submitted?'See my result':'Open'));el.append(b)})}
+function renderTest(el,t){
+  const r=S.tests[t.id];el.append(h('button',{class:'btn sec',onclick:()=>{S.view='';save();renderMain()}},'← All tests'));
+  if(r&&r.submitted)return renderResult(el,t,r);
+  if(!runT||runT.id!==t.id){
+    if(r&&r.started){submitTest(t,'The page was closed during the test');return}
+    el.append(h('div',{class:'card'},h('h2',null,t.title),h('ul',null,h('li',null,t.max+' marks, about '+t.mins+' minutes.'),h('li',null,'One attempt. No hints, no green ticks while you work.'),h('li',null,'Stay on this page. If you leave it twice the test is submitted automatically.'),h('li',null,'When you submit you see your marks and the right answers, then a correction round.')),
+      h('button',{class:'btn',onclick:()=>{if(!testUnlocked(T.indexOf(t)))return;S.tests[t.id]={started:1,ans:{}};save();TA[t.id]={};strikes=0;runT=t;const t0=Date.now();timerI=setInterval(()=>{const e=$('#tm');if(e)e.textContent=fmt(Math.floor((Date.now()-t0)/1000))},1000);renderMain()}},'Start the test')));return}
+  const ans=TA[t.id];const sv=(i,v)=>{ans[i]=v;S.tests[t.id].ans=ans;save()};
+  el.append(h('div',{class:'row'},h('h2',{style:'flex:1;margin:0'},t.title),h('div',{class:'badge t',id:'tm'},'0:00')));
+  let n=0;
+  if(t.passage){const d=h('div',{class:'gtxt'},h('div',{class:'p'}));t.passage.split(/(\{\d+\})/).forEach(s=>{const m=s.match(/\{(\d+)\}/);if(!m){d.firstChild.append(s);return}const i=+m[1]-1;const inp=h('input',{class:'g',size:10,autocomplete:'off',autocapitalize:'off',spellcheck:'false','aria-label':'gap '+(i+1),value:ans[i]||''});inp.addEventListener('input',()=>sv(i,inp.value));d.firstChild.append(h('span',{class:'n'},i+1),' ',inp)});el.append(d)}
+  t.items.forEach((it,i)=>{if(it.k==='gap')return;n++;const row=h('div',{class:'q'},h('div',null,h('span',{class:'lab'},n+'  '+it.q),h('span',{class:'hint'},it.h?'  ('+it.h+')':'')));
+    if(it.k==='type'){const inp=h('input',{class:'t',autocomplete:'off',autocapitalize:'off',spellcheck:'false',value:ans[i]||'','aria-label':'answer '+n});inp.addEventListener('input',()=>sv(i,inp.value));row.append(inp)}
+    if(it.k==='mc'){const r=h('div',{class:'row'});it.o.forEach(o=>{const b=h('button',{class:'opt'+(ans[i]===o?' sel':''),style:ans[i]===o?'border-color:var(--orange);box-shadow:0 0 0 2px var(--orange)':''},o);b.addEventListener('click',()=>{sv(i,o);r.querySelectorAll('.opt').forEach(x=>{x.style.cssText='';});b.style.cssText='border-color:var(--orange);box-shadow:0 0 0 2px var(--orange)'});r.append(b)});row.append(r)}
+    if(it.k==='free'){const ta=h('textarea',{class:'t',rows:8,value:ans[i]||''});ta.value=ans[i]||'';const wc=h('div',{class:'badge'},'0 words');const cnt=()=>wc.textContent=ta.value.trim().split(/\s+/).filter(Boolean).length+' words';ta.addEventListener('input',()=>{sv(i,ta.value);cnt()});cnt();row.append(ta,wc,h('div',{class:'hint'},'Marked by your teacher ('+it.marks+' marks).'))}
+    el.append(row)});
+  el.append(h('div',{class:'row',style:'margin:14px 0'},h('button',{class:'btn',onclick:()=>{$('#modT').textContent='Submit the test?';$('#modB').textContent='You cannot change your answers after this.';$('#mod').classList.add('on');$('#modOk').onclick=()=>{$('#mod').classList.remove('on');submitTest(t)}}},'Submit my test')))}
+function renderResult(el,t,r){
+  el.append(h('div',{class:'card'},h('h2',null,t.title),h('div',{class:'big'},r.score+' / '+r.auto),h('p',{class:'sub'},(r.auto<r.max?'Automatic marks. Your written e-mail ('+(r.max-r.auto)+' marks) will be marked by your teacher. ':'')+(r.why?'Note: '+r.why+'. ':'')+'Now study the red items and do the correction round.')));
+  const wrong=[];let n=0;t.items.forEach((it,i)=>{if(it.k==='gap'&&!t.passage)return;const d=r.det[i];n++;
+    if(it.k==='free'){el.append(h('div',{class:'q'},h('span',{class:'lab'},'Your e-mail'),h('div',{class:'pre'},d.v||'(empty)')));return}
+    if(d.ok){el.append(h('div',{class:'q'},h('span',{class:'badge g'},'✔'),' '+(it.q||'Gap '+it.n)+'  →  '+d.v+(d.acc?'   (check the accents: '+it.a+')':'')));}
+    else{wrong.push(it);el.append(h('div',{class:'q',style:'border-left:5px solid var(--badb,#c0392b);padding-left:8px'},h('b',null,(it.q||'Gap '+it.n)),h('div',null,'You wrote: '+(d.v||'(nothing)')),h('div',{class:'hint'},'Right answer: '+it.a)))}});
+  if(wrong.length){el.append(h('h3',null,'Correction round'),h('p',{class:'sub'},'Retype each right answer from memory (not marked).'));wrong.forEach((it,i)=>{const inp=h('input',{class:'t',autocomplete:'off',autocapitalize:'off',spellcheck:'false','aria-label':'correction '+(i+1)});typed(inp,it.a,()=>{},it.acc);el.append(h('div',{class:'q'},h('span',{class:'lab'},(it.q||'Gap '+it.n)),inp))})}
+  const T2=T[T.indexOf(t)+1];if(T2)el.append(h('div',{class:'note',style:'margin-top:12px'},T2.title+' is now open.'),h('button',{class:'btn',onclick:()=>{S.view='T:'+T2.id;save();renderMain()}},'Go to '+T2.title.split(' · ')[0]))}
+// leaving the page during a test
+function strike(){if(!runT)return;strikes++;if(strikes>=2){submitTest(runT,'You left the page twice, so the test was submitted');return}
+  $('#modT').textContent='Stay on the test page';$('#modB').textContent='You left the page. If it happens again the test is submitted automatically.';$('#mod').classList.add('on');$('#modOk').onclick=()=>$('#mod').classList.remove('on')}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)strike()});
+// ======== ENGINE ========
+let tab=(typeof pct==='function'&&pct()===0)?'N':'P';
+function pct(){let d=0;SECS.forEach(s=>{if(!s.optional)d+=Math.min(secCount(s),s.total)});return Math.round(100*d/practiceTotal())}
+function refreshProgress(){const nb=$('#nextBtn');if(nb){const i=Math.min(S.cur||0,SECS.length-1);nb.disabled=i===SECS.length-1||!(preview()||secDone(SECS[i]));}
+  document.querySelectorAll('.chip[data-i]').forEach(c=>{const i=+c.dataset.i,lk=!canOpen(i);c.classList.toggle('lock',lk);c.setAttribute('aria-disabled',lk)});const b=$('#pbar');if(b){b.style.width=pct()+'%';$('#ptxt').textContent=pct()+'% of the practice done'}document.querySelectorAll('.chip[data-i]').forEach(c=>c.classList.toggle('done',secDone(SECS[+c.dataset.i])))}
+function renderPractice(el){
+  el.append(h('div',{class:'card'},h('h2',null,'Le pronom y'),h('p',{class:'sub'},'Learn the rules and where y goes, then practise step by step. Green means correct. When every section is done, the tests open.'),h('button',{class:'btn sec',style:'margin-top:8px',onclick:()=>{tab='N';renderMain();window.scrollTo(0,0)}},'📘 Open the grammar notes'),h('div',{class:'bar'},h('i',{id:'pbar'})),h('div',{id:'ptxt',class:'hint'})));
+  const g=h('div',{class:'grid'});let last=0;
+  SECS.forEach((s,i)=>{if(s.part!==last){last=s.part;g.append(h('div',{class:'part',style:'grid-column:1/-1'},s.part===1?'Part 1 · Learn (rules and position)':'Part 2 · Practise (A–O)'))}
+    g.append(h('button',{class:'chip'+(S.cur===i?' cur':'')+(secDone(s)?' done':''),'data-i':i,onclick:()=>{if(!canOpen(i)){toast('Finish the earlier exercises first. Next one: '+SECS[firstOpen()].letter+' · '+SECS[firstOpen()].title);beep(false);return}S.cur=i;save();renderMain();window.scrollTo(0,0)}},h('b',null,s.letter),h('span',null,s.title)))});
+  el.append(h('details',{class:'card',open:S.open?true:null,ontoggle:e=>{S.open=e.target.open;save()}},h('summary',{style:'cursor:pointer;font-weight:700;color:var(--navy)'},'All sections (tap to choose)'),g));
+  if(!canOpen(Math.min(S.cur||0,SECS.length-1)))S.cur=firstOpen();
+  const i=Math.min(S.cur||0,SECS.length-1),s=SECS[i];const box=h('div',{class:'card',style:'margin-top:12px'});
+  box.append(h('div',{class:'row'},h('h2',{style:'flex:1;margin:0'},s.letter+' · '+s.title),h('span',{class:'badge'},Math.min(secCount(s),s.total)+' / '+s.total)));
+  const api={refresh:()=>renderMain()};s.render(box,api);
+  if(!secDone(s)&&!preview())box.append(h('div',{class:'note',style:'margin-top:12px'},'Finish every item in this exercise to unlock the next one.'));
+  box.append(h('div',{class:'row',style:'margin-top:16px;justify-content:space-between'},h('button',{class:'btn sec',disabled:i===0,onclick:()=>{S.cur=i-1;save();renderMain();window.scrollTo(0,0)}},'← Previous'),h('button',{class:'btn',id:'nextBtn',disabled:i===SECS.length-1||!(preview()||secDone(s)),onclick:()=>{S.cur=i+1;save();renderMain();window.scrollTo(0,0)}},'Next →')));
+  el.append(box);
+  if(practiceDone())el.append(h('div',{class:'card'},h('h2',null,'Practice finished!'),h('p',null,'Test 1 is now open.'),h('button',{class:'btn',onclick:()=>{tab='T';renderMain()}},'Go to the tests')));
+  el.append(reportCard());refreshProgress()}
+const RID='g9fr-pronom-y';
+function reportText(){const L=['Le pronom y · report','Name: '+(S.name||'(no name)'),'Practice: '+pct()+'%'];SECS.forEach(s=>L.push('  '+s.letter+' '+s.title+': '+Math.min(secCount(s),s.total)+'/'+s.total));
+  T.forEach(t=>{const r=S.tests[t.id];L.push(t.title+': '+(r&&r.submitted?r.score+'/'+r.max+(r.why?' ['+r.why+']':''):'not done'))});return L.join('\n')}
+function reportCard(){const pre=h('div',{class:'pre',style:'display:none'});
+  const msg=h('div',{class:'note',style:'margin-top:10px'}),btn=h('button',{class:'btn',style:'background:#17804f'},'📤 Send my scores to Sir');
+  const show=(at)=>{msg.textContent=at?'✔ Sent on '+new Date(at).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'. Press again any time to send your newest scores.':'Press the green button to send your practice and test scores to your teacher (you need to be signed in with your student login).';btn.textContent=at?'📤 Send my scores again':'📤 Send my scores to Sir'};show(0);
+  fetch('/api/student/resource-submit?rid='+RID,{credentials:'same-origin'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.submitted)show(j.at)}).catch(()=>{});
+  btn.addEventListener('click',async()=>{btn.disabled=true;try{const tests=T.filter(t=>S.tests[t.id]&&S.tests[t.id].submitted).map(t=>({l:'Test '+t.id.slice(1),s:S.tests[t.id].score+'/'+S.tests[t.id].max}));
+    const r=await fetch('/api/student/resource-submit',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({rid:RID,email:'',plan:[],practice:pct(),tests})});
+    if(r.status===401){toast('Please sign in with your student login to send your scores.');beep(false)}else if(!r.ok){const j=await r.json().catch(()=>({}));toast(j.error||'Could not send. Try again.');beep(false)}else{const j=await r.json();show(j.at);beep(true);toast('Scores sent. Well done!')}}catch(e){toast('No connection. Try again in a moment.');beep(false)}btn.disabled=false});
+  return h('div',{class:'card'},h('h2',null,'Send to your teacher'),h('p',{class:'sub'},'Your scores go to your teacher. If you cannot sign in, press Copy report and paste it into WhatsApp.'),btn,msg,
+  h('div',{class:'row',style:'margin-top:10px'},h('button',{class:'btn sec',onclick:()=>{const txt=reportText();pre.textContent=txt;pre.style.display='block';try{navigator.clipboard.writeText(txt).then(()=>toast('Copied!'),()=>{})}catch(e){}}},'Copy report')),pre)}
+function renderMain(){const el=$('#main');el.textContent='';$('#tabP').setAttribute('aria-selected',tab==='P');$('#tabT').setAttribute('aria-selected',tab==='T');$('#tabN').setAttribute('aria-selected',tab==='N');
+  if(tab==='N')renderNotes(el);else if(tab==='P')renderPractice(el);else{const v=S.view||'';const t=v.startsWith('T:')&&T.find(x=>x.id===v.slice(2));if(t&&testUnlocked(T.indexOf(t)))renderTest(el,t);else renderTests(el)}}
+$('#tabN').onclick=()=>{if(runT)return;tab='N';renderMain()};$('#tabP').onclick=()=>{if(runT)return;tab='P';renderMain()};$('#tabT').onclick=()=>{tab='T';renderMain()};
+$('#prev').addEventListener('change',renderMain);
+$('#nm').value=S.name||'';$('#nm').addEventListener('input',e=>{S.name=e.target.value;save()});
+renderMain();
+</script>
+</body></html>
