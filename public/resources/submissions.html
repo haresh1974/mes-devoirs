@@ -35,14 +35,14 @@ function draw(){
   $('#tabs').innerHTML=D.classes.map((x,i)=>'<button class="tab'+(i===cur?' on':'')+'" data-i="'+i+'">'+esc(x.name)+' · '+x.students.filter((s)=>s.at).length+'/'+x.students.length+'</button>').join('')+'<span style="flex:1"></span><button class="btn" id="cp">Copy all</button><button class="btn" id="pr">Print</button>';
   document.querySelectorAll('.tab').forEach((b)=>b.onclick=()=>{cur=+b.dataset.i;draw()});
   $('#pr').onclick=()=>print();
-  $('#cp').onclick=()=>{const t=c.students.filter((s)=>s.at).map((s)=>s.name+' ('+fd(s.at)+')\n\n'+(s.data.plan||[]).map((p)=>p.l+': '+p.t).join('\n')+'\n\n'+s.data.email).join('\n\n----------\n\n');navigator.clipboard.writeText(t).then(()=>{$('#cp').textContent='Copied!'},()=>{})};
+  $('#cp').onclick=()=>{const t=c.students.filter((s)=>s.at).map((s)=>s.name+' ('+fd(s.at)+')\n\n'+(s.data.plan||[]).map((p)=>p.l+': '+p.t).join('\n')+'\n\n'+(D.scored?'Practice '+(s.data.practice||0)+'%; '+(s.data.tests||[]).map((x)=>x.l+' '+x.s).join(', '):s.data.email)).join('\n\n----------\n\n');navigator.clipboard.writeText(t).then(()=>{$('#cp').textContent='Copied!'},()=>{})};
   const sorted=c.students.slice().sort((a,b)=>(b.at?1:0)-(a.at?1:0)||a.name.localeCompare(b.name));
   $('#list').innerHTML=sorted.map((s)=>{
     if(!s.at)return '<div class="st"><summary style="padding:12px 16px;display:flex;gap:10px;font-weight:800">'+esc(s.name)+'<span class="when out">Not handed in yet</span></summary></div>';
     const d=s.data||{plan:[],email:''};
-    return '<details class="st"><summary>'+esc(s.name)+'<span class="badge">'+words(d.email)+' words</span><span class="when in">✔ Handed in '+fd(s.at)+'</span></summary><div class="body">'
+    return '<details class="st"><summary>'+esc(s.name)+(D.scored?'':'<span class="badge">'+words(d.email)+' words</span>')+'<span class="when in">✔ Handed in '+fd(s.at)+'</span></summary><div class="body">'
      +'<div class="sum"><span class="badge">Practice '+(d.practice||0)+'%</span>'+(d.tests||[]).map((t)=>'<span class="badge">'+esc(t.l)+': '+esc(t.s)+'</span>').join('')+'</div>'
      +((d.plan||[]).some((p)=>p.t)?'<h3>Plan</h3>'+d.plan.filter((p)=>p.t).map((p)=>'<p><b>'+esc(p.l)+'</b><br>'+esc(p.t)+'</p>').join(''):'')
-     +'<h3>E-mail</h3><div class="mail">'+esc(d.email)+'</div></div></details>'}).join('')}
+     +(D.scored?'':'<h3>E-mail</h3><div class="mail">'+esc(d.email)+'</div>')+'</div></details>'}).join('')}
 load();
 </script></body></html>

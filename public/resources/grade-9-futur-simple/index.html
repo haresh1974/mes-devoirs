@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grade 9_Final_Revision · Le futur simple</title>
+<style>
+:root{--navy:#1b4f72;--orange:#f59e42;--bg:#e3eef9;--card:#ffffff;--ink:#222a31;--mute:#5d6b76;--line:#c9d6e2;--ok:#d5e8c4;--okb:#3c8d40;--okt:#1e7b3a;--bad:#f9d5d9;--badb:#c0504d;--hint:#fff2b3;--chip:#d6e6f5}
+:root:not([data-theme="light"]){color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10202d;--card:#18303f;--ink:#e8eff5;--mute:#9db1c0;--line:#2f4a5c;--ok:#21452c;--okb:#5fbf6a;--okt:#a8e6b0;--bad:#4a2327;--badb:#e07a76;--hint:#4a4120;--chip:#24475f;--navy:#7fb6dd;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10202d;--card:#18303f;--ink:#e8eff5;--mute:#9db1c0;--line:#2f4a5c;--ok:#21452c;--okb:#5fbf6a;--okt:#a8e6b0;--bad:#4a2327;--badb:#e07a76;--hint:#4a4120;--chip:#24475f;--navy:#7fb6dd;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 "Trebuchet MS",Verdana,system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head><body>
+<style>
+header{background:var(--navy);color:#fff;padding:12px 16px}
+:root[data-theme="dark"] header{color:#10202d}
+.hin{max-width:1000px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.brand{font-weight:700;font-size:19px}.brand small{display:block;font-weight:400;font-size:13px;opacity:.85}
+.who{display:flex;gap:8px;align-items:center;font-size:14px}
+.who input{padding:6px 10px;border-radius:8px;border:2px solid var(--orange);font:inherit;width:170px;background:#fff;color:#222}
+.tabs{max-width:1000px;margin:14px auto 0;padding:0 16px;display:flex;gap:8px}
+.tab{flex:1;padding:12px;border:2px solid var(--navy);border-radius:12px;background:var(--card);color:var(--navy);font:700 17px inherit;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--navy);color:#fff}
+:root[data-theme="dark"] .tab[aria-selected="true"]{color:#10202d}
+main{max-width:1000px;margin:14px auto 60px;padding:0 16px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+h2{margin:0 0 4px;font-size:23px;color:var(--navy)}h3{margin:16px 0 6px;font-size:18px;color:var(--navy)}
+.sub{color:var(--mute);font-size:15px;margin:0 0 10px}
+.bar{height:12px;border-radius:8px;background:var(--line);overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--okb);width:0;transition:width .3s}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.chip{border:2px solid var(--line);border-radius:12px;background:var(--card);padding:8px 10px;text-align:left;cursor:pointer;font:inherit;color:var(--ink);display:flex;gap:8px;align-items:center}
+.chip b{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:8px;background:var(--chip);color:var(--navy)}
+.chip span{font-size:14px;line-height:1.2}.chip.cur{border-color:var(--orange);box-shadow:0 0 0 2px var(--orange)}.chip.done{background:var(--ok);border-color:var(--okb)}.chip.done b{background:var(--okb);color:#fff}
+.part{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:12px 0 6px}
+.btn{border:0;border-radius:10px;padding:10px 16px;background:var(--orange);color:#222;font:700 16px inherit;cursor:pointer}.btn.sec{background:var(--chip);color:var(--navy)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gtxt{line-height:2.5}.gtxt .p{margin:0 0 10px;padding:8px 12px;border-radius:10px}
+input.g,select.g{font:inherit;padding:2px 6px;border:2px solid var(--line);border-bottom-color:var(--navy);border-radius:6px;background:var(--card);color:var(--ink);text-align:center;min-width:60px}
+input.g.ok,select.g.ok,input.t.ok{background:var(--ok);border-color:var(--okb);color:var(--okt);font-weight:700}
+input.g.no,input.t.no,select.g.no{background:var(--bad);border-color:var(--badb)}
+.hint{font-size:13px;color:var(--mute);font-style:italic;margin:0 6px 0 3px}
+.n{font-size:12px;font-weight:700;color:var(--navy);vertical-align:super}
+input.t,textarea.t{font:inherit;width:100%;padding:8px 10px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+textarea.t{min-height:90px;resize:vertical}
+.q{display:grid;gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}.q:last-child{border:0}
+.q .lab{font-weight:700}.q .en{color:var(--mute);font-style:italic;font-size:15px}
+.opt{border:2px solid var(--line);background:var(--card);border-radius:10px;padding:6px 14px;font:inherit;cursor:pointer;color:var(--ink)}.opt.ok{background:var(--ok);border-color:var(--okb);color:var(--okt);font-weight:700}.opt.no{background:var(--bad);border-color:var(--badb)}
+.note{padding:10px 12px;border-radius:10px;background:var(--hint);font-size:15px}.note.ok{background:var(--ok);color:var(--okt)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:640px){.two{grid-template-columns:1fr}}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl td,.tbl th{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}.tbl th{background:var(--chip);color:var(--navy)}
+.flow{display:grid;grid-template-columns:150px 1fr;gap:8px;margin:6px 0;align-items:stretch}.flow .l{font-size:14px;text-align:right;padding-right:8px;border-right:5px solid var(--c);}.flow .l b{display:block;color:var(--c)}.flow .r{padding:8px 12px;border-radius:8px;background:var(--bgc)}
+@media(max-width:600px){.flow{grid-template-columns:1fr}.flow .l{text-align:left;border:0}}
+.cwwrap{overflow-x:auto;padding-bottom:6px}.cw{display:grid;gap:0;width:max-content}.cw div{width:36px;height:36px}.cw input{width:36px;height:36px;border:1.5px solid #333;text-align:center;font:700 19px inherit;text-transform:uppercase;padding:0;background:#fff;color:#111;border-radius:0}.cw input.ok{background:#bfe3b4}.cw input:focus{outline:3px solid var(--orange);z-index:2;position:relative}.cw .c{position:relative}.cw .c i{position:absolute;top:1px;left:3px;font:700 10px/1 inherit;color:#1b4f72;pointer-events:none;font-style:normal;z-index:3}
+.clues{columns:2;gap:20px;font-size:15px}@media(max-width:600px){.clues{columns:1}}.clues li{cursor:pointer;margin:2px 0}.clues li.ok{color:var(--okt);text-decoration:line-through}
+.errp{line-height:2.1;padding:10px 14px;border-left:5px solid var(--navy);margin:8px 0;background:var(--card)}.w{cursor:pointer;border-radius:5px;padding:1px 2px}.w:hover{background:var(--hint)}.w.found{background:var(--hint);outline:2px solid var(--orange)}.w.fix{background:var(--ok)}.w.miss{background:var(--bad)}
+.lock{opacity:.6}.big{font-size:30px;font-weight:700;color:var(--navy)}
+.badge{display:inline-block;padding:2px 10px;border-radius:20px;font-size:13px;font-weight:700;background:var(--chip);color:var(--navy)}.badge.t{background:var(--hint);color:#5a4a00}.badge.g{background:var(--ok);color:var(--okt)}
+.ladder div{padding:8px 12px;margin:3px 0;border-radius:8px;font-weight:700}
+#vov{position:fixed;inset:0;background:rgba(15,30,50,.88);z-index:80;display:none;flex-direction:column}#vov .bar2{display:flex;gap:10px;align-items:center;padding:10px 14px;color:#fff;font-weight:700}#vov .sc{flex:1;overflow:auto;padding:0 10px 14px}#vov img{display:block;max-width:100%;background:#fff;border-radius:8px;cursor:zoom-in}#vov img.big{max-width:none;width:1371px;cursor:zoom-out}
+.timer{font:700 34px inherit;color:var(--navy)}
+.mod{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;place-items:center;z-index:50;padding:16px}.mod.on{display:grid}.mod .card{max-width:440px;text-align:center}
+.pre{white-space:pre-wrap;font:14px/1.5 ui-monospace,Menlo,monospace;background:var(--card);border:2px dashed var(--line);border-radius:10px;padding:10px;max-height:260px;overflow:auto}
+.end{color:#c0504d;font-weight:700}.stem{color:var(--navy);font-weight:700}.fr{font-style:italic}.tile{border:2px solid var(--navy);background:var(--chip);color:var(--navy);border-radius:10px;padding:5px 10px;font:inherit;cursor:pointer;margin:3px}.ans{min-height:48px;border:2px dashed var(--line);border-radius:10px;padding:6px;margin:6px 0}.ans.ok{border-color:var(--okb);background:var(--ok)}.tblw{overflow-x:auto}
+</style>
+<header><div class="hin"><div class="brand"><a href="/resources/" style="color:#fff;text-decoration:none;font-size:13px;display:block;opacity:.85">← Resources</a>Learn French with Haresh Sir<small>Le futur simple : règles, radicaux, exercices</small></div>
+<div class="who"><label for="nm">Name</label><input id="nm" autocomplete="off" placeholder="Your name"><label class="row" style="gap:4px"><input type="checkbox" id="prev"> teacher preview</label></div></div></header>
+<div class="tabs" role="tablist"><button class="tab" role="tab" id="tabP" aria-selected="true">Practice</button><button class="tab" role="tab" id="tabT" aria-selected="false">Tests</button></div>
+<main id="main"></main>
+<div class="mod" id="mod"><div class="card"><h2 id="modT"></h2><p id="modB"></p><button class="btn" id="modOk">OK</button></div></div>
+<script>
+// ======== helpers ========
+const $=(s,e=document)=>e.querySelector(s);
+function h(tag,a,...k){const e=document.createElement(tag);if(a)for(const[x,v]of Object.entries(a)){if(x==='class')e.className=v;else if(x==='html')e.innerHTML=v;else if(x.startsWith('on'))e.addEventListener(x.slice(2),v);else if(v!==false&&v!=null)e.setAttribute(x,v===true?'':v)}k.flat().forEach(c=>{if(c==null||c===false)return;e.append(c.nodeType?c:document.createTextNode(c))});return e}
+const norm=s=>String(s).toLowerCase().replace(/œ/g,'oe').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’‘`´]/g,"'").replace(/[^a-z0-9' ]/g,'').replace(/\s+/g,' ').trim();
+const rawn=s=>String(s).toLowerCase().replace(/[’‘`´]/g,"'").replace(/\s+/g,' ').trim();
+const curl=s=>s.replace(/'/g,'’');
+let AC;function beep(ok){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;(ok?[660,880]:[220]).forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(.12,t+i*.1);g.gain.exponentialRampToValueAtTime(.001,t+i*.1+.18);o.connect(g).connect(AC.destination);o.start(t+i*.1);o.stop(t+i*.1+.2)})}catch(e){}}
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuf(a,seed){const r=rng(seed),b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+// ======== state ========
+let S={name:'',solved:{},free:{},tests:{},text:{}};
+try{const x=localStorage.getItem('fwh_fs1');if(x)S=Object.assign(S,JSON.parse(x))}catch(e){}
+const save=()=>{try{localStorage.setItem('fwh_fs1',JSON.stringify(S))}catch(e){}};
+const isSolved=k=>!!S.solved[k];
+function solve(k,quiet){if(!S.solved[k]){S.solved[k]=1;save();if(!quiet)beep(true);refreshProgress()}}// ======== answer matching ========
+function judge(val,ans){ // returns 'ok' | 'acc' (accents differ) | ''
+  if(rawn(val)===rawn(ans))return 'ok';
+  if(norm(val)===norm(ans)&&norm(val)!=='')return 'acc';return ''}
+function typed(inp,ans,onok,accepted=[]){ // instant check for an <input>
+  const all=[ans,...accepted];
+  const run=()=>{if(inp.disabled)return;const v=inp.value;if(!v){inp.className=inp.className.replace(/ ?(ok|no)/g,'');return}
+    for(const a of all){const j=judge(v,a);if(j){inp.value=a;inp.classList.remove('no');inp.classList.add('ok');inp.disabled=true;onok&&onok(j==='acc');return}}
+    const long=norm(v).length>=norm(ans).length;inp.classList.toggle('no',long)};
+  inp.addEventListener('input',run);inp.addEventListener('keydown',e=>{if(e.key==='Enter'){run();if(!inp.classList.contains('ok')){inp.classList.add('no');beep(false)}}});
+  return run}
+function showAns(inp,ans){inp.value=ans;inp.classList.remove('no');inp.classList.add('ok');inp.disabled=true}
+// ======== SECTION REGISTRY ========
+const SECS=[];const add=s=>SECS.push(s);
+const dots=(n)=>'_'.repeat(n);
+function toast(t){const x=$('#toast')||h('div',{id:'toast',style:'position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;z-index:60;display:none;max-width:90%'});if(!x.parentNode)document.body.append(x);x.textContent=t;x.style.display='block';clearTimeout(x._t);x._t=setTimeout(()=>x.style.display='none',2600)}
+function qrow(k,label,en,ans,accepted){const inp=h('input',{class:'t',autocomplete:'off',autocapitalize:'off',spellcheck:'false','aria-label':en||label});
+  typed(inp,ans,acc=>{solve(k);if(acc)toast('Check the accents: '+ans)},accepted||[]);if(isSolved(k))showAns(inp,ans);
+  return h('div',{class:'q'},h('div',null,h('span',{class:'lab'},label),en?h('span',{class:'en'},'  ('+en+')'):null),inp)}
+
+// ---- shared rule data
+var IRR=[["aller","ir-","j'irai","il ira","Nous irons au parc."],["avoir","aur-","j'aurai","il aura","Il y aura du monde."],["être","ser-","je serai","il sera","Ce sera magnifique."],["faire","fer-","je ferai","il fera","Il fera beau."],["pouvoir","pourr-","je pourrai","il pourra","On pourra y aller."],["voir","verr-","je verrai","il verra","Nous verrons le spectacle."],["venir","viendr-","je viendrai","il viendra","Tu viendras avec moi ?"],["vouloir","voudr-","je voudrai","il voudra","Elle voudra rester."],["savoir","saur-","je saurai","il saura","Je saurai la réponse."],["devoir","devr-","je devrai","il devra","Il devra payer."],["envoyer","enverr-","j'enverrai","il enverra","Je t'enverrai une carte."],["falloir","faudr-","","il faudra","Il faudra réserver."],["pleuvoir","pleuvr-","","il pleuvra","Il pleuvra demain."],["courir","courr-","je courrai","il courra","Il courra vite."],["recevoir","recevr-","je recevrai","il recevra","Je recevrai un colis."],["devenir","deviendr-","je deviendrai","il deviendra","Tu deviendras grand."]];
+var SPELL=[["acheter","achèter-","j'achèterai"],["lever (se)","lèver-","je me lèverai"],["appeler","appeller-","j'appellerai"],["jeter","jetter-","je jetterai"],["payer","paier- (or payer-)","je paierai"],["nettoyer","nettoier-","je nettoierai"],["essayer","essaier- (or essayer-)","j'essaierai"],["employer","emploier-","j'emploierai"]];
+var STEM={aller:"ir",avoir:"aur",être:"ser",faire:"fer",pouvoir:"pourr",voir:"verr",venir:"viendr",vouloir:"voudr",savoir:"saur",devoir:"devr",envoyer:"enverr",courir:"courr",recevoir:"recevr",devenir:"deviendr",acheter:"achèter",lever:"lèver",appeler:"appeller",jeter:"jetter",payer:"paier",nettoyer:"nettoier",essayer:"essaier",employer:"emploier"};
+var END=["ai","as","a","ons","ez","ont"];
+var PRO=["je","tu","il / elle / on","nous","vous","ils / elles"];
+function stemOf(v){if(STEM[v])return STEM[v];if(/re$/.test(v))return v.slice(0,-1);return v}
+function conj(v){var s=stemOf(v);return END.map(function(e,i){var f=s+e;if(i==0)return /^[aeiouhéèêàâîôû]/.test(f)?"j'"+f:"je "+f;return f})}
+var CONJV=["parler","finir","vendre","regarder","choisir","prendre","partir","écrire","boire","mettre","réussir","aller","être","avoir","faire","pouvoir","voir","venir","vouloir","savoir","devoir","envoyer","acheter","appeler","payer","nettoyer","jeter"];
+
+
+// ======== SECTIONS ========
+function renderRules(){
+  var rows=END.map(function(e,i){return '<tr><th>'+PRO[i]+'</th><td>chanter → chanter<span class="end">'+e+'</span></td><td>finir → finir<span class="end">'+e+'</span></td><td>vendre → vendr<span class="end">'+e+'</span></td></tr>'}).join("");
+  var opts=CONJV.map(function(v){return '<option>'+v+'</option>'}).join("");
+  return '<div class="card"><h2>Le futur simple : les règles</h2><p class="sub">Grade 9 · Unité 5 (p.74–79) · it will also be in the Term 1 grammar question</p>'+
+  '<h3>1. When do we use it?</h3><ul><li>Plans and events in the future: <span class="fr">L\'année prochaine, j\'irai en France.</span></li><li>Predictions: <span class="fr">Il fera beau demain.</span></li><li>Promises and offers: <span class="fr">Je t\'enverrai une carte postale.</span></li><li>The result part after <b>si + présent</b>: <span class="fr">Si tu viens, nous nous amuserons.</span></li></ul><p class="hint">Time words: demain · après-demain · la semaine prochaine · l\'année prochaine · cet été · dans deux ans · plus tard · bientôt · un jour</p>'+
+  '<h3>2. How do we form it?</h3><div class="note ok"><b>infinitive + endings</b> &nbsp; <span class="end">-ai · -as · -a · -ons · -ez · -ont</span> (they come from <i>avoir</i>: ai, as, a, (av)ons, (av)ez, ont)</div><ul><li><b>-er and -ir verbs:</b> keep the whole infinitive: <span class="fr">parler → je parlerai · finir → je finirai</span></li><li><b>-re verbs:</b> drop the final <b>-e</b>: <span class="fr">vendre → je vendrai · prendre → je prendrai</span></li></ul><div class="tblw"><table class="tbl"><tr><th></th><th>-er</th><th>-ir</th><th>-re</th></tr>'+rows+'</table></div>'+
+  '<h3>3. Try any verb</h3><div class="row"><select id="cv" style="font:inherit;padding:6px;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--ink)">'+opts+'</select></div><div class="tblw"><table class="tbl" id="ct" style="margin-top:8px"></table></div>'+
+  '<h3>4. Careful !</h3><ul><li><b>The stem always ends in r:</b> parler-, finir-, vendr-, ir-, ser-, fer-. Add the ending straight on: je parlerai, nous irons, tu feras. (Verbs like pouvoir, voir, envoyer, courir have rr: pourr-, verr-, enverr-, courr-.)</li><li><b>si + présent, never si + futur:</b> <span class="fr">S\'il fait beau, nous irons…</span> (not <span class="fr">s\'il fera</span>). Before il/ils: <b>s\'il</b>, <b>s\'ils</b>.</li><li><b>Negative:</b> <span class="fr">Je n\'irai pas · Il n\'y aura personne · Tu ne verras rien · Nous n\'irons jamais</span></li><li><b>With y:</b> y goes before the verb: <span class="fr">J\'y irai en train. Nous y mangerons.</span></li><li><b>Reflexive verbs:</b> <span class="fr">Je me lèverai · Nous nous amuserons.</span></li><li><b>Futur proche or simple?</b> Both are correct for the future. Futur proche (<i>je vais partir</i>) is spoken and near; futur simple (<i>je partirai</i>) is written and further away. Unit 4 uses the proche; Unit 5 uses the simple.</li></ul></div>'}
+function renderStems(){
+  var ir=IRR.map(function(r,i){return '<tr><td><b>'+r[0]+'</b></td><td class="stem"><span class="sv">'+r[1]+'</span></td><td>'+(r[2]||"—")+'</td><td>'+r[3]+'</td><td class="fr">'+r[4]+'</td></tr>'}).join("");
+  var sp=SPELL.map(function(r){return '<tr><td><b>'+r[0]+'</b></td><td class="stem">'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join("");
+  return '<div class="card"><h2>Les radicaux irréguliers</h2><p class="sub">Learn the stem. The endings never change: -ai, -as, -a, -ons, -ez, -ont.</p><div class="row"><button class="btn" id="hide">Hide the stems (test yourself)</button><button class="btn sec" id="showall">Show all</button></div><p class="hint">Tap a hidden stem to reveal it.</p><div class="tblw"><table class="tbl" style="margin-top:8px"><tr><th>Infinitive</th><th>Stem</th><th>je</th><th>il / elle</th><th>Example</th></tr>'+ir+'</table></div><div class="note">The first eight (aller, avoir, être, faire, pouvoir, voir, venir, vouloir) are the ones to know by heart. <b>Il y aura</b> = there will be. <b>Il faudra</b> = it will be necessary.</div>'+
+  '<h3>Regular, but the spelling changes</h3><div class="tblw"><table class="tbl"><tr><th>Infinitive</th><th>Stem</th><th>Example</th></tr>'+sp+'</table></div><p class="hint">Rule of thumb: verbs in -yer change y → i (payer is also written payerai); acheter / lever get è; appeler / jeter double the consonant.</p>'+
+  '<h3>Regular, but they look irregular</h3><p><span class="fr">prendre → je prendrai · mettre → je mettrai · écrire → j\'écrirai · lire → je lirai · boire → je boirai · dire → je dirai · vivre → je vivrai · suivre → je suivrai · partir → je partirai · sortir → je sortirai</span></p></div>'}
+
+function readSec(id,letter,title,sub,html,after){add({id,part:1,letter,title,total:1,render(el,api){
+  el.append(h('p',{class:'sub'},sub));const d=h('div',{html});el.append(d);if(after)after(d);
+  el.append(h('div',{class:'row',style:'margin-top:12px'},h('button',{class:'btn',onclick:()=>{solve(id+':1');api.refresh()}},isSolved(id+':1')?'✔ Read':'I have read it')))}})}
+readSec('R1','R1','Les règles','Read the rules, then try the verb box. Then press the button.',renderRules(),function(d){
+  var sel=d.querySelector('#cv'),ct=d.querySelector('#ct');var f=function(){ct.innerHTML='<tr><th>'+sel.value+'</th><th>futur simple</th></tr>'+conj(sel.value).map(function(x,i){return '<tr><td>'+PRO[i]+'</td><td>'+x+'</td></tr>'}).join('')};sel.onchange=f;f()});
+readSec('R2','R2','Les radicaux irréguliers','Learn the stems. Press “Hide the stems” to test yourself, then press the button.',renderStems(),function(d){
+  d.querySelector('#hide').onclick=function(){d.querySelectorAll('.sv').forEach(function(s){s.dataset.t=s.dataset.t||s.textContent;s.textContent='?';s.style.cursor='pointer';s.onclick=function(){s.textContent=s.dataset.t}})};
+  d.querySelector('#showall').onclick=function(){d.querySelectorAll('.sv').forEach(function(s){if(s.dataset.t)s.textContent=s.dataset.t})}});
+// ---- exercise data (same as the preview)
+function place(c,w,i){var a=w.slice(),p=(i*3+1)%(w.length+1);a.splice(p,0,c);return{o:a,a:p}}
+var EX=[];
+EX.push({id:"A",t:"Verbes réguliers",d:"Write the futur simple of the verb in brackets. Regular verbs only: infinitive + ending (drop the final -e of -re verbs).",kind:"fill",items:[
+["Je ",["regarderai"]," (regarder) le film."],["Tu ",["finiras"]," (finir) ton travail."],["Elle ",["visitera"]," (visiter) le parc."],["Nous ",["vendrons"]," (vendre) nos billets."],["Vous ",["choisirez"]," (choisir) un manège."],["Ils ",["passeront"]," (passer) la nuit à l'hôtel."],["J'",["attendrai"]," (attendre) mon ami."],["On ",["prendra"]," (prendre) le train."],["Tu ",["écriras"]," (écrire) une carte postale."],["Nous ",["jouerons"]," (jouer) au football."],["Vous ",["réussirez"]," (réussir) l'examen."],["Elles ",["répondront"]," (répondre) à l'e-mail."],["Je ",["partirai"]," (partir) à huit heures."],["Il ",["lira"]," (lire) un livre."],["Nous ",["boirons"]," (boire) du jus d'orange."]]});
+EX.push({id:"B",t:"Les radicaux irréguliers",d:"Irregular stems + the same endings. Write the futur simple.",kind:"fill",items:[
+["Je ",["irai"]," (aller) en France."],["Tu ",["seras"]," (être) content."],["Il ",["aura"]," (avoir) une chambre double."],["Nous ",["ferons"]," (faire) du sport."],["Vous ",["pourrez"]," (pouvoir) venir."],["Ils ",["verront"]," (voir) la mer."],["Je ",["viendrai"]," (venir) avec toi."],["Elle ",["voudra"]," (vouloir) un souvenir."],["Nous ",["saurons"]," (savoir) la réponse."],["Tu ",["devras"]," (devoir) payer."],["Il ",["enverra"]," (envoyer) un message."],["Ils ",["seront"]," (être) à l'heure."],["Je ",["ferai"]," (faire) mes devoirs."],["Vous ",["irez"]," (aller) au Futuroscope."],["Il y ",["aura"]," (avoir) du monde."],["Il ",["faudra"]," (falloir) réserver."],["Vous ",["viendrez"]," (venir) samedi."],["Ils ",["auront"]," (avoir) faim."],["Nous ",["enverrons"]," (envoyer) des photos."],["Tu ",["verras"]," (voir) le spectacle."]]});
+EX.push({id:"C",t:"Quel radical ?",d:"Choose the correct future stem.",kind:"mcq",items:(function(){var d=[["aller","ir-",["all-","aller-","aill-"]],["être","ser-",["ét-","etr-","soi-"]],["avoir","aur-",["av-","aurai-","ai-"]],["faire","fer-",["fais-","fair-","fass-"]],["pouvoir","pourr-",["pouv-","pouvr-","peux-"]],["voir","verr-",["voy-","voir-","vo-"]],["venir","viendr-",["ven-","venir-","vienn-"]],["vouloir","voudr-",["voul-","vouloir-","veul-"]],["savoir","saur-",["sav-","savr-","sach-"]],["envoyer","enverr-",["envoy-","envoyer-","envoi-"]],["devoir","devr-",["dev-","doiv-","devoir-"]],["falloir","faudr-",["fall-","faill-","fau-"]]];return d.map(function(x,i){var p=place(x[1],x[2],i);return{q:"Futur stem of “"+x[0]+"”",o:p.o,a:p.a}})})()});
+EX.push({id:"D",t:"Petits changements d'orthographe",d:"Some verbs change spelling before the future endings. Type the form.",kind:"fill",items:[
+["(acheter) J'",["achèterai"]," un souvenir."],["(se lever) Je me ",["lèverai"]," à six heures."],["(appeler) J'",["appellerai"]," mon ami."],["(jeter) Je ne ",["jetterai"]," pas le papier."],["(payer) Je ",["paierai","payerai"]," par carte."],["(nettoyer) Je ",["nettoierai"]," ma chambre."],["(essayer) J'",["essaierai","essayerai"]," le grand huit."],["(employer) J'",["emploierai"]," cette méthode."],["(acheter) Nous ",["achèterons"]," des billets."],["(appeler) Vous ",["appellerez"]," l'hôtel."]]});
+EX.push({id:"E",t:"Choisis la bonne forme",d:"Choose the correct futur simple form.",kind:"mcq",items:(function(){var d=[["Demain, nous ___ au parc d'attractions.","irons",["allerons","irions","allions"]],["L'année prochaine, j'___ quinze ans.","aurai",["avrai","aurais","avais"]],["Tu ___ le spectacle ce soir.","verras",["voiras","verrais","voyais"]],["Elles ___ à l'hôtel samedi.","seront",["seraient","étaient","sont"]],["Vous ___ une chambre double ?","réserverez",["réservez","réserverais","réservé"]],["Demain, il ___ beau.","fera",["fait","ferait","faira"]],["Je vous ___ une carte postale.","enverrai",["envoierai","envoyerai","enverrais"]],["Nous ___ venir avec toi.","pourrons",["pouvrons","pouvons","pourrions"]],["Il y ___ beaucoup de monde.","aura",["a","avait","aurait"]],["On ___ vers six heures.","finira",["finera","finit","finissait"]],["Samedi prochain, vous ___ libres ?","serez",["êtes","seriez","serrez"]],["Elle ___ la clé à la réception.","rendra",["rendera","rend","rendait"]]];return d.map(function(x,i){var p=place(x[1],x[2],i+2);return{q:x[0],o:p.o,a:p.a}})})()});
+EX.push({id:"F",t:"Quel temps ?",d:"Read the time word. Which tense is the verb?",kind:"mcq",items:(function(){var T=["présent","passé composé","futur proche","futur simple"];var d=[["Hier, nous avons visité le parc.",1],["Demain, je vais jouer au tennis.",2],["L'année prochaine, j'irai en France.",3],["En ce moment, il regarde un film.",0],["Ce soir, nous allons manger au restaurant.",2],["Dans dix ans, elle sera médecin.",3],["La semaine dernière, ils ont réservé une chambre.",1],["Chaque samedi, je joue au football.",0],["Cet été, nous partirons en Italie.",3],["Dans une minute, le film va commencer.",2]];return d.map(function(x,i){var w=T.filter(function(_,k){return k!=x[1]});var p=place(T[x[1]],w,i);return{q:x[0],o:p.o,a:p.a}})})()});
+EX.push({id:"G",t:"Si + présent → futur",d:"After si, use the présent. The result is in the futur simple.",kind:"fill",items:[
+["S'il ",["fait"]," (faire) beau demain, nous ",["irons"]," (aller) à la plage."],["Si tu ",["étudies"]," (étudier) bien, tu ",["réussiras"]," (réussir) l'examen."],["Si j'",["ai"]," (avoir) le temps, je ",["visiterai"]," (visiter) le Futuroscope."],["Si vous ",["venez"]," (venir) à Mumbai, vous ",["verrez"]," (voir) la mer."],["Si nous ",["partons"]," (partir) tôt, nous ",["serons"]," (être) à l'heure."],["Si elle ",["réserve"]," (réserver) une chambre, elle ",["paiera","payera"]," (payer) par carte."],["Si les enfants ",["finissent"]," (finir) leurs devoirs, ils ",["pourront"]," (pouvoir) jouer."],["Si on ",["prend"]," (prendre) le train, on ",["arrivera"]," (arriver) à midi."],["Si tu ",["fais"]," (faire) la queue, tu ",["monteras"]," (monter) sur le grand huit."],["S'il ",["pleut"]," (pleuvoir), nous ",["resterons"]," (rester) à l'hôtel."]]});
+EX.push({id:"H",t:"Phrases négatives",d:"Tap the words in the right order. The negative goes round the verb: ne … pas, jamais, plus, rien, personne.",kind:"order",items:["Je ne partirai pas en vacances.","Nous n'irons jamais en Chine.","Il n'y aura personne à l'hôtel.","Tu ne verras rien d'intéressant.","Elle ne sera plus à l'école demain.","Si tu viens, nous nous amuserons.","J'y irai en train samedi prochain.","Ils ne pourront pas venir avec nous."]});
+EX.push({id:"I",t:"Futur simple et pronom y",d:"Answer with y + the futur simple.",kind:"fill",items:[
+["Tu iras au Futuroscope ? Oui, j'y ",["irai"]," (aller) samedi."],["Vous resterez à l'hôtel ? Oui, nous y ",["resterons"]," (rester) deux nuits."],["Elle ira à Paris ? Oui, elle y ",["ira"]," (aller) en train."],["Ils mangeront au restaurant ? Oui, ils y ",["mangeront"]," (manger) à midi."],["Tu seras au parc demain ? Oui, j'y ",["serai"]," (être) à dix heures."],["Vous jouerez au stade ? Oui, nous y ",["jouerons"]," (jouer) le dimanche."],["Il viendra à la fête ? Oui, il y ",["viendra"]," (venir) avec nous."],["Ils feront du sport au club ? Oui, ils y ",["feront"]," (faire) du sport."]]});
+EX.push({id:"J",t:"Chasse aux erreurs",d:"There are 8 wrong futur simple forms. Tap each one.",kind:"hunt",text:"L'été prochain, je {partira|partirai} en vacances avec ma famille. Nous {allerons|irons} à Goa en avion. Mon père réservera une chambre dans un hôtel. Il y {aurra|aura} une grande piscine. || Mes cousins {viendrons|viendront} nous voir. Si j'{aurai|ai} le temps, je ferai une excursion. Ma mère {pouvera|pourra} venir avec nous. Je vous {envoyerai|enverrai} des cartes postales. || Nous {serez|serons} très contents et nous prendrons beaucoup de photos."});
+EX.push({id:"K",t:"Traduis en français",d:"Choose the correct French translation.",kind:"mcq",items:(function(){var d=[["We will visit the park tomorrow.","Nous visiterons le parc demain.",["Nous avons visité le parc demain.","Nous visiterions le parc demain.","Nous visiterai le parc demain."]],["She will have a room with a shower.","Elle aura une chambre avec douche.",["Elle avra une chambre avec douche.","Elle avait une chambre avec douche.","Elle aurait une chambre avec douche."]],["I will go there by train.","J'y irai en train.",["J'y allerai en train.","J'y suis allé en train.","Je l'irai en train."]],["They will be happy.","Ils seront contents.",["Ils serons contents.","Ils étaient contents.","Ils seraient contents."]],["You (pl.) will see the show.","Vous verrez le spectacle.",["Vous voirez le spectacle.","Vous verriez le spectacle.","Vous voyiez le spectacle."]],["If it rains, we will stay at the hotel.","S'il pleut, nous resterons à l'hôtel.",["S'il pleuvra, nous resterons à l'hôtel.","S'il pleuvait, nous resterons à l'hôtel.","Si il pleut, nous resterons à l'hôtel."]],["I will not have time.","Je n'aurai pas le temps.",["Je ne aurai pas le temps.","Je n'aurais pas le temps.","Je n'ai pas aurai le temps."]],["He will send a postcard.","Il enverra une carte postale.",["Il envoiera une carte postale.","Il envoyera une carte postale.","Il enverrait une carte postale."]]];return d.map(function(x,i){var p=place(x[1],x[2],i+1);return{q:x[0],o:p.o,a:p.a}})})()});
+EX.push({id:"L",t:"Mon week-end à Imagica",d:"Complete the text with the futur simple.",kind:"fill",para:true,items:[
+["Samedi prochain, mes amis et moi ",["irons"]," (aller) au parc d'attractions Imagica. Nous ",["prendrons"]," (prendre) le train à huit heures. Il y ",["aura"]," (avoir) beaucoup de monde, mais nous ",["ferons"]," (faire) la queue avec patience. Mon ami Rohan ",["montera"]," (monter) sur le grand huit ; moi, je ",["regarderai"]," (regarder) de loin ! À midi, nous ",["mangerons"]," (manger) des sandwichs. Nous nous ",["amuserons"]," (amuser) beaucoup. À six heures, mes parents ",["viendront"]," (venir) nous chercher. Ce ",["sera"]," (être) une journée inoubliable !"]]});
+EX.push({id:"M",t:"Mes vacances de rêve",d:"Complete the blog. One verb needs the présent (after si).",kind:"fill",para:true,items:[
+["L'été prochain, je ",["partirai"]," (partir) en vacances avec ma famille. Nous ",["irons"]," (aller) en Italie en avion. Mon père ",["réservera"]," (réserver) un hôtel près de la mer. Il y ",["aura"]," (avoir) une piscine et un restaurant. Le matin, je me ",["lèverai"]," (lever) tôt et je ",["ferai"]," (faire) de la natation. Ma sœur ",["achètera"]," (acheter) des souvenirs. Si le temps ",["est"]," (être) beau, nous ",["verrons"]," (voir) le coucher du soleil sur la plage. Je vous ",["enverrai"]," (envoyer) une carte postale. Vous ",["serez"]," (être) jaloux !"]]});
+
+function fillSec(e){var tot=0;e.items.forEach(function(it){it.forEach(function(p){if(Array.isArray(p))tot++})});
+ add({id:e.id,part:2,letter:e.id,title:e.t,total:tot,render(el){
+  el.append(h('p',{class:'sub'},e.d+' Answers turn green when right; accents are checked kindly.'));let n=0;const inputs=[];
+  e.items.forEach((it,i)=>{const row=h('div',{class:e.para?'gtxt':'q'});const wrap=e.para?h('div',{class:'p'}):row;if(!e.para)wrap.append(h('span',{class:'n'},(i+1)+' '));
+   it.forEach(p=>{if(typeof p==='string'){wrap.append(curl(p))}else{n++;const k=e.id+':'+n,a=p[0];
+     const inp=h('input',{class:'g',size:Math.max(8,a.length+1),autocomplete:'off',autocapitalize:'off',spellcheck:'false','aria-label':'answer '+n});
+     typed(inp,a,acc=>{solve(k);if(acc)toast('Right! Check the accents: '+a)},p.slice(1));if(isSolved(k))showAns(inp,a);inputs.push({inp,a});wrap.append(inp)}});
+   if(e.para)row.append(wrap);el.append(row)});
+  el.append(h('div',{class:'row',style:'margin-top:10px'},h('button',{class:'btn sec',onclick:()=>{const x=inputs.find(i=>!i.inp.disabled);if(x){x.inp.placeholder=x.a[0]+'…';x.inp.focus()}}},'Hint: first letter'),h('button',{class:'btn sec',onclick:()=>{inputs.forEach(x=>{if(!x.inp.disabled)showAns(x.inp,x.a)});beep(true)}},'Show all answers')))}})}
+function mcSec(e){add({id:e.id,part:2,letter:e.id,title:e.t,total:e.items.length,render(el){
+  el.append(h('p',{class:'sub'},e.d));
+  e.items.forEach((it,i)=>{const k=e.id+':'+(i+1);const row=h('div',{class:'q'},h('div',null,h('span',{class:'lab'},(i+1)+'  '+curl(it.q))),h('div',{class:'row'}));const r=row.lastChild;
+   it.o.forEach((o,j)=>{const b=h('button',{class:'opt'},curl(o));b.addEventListener('click',()=>{if(isSolved(k))return;if(j===it.a){b.classList.add('ok');r.querySelectorAll('.opt').forEach(x=>x.disabled=true);solve(k)}else{b.classList.add('no');beep(false);setTimeout(()=>b.classList.remove('no'),600)}});r.append(b);if(isSolved(k)&&j===it.a)b.classList.add('ok')});
+   if(isSolved(k))r.querySelectorAll('.opt').forEach(x=>x.disabled=true);el.append(row)})}})}
+function orderSec(e){add({id:e.id,part:2,letter:e.id,title:e.t,total:e.items.length,render(el){
+  el.append(h('p',{class:'sub'},e.d+' Tap a word to put it in the line; tap it again to take it out.'));
+  e.items.forEach((sen,i)=>{const k=e.id+':'+(i+1),target=curl(sen),words=target.split(' ');let pool=shuf(words.map((w,x)=>({w,x})),i*7+3),ans=[];if(pool.map(t=>t.w).join(' ')===target)pool.reverse();
+   const row=h('div',{class:'q'},h('span',{class:'n'},(i+1)+' ')),A=h('div',{class:'ans'}),P=h('div');row.append(A,P);
+   const draw=()=>{A.textContent='';P.textContent='';A.classList.remove('ok');
+    if(isSolved(k)){words.forEach(w=>A.append(h('span',{class:'tile',style:'cursor:default'},w)));A.classList.add('ok');return}
+    ans.forEach(t=>A.append(h('button',{class:'tile',onclick:()=>{ans=ans.filter(z=>z!==t);pool.push(t);draw()}},t.w)));
+    pool.forEach(t=>P.append(h('button',{class:'tile',style:'opacity:.85',onclick:()=>{pool=pool.filter(z=>z!==t);ans.push(t);draw();if(!pool.length){if(ans.map(z=>z.w).join(' ')===target){solve(k);draw()}else{beep(false);toast('Not quite. Tap a word to move it.')}}}},t.w)))};
+   draw();el.append(row)})}})}
+var HUNT_PARAS=[];
+
+
+const BYID={};EX.forEach(function(e){BYID[e.id]=e});
+function reg(id){var e=BYID[id];if(e.kind==='fill')fillSec(e);else if(e.kind==='mcq')mcSec(e);else if(e.kind==='order')orderSec(e)}
+'A B C D E F G H I'.split(' ').forEach(reg);
+HUNT_PARAS=BYID.J.text.split('||').map(function(p){return p.trim().replace(/\{([^|}]+)\|([^}]+)\}/g,'[[$1|$2]]')});
+// ---- D error hunt
+const ERRP=HUNT_PARAS;
+add({id:'J',part:2,letter:'J',title:'Chasse aux erreurs',total:8,render(el,api){
+  el.append(h('p',{class:'sub'},'There are 8 wrong futur simple forms in the three paragraphs. Tap a word you think is wrong. If you are right, type the correction.'));let n=0;
+  ERRP.forEach((p,pi)=>{const box=h('div',{class:'errp'});const fixes=h('div');
+    const parts=p.split(/(\[\[[^\]]+\]\])/).filter(Boolean);
+    parts.forEach(seg=>{const m=seg.match(/^\[\[([^|]+)\|([^\]]+)\]\]$/);
+      if(m){n++;const k=`J:${n}`;const sp=h('span',{class:'w'},m[1]);box.append(sp,' ');
+        const open=()=>{if(sp._o)return;sp._o=1;sp.classList.add('found');const inp=h('input',{class:'t',style:'max-width:260px',autocomplete:'off',autocapitalize:'off',spellcheck:'false','aria-label':'correction for '+m[1]});
+          typed(inp,m[2],()=>{solve(k);sp.classList.remove('found');sp.classList.add('fix')});
+          fixes.append(h('div',{class:'row',style:'margin:4px 0'},h('b',null,m[1]+'  →'),inp));
+          if(isSolved(k)){showAns(inp,m[2]);sp.classList.remove('found');sp.classList.add('fix')}else inp.focus()};
+        sp.addEventListener('click',open);if(isSolved(k))open()}
+      else seg.split(/(\s+)/).forEach(w=>{if(!w.trim()){box.append(w);return}const sp=h('span',{class:'w'},w);sp.addEventListener('click',()=>{sp.classList.add('miss');beep(false);setTimeout(()=>sp.classList.remove('miss'),700)});box.append(sp)})});
+    el.append(h('h3',null,'Paragraphe '+(pi+1)),box,fixes)})}});
+'K L M'.split(' ').forEach(reg);
+// ---- E crossword
+const CW={"w": 18, "h": 16, "grid": [["", "", "", "", "", "", "", "", "V", "", "", "P", "", "", "", "", "", ""], ["", "", "", "", "", "", "", "", "E", "", "", "A", "", "V", "", "", "", ""], ["", "", "", "", "", "", "", "E", "N", "V", "E", "R", "R", "A", "I", "", "", ""], ["", "", "", "", "", "", "A", "", "D", "", "", "T", "", "C", "", "", "", "P"], ["", "", "", "", "F", "A", "U", "D", "R", "A", "", "I", "R", "A", "I", "", "", "R"], ["", "", "", "", "", "", "R", "", "A", "", "", "R", "", "N", "", "", "", "O"], ["", "", "D", "E", "V", "R", "O", "N", "S", "", "", "E", "", "C", "", "", "", "C"], ["", "", "", "", "I", "", "N", "", "", "", "", "Z", "", "E", "", "", "", "H"], ["", "", "", "", "E", "", "S", "", "", "", "", "", "", "S", "A", "U", "R", "A"], ["F", "E", "R", "O", "N", "T", "", "", "", "S", "", "", "B", "", "", "", "", "I"], ["", "", "", "", "D", "", "", "", "D", "E", "M", "A", "I", "N", "", "P", "", "N"], ["", "", "V", "E", "R", "R", "A", "S", "", "R", "", "", "E", "", "", "O", "", "E"], ["", "", "", "", "A", "", "", "E", "", "O", "", "", "N", "", "", "U", "", ""], ["", "", "", "F", "I", "N", "I", "R", "O", "N", "S", "", "T", "", "", "R", "", ""], ["", "", "", "", "", "", "", "E", "", "T", "", "V", "O", "U", "D", "R", "E", "Z"], ["", "", "", "", "", "", "", "Z", "", "", "", "", "T", "", "", "A", "", ""]], "num": {"0,8": 1, "0,11": 2, "1,13": 3, "2,7": 4, "3,6": 5, "3,17": 6, "4,4": 7, "4,11": 8, "6,2": 9, "6,4": 10, "8,13": 11, "9,0": 12, "9,9": 13, "9,12": 14, "10,8": 15, "10,15": 16, "11,2": 17, "11,7": 18, "13,3": 19, "14,11": 20}, "words": [{"n": 4, "d": "A", "r": 2, "c": 7, "len": 8, "clue": "I will send", "a": "ENVERRAI"}, {"n": 7, "d": "A", "r": 4, "c": 4, "len": 6, "clue": "it will be necessary", "a": "FAUDRA"}, {"n": 8, "d": "A", "r": 4, "c": 11, "len": 4, "clue": "I will go", "a": "IRAI"}, {"n": 9, "d": "A", "r": 6, "c": 2, "len": 7, "clue": "we will have to", "a": "DEVRONS"}, {"n": 11, "d": "A", "r": 8, "c": 13, "len": 5, "clue": "he will know", "a": "SAURA"}, {"n": 12, "d": "A", "r": 9, "c": 0, "len": 6, "clue": "they will do", "a": "FERONT"}, {"n": 15, "d": "A", "r": 10, "c": 8, "len": 6, "clue": "tomorrow", "a": "DEMAIN"}, {"n": 17, "d": "A", "r": 11, "c": 2, "len": 6, "clue": "you will see", "a": "VERRAS"}, {"n": 19, "d": "A", "r": 13, "c": 3, "len": 8, "clue": "we will finish", "a": "FINIRONS"}, {"n": 20, "d": "A", "r": 14, "c": 11, "len": 7, "clue": "you (pl.) will want", "a": "VOUDREZ"}, {"n": 1, "d": "D", "r": 0, "c": 8, "len": 7, "clue": "you will sell", "a": "VENDRAS"}, {"n": 2, "d": "D", "r": 0, "c": 11, "len": 8, "clue": "you (pl.) will leave", "a": "PARTIREZ"}, {"n": 3, "d": "D", "r": 1, "c": 13, "len": 8, "clue": "holidays", "a": "VACANCES"}, {"n": 5, "d": "D", "r": 3, "c": 6, "len": 6, "clue": "we will have", "a": "AURONS"}, {"n": 6, "d": "D", "r": 3, "c": 17, "len": 9, "clue": "next (la semaine ...)", "a": "PROCHAINE"}, {"n": 10, "d": "D", "r": 6, "c": 4, "len": 8, "clue": "I will come", "a": "VIENDRAI"}, {"n": 13, "d": "D", "r": 9, "c": 9, "len": 6, "clue": "they will be", "a": "SERONT"}, {"n": 14, "d": "D", "r": 9, "c": 12, "len": 7, "clue": "soon", "a": "BIENTOT"}, {"n": 16, "d": "D", "r": 10, "c": 15, "len": 6, "clue": "she will be able to", "a": "POURRA"}, {"n": 18, "d": "D", "r": 11, "c": 7, "len": 5, "clue": "you (pl.) will be", "a": "SEREZ"}]};
+add({id:'N',part:2,letter:'N',title:'Mots croisés',total:CW.words.length,render(el,api){
+  el.append(h('p',{class:'sub'},'Read the English clues and type the futur simple forms. Ignore accents (é = E). A finished word turns green.'));
+  const wrap=h('div',{class:'cwwrap'}),grid=h('div',{class:'cw',style:`grid-template-columns:repeat(${CW.w},36px)`});const cells={};let dir='A';
+  for(let r=0;r<CW.h;r++)for(let c=0;c<CW.w;c++){const ch=CW.grid[r][c];if(!ch){grid.append(h('div'));continue}
+    const inp=h('input',{maxlength:1,autocomplete:'off',autocapitalize:'characters',spellcheck:'false','aria-label':`row ${r+1} column ${c+1}`});cells[r+','+c]=inp;
+    const nm=CW.num[r+','+c];const cell=h('div',{class:'c'},inp,nm?h('i',null,nm):null);grid.append(cell);
+    inp.addEventListener('focus',()=>{const hasA=cells[r+','+(c+1)]||CW.grid[r][c+1],hasD=CW.grid[r+1]&&CW.grid[r+1][c];if(dir==='A'&&!(CW.grid[r][c+1]||CW.grid[r][c-1]))dir='D';if(dir==='D'&&!((CW.grid[r+1]&&CW.grid[r+1][c])||(CW.grid[r-1]&&CW.grid[r-1][c])))dir='A'});
+    inp.addEventListener('click',()=>{const a=CW.grid[r][c+1]||CW.grid[r][c-1],d=(CW.grid[r+1]&&CW.grid[r+1][c])||(CW.grid[r-1]&&CW.grid[r-1][c]);if(a&&d)dir=dir==='A'?'D':'A';inp.select()});
+    inp.addEventListener('input',()=>{inp.value=norm(inp.value).toUpperCase().slice(-1);if(inp.value){const nr=dir==='A'?r:r+1,nc=dir==='A'?c+1:c;const nx=cells[nr+','+nc];if(nx)nx.focus()}check()});
+    inp.addEventListener('keydown',e=>{const mv={ArrowRight:[0,1],ArrowLeft:[0,-1],ArrowDown:[1,0],ArrowUp:[-1,0]}[e.key];if(mv){const nx=cells[(r+mv[0])+','+(c+mv[1])];if(nx){nx.focus();e.preventDefault()}}
+      if(e.key==='Backspace'&&!inp.value){const nx=cells[(dir==='A'?r:r-1)+','+(dir==='A'?c-1:c)];if(nx){nx.focus()}}})}
+  wrap.append(grid);el.append(wrap);
+  const ul={A:h('ul',{class:'clues'}),D:h('ul',{class:'clues'})};const li={};
+  CW.words.forEach((w,i)=>{const x=h('li',{onclick:()=>{dir=w.d;cells[w.r+','+w.c].focus()}},h('b',null,w.n+'. '),w.clue+' ',h('span',{class:'hint'},'('+w.len+')'));li[i]=x;ul[w.d].append(x)});
+  el.append(h('h3',null,'Across →'),ul.A,h('h3',null,'Down ↓'),ul.D);
+  function check(){CW.words.forEach((w,i)=>{let s='';const cs=[];for(let k=0;k<w.len;k++){const key=(w.r+(w.d==='D'?k:0))+','+(w.c+(w.d==='A'?k:0));cs.push(cells[key]);s+=cells[key].value}
+      if(s===w.a){cs.forEach(x=>x.classList.add('ok'));li[i].classList.add('ok');if(!isSolved('N:'+i)){solve('N:'+i)}}else{li[i].classList.remove('ok')}});
+    CW.words.forEach((w,i)=>{if(!isSolved('N:'+i)){}});}
+  CW.words.forEach((w,i)=>{if(isSolved('N:'+i)){for(let k=0;k<w.len;k++){const key=(w.r+(w.d==='D'?k:0))+','+(w.c+(w.d==='A'?k:0));cells[key].value=w.a[k]}}});check();
+  el.append(h('div',{class:'row',style:'margin-top:10px'},h('button',{class:'btn sec',onclick:()=>{CW.words.forEach((w,i)=>{for(let k=0;k<w.len;k++){const key=(w.r+(w.d==='D'?k:0))+','+(w.c+(w.d==='A'?k:0));cells[key].value=w.a[k]}});check();beep(true)}},'Show the solution')))}});
+// ---- P dictation
+const DI=["Demain, nous irons au parc d'attractions.","Je ferai du sport et je verrai mes amis.","Si tu viens, nous nous amuserons.","Il y aura beaucoup de monde samedi.","Vous pourrez réserver une chambre à l'hôtel.","Ils n'iront jamais en Chine."];
+add({id:'O',part:2,letter:'O',title:'Dictée',total:6,render(el){
+  el.append(h('p',{class:'sub'},'Press Listen, then type what you hear. You can listen as many times as you like. Accents are checked kindly.'));
+  const ok=!!window.speechSynthesis;if(!ok)el.append(h('div',{class:'note'},'Your browser has no voice. Ask your teacher to read the sentences, or use the text below each line.'));
+  DI.forEach((s,i)=>{const q=qrow('O:'+(i+1),'Sentence '+(i+1),null,curl(s));const lb=h('button',{class:'btn sec',style:'margin-right:8px',onclick:()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang='fr-FR';u.rate=.8;speechSynthesis.speak(u)}catch(e){}}},'Listen');q.insertBefore(lb,q.lastChild);el.append(q)})}});
+// ======== TESTS ========
+const SP="L’été prochain, ma famille et moi {1} (partir) en France. Nous {2} (prendre) le train à Paris. Mon père {3} (réserver) une chambre dans un hôtel. Il y {4} (avoir) une piscine. Le matin, je {5} (faire) du sport et ma sœur {6} (prendre) des photos. Si le temps {7} (être) beau, nous {8} (aller) au Futuroscope. Nous {9} (essayer) beaucoup de manèges et nous nous {10} (amuser) bien !";
+const SPA=['partirons','prendrons','réservera','aura','ferai','prendra','est','irons','essaierons','amuserons'];
+const SPACC={9:['essayerons']};
+const T=[
+{id:'T1',title:'Test 1 · Les formes',mins:12,items:[
+ ...[["Nous (choisir)","choisirons"],["Tu (vendre)","vendras"],["Elles (danser)","danseront"],["Vous (finir)","finirez"],["Je (prendre)","prendrai"],["Il (aller)","ira"],["Nous (être)","serons"],["Vous (avoir)","aurez"],["Ils (faire)","feront"],["Tu (pouvoir)","pourras"],["Je (voir)","verrai"],["Elle (venir)","viendra"]].map(x=>({k:'type',q:x[0]+' → ',a:x[1],acc:[],h:'Futur simple: type only the verb'})),
+ ...[["Futur stem of “devoir”",['devr-','doiv-','dev-','devoir-'],'devr-'],["Demain, il ___ beau. (faire)",['fera','fait','ferait','faira'],'fera'],["Nous ___ au parc. (aller)",['irons','allerons','irions','allions'],'irons'],["J’___ une carte. (envoyer)",['enverrai','envoyerai','envoierai','enverrais'],'enverrai'],["Je ___ à six heures. (se lever)",['me lèverai','me leverai','me lèvrai','me levrai'],'me lèverai'],["Elle ___ la réponse. (savoir)",['saura','sauvra','savera','savra'],'saura'],["Vous ___ contents. (être)",['serez','êtes','serrez','seriez'],'serez'],["Tu ___ la queue. (faire)",['feras','fairas','ferais','fais'],'feras']].map(x=>({k:'mc',q:x[0],o:x[1],a:x[2],h:'Choose'}))]},
+{id:'T2',title:'Test 2 · Phrases et temps',mins:15,items:[
+ ...[["Hier, nous avons visité le musée.",'PC'],["Demain, je vais jouer au tennis.",'FP'],["L’année prochaine, j’irai en France.",'FS'],["En ce moment, il regarde la télévision.",'P'],["Dans dix ans, elle sera médecin.",'FS']].map(x=>({k:'mc',q:x[0],o:['P','PC','FP','FS'],a:x[1],h:'Tense: P présent, PC passé composé, FP futur proche, FS futur simple'})),
+ ...[["Je partira demain.","partirai"],["Nous allerons au parc.","irons"],["Il y aurra du monde.","aura"],["Ils viendrons samedi.","viendront"],["Vous serons à l’heure.","serez"]].map(x=>({k:'type',q:x[0],a:x[1],acc:[],h:'Type the corrected verb'})),
+ ...[["S’il fait beau, nous ___ (aller) à la plage.","irons"],["Si j’ai le temps, je ___ (visiter) le musée.","visiterai"],["Si tu étudies, tu ___ (réussir).","réussiras"],["Si vous ___ (venir), nous irons au parc.","venez"],["S’il ___ (pleuvoir), nous resterons à l’hôtel.","pleut"]].map(x=>({k:'type',q:x[0],a:x[1],acc:[],h:'Si + présent → futur: type the verb'})),
+ ...[["ne nous verrons rien","Nous ne verrons rien."],["là demain elle sera soir","Elle sera là demain soir."],["jamais ne seras tu en retard","Tu ne seras jamais en retard."],["auront ils chance beaucoup de","Ils auront beaucoup de chance."],["irons au nous cinéma demain","Demain, nous irons au cinéma."]].map((x,i)=>({k:'type',q:shuf(x[0].split(' '),90+i).join('  /  '),a:x[1],acc:i===1?['Demain soir, elle sera là.']:i===4?['Nous irons au cinéma demain.']:[],h:'Put the words in order'}))]},
+{id:'T3',title:'Test 3 · Mon texte',mins:20,passage:SP,items:[...SPA.map((a,i)=>({k:'gap',n:i+1,a,acc:SPACC[i+1]||[]})),
+ ...[["Vous irez au parc ? Oui, nous y ___ (aller) demain.","irons"],["Elle sera au stade ? Oui, elle y ___ (être) à dix heures.","sera"],["Tu mangeras au restaurant ? Oui, j’y ___ (manger) à midi.","mangerai"],["Ils viendront à la fête ? Oui, ils y ___ (venir) avec moi.","viendront"],["Vous resterez à l’hôtel ? Oui, nous y ___ (rester) trois nuits.","resterons"]].map(x=>({k:'type',q:x[0],a:x[1],acc:[],h:'Pronom y + futur simple: type the verb'})),
+ ...[["We will see the show.","Nous verrons le spectacle.",['On verra le spectacle.']],["I will not go.","Je n’irai pas."],["They will be at the hotel.","Ils seront à l’hôtel."],["You will have time.","Tu auras le temps.",['Vous aurez le temps.']],["He will send a message.","Il enverra un message."]].map(x=>({k:'type',q:x[0],a:x[1],acc:x[2]||[],h:'Translate into French'}))]}
+];
+
+T.forEach(t=>{t.items.forEach(i=>{if(i.a){i.a=curl(i.a);i.acc=(i.acc||[]).map(curl);if(i.q&&i.k!=='mc')i.q=curl(i.q)}else if(i.q)i.q=curl(i.q)});t.max=t.items.reduce((s,i)=>s+(i.marks||1),0)});
+const TA={},TS={};let strikes=0,runT=null,timerI=null;
+const practiceTotal=()=>SECS.reduce((s,x)=>s+(x.optional?0:x.total),0);
+const secCount=s=>Object.keys(S.solved).filter(k=>k.startsWith(s.id+':')).length;
+const secDone=s=>!!s.optional||secCount(s)>=s.total;
+const practiceDone=()=>SECS.every(secDone);
+const preview=()=>$('#prev').checked;
+const canOpen=i=>preview()||SECS.slice(0,i).every(secDone);
+const firstOpen=()=>{const j=SECS.findIndex(x=>!secDone(x));return j<0?SECS.length-1:j};
+const testUnlocked=i=>preview()||(i===0?practiceDone():!!(S.tests[T[i-1].id]&&S.tests[T[i-1].id].submitted));
+function mark(t,ans){let sc=0;const det=t.items.map((it,i)=>{const v=(ans[i]||'').trim();if(it.k==='free')return{ok:null,v};
+  let ok=false,acc=false;if(it.k==='mc')ok=v===it.a;else for(const a of [it.a,...it.acc]){const j=judge(v,a);if(j){ok=true;acc=j==='acc';break}}if(ok)sc++;return{ok,acc,v}});return{sc,det}}
+function submitTest(t,why){if(S.tests[t.id]&&S.tests[t.id].submitted)return;clearInterval(timerI);runT=null;const ans=TA[t.id]||S.tests[t.id]?.ans||{};const m=mark(t,ans);
+  S.tests[t.id]={submitted:1,score:m.sc,max:t.max,auto:t.items.some(i=>i.k==='free')?t.max-t.items.filter(i=>i.k==='free').reduce((s,i)=>s+i.marks,0):t.max,ans,det:m.det,why:why||'',strikes,at:new Date().toLocaleString()};save();renderMain()}
+function fmt(sec){return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')}
+function renderTests(el){
+  el.append(h('div',{class:'card'},h('h2',null,'Tests'),h('p',{class:'sub'},'Each test has 20 marks, one attempt, no hints and no green ticks while you write. Test 1 opens when the whole Practice is finished. Each next test opens after you submit the one before.')));
+  T.forEach((t,i)=>{const r=S.tests[t.id],open=testUnlocked(i);const b=h('div',{class:'card'+(open?'':' lock')});
+    b.append(h('div',{class:'row'},h('h2',{style:'margin:0;flex:1'},t.title),r&&r.submitted?h('span',{class:'badge g'},'Done · '+r.score+'/'+r.auto+(r.auto<r.max?' + teacher':'')):open?h('span',{class:'badge t'},'Open'):h('span',{class:'badge'},'Locked')));
+    b.append(h('p',{class:'sub'},t.max+' marks · about '+t.mins+' minutes'+(open||r?'':' · '+(i===0?'finish the Practice to unlock':'submit '+T[i-1].title.split(' · ')[0]+' to unlock'))));
+    if(open||r)b.append(h('button',{class:'btn',onclick:()=>{S.view='T:'+t.id;save();renderMain()}},r&&r.submitted?'See my result':'Open'));el.append(b)})}
+function renderTest(el,t){
+  const r=S.tests[t.id];el.append(h('button',{class:'btn sec',onclick:()=>{S.view='';save();renderMain()}},'← All tests'));
+  if(r&&r.submitted)return renderResult(el,t,r);
+  if(!runT||runT.id!==t.id){
+    if(r&&r.started){submitTest(t,'The page was closed during the test');return}
+    el.append(h('div',{class:'card'},h('h2',null,t.title),h('ul',null,h('li',null,t.max+' marks, about '+t.mins+' minutes.'),h('li',null,'One attempt. No hints, no green ticks while you work.'),h('li',null,'Stay on this page. If you leave it twice the test is submitted automatically.'),h('li',null,'When you submit you see your marks and the right answers, then a correction round.')),
+      h('button',{class:'btn',onclick:()=>{if(!testUnlocked(T.indexOf(t)))return;S.tests[t.id]={started:1,ans:{}};save();TA[t.id]={};strikes=0;runT=t;const t0=Date.now();timerI=setInterval(()=>{const e=$('#tm');if(e)e.textContent=fmt(Math.floor((Date.now()-t0)/1000))},1000);renderMain()}},'Start the test')));return}
+  const ans=TA[t.id];const sv=(i,v)=>{ans[i]=v;S.tests[t.id].ans=ans;save()};
+  el.append(h('div',{class:'row'},h('h2',{style:'flex:1;margin:0'},t.title),h('div',{class:'badge t',id:'tm'},'0:00')));
+  let n=0;
+  if(t.passage){const d=h('div',{class:'gtxt'},h('div',{class:'p'}));t.passage.split(/(\{\d+\})/).forEach(s=>{const m=s.match(/\{(\d+)\}/);if(!m){d.firstChild.append(s);return}const i=+m[1]-1;const inp=h('input',{class:'g',size:10,autocomplete:'off',autocapitalize:'off',spellcheck:'false','aria-label':'gap '+(i+1),value:ans[i]||''});inp.addEventListener('input',()=>sv(i,inp.value));d.firstChild.append(h('span',{class:'n'},i+1),' ',inp)});el.append(d)}
+  t.items.forEach((it,i)=>{if(it.k==='gap')return;n++;const row=h('div',{class:'q'},h('div',null,h('span',{class:'lab'},n+'  '+it.q),h('span',{class:'hint'},it.h?'  ('+it.h+')':'')));
+    if(it.k==='type'){const inp=h('input',{class:'t',autocomplete:'off',autocapitalize:'off',spellcheck:'false',value:ans[i]||'','aria-label':'answer '+n});inp.addEventListener('input',()=>sv(i,inp.value));row.append(inp)}
+    if(it.k==='mc'){const r=h('div',{class:'row'});it.o.forEach(o=>{const b=h('button',{class:'opt'+(ans[i]===o?' sel':''),style:ans[i]===o?'border-color:var(--orange);box-shadow:0 0 0 2px var(--orange)':''},o);b.addEventListener('click',()=>{sv(i,o);r.querySelectorAll('.opt').forEach(x=>{x.style.cssText='';});b.style.cssText='border-color:var(--orange);box-shadow:0 0 0 2px var(--orange)'});r.append(b)});row.append(r)}
+    if(it.k==='free'){const ta=h('textarea',{class:'t',rows:8,value:ans[i]||''});ta.value=ans[i]||'';const wc=h('div',{class:'badge'},'0 words');const cnt=()=>wc.textContent=ta.value.trim().split(/\s+/).filter(Boolean).length+' words';ta.addEventListener('input',()=>{sv(i,ta.value);cnt()});cnt();row.append(ta,wc,h('div',{class:'hint'},'Marked by your teacher ('+it.marks+' marks).'))}
+    el.append(row)});
+  el.append(h('div',{class:'row',style:'margin:14px 0'},h('button',{class:'btn',onclick:()=>{$('#modT').textContent='Submit the test?';$('#modB').textContent='You cannot change your answers after this.';$('#mod').classList.add('on');$('#modOk').onclick=()=>{$('#mod').classList.remove('on');submitTest(t)}}},'Submit my test')))}
+function renderResult(el,t,r){
+  el.append(h('div',{class:'card'},h('h2',null,t.title),h('div',{class:'big'},r.score+' / '+r.auto),h('p',{class:'sub'},(r.auto<r.max?'Automatic marks. Your written e-mail ('+(r.max-r.auto)+' marks) will be marked by your teacher. ':'')+(r.why?'Note: '+r.why+'. ':'')+'Now study the red items and do the correction round.')));
+  const wrong=[];let n=0;t.items.forEach((it,i)=>{if(it.k==='gap'&&!t.passage)return;const d=r.det[i];n++;
+    if(it.k==='free'){el.append(h('div',{class:'q'},h('span',{class:'lab'},'Your e-mail'),h('div',{class:'pre'},d.v||'(empty)')));return}
+    if(d.ok){el.append(h('div',{class:'q'},h('span',{class:'badge g'},'✔'),' '+(it.q||'Gap '+it.n)+'  →  '+d.v+(d.acc?'   (check the accents: '+it.a+')':'')));}
+    else{wrong.push(it);el.append(h('div',{class:'q',style:'border-left:5px solid var(--badb,#c0392b);padding-left:8px'},h('b',null,(it.q||'Gap '+it.n)),h('div',null,'You wrote: '+(d.v||'(nothing)')),h('div',{class:'hint'},'Right answer: '+it.a)))}});
+  if(wrong.length){el.append(h('h3',null,'Correction round'),h('p',{class:'sub'},'Retype each right answer from memory (not marked).'));wrong.forEach((it,i)=>{const inp=h('input',{class:'t',autocomplete:'off',autocapitalize:'off',spellcheck:'false','aria-label':'correction '+(i+1)});typed(inp,it.a,()=>{},it.acc);el.append(h('div',{class:'q'},h('span',{class:'lab'},(it.q||'Gap '+it.n)),inp))})}
+  const T2=T[T.indexOf(t)+1];if(T2)el.append(h('div',{class:'note',style:'margin-top:12px'},T2.title+' is now open.'),h('button',{class:'btn',onclick:()=>{S.view='T:'+T2.id;save();renderMain()}},'Go to '+T2.title.split(' · ')[0]))}
+// leaving the page during a test
+function strike(){if(!runT)return;strikes++;if(strikes>=2){submitTest(runT,'You left the page twice, so the test was submitted');return}
+  $('#modT').textContent='Stay on the test page';$('#modB').textContent='You left the page. If it happens again the test is submitted automatically.';$('#mod').classList.add('on');$('#modOk').onclick=()=>$('#mod').classList.remove('on')}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)strike()});
+// ======== ENGINE ========
+let tab='P';
+function pct(){let d=0;SECS.forEach(s=>{if(!s.optional)d+=Math.min(secCount(s),s.total)});return Math.round(100*d/practiceTotal())}
+function refreshProgress(){const nb=$('#nextBtn');if(nb){const i=Math.min(S.cur||0,SECS.length-1);nb.disabled=i===SECS.length-1||!(preview()||secDone(SECS[i]));}
+  document.querySelectorAll('.chip[data-i]').forEach(c=>{const i=+c.dataset.i,lk=!canOpen(i);c.classList.toggle('lock',lk);c.setAttribute('aria-disabled',lk)});const b=$('#pbar');if(b){b.style.width=pct()+'%';$('#ptxt').textContent=pct()+'% of the practice done'}document.querySelectorAll('.chip[data-i]').forEach(c=>c.classList.toggle('done',secDone(SECS[+c.dataset.i])))}
+function renderPractice(el){
+  el.append(h('div',{class:'card'},h('h2',null,'Le futur simple'),h('p',{class:'sub'},'Learn the rules and the irregular stems, then practise step by step. Green means correct. When every section is done, the tests open.'),h('div',{class:'bar'},h('i',{id:'pbar'})),h('div',{id:'ptxt',class:'hint'})));
+  const g=h('div',{class:'grid'});let last=0;
+  SECS.forEach((s,i)=>{if(s.part!==last){last=s.part;g.append(h('div',{class:'part',style:'grid-column:1/-1'},s.part===1?'Part 1 · Learn (rules and stems)':'Part 2 · Practise (A–O)'))}
+    g.append(h('button',{class:'chip'+(S.cur===i?' cur':'')+(secDone(s)?' done':''),'data-i':i,onclick:()=>{if(!canOpen(i)){toast('Finish the earlier exercises first. Next one: '+SECS[firstOpen()].letter+' · '+SECS[firstOpen()].title);beep(false);return}S.cur=i;save();renderMain();window.scrollTo(0,0)}},h('b',null,s.letter),h('span',null,s.title)))});
+  el.append(h('details',{class:'card',open:S.open?true:null,ontoggle:e=>{S.open=e.target.open;save()}},h('summary',{style:'cursor:pointer;font-weight:700;color:var(--navy)'},'All sections (tap to choose)'),g));
+  if(!canOpen(Math.min(S.cur||0,SECS.length-1)))S.cur=firstOpen();
+  const i=Math.min(S.cur||0,SECS.length-1),s=SECS[i];const box=h('div',{class:'card',style:'margin-top:12px'});
+  box.append(h('div',{class:'row'},h('h2',{style:'flex:1;margin:0'},s.letter+' · '+s.title),h('span',{class:'badge'},Math.min(secCount(s),s.total)+' / '+s.total)));
+  const api={refresh:()=>renderMain()};s.render(box,api);
+  if(!secDone(s)&&!preview())box.append(h('div',{class:'note',style:'margin-top:12px'},'Finish every item in this exercise to unlock the next one.'));
+  box.append(h('div',{class:'row',style:'margin-top:16px;justify-content:space-between'},h('button',{class:'btn sec',disabled:i===0,onclick:()=>{S.cur=i-1;save();renderMain();window.scrollTo(0,0)}},'← Previous'),h('button',{class:'btn',id:'nextBtn',disabled:i===SECS.length-1||!(preview()||secDone(s)),onclick:()=>{S.cur=i+1;save();renderMain();window.scrollTo(0,0)}},'Next →')));
+  el.append(box);
+  if(practiceDone())el.append(h('div',{class:'card'},h('h2',null,'Practice finished!'),h('p',null,'Test 1 is now open.'),h('button',{class:'btn',onclick:()=>{tab='T';renderMain()}},'Go to the tests')));
+  el.append(reportCard());refreshProgress()}
+const RID='g9fr-futur-simple';
+function reportText(){const L=['Le futur simple · report','Name: '+(S.name||'(no name)'),'Practice: '+pct()+'%'];SECS.forEach(s=>L.push('  '+s.letter+' '+s.title+': '+Math.min(secCount(s),s.total)+'/'+s.total));
+  T.forEach(t=>{const r=S.tests[t.id];L.push(t.title+': '+(r&&r.submitted?r.score+'/'+r.max+(r.why?' ['+r.why+']':''):'not done'))});return L.join('\n')}
+function reportCard(){const pre=h('div',{class:'pre',style:'display:none'});
+  const msg=h('div',{class:'note',style:'margin-top:10px'}),btn=h('button',{class:'btn',style:'background:#17804f'},'📤 Send my scores to Sir');
+  const show=(at)=>{msg.textContent=at?'✔ Sent on '+new Date(at).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'. Press again any time to send your newest scores.':'Press the green button to send your practice and test scores to your teacher (you need to be signed in with your student login).';btn.textContent=at?'📤 Send my scores again':'📤 Send my scores to Sir'};show(0);
+  fetch('/api/student/resource-submit?rid='+RID,{credentials:'same-origin'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.submitted)show(j.at)}).catch(()=>{});
+  btn.addEventListener('click',async()=>{btn.disabled=true;try{const tests=T.filter(t=>S.tests[t.id]&&S.tests[t.id].submitted).map(t=>({l:'Test '+t.id.slice(1),s:S.tests[t.id].score+'/'+S.tests[t.id].max}));
+    const r=await fetch('/api/student/resource-submit',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({rid:RID,email:'',plan:[],practice:pct(),tests})});
+    if(r.status===401){toast('Please sign in with your student login to send your scores.');beep(false)}else if(!r.ok){const j=await r.json().catch(()=>({}));toast(j.error||'Could not send. Try again.');beep(false)}else{const j=await r.json();show(j.at);beep(true);toast('Scores sent. Well done!')}}catch(e){toast('No connection. Try again in a moment.');beep(false)}btn.disabled=false});
+  return h('div',{class:'card'},h('h2',null,'Send to your teacher'),h('p',{class:'sub'},'Your scores go to your teacher. If you cannot sign in, press Copy report and paste it into WhatsApp.'),btn,msg,
+  h('div',{class:'row',style:'margin-top:10px'},h('button',{class:'btn sec',onclick:()=>{const txt=reportText();pre.textContent=txt;pre.style.display='block';try{navigator.clipboard.writeText(txt).then(()=>toast('Copied!'),()=>{})}catch(e){}}},'Copy report')),pre)}
+function renderMain(){const el=$('#main');el.textContent='';$('#tabP').setAttribute('aria-selected',tab==='P');$('#tabT').setAttribute('aria-selected',tab==='T');
+  if(tab==='P')renderPractice(el);else{const v=S.view||'';const t=v.startsWith('T:')&&T.find(x=>x.id===v.slice(2));if(t&&testUnlocked(T.indexOf(t)))renderTest(el,t);else renderTests(el)}}
+$('#tabP').onclick=()=>{if(runT)return;tab='P';renderMain()};$('#tabT').onclick=()=>{tab='T';renderMain()};
+$('#prev').addEventListener('change',renderMain);
+$('#nm').value=S.name||'';$('#nm').addEventListener('input',e=>{S.name=e.target.value;save()});
+renderMain();
+</script>
+</body></html>

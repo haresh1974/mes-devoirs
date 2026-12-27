@@ -1327,7 +1327,7 @@ app.post('/api/student/resource-submit', studentOnly(async (req, res) => {
     practice: Math.max(0, Math.min(100, parseInt(b.practice, 10) || 0)),
     tests: (Array.isArray(b.tests) ? b.tests : []).slice(0, 6).map((t) => ({ l: clean(t && t.l, 60), s: clean(t && t.s, 30) }))
   };
-  if (data.email.split(/\s+/).filter(Boolean).length < 10) return res.status(400).json({ error: 'Write your e-mail first.' });
+  if (!r.scored && data.email.split(/\s+/).filter(Boolean).length < 10) return res.status(400).json({ error: 'Write your e-mail first.' });
   const t = now();
   const had = await db.get('SELECT submitted_at FROM resource_subs WHERE student_id = ? AND rid = ?', [req.student.id, r.id]);
   if (had) await db.run('UPDATE resource_subs SET data = ?, updated_at = ? WHERE student_id = ? AND rid = ?', [JSON.stringify(data), t, req.student.id, r.id]);
@@ -1358,7 +1358,7 @@ app.get('/api/teacher/resource-subs', teacherOnly(async (req, res) => {
       return { id: s.id, name: s.name, at: x ? x.updated_at : null, first: x ? x.submitted_at : null, data: d };
     }) });
   }
-  res.json({ title: r.title, classes: out });
+  res.json({ title: r.title, scored: !!r.scored, classes: out });
 }));
 /* ---------- written work sent for correction (essays, letters, translations, dialogues) ---------- */
 app.post('/api/student/writing-submit', studentOnly(async (req, res) => {

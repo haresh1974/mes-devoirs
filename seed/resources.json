@@ -10858,6 +10858,20 @@
     "access": "open"
   },
   {
+    "id": "g9fr-futur-simple",
+    "handin": true,
+    "scored": true,
+    "title": "Le futur simple (rules, irregular stems, exercises)",
+    "desc": "Everything for the futur simple: the rules, the endings, the irregular stems and spelling changes. Thirteen exercise sets (A–M), a crossword and a dictation on the stems, and three short tests that unlock in order. Your scores can be sent to Sir at the end.",
+    "group": "Grade 9_Final_Revision: Le futur simple",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/grade-9-futur-simple/",
+    "access": "open"
+  },
+  {
     "id": "g6v-bibliotheque",
     "title": "Une visite à la bibliothèque",
     "desc": "Chapter 8 revision: library vocabulary, common questions and est-ce que. Flashcards, spelling, dictation, matching, unscrambling and picture quizzes.",
