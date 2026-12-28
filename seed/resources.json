@@ -10966,6 +10966,19 @@
     "added": "2026-12-24"
   },
   {
+    "id": "bp-themes",
+    "title": "Most repeated themes and 2027 predictions",
+    "desc": "Essays, letters and dialogues that came back most often in 28 board papers, with mind maps, practice dialogues and a guide to what to practise first for 2027.",
+    "group": "Board papers (ICSE): Most repeated themes",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/board-papers/themes/",
+    "access": "open",
+    "added": "2026-12-28"
+  },
+  {
     "id": "bp-icse-2026",
     "title": "ICSE 2026 board paper: solve the whole paper",
     "desc": "The ICSE specimen paper of 80 marks. Essay and picture, letter, reading with answer key, grammar with every mistake explained, translations and dialogue.",
