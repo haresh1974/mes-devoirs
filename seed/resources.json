@@ -11822,6 +11822,45 @@
     "added": "2026-12-30"
   },
   {
+    "id": "sp-school-69",
+    "title": "School paper 69: First Term Exam 14 Oct 2026 (paper S): solve the whole paper",
+    "desc": "A school ICSE pre-board paper of 80 marks. Essay and picture, letter, reading, grammar with the reason for every answer, translations and dialogue. Draft answers, not yet checked by Haresh Sir.",
+    "group": "School pre-boards (ICSE): School paper 69",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/school-papers/school-69/",
+    "access": "open",
+    "added": "2026-12-30"
+  },
+  {
+    "id": "sp-school-70",
+    "title": "School paper 70: First Term Exam 2026-27 (paper T): solve the whole paper",
+    "desc": "A school ICSE pre-board paper of 80 marks. Essay and picture, letter, reading, grammar with the reason for every answer, translations and dialogue. Draft answers, not yet checked by Haresh Sir.",
+    "group": "School pre-boards (ICSE): School paper 70",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/school-papers/school-70/",
+    "access": "open",
+    "added": "2026-12-30"
+  },
+  {
+    "id": "sp-school-71",
+    "title": "School paper 71: Mock Prelim (paper U): solve the whole paper",
+    "desc": "A school ICSE pre-board paper of 80 marks. Essay and picture, letter, reading, grammar with the reason for every answer, translations and dialogue. Draft answers, not yet checked by Haresh Sir.",
+    "group": "School pre-boards (ICSE): School paper 71",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/school-papers/school-71/",
+    "access": "open",
+    "added": "2026-12-30"
+  },
+  {
     "id": "tr-fe-envir",
     "title": "Une journée pour la planète",
     "desc": "A school environment day: planting trees, cleaning the ground, recycling and a film.",
