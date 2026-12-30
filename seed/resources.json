@@ -11068,6 +11068,19 @@
     "added": "2026-12-30"
   },
   {
+    "id": "sp-school-11",
+    "title": "School paper 11: Pasteur et l’enfant mordu: solve the whole paper",
+    "desc": "A school ICSE pre-board paper of 80 marks. Essay and picture, letter, reading, grammar with the reason for every answer, translations and dialogue. Draft answers, not yet checked by Haresh Sir.",
+    "group": "School pre-boards (ICSE): School paper 11",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/school-papers/school-11/",
+    "access": "open",
+    "added": "2026-12-30"
+  },
+  {
     "id": "tr-fe-envir",
     "title": "Une journée pour la planète",
     "desc": "A school environment day: planting trees, cleaning the ground, recycling and a film.",
