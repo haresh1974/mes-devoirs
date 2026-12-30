@@ -11159,6 +11159,45 @@
     "added": "2026-12-30"
   },
   {
+    "id": "sp-school-18",
+    "title": "School paper 18: La télé tue la famille: solve the whole paper",
+    "desc": "A school ICSE pre-board paper of 80 marks. Essay and picture, letter, reading, grammar with the reason for every answer, translations and dialogue. Draft answers, not yet checked by Haresh Sir.",
+    "group": "School pre-boards (ICSE): School paper 18",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/school-papers/school-18/",
+    "access": "open",
+    "added": "2026-12-30"
+  },
+  {
+    "id": "sp-school-19",
+    "title": "School paper 19: Une grande fête pour 50 000 enfants: solve the whole paper",
+    "desc": "A school ICSE pre-board paper of 80 marks. Essay and picture, letter, reading, grammar with the reason for every answer, translations and dialogue. Draft answers, not yet checked by Haresh Sir.",
+    "group": "School pre-boards (ICSE): School paper 19",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/school-papers/school-19/",
+    "access": "open",
+    "added": "2026-12-30"
+  },
+  {
+    "id": "sp-school-20",
+    "title": "School paper 20: Ma nouvelle vie: solve the whole paper",
+    "desc": "A school ICSE pre-board paper of 80 marks. Essay and picture, letter, reading, grammar with the reason for every answer, translations and dialogue. Draft answers, not yet checked by Haresh Sir.",
+    "group": "School pre-boards (ICSE): School paper 20",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/school-papers/school-20/",
+    "access": "open",
+    "added": "2026-12-30"
+  },
+  {
     "id": "tr-fe-envir",
     "title": "Une journée pour la planète",
     "desc": "A school environment day: planting trees, cleaning the ground, recycling and a film.",
