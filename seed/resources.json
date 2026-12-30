@@ -14556,5 +14556,57 @@
     "url": "/resources/translation-fr-en/#pr13",
     "access": "open",
     "added": "2026-12-26"
+  },
+  {
+    "id": "wr-t03-une-personne-un-livre-ou-un-film-qui-ma-marque-v",
+    "title": "Vocabulary map",
+    "desc": "Words and verbs by idea, with a sentence for every word. Quick revision.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/une-personne-un-livre-ou-un-film-qui-ma-marque/vocab-map/",
+    "access": "open",
+    "topic": "Une personne, un livre ou un film qui m’a marqué(e)"
+  },
+  {
+    "id": "wr-t03-une-personne-un-livre-ou-un-film-qui-ma-marque-f",
+    "title": "Full guide map",
+    "desc": "The whole worksheet as a mind map: plan, rules, WAGOLLs, toolboxes, the model essay and the glossary.",
+    "group": "ICSE writing: 3. Leisure & Hobbies",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t03-leisure-hobbies/une-personne-un-livre-ou-un-film-qui-ma-marque/full-guide-map/",
+    "access": "open",
+    "topic": "Une personne, un livre ou un film qui m’a marqué(e)"
+  },
+  {
+    "id": "wr-t01-donner-des-conseils-a-un-e-ami-e-v",
+    "title": "Vocabulary map",
+    "desc": "Words and verbs by idea, with a sentence for every word. Quick revision.",
+    "group": "ICSE writing: 1. Family, Friends & Relationships",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t01-family-friends-relationships/donner-des-conseils-a-un-e-ami-e/vocab-map/",
+    "access": "open",
+    "topic": "Donner des conseils à un(e) ami(e)"
+  },
+  {
+    "id": "wr-t01-donner-des-conseils-a-un-e-ami-e-f",
+    "title": "Full guide map",
+    "desc": "The whole worksheet as a mind map: plan, rules, WAGOLLs, toolboxes, the model essay and the glossary.",
+    "group": "ICSE writing: 1. Family, Friends & Relationships",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/t01-family-friends-relationships/donner-des-conseils-a-un-e-ami-e/full-guide-map/",
+    "access": "open",
+    "topic": "Donner des conseils à un(e) ami(e)"
   }
 ]
