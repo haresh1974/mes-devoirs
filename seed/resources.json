@@ -15180,5 +15180,18 @@
     "url": "/resources/icse-writing/t01-family-friends-relationships/donner-des-conseils-a-un-e-ami-e/full-guide-map/",
     "access": "open",
     "topic": "Donner des conseils à un(e) ami(e)"
+  },
+  {
+    "id": "wr-samples-letter-format",
+    "title": "Sample essays and formal-letter format",
+    "desc": "A formal-letter layout with a full model and the 10-mark scheme, plus four short sample essays (modern Indian woman, big-city problems, reading, hobbies).",
+    "group": "ICSE writing: 12. Miscellaneous",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/icse-writing/samples-and-letter-format/",
+    "access": "open",
+    "added": "2026-12-30"
   }
 ]
