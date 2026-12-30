@@ -11705,6 +11705,84 @@
     "added": "2026-12-30"
   },
   {
+    "id": "sp-school-60",
+    "title": "School paper 60: Prelim 8 Jan 2025 (paper J): solve the whole paper",
+    "desc": "A school ICSE pre-board paper of 80 marks. Essay and picture, letter, reading, grammar with the reason for every answer, translations and dialogue. Draft answers, not yet checked by Haresh Sir.",
+    "group": "School pre-boards (ICSE): School paper 60",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/school-papers/school-60/",
+    "access": "open",
+    "added": "2026-12-30"
+  },
+  {
+    "id": "sp-school-61",
+    "title": "School paper 61: Prelim 2023-24 (paper K, Eiffel Tower passage): solve the whole paper",
+    "desc": "A school ICSE pre-board paper of 80 marks. Essay and picture, letter, reading, grammar with the reason for every answer, translations and dialogue. Draft answers, not yet checked by Haresh Sir.",
+    "group": "School pre-boards (ICSE): School paper 61",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/school-papers/school-61/",
+    "access": "open",
+    "added": "2026-12-30"
+  },
+  {
+    "id": "sp-school-62",
+    "title": "School paper 62: Prelim 12 Jan 2024 (paper L): solve the whole paper",
+    "desc": "A school ICSE pre-board paper of 80 marks. Essay and picture, letter, reading, grammar with the reason for every answer, translations and dialogue. Draft answers, not yet checked by Haresh Sir.",
+    "group": "School pre-boards (ICSE): School paper 62",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/school-papers/school-62/",
+    "access": "open",
+    "added": "2026-12-30"
+  },
+  {
+    "id": "sp-school-63",
+    "title": "School paper 63: Prelim 19 Dec 2023 (paper M): solve the whole paper",
+    "desc": "A school ICSE pre-board paper of 80 marks. Essay and picture, letter, reading, grammar with the reason for every answer, translations and dialogue. Draft answers, not yet checked by Haresh Sir.",
+    "group": "School pre-boards (ICSE): School paper 63",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/school-papers/school-63/",
+    "access": "open",
+    "added": "2026-12-30"
+  },
+  {
+    "id": "sp-school-64",
+    "title": "School paper 64: Pre-board 1, 2024-25 (paper N): solve the whole paper",
+    "desc": "A school ICSE pre-board paper of 80 marks. Essay and picture, letter, reading, grammar with the reason for every answer, translations and dialogue. Draft answers, not yet checked by Haresh Sir.",
+    "group": "School pre-boards (ICSE): School paper 64",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/school-papers/school-64/",
+    "access": "open",
+    "added": "2026-12-30"
+  },
+  {
+    "id": "sp-school-65",
+    "title": "School paper 65: Prelim 2022-23 (paper O): solve the whole paper",
+    "desc": "A school ICSE pre-board paper of 80 marks. Essay and picture, letter, reading, grammar with the reason for every answer, translations and dialogue. Draft answers, not yet checked by Haresh Sir.",
+    "group": "School pre-boards (ICSE): School paper 65",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/school-papers/school-65/",
+    "access": "open",
+    "added": "2026-12-30"
+  },
+  {
     "id": "tr-fe-envir",
     "title": "Une journée pour la planète",
     "desc": "A school environment day: planting trees, cleaning the ground, recycling and a film.",
