@@ -10938,6 +10938,71 @@
     "added": "2026-12-24"
   },
   {
+    "id": "sp-school-1",
+    "title": "School paper 1: Le guide Michelin: solve the whole paper",
+    "desc": "A school ICSE pre-board paper of 80 marks. Essay and picture, letter, reading, grammar with the reason for every answer, translations and dialogue. Draft answers, not yet checked by Haresh Sir.",
+    "group": "School pre-boards (ICSE): School paper 1",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/school-papers/school-1/",
+    "access": "open",
+    "added": "2026-12-30"
+  },
+  {
+    "id": "sp-school-2",
+    "title": "School paper 2: Les Jeux olympiques de Paris (skate): solve the whole paper",
+    "desc": "A school ICSE pre-board paper of 80 marks. Essay and picture, letter, reading, grammar with the reason for every answer, translations and dialogue. Draft answers, not yet checked by Haresh Sir.",
+    "group": "School pre-boards (ICSE): School paper 2",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/school-papers/school-2/",
+    "access": "open",
+    "added": "2026-12-30"
+  },
+  {
+    "id": "sp-school-3",
+    "title": "School paper 3: Une pluie d’argent: solve the whole paper",
+    "desc": "A school ICSE pre-board paper of 80 marks. Essay and picture, letter, reading, grammar with the reason for every answer, translations and dialogue. Draft answers, not yet checked by Haresh Sir.",
+    "group": "School pre-boards (ICSE): School paper 3",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/school-papers/school-3/",
+    "access": "open",
+    "added": "2026-12-30"
+  },
+  {
+    "id": "sp-school-4",
+    "title": "School paper 4: Être étudiant en France: solve the whole paper",
+    "desc": "A school ICSE pre-board paper of 80 marks. Essay and picture, letter, reading, grammar with the reason for every answer, translations and dialogue. Draft answers, not yet checked by Haresh Sir.",
+    "group": "School pre-boards (ICSE): School paper 4",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/school-papers/school-4/",
+    "access": "open",
+    "added": "2026-12-30"
+  },
+  {
+    "id": "sp-school-5",
+    "title": "School paper 5: Le cidre de glace du Québec: solve the whole paper",
+    "desc": "A school ICSE pre-board paper of 80 marks. Essay and picture, letter, reading, grammar with the reason for every answer, translations and dialogue. Draft answers, not yet checked by Haresh Sir.",
+    "group": "School pre-boards (ICSE): School paper 5",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/school-papers/school-5/",
+    "access": "open",
+    "added": "2026-12-30"
+  },
+  {
     "id": "tr-fe-envir",
     "title": "Une journée pour la planète",
     "desc": "A school environment day: planting trees, cleaning the ground, recycling and a film.",
