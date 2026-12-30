@@ -10886,6 +10886,19 @@
     "access": "open"
   },
   {
+    "id": "g9fr-nouvelle-ecole",
+    "handin": true,
+    "title": "Ma nouvelle école (e-mail à un cousin / une cousine)",
+    "desc": "Write an e-mail to your cousin about your new school: why you moved, how you find it, what you like and dislike, and a comparison with your old school using the imparfait. Full practice pack (A–T, vocabulary, crossword, dictation) and three short tests that unlock in order. Hand in your e-mail to Sir at the end.",
+    "group": "Grade 9_Final_Revision: Ma nouvelle école",
+    "skill": "Writing",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/grade-9-nouvelle-ecole/",
+    "access": "open"
+  },
+  {
     "id": "g6v-bibliotheque",
     "title": "Une visite à la bibliothèque",
     "desc": "Chapter 8 revision: library vocabulary, common questions and est-ce que. Flashcards, spelling, dictation, matching, unscrambling and picture quizzes.",
