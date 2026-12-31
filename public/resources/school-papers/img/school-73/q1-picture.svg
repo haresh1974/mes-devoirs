@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="A girl reading a book while sitting on a huge pile of books">
+<rect width="640" height="480" fill="#eef3f8"/>
+<rect x="0" y="400" width="640" height="80" fill="#d9c9a8"/>
+<rect x="40" y="60" width="150" height="190" rx="6" fill="#c9d6e3"/>
+<rect x="52" y="74" width="126" height="16" rx="3" fill="#8aa3bd"/><rect x="52" y="110" width="126" height="16" rx="3" fill="#a9bdd1"/><rect x="52" y="146" width="126" height="16" rx="3" fill="#8aa3bd"/><rect x="52" y="182" width="126" height="16" rx="3" fill="#a9bdd1"/>
+<circle cx="560" cy="80" r="34" fill="#ffe9a8"/>
+<!-- pile of books -->
+<g stroke="#00000022" stroke-width="2">
+<rect x="150" y="372" width="340" height="38" rx="5" fill="#c0392b"/>
+<rect x="170" y="336" width="300" height="36" rx="5" fill="#2e86c1"/>
+<rect x="140" y="302" width="330" height="34" rx="5" fill="#27ae60"/>
+<rect x="185" y="268" width="270" height="34" rx="5" fill="#f1c40f"/>
+<rect x="165" y="236" width="300" height="32" rx="5" fill="#8e44ad"/>
+<rect x="205" y="206" width="230" height="30" rx="5" fill="#e67e22"/>
+</g>
+<g fill="#fff" opacity=".75"><rect x="160" y="384" width="320" height="6" rx="3"/><rect x="180" y="348" width="280" height="6" rx="3"/><rect x="150" y="313" width="310" height="6" rx="3"/><rect x="195" y="279" width="250" height="6" rx="3"/><rect x="175" y="246" width="280" height="6" rx="3"/><rect x="215" y="216" width="210" height="6" rx="3"/></g>
+<!-- books on floor -->
+<rect x="500" y="392" width="100" height="22" rx="4" fill="#16a085" stroke="#00000022" stroke-width="2"/>
+<rect x="510" y="370" width="84" height="22" rx="4" fill="#d35400" stroke="#00000022" stroke-width="2"/>
+<rect x="30" y="388" width="110" height="24" rx="4" fill="#34495e" stroke="#00000022" stroke-width="2"/>
+<!-- girl -->
+<path d="M270 206 q-8-60 40-70 q48 0 50 70z" fill="#e84a7f"/>
+<rect x="282" y="196" width="26" height="14" rx="6" fill="#2c3e50"/><rect x="332" y="196" width="26" height="14" rx="6" fill="#2c3e50"/>
+<circle cx="320" cy="104" r="34" fill="#f5cba7"/>
+<path d="M284 100 q4-44 40-42 q38 2 34 44 q-10-22-34-22 q-26 0-40 20z" fill="#3b2a20"/>
+<path d="M352 84 q40 6 30 46 q-4-28-26-32z" fill="#3b2a20"/>
+<circle cx="308" cy="108" r="3" fill="#333"/><circle cx="332" cy="108" r="3" fill="#333"/>
+<path d="M312 122 q8 6 16 0" stroke="#a04040" stroke-width="3" fill="none" stroke-linecap="round"/>
+<!-- open book -->
+<path d="M270 170 l50 10 l50-10 v46 l-50 10 l-50-10z" fill="#fff" stroke="#555" stroke-width="2"/>
+<path d="M320 180 v46" stroke="#555" stroke-width="2"/>
+<g stroke="#999" stroke-width="2"><path d="M280 184 l32 7M280 194 l32 7M280 204 l32 7M328 191 l32-7M328 201 l32-7M328 211 l32-7"/></g>
+<path d="M290 150 q-14 20 -2 36M350 150 q14 20 2 36" stroke="#e84a7f" stroke-width="14" fill="none" stroke-linecap="round"/>
+<circle cx="288" cy="188" r="9" fill="#f5cba7"/><circle cx="352" cy="188" r="9" fill="#f5cba7"/>
+</svg>
