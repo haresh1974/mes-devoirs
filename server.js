@@ -824,9 +824,28 @@ app.get('/api/teacher/practice', teacherOnly(async (req, res) => {
   });
   res.json({ classes, students: out });
 }));
+/* every vocab list the teacher has set as homework is also open for free practice (level "class") */
+async function hwLessons(req) {
+  let tid = null;
+  if (req.student) { const c = await db.get('SELECT teacher_id FROM classes WHERE id = ?', [req.student.class_id]); tid = c && c.teacher_id; }
+  else if (req.teacher) tid = req.teacher.id;
+  if (!tid) return [];
+  const rows = await db.all('SELECT h.id,h.title,h.topic,h.folder,h.items,h.created FROM homework h JOIN classes c ON c.id = h.class_id WHERE c.teacher_id = ? ORDER BY h.created DESC', [tid]);
+  const seen = new Set(), out = [];
+  for (const h of rows) {
+    let items = []; try { items = JSON.parse(h.items); } catch (e) { items = []; }
+    items = items.filter((x) => x && x.fr && x.en).map((x) => ({ fr: String(x.fr), en: String(x.en) }));
+    if (items.length < 2) continue;
+    const sig = h.title + '|' + items.length + '|' + items[0].fr; // the same list set for two classes shows once
+    if (seen.has(sig)) continue; seen.add(sig);
+    out.push({ id: 'hw-' + h.id, kind: 'vocab', level: 'class', title: h.title, topic: (h.folder && h.folder.trim()) || h.topic || 'Class homework', items, verbs: [] });
+  }
+  return out;
+}
 app.get('/api/student/practice', practiceUser(async (req, res) => {
   const rows = await db.all('SELECT id,kind,level,title,topic,items,verbs FROM lessons ORDER BY sort');
-  res.json({ tts: ttsOn(), lessons: rows.map((r) => ({ id: r.id, kind: r.kind, level: r.level, title: r.title, topic: r.topic, n: JSON.parse(r.items).length + JSON.parse(r.verbs).length * 6 })) });
+  const mine = await hwLessons(req);
+  res.json({ tts: ttsOn(), lessons: rows.map((r) => ({ id: r.id, kind: r.kind, level: r.level, title: r.title, topic: r.topic, n: JSON.parse(r.items).length + JSON.parse(r.verbs).length * 6 })).concat(mine.map((l) => ({ id: l.id, kind: l.kind, level: l.level, title: l.title, topic: l.topic, n: l.items.length }))) });
 }));
 app.get('/api/student/practice/verbs', practiceUser(async (req, res) => {
   const rows = await db.all("SELECT verbs FROM lessons WHERE kind = 'verb' ORDER BY sort");
@@ -838,8 +857,10 @@ app.get('/api/student/practice/verbs', practiceUser(async (req, res) => {
 app.get('/api/student/practice/lessons', practiceUser(async (req, res) => {
   const ids = String(req.query.ids || '').split(',').map((x) => x.trim()).filter(Boolean).slice(0, 3);
   if (!ids.length) return res.json({ tts: ttsOn(), lessons: [] });
-  const rows = await db.all('SELECT * FROM lessons WHERE id IN (' + inList(ids) + ')', ids);
-  res.json({ tts: ttsOn(), lessons: rows.map((r) => ({ id: r.id, kind: r.kind, level: r.level, title: r.title, items: JSON.parse(r.items), verbs: JSON.parse(r.verbs) })) });
+  const rows = await db.all('SELECT * FROM lessons WHERE id IN (' + inList(ids.filter((i) => !i.startsWith('hw-'))) + ')', ids.filter((i) => !i.startsWith('hw-')));
+  let out = rows.map((r) => ({ id: r.id, kind: r.kind, level: r.level, title: r.title, items: JSON.parse(r.items), verbs: JSON.parse(r.verbs) }));
+  if (ids.some((i) => i.startsWith('hw-'))) { const mine = await hwLessons(req); out = out.concat(mine.filter((l) => ids.includes(l.id))); }
+  res.json({ tts: ttsOn(), lessons: ids.map((i) => out.find((l) => l.id === i)).filter(Boolean) });
 }));
 app.post('/api/student/practice/result', practiceUser(async (req, res) => {
   if (!req.student) return res.json({ ok: true });

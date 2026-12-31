@@ -1,5 +1,5 @@
 /* Keeps the app opening when the connection is poor. Pages and scripts always try the network first. */
-const CACHE = 'fwh-v1';
+const CACHE = 'fwh-v2';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(
   caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())
