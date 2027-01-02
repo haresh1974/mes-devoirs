@@ -121,3 +121,6 @@ body{padding-bottom:0}body:has(#accbar.on){padding-bottom:130px}
 .hnav{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:8px}.hnav a{background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:5px 12px;font-weight:600;font-size:.85rem;text-decoration:none}.hnav a:hover,.hnav a:focus-visible{background:rgba(255,255,255,.28)}
 
 .nextlink{margin:14px 0 4px}.nextlink a.btn{display:inline-block;text-decoration:none}
+.startbtn{display:block;text-align:center;text-decoration:none;color:#fff;font-size:1.1rem;line-height:1.35;padding:14px 18px;margin:0 0 14px;border-radius:14px;background:var(--blue)}
+.startbtn small{display:block;font-weight:600;font-size:.88rem;opacity:.9;margin-top:2px}
+.startbtn:hover{filter:brightness(1.08)}
