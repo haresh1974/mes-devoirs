@@ -124,3 +124,5 @@ body{padding-bottom:0}body:has(#accbar.on){padding-bottom:130px}
 .startbtn{display:block;text-align:center;text-decoration:none;color:#fff;font-size:1.1rem;line-height:1.35;padding:14px 18px;margin:0 0 14px;border-radius:14px;background:var(--blue)}
 .startbtn small{display:block;font-weight:600;font-size:.88rem;opacity:.9;margin-top:2px}
 .startbtn:hover{filter:brightness(1.08)}
+.qwref{margin:12px 0 0}.qwref summary{cursor:pointer;font-weight:800;color:var(--blue);padding:6px 0}
+.qwref .tw{overflow-x:auto}.qwref table{border-collapse:collapse;width:100%;font-size:.95rem}.qwref td,.qwref th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.qwref th{background:var(--blue2,#e4ebfb)}.qwref ul{padding-left:18px;margin:10px 0 0}.qwref li{margin:4px 0}
