@@ -103,3 +103,5 @@ body{padding-bottom:0}body:has(#accbar.on){padding-bottom:130px}
 .gt>p,.gt>.tw,.gt>.rule{margin-left:12px;margin-right:12px}
 .gt>p:first-of-type{margin-top:10px}
 .gt>*:last-child{margin-bottom:12px}
+
+.gap.live{border-color:var(--ok);background:var(--okbg);color:var(--ok);font-weight:700}

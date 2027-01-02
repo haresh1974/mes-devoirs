@@ -145,7 +145,11 @@ function bind(){
     var o=e.target.closest('.opt');if(o){var sibs=o.parentNode.querySelectorAll('.opt');for(var i=0;i<sibs.length;i++)sibs[i].classList.remove('sel');o.classList.add('sel')}
     document.getElementById('msg').textContent='';
   };
-  app.oninput=function(){document.getElementById('msg').textContent=''};
+  app.oninput=function(e){document.getElementById('msg').textContent='';
+    var el=e&&e.target;if(G.live&&el&&el.classList&&el.classList.contains('gap')&&!el.disabled){
+      var id=(el.dataset.u||'').split('.'),it=G.sets[cur].items[+id[0]],a=it&&(it.t==='write'?it.ans:it.blanks&&it.blanks[+id[1]]&&it.blanks[+id[1]].ans),v=norm(el.value),ok=false;
+      if(a&&v)for(var q=0;q<a.length;q++)if(norm(a[q])===v)ok=true;
+      el.classList.toggle('live',ok)}};
 }
 function check(){
   var set=G.sets[cur],us=units(set),missing=[];
