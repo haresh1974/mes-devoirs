@@ -33,3 +33,12 @@
 @keyframes aqin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.aqa{animation:none}.aqbar i{transition:none}}
 @media(max-width:560px){.aqc{padding:16px 14px 18px}.aqst{font-size:1.55rem}.aqa .f{font-size:1.4rem}.aqc h1{font-size:1.5rem}}
+
+.aqtg{flex:0 0 auto;font:700 .85rem Figtree,system-ui,sans-serif;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:7px 10px;cursor:pointer}
+.aqopts{display:grid;gap:10px;margin:12px 0}
+.aqo{text-align:left;font:600 1.2rem/1.4 Figtree,system-ui,sans-serif;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:12px 14px;cursor:pointer;min-height:52px}
+.aqo:hover:not(:disabled){border-color:var(--blue)}
+.aqo.good{border-color:var(--ok);background:var(--okbg)}
+.aqo.bad{border-color:var(--red);background:var(--badbg)}
+.aqo:disabled{cursor:default;color:var(--ink)}
+.aqfb{font-weight:800;margin:6px 0}.aqfb.ok{color:var(--ok)}.aqfb.no{color:var(--red)}
