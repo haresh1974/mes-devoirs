@@ -15037,5 +15037,187 @@
     "url": "/resources/icse-writing/samples-and-letter-format/",
     "access": "open",
     "added": "2026-12-30"
+  },
+  {
+    "id": "tr-ef-80",
+    "title": "Arthur et Hélène",
+    "desc": "English text to translate into French: Arthur is always ready, Helen never is: present tense, pronouns and the imperative.",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#80",
+    "access": "open",
+    "added": "2027-01-02"
+  },
+  {
+    "id": "tr-ef-81",
+    "title": "Paris, capitale de la gastronomie",
+    "desc": "English text to translate into French: Paris and its restaurants, including cheap student restaurants.",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#81",
+    "access": "open",
+    "added": "2027-01-02"
+  },
+  {
+    "id": "tr-ef-82",
+    "title": "Sentences: être and adjectives",
+    "desc": "Twelve short sentences with être, adjective agreement and colours.",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#82",
+    "access": "open",
+    "added": "2027-01-02"
+  },
+  {
+    "id": "tr-ef-83",
+    "title": "Sentences: avoir and numbers",
+    "desc": "Eleven short sentences with avoir, the negative and numbers.",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#83",
+    "access": "open",
+    "added": "2027-01-02"
+  },
+  {
+    "id": "tr-ef-84",
+    "title": "Sentences: -er verbs",
+    "desc": "Twelve short sentences in the present tense with regular -er verbs.",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#84",
+    "access": "open",
+    "added": "2027-01-02"
+  },
+  {
+    "id": "tr-ef-85",
+    "title": "Sentences: where? prepositions",
+    "desc": "Twelve short sentences about where things and people are.",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#85",
+    "access": "open",
+    "added": "2027-01-02"
+  },
+  {
+    "id": "tr-ef-86",
+    "title": "Sentences: time, jobs and objects",
+    "desc": "Six short sentences: the time, a job, classroom objects.",
+    "group": "Translation: English to French",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-en-fr/#86",
+    "access": "open",
+    "added": "2027-01-02"
+  },
+  {
+    "id": "tr-fe-sida",
+    "title": "Le SIDA et les orphelins",
+    "desc": "AIDS, orphans and a boy who has to leave school to feed his brothers and sisters.",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#sida",
+    "access": "open",
+    "added": "2027-01-02"
+  },
+  {
+    "id": "tr-fe-hugo",
+    "title": "Victor Hugo",
+    "desc": "The life of the French writer Victor Hugo.",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#hugo",
+    "access": "open",
+    "added": "2027-01-02"
+  },
+  {
+    "id": "tr-fe-vincent",
+    "title": "La famille Vincent",
+    "desc": "Mrs Vincent, her children Pierre and Hélène, and Mr Vincent.",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#vincent",
+    "access": "open",
+    "added": "2027-01-02"
+  },
+  {
+    "id": "tr-fe-regle",
+    "title": "Jean et la règle",
+    "desc": "A classroom dialogue about lengths, weights and heights.",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#regle",
+    "access": "open",
+    "added": "2027-01-02"
+  },
+  {
+    "id": "tr-fe-heure",
+    "title": "Quelle heure est-il ?",
+    "desc": "Françoise’s watch and the clock in the classroom: telling the time.",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#heure",
+    "access": "open",
+    "added": "2027-01-02"
+  },
+  {
+    "id": "tr-fe-classe",
+    "title": "Sentences: dans la classe",
+    "desc": "Fourteen short sentences about classroom objects and where they are.",
+    "group": "Translation: French to English",
+    "skill": "Translation",
+    "boards": [
+      "ICSE",
+      "IGCSE"
+    ],
+    "url": "/resources/translation-fr-en/#classe",
+    "access": "open",
+    "added": "2027-01-02"
   }
 ]
