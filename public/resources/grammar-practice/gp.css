@@ -69,7 +69,7 @@ body{padding-bottom:0}body:has(#accbar.on){padding-bottom:130px}
 /* word meanings */
 .w{cursor:pointer;border-radius:3px}
 .w:hover,.w.sel{background:#fde9d7}
-.w.ck{text-decoration:underline;text-decoration-color:#e8710a;text-decoration-thickness:2px;text-underline-offset:3px}
+.w.ck{text-decoration:underline dotted;text-decoration-color:#e8710a;text-decoration-thickness:2px;text-underline-offset:3px}
 .w.vb{border-bottom:2px dotted #2a7f62}
 #gpop{position:fixed;z-index:60;max-width:min(300px,calc(100vw - 16px));background:#fff;border:1px solid #d9c9b4;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.18);padding:8px 11px;font-size:.95rem;line-height:1.35;color:#222;pointer-events:auto}
 #gpop[hidden]{display:none}

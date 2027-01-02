@@ -125,7 +125,7 @@ function render(){
   var set=G.sets[Math.max(cur,0)],h='';
   if(cur>=0)shufSet(set);
   h+='<h1>'+esc(G.title)+'</h1><p class="lead">'+esc(G.sub||'')+'</p>';
-  if(W)h+='<p class="wnote">Hover over a word (or tap it on a phone) to see what it means. Words with an orange line under them go together: the pop-up shows the meaning of the whole group. After you press Check, tap the correct verb to see its tense and meaning.</p>';
+  if(W)h+='<p class="wnote">Hover over a word (or tap it on a phone) to see what it means. Words with an orange dotted line under them go together: the pop-up shows the meaning of the whole group. After you press Check, tap the correct verb to see its tense and meaning.</p>';
   if(G.rule||G.video){
     h+='<section class="card pre" id="pre"><h2>Before you start</h2>'+(G.short?'<p class="short">'+G.short+'</p>':'');
     if(G.video)h+='<video controls preload="none" playsinline src="'+G.video.src+'" aria-label="'+esc(G.video.title||'Lesson')+'"></video>';
