@@ -78,7 +78,9 @@ async function auth(req, kind) {
   }
   if (!s) return null;
   if (kind === 'teacher') return db.get('SELECT id, email, name FROM teachers WHERE id = ?', [s.user_id]);
-  return db.get('SELECT * FROM students WHERE id = ?', [s.user_id]);
+  const st = await db.get('SELECT * FROM students WHERE id = ?', [s.user_id]);
+  if (st && st.suspended_until && st.suspended_until > now()) return null; // suspended by the teacher
+  return st;
 }
 const teacherOnly = (fn) => wrap(async (req, res) => {
   const t = await auth(req, 'teacher');
@@ -142,6 +144,7 @@ app.post('/api/student/login', wrap(async (req, res) => {
   const c = await db.get('SELECT id FROM classes WHERE code = ?', [code]);
   const s = c && await db.get('SELECT * FROM students WHERE class_id = ? AND pin = ?', [c.id, pin]);
   if (!s) { noteFail(fk); return res.status(400).json({ error: 'Class code or PIN is not right.' }); }
+  if (s.suspended_until && s.suspended_until > now()) return res.status(403).json({ suspended: true, error: s.suspended_until > now() + 3000 * DAY ? 'Your access is paused. Please ask your teacher.' : 'Your access is paused until ' + new Date(s.suspended_until + 19800000).toISOString().slice(0, 10) + '. Please ask your teacher.' });
   const dev = deviceOf(req, res), t = now();
   if (!s.device) await db.run('UPDATE students SET device = ? WHERE id = ?', [dev, s.id]); // first sign-in: this device owns the PIN
   else if (s.device !== dev) {
@@ -279,7 +282,7 @@ app.get('/api/classes/:id/overview', teacherOnly(async (req, res) => {
       if (x.start_at > t || !hwBy[x.homework_id] || !idsOf(x, students).includes(s.id)) return;
       tot++; if (onTime(hwStatus(hwBy[x.homework_id], s.id, atts), x.due_at)) ok++;
     });
-    return { id: s.id, name: s.name, pin: s.pin, pending: pendBy[s.id] || null, blocked14: blkBy[s.id] || 0, secsTotal: sum(() => true), secsToday: sum((x) => x.day === today), secsYesterday: sum((x) => x.day === yest), lastActive: s.last_active, onTime: ok, hwTotal: tot };
+    return { id: s.id, name: s.name, pin: s.pin, suspendedUntil: s.suspended_until && s.suspended_until > now() ? s.suspended_until : null, pending: pendBy[s.id] || null, blocked14: blkBy[s.id] || 0, secsTotal: sum(() => true), secsToday: sum((x) => x.day === today), secsYesterday: sum((x) => x.day === yest), lastActive: s.last_active, onTime: ok, hwTotal: tot };
   });
   const hOut = asg.filter((x) => hwBy[x.homework_id]).map((x) => {
     const h = hwBy[x.homework_id], sm = summarise(x, h, students, atts, c.name);
@@ -540,6 +543,17 @@ app.post('/api/students/:id/newpin', teacherOnly(async (req, res) => {
   await db.run('UPDATE students SET pin = ?, device = NULL WHERE id = ?', [pin, s.id]);
   await db.run('DELETE FROM sessions WHERE user_id = ?', [s.id]);
   res.json({ pin });
+}));
+// Pause a student for some days (days = 0 lifts it, days = -1 means until the teacher lifts it).
+app.post('/api/students/:id/suspend', teacherOnly(async (req, res) => {
+  const s = await ownStudent(req);
+  if (!s) return res.status(404).json({ error: 'Not found.' });
+  const d = Number(req.body.days);
+  if (!Number.isFinite(d) || d < -1 || d > 365) return res.status(400).json({ error: 'Choose 1 to 365 days.' });
+  const until = d === 0 ? null : d === -1 ? now() + 3650 * DAY : now() + Math.round(d) * DAY;
+  await db.run('UPDATE students SET suspended_until = ? WHERE id = ?', [until, s.id]);
+  if (until) await db.run("DELETE FROM sessions WHERE kind = 'student' AND user_id = ?", [s.id]);
+  res.json({ ok: true, until });
 }));
 app.delete('/api/students/:id', teacherOnly(async (req, res) => {
   const s = await ownStudent(req);

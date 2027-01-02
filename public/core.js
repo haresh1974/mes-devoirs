@@ -49,7 +49,7 @@ function modal(html, wide) {
   document.body.appendChild(o); modalEl = o;
   return o.firstChild;
 }
-function setModal(html) { if (modalEl) modalEl.firstChild.innerHTML = html; }
+function setModal(html) { if (modalEl) modalEl.firstChild.innerHTML = html; else modal(html); }
 function closeModal() { if (modalEl) { modalEl.remove(); modalEl = null; } }
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
 
