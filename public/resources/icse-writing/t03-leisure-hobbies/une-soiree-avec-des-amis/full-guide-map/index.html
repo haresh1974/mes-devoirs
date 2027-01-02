@@ -158,4 +158,4 @@ $('#bEn').onclick=function(){const on=document.body.classList.toggle('hideen');t
 document.addEventListener('click',e=>{const x=e.target.closest('.en');if(x&&document.body.classList.contains('hideen'))x.classList.toggle('rev')});
 addEventListener('hashchange',()=>{const id=location.hash.slice(1);const n=byId[id]||T;if(n!==cur){cur=n;render()}});
 cur=byId[location.hash.slice(1)]||T;render();
-function goOut(){try{var r=document.referrer;if(r&&new URL(r).host===location.host&&history.length>1){history.back();return}}catch(e){}location.href=location.pathname.indexOf('/resources/')===0?'/resources/#wr':(/(vocab-map|full-guide-map)\/(index\.html)?$/.test(location.pathname)?'../../':'../')};document.getElementById('bOut').onclick=goOut;</script></body></html>
+function goOut(){try{var r=document.referrer;if(r&&new URL(r).host===location.host&&history.length>1){history.back();return}}catch(e){}location.href=location.pathname.indexOf('/resources/')===0?'/resources/#wr':(/(vocab-map|full-guide-map)\/(index\.html)?$/.test(location.pathname)?'../../':'../')};document.getElementById('bOut').onclick=goOut;</script><script src="/ptr.js" defer></script></body></html>

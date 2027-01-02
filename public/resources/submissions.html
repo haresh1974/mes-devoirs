@@ -45,4 +45,4 @@ function draw(){
      +((d.plan||[]).some((p)=>p.t)?'<h3>Plan</h3>'+d.plan.filter((p)=>p.t).map((p)=>'<p><b>'+esc(p.l)+'</b><br>'+esc(p.t)+'</p>').join(''):'')
      +(D.scored?'':'<h3>E-mail</h3><div class="mail">'+esc(d.email)+'</div>')+'</div></details>'}).join('')}
 load();
-</script></body></html>
+</script><script src="/ptr.js" defer></script></body></html>

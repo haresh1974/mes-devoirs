@@ -55,4 +55,4 @@ async function sendPhotos(){const f=[...$('#pf').files],m=$('#pm');if(!f.length)
   m.textContent='Sent ✓ Haresh Sir will type it out and correct it.'+(cut?' Only the first 4 pages were sent.':'');$('#pf').value='';load()}catch(e){m.textContent='Could not read that file. Try a photo, or a PDF made by a scanner app.'}}
 document.addEventListener('click',(e)=>{if(e.target.id==='ps'){sendPhotos();return}const i=e.target.closest('.item');if(i)open_(i.dataset.id)});
 load().then(()=>{const id=location.hash.slice(1);if(id)open_(id)});
-</script></body></html>
+</script><script src="/ptr.js" defer></script></body></html>

@@ -190,4 +190,4 @@ fetch('/api/resources'+(APPX?'?as='+APPX:'')).then((r)=>r.ok?r.json():Promise.re
   else{$('#back').href=APPX==='student'?'/student-app#/s':'/#/s';$('#lead').textContent=(d.board&&d.board!=='Both'?d.board+' class. ':'')+'Extra practice from Haresh Sir. Open in Chrome or Safari; speaking pages need the microphone.'}
   draw();
 }).catch(()=>{$('#lead').innerHTML='Please <a href="/">sign in</a> to see the resources.'});
-</script></body></html>
+</script><script src="/ptr.js" defer></script></body></html>
