@@ -143,6 +143,7 @@ function render(){
       h+='</div>';
     });
     h+='</section>';
+    if(G.next)h+='<p class="nextlink"><a class="btn" href="'+esc(G.next.url)+'">'+esc(G.next.label)+'</a></p>';
     if(G.footer!==false)h+='<p class="note">'+(G.footer||'Answers come from your teacher\'s answer files where they exist. Spot a mistake? Tell Haresh Sir.')+'</p>';
     app.innerHTML=h;state={};bind();return;
   }

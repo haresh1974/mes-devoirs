@@ -12921,7 +12921,7 @@
   {
     "id": "gp-relatives",
     "title": "Relative pronouns: qui, que, dont, où",
-    "desc": "Explanation and video, then 9 sets of relative pronoun exercises, with the reason for every answer.",
+    "desc": "Explanation and video, then 39 exercises in three types (choose the sentence, fill in the blank, write the sentence), with the reason for every answer.",
     "group": "Grammar practice: Practice by topic",
     "skill": "Grammar",
     "boards": [
@@ -12930,6 +12930,32 @@
     "url": "/resources/grammar-practice/relative-pronouns/",
     "access": "open",
     "added": "2026-12-26"
+  },
+  {
+    "id": "gp-composed-rel",
+    "title": "Composed relative pronouns: lequel, auquel, duquel",
+    "desc": "Explanation, then 8 sets of exercises after a preposition: lequel, laquelle, auquel, duquel, qui. Answers are drafts.",
+    "url": "/resources/grammar-practice/composed-relative-pronouns/",
+    "group": "Grammar practice: Practice by topic",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE"
+    ],
+    "access": "open",
+    "added": "2027-01-02"
+  },
+  {
+    "id": "gp-mixed-rel",
+    "title": "Relative pronouns: simple and composed together",
+    "desc": "5 sets that mix qui, que, dont, où with lequel, auquel, duquel. Answers are drafts.",
+    "url": "/resources/grammar-practice/mixed-relative-pronouns/",
+    "group": "Grammar practice: Practice by topic",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE"
+    ],
+    "access": "open",
+    "added": "2027-01-02"
   },
   {
     "id": "gp-pronouns-booklet",
