@@ -66,7 +66,7 @@ function ht(h){
   document.addEventListener('keydown',function(e){if(e.key==='Escape')hide()});
   window.addEventListener('scroll',hide,true);
 })();
-var KEY='gp-best-'+G.slug,best=store(KEY)||{},cur=0,state={};
+var KEY='gp-best-'+G.slug,best=store(KEY)||{},cur=0,state={};if(G.sets.length>1)cur=-1;
 function units(set){var u=[];set.items.forEach(function(it,i){
   if(it.t==='story'||it.t==='fill')it.blanks.forEach(function(b,k){u.push({it:it,i:i,k:k,b:b,id:i+'.'+k,kind:it.t==='story'?'sel':'txt'})});
   else if(it.t==='write')u.push({it:it,i:i,k:0,b:it,id:i+'.0',kind:'wr'});
@@ -96,7 +96,7 @@ function qHtml(set,it,i){
   return h+'</div><div class="rv" id="rv'+i+'"></div></div>';
 }
 function render(){
-  var set=G.sets[cur],h='';
+  var set=G.sets[Math.max(cur,0)],h='';
   h+='<h1>'+esc(G.title)+'</h1><p class="lead">'+esc(G.sub||'')+'</p>';
   if(W)h+='<p class="wnote">Hover over a word (or tap it on a phone) to see what it means. Words with an orange line under them go together: the pop-up shows the meaning of the whole group. After you press Check, tap the correct verb to see its tense and meaning.</p>';
   if(G.rule||G.video){
@@ -106,12 +106,21 @@ function render(){
     h+='</section>';
   }
   if(G.guides){h+='<section class="card" id="guides"><h2>Need a reminder?</h2>'+(G.guides_note?'<p class="gnote">'+esc(G.guides_note)+'</p>':'')+'<div class="gtiles">';G.guides.forEach(function(g){h+='<details class="gt"><summary><b>'+esc(g.title)+'</b><small>'+esc(g.sub||'')+'</small></summary>'+g.html+'</details>'});h+='</div></section>'}
-  h+='<section class="card" id="ex"><h2>'+(G.sets.length>1?'Exercises':esc(set.title))+'</h2>';
-  if(G.sets.length>1){
-    h+='<div class="chips" role="tablist">';
-    var lastG=null;G.sets.forEach(function(s,i){if(s.group&&s.group!==lastG){lastG=s.group;h+='<div class="gh">'+esc(s.group)+'</div>'}var bs=best[i];h+='<button class="chip'+(i===cur?' on':'')+'" data-set="'+i+'">'+esc(s.title)+'<small>'+esc(s.sub||('pp. '+s.pages))+(bs!=null?' · '+bs:'')+'</small></button>'});
-    h+='</div>';
+  if(G.sets.length>1&&cur<0){
+    var groups=[],gi={};G.sets.forEach(function(s,i){var g=s.group||(/\(draft answers\)\s*$/i.test(s.title)?'Draft answers':'Exercises');if(!(g in gi)){gi[g]=groups.length;groups.push({n:g,ix:[]})}groups[gi[g]].ix.push(i)});
+    h+='<section class="card" id="ex"><h2>Choose an exercise</h2><p class="best">Tap one to open it. Your best score is kept on this device.</p>';
+    groups.forEach(function(g,k){
+      if(groups.length>1)h+='<div class="gh">'+esc(g.n)+(g.n==='Draft answers'?'<small> · the answers are drafts and have not been checked by Haresh Sir yet</small>':'')+'</div>';
+      h+='<div class="spg c'+(k%4)+'">';
+      g.ix.forEach(function(i){var s=G.sets[i],bs=best[i];h+='<button class="sc'+(bs!=null?' done':'')+'" data-set="'+i+'"><b>'+esc(s.title.replace(/\s*\(draft answers\)\s*$/i,''))+'</b><small>'+esc(s.sub||('pp. '+s.pages))+'</small>'+(bs!=null?'<em>Best '+esc(bs)+'</em>':'')+'</button>'});
+      h+='</div>';
+    });
+    h+='</section>';
+    if(G.footer!==false)h+='<p class="note">'+(G.footer||'Answers come from your teacher\'s answer files where they exist. Spot a mistake? Tell Haresh Sir.')+'</p>';
+    app.innerHTML=h;state={};bind();return;
   }
+  h+='<section class="card" id="ex">'+(G.sets.length>1?'<button class="btn ghost sm back" data-act="list">← All exercises</button>':'')+'<h2>'+esc(set.title.replace(/\s*\(draft answers\)\s*$/i,''))+'</h2>';
+  if(/\(draft answers\)\s*$/i.test(set.title))h+='<p class="best">Draft answers: not checked by Haresh Sir yet.</p>';
   h+='<p class="best">'+esc(set.note||('The questions are the ones in your booklet (pages '+set.pages+'). Answer all of them, then press Check.'))+'</p><div id="qs">';
   set.items.forEach(function(it,i){h+=qHtml(set,it,i);if(set.per)h+='<div class="pbar" id="pb'+i+'"><span class="pmsg" id="pm'+i+'"></span><button class="btn sm" data-pc="'+i+'">Check this passage</button></div>'});
   h+='</div><div class="msg" id="msg"></div><div id="score"></div>'+(set.per?'':'<button class="btn" id="chk">Check my answers</button>')+'<div id="after"></div></section>';
@@ -137,6 +146,7 @@ function bind(){
     var pc=e.target.dataset.pc;if(pc!=null){checkItem(+pc);return}
     var pf=e.target.dataset.pfix;if(pf!=null){fixItem(+pf);return}
     if(a==='fix'){fix();return}
+    if(a==='list'){cur=-1;render();go('ex');return}
     if(a==='again'){render();go('ex');return}
     if(a==='next'){cur=Math.min(G.sets.length-1,cur+1);render();go('ex');return}
     if(a==='rule'){var p=document.getElementById('pre');if(p){scrollTo(0,p.offsetTop-8);p.style.boxShadow='0 0 0 4px #F5B800';setTimeout(function(){p.style.boxShadow=''},1800)}return}
