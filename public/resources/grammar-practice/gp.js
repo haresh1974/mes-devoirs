@@ -110,7 +110,18 @@ function shufSet(set){
     if(it.alt)it.alt=it.alt.map(function(a){return inv[a]});
   });
 }
+function hdrNav(){
+  var hd=document.querySelector('header');if(!hd)return;
+  var n=document.getElementById('hnav');
+  if(!n){n=document.createElement('nav');n.id='hnav';n.className='hnav';hd.appendChild(n);
+    n.addEventListener('click',function(e){var b=e.target.closest('[data-hn]');if(!b)return;e.preventDefault();
+      var g=function(){var x=document.getElementById('ex');if(x)scrollTo(0,x.offsetTop-8)};if(b.dataset.hn==='list'){cur=-1;render()}g()})}
+  var multi=G.sets.length>1,h='<a href="/resources/#gr">← All resources</a><a href="../">← Grammar practice</a>';
+  if(multi)h+=cur>=0?'<a href="#ex" data-hn="list">← '+esc(G.title)+': all exercises</a>':'<a href="#ex" data-hn="go">Exercises ↓</a>';
+  n.innerHTML=h;
+}
 function render(){
+  hdrNav();
   var set=G.sets[Math.max(cur,0)],h='';
   if(cur>=0)shufSet(set);
   h+='<h1>'+esc(G.title)+'</h1><p class="lead">'+esc(G.sub||'')+'</p>';

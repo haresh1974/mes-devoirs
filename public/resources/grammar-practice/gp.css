@@ -117,3 +117,5 @@ body{padding-bottom:0}body:has(#accbar.on){padding-bottom:130px}
 .spg.c1 .sc{--c:#1B9A6B}.spg.c2 .sc{--c:#D9822B}.spg.c3 .sc{--c:#8C4FD0}
 .gh small{font-weight:500;color:var(--muted)}
 .back{margin:0 0 6px}
+
+.hnav{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:8px}.hnav a{background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:5px 12px;font-weight:600;font-size:.85rem;text-decoration:none}.hnav a:hover,.hnav a:focus-visible{background:rgba(255,255,255,.28)}
