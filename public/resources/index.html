@@ -32,6 +32,17 @@ summary:before{content:"▸";transition:.15s}details[open] summary:before{transf
 .srch{width:100%;padding:11px 14px;border-radius:12px;border:2px solid var(--line);font:inherit;background:var(--card);color:var(--ink);margin:6px 0 4px}
 .crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 4px}.crumb h2{margin:0;font-size:1.3rem}.crumb .sel{margin-left:auto}
 .cname{margin:22px 0 4px;font-size:1.1rem;display:flex;align-items:center;gap:8px}
+
+.gcg{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 6px}@media(min-width:700px){.gcg{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(min-width:980px){.gcg{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.gch{margin:14px 0 6px;font-size:1.05rem;font-weight:800}
+.gw{position:relative;display:flex}.gw>input{position:absolute;top:8px;right:8px;z-index:2;width:18px;height:18px}
+a.gcard{--c:#2457D6;--bg:#E6EDFD;flex:1;display:flex;flex-direction:column;gap:1px;padding:7px 10px 6px;border-radius:14px;background:#fff;border:1.5px solid #dfe5f3;border-left:6px solid var(--c);color:inherit;text-decoration:none;box-shadow:0 2px 8px rgba(11,42,111,.08);min-width:0}
+a.gcard:hover,a.gcard:focus-visible{transform:translateY(-2px);box-shadow:0 6px 16px rgba(11,42,111,.16);outline:0;border-color:var(--c)}
+a.gcard i{align-self:flex-start;font:700 .78rem system-ui,sans-serif;font-style:normal;color:var(--c);background:var(--bg);border-radius:999px;padding:1px 9px;margin-bottom:3px;max-width:calc(100% - 26px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+a.gcard b{font-weight:800;font-size:.95rem;line-height:1.2}
+a.gcard span{color:#5b6785;font-size:.8rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+a.gcard em{font-style:normal;font-weight:700;font-size:.76rem;color:var(--c);margin-top:auto;padding-top:3px}
+a.gcard.g1{--c:#2457D6;--bg:#E6EDFD}a.gcard.g2{--c:#C2410C;--bg:#FDEBDD}a.gcard.g3{--c:#0F766E;--bg:#DDF4F0}a.gcard.g4{--c:#7C3AED;--bg:#EEE6FD}
 </style></head><body><main>
 <a class="back" id="back" href="/">← French with Haresh</a>
 <h1>📎 Resources</h1>
@@ -48,7 +59,7 @@ summary:before{content:"▸";transition:.15s}details[open] summary:before{transf
 <script>
 const $=(s)=>document.querySelector(s),esc=(s)=>String(s==null?'':s).replace(/[&<>"]/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const APPX=(()=>{try{return sessionStorage.getItem('app')}catch(e){return null}})();
-let D=null,cur=(location.hash.slice(1)||null),q='',sel=new Set();
+let HUB=null,D=null,cur=(location.hash.slice(1)||null),q='',sel=new Set();
 const SS={get:(k)=>{try{return JSON.parse(sessionStorage.getItem(k))}catch(e){return null}},set:(k,v)=>{try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const kind=(r)=>r.boards.length>1?'both':r.boards[0];
 const pill=(k)=>'<span class="pill p-'+k+'">'+(k==='both'?'ICSE + IGCSE':k)+'</span>';
@@ -85,6 +96,17 @@ function collHtml(x,all,open0){
   const T=D.role==='teacher',ids=x.items.map((r)=>r.id);
   let h='';
   if(all)h+='<div class="cname">'+c.ic+' '+esc(c.t)+' '+pill(x.kind)+'<span class="mute" style="color:var(--mute);font-weight:600;font-size:.9rem">'+x.items.length+'</span></div>';
+  if(c.k==='gr'&&HUB&&!all){
+    const byUrl={};x.items.forEach((r)=>{byUrl[r.url.replace(/\/?$/,'/')]=r});const used=new Set();
+    HUB.forEach((g)=>{
+      h+='<div class="gch">'+esc(g.name)+'</div><div class="gcg">'+g.cards.map((cd)=>{
+        const r=byUrl[cd.url.replace(/\/?$/,'/')];if(r)used.add(r.id);
+        return '<div class="gw">'+(T&&r?'<input type="checkbox" data-r="'+esc(r.id)+'" '+(sel.has(r.id)?'checked':'')+' title="Select for homework">':'')+'<a class="gcard '+esc(cd.cls)+'" href="'+esc(cd.url)+'" title="'+esc(cd.tip)+'"><i>'+esc(cd.chip)+'</i><b>'+esc(cd.title)+'</b><span>'+esc(cd.desc)+'</span><em>'+esc(cd.count)+'</em></a></div>'}).join('')+'</div>';
+    });
+    const rest=x.items.filter((r)=>!used.has(r.id));
+    if(T&&rest.length)h+='<details class="sub2"><summary>Assign individual tests and exercises<span class="n">'+rest.length+'</span></summary>'+rest.map(rowF(T)).join('')+'</details>';
+    return h;
+  }
   if(c.flat)return h+x.items.map(rowF(T)).join('');
   names.forEach((g,i)=>{
     const items=subs[g],gi=items.map((r)=>r.id),allc=gi.every((i2)=>sel.has(i2));
@@ -128,7 +150,7 @@ document.addEventListener('click',(e)=>{
     $('#mod2l').innerHTML=l.length?l.map((c)=>'<a class="btn" style="display:block;text-decoration:none;text-align:center;margin:8px 0" href="/#/t/tests/'+esc(c.aid)+'">🔑 '+esc(c.class_name)+': students &amp; answers</a>').join(''):'<p style="color:var(--mute)">Not assigned to any class yet. Press “➕ Assign” beside this paper, and it will appear here with a switch in front of each student’s name.</p>';
     $('#mod2').classList.add('on');return}
   const tl=e.target.closest('[data-c]');if(tl){cur=tl.dataset.c;try{history.replaceState(null,'','#'+cur)}catch(_){}draw();scrollTo(0,0);return}
-  const go=e.target.closest('a.go');if(go){SS.set('resScroll',[cur,scrollY])}
+  const go=e.target.closest('a.go,a.gcard');if(go){SS.set('resScroll',[cur,scrollY])}
   if(e.target.closest('[data-back]')){cur=null;try{history.replaceState(null,'',location.pathname)}catch(_){}draw();return}
 });
 document.addEventListener('change',(e)=>{
@@ -157,6 +179,11 @@ $('#mok').onclick=async()=>{
   if(!r.ok){$('#merr').textContent=j.error||'Could not assign.';return}
   $('#mod').classList.remove('on');sel.clear();draw();alert('Assigned: '+j.made+' homework task'+(j.made>1?'s':'')+' across '+j.classes+' class'+(j.classes>1?'es':'')+'. Students will see them on their home page.');location.reload();
 };
+fetch('/resources/grammar-practice/').then((r)=>r.ok?r.text():Promise.reject()).then((t)=>{
+  const doc=new DOMParser().parseFromString(t,'text/html'),base=location.origin+'/resources/grammar-practice/';
+  HUB=[...doc.querySelectorAll('section.gg')].map((sc)=>({name:sc.querySelector('h2').textContent,cards:[...sc.querySelectorAll('a.gc')].map((a)=>({url:new URL(a.getAttribute('href'),base).pathname,cls:(/g\d/.exec(a.className)||['g1'])[0],chip:(a.querySelector('i')||{}).textContent||'',title:(a.querySelector('b')||{}).textContent||'',desc:(a.querySelector('span')||{}).textContent||'',count:(a.querySelector('em')||{}).textContent||'',tip:a.getAttribute('title')||''}))}));
+  if(D)draw();
+}).catch(()=>{});
 fetch('/api/resources'+(APPX?'?as='+APPX:'')).then((r)=>r.ok?r.json():Promise.reject()).then((d)=>{
   D=d;
   if(d.role==='teacher'){$('#back').href=APPX==='teacher'?'/teacher-app#/t':'/#/t';$('#lead').textContent='Your extra material, sorted by board and type. Open a collection, tick items (or a whole group) and assign them as homework to any class.'}
