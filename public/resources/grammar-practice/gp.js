@@ -117,7 +117,7 @@ function hdrNav(){
     n.addEventListener('click',function(e){var b=e.target.closest('[data-hn]');if(!b)return;e.preventDefault();
       var g=function(){var x=document.getElementById('ex');if(x)scrollTo(0,x.offsetTop-8)};if(b.dataset.hn==='list'){cur=-1;render()}g()})}
   var multi=G.sets.length>1,h='<a href="/resources/#gr">← All resources</a><a href="../">← Grammar practice</a>';
-  if(multi)h+=cur>=0?'<a href="#ex" data-hn="list">← '+esc(G.title)+': all exercises</a>':'<a href="#ex" data-hn="go">Exercises ↓</a>';
+  if(multi)h+=cur>=0?'<a href="#ex" data-hn="list">← All exercises</a>':'<a href="#ex" data-hn="go">Exercises ↓</a>';
   n.innerHTML=h;
 }
 function render(){
