@@ -3,6 +3,9 @@
 const BOOK = 'pronoms';
 const $ = (s, r) => (r || document).querySelector(s);
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let mode = 'choose'; try { mode = localStorage.getItem('pronoms-booklet-mode') === 'type' ? 'type' : 'choose'; } catch (e) {}
+const SH = {};
+const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 let D, role = null, myName = '', P = {}, A = {}, cur = '', tab = 'book', saveOK = true, lastInput = null;
 const timers = {};
 const LSK = 'pronoms-booklet-guest';
@@ -83,26 +86,18 @@ function collect(id, card) {
     return a;
   }
   if (e.kind === 'story') {
-    a.v = [...card.querySelectorAll('input.blank')].map((i) => i.value);
+    a.v = [...card.querySelectorAll('.blank')].map((i) => i.value);
     return a;
   }
   a.v = e.items.map((it, k) => {
     const row = card.querySelector('.it[data-k="' + k + '"]');
-    if (it.opts || it.chips) { const on = row.querySelector('.chip.on'); return on ? [+on.dataset.i] : []; }
     return [...row.querySelectorAll('input')].map((i) => i.value);
   });
   return a;
 }
 function evalItem(e, it, vals) {
-  // returns {st:1|2|-1|0, parts:[...]}
-  if (it.opts || it.chips) {
-    if (!vals || !vals.length) return { st: 0, parts: [0] };
-    const ok = it.opts ? vals[0] === it.c : it.chips[vals[0]] === it.c;
-    return { st: ok ? 1 : -1, parts: [ok ? 1 : -1] };
-  }
   const parts = it.in.map((inp, j) => grade((vals || [])[j] || '', inp.a));
-  const empty = parts.some((p) => p === 0);
-  if (empty) return { st: 0, parts };
+  if (parts.some((p) => p === 0)) return { st: 0, parts };
   if (parts.some((p) => p === -1)) return { st: -1, parts };
   return { st: parts.some((p) => p === 2) ? 2 : 1, parts };
 }
@@ -124,19 +119,21 @@ function summarize(id, a) {
 }
 
 /* ---------- painting ---------- */
+function syncChips(row) {
+  const inputs = [...row.querySelectorAll('input')];
+  row.querySelectorAll('.chips[data-j]').forEach((g) => {
+    const inp = inputs[+g.dataset.j];
+    g.querySelectorAll('.chip').forEach((c) => {
+      const on = inp && inp.value !== '' && c.dataset.v === inp.value;
+      c.classList.toggle('on', on);
+      c.classList.toggle('ok', on && inp.classList.contains('ok'));
+      c.classList.toggle('bad', on && inp.classList.contains('bad'));
+    });
+  });
+}
 function paintItem(e, it, row, vals, final) {
   const r = evalItem(e, it, vals);
   row.querySelectorAll('.fb').forEach((x) => x.remove());
-  if (it.opts || it.chips) {
-    row.querySelectorAll('.chip').forEach((c) => { c.classList.remove('ok', 'bad'); });
-    const on = row.querySelector('.chip.on');
-    if (on && r.st !== 0) on.classList.add(r.st > 0 ? 'ok' : 'bad');
-    if (final && r.st === -1) {
-      const ans = it.opts ? it.opts[it.c] : it.c;
-      row.querySelector('.body').insertAdjacentHTML('beforeend', '<div class="fb">Answer: <b>' + esc(ans) + '</b></div>');
-    }
-    return r;
-  }
   const inputs = [...row.querySelectorAll('input')];
   inputs.forEach((inp, j) => {
     inp.classList.remove('ok', 'bad', 'acc');
@@ -151,6 +148,7 @@ function paintItem(e, it, row, vals, final) {
     if (wrong.length) row.querySelector('.body').insertAdjacentHTML('beforeend', '<div class="fb">Answer: <b>' + esc(wrong.join('  ·  ')) + '</b></div>');
     else if (accs.length) row.querySelector('.body').insertAdjacentHTML('beforeend', '<div class="fb acc">Right! Check your accents.</div>');
   }
+  syncChips(row);
   return r;
 }
 function paintCard(id, card, final) {
@@ -159,7 +157,7 @@ function paintCard(id, card, final) {
   if (e.kind === 'items') e.items.forEach((it, k) => paintItem(e, it, card.querySelector('.it[data-k="' + k + '"]'), a.v[k], final));
   if (e.kind === 'story') {
     const gaps = e.story.filter((x) => x.n);
-    card.querySelectorAll('input.blank').forEach((inp, k) => {
+    card.querySelectorAll('.blank').forEach((inp, k) => {
       inp.classList.remove('ok', 'bad', 'acc');
       const r = grade(inp.value, gaps[k].a);
       if (r > 0) { inp.classList.add('ok'); if (r === 2) inp.classList.add('acc'); } else if (r === -1 && final) inp.classList.add('bad');
@@ -167,7 +165,7 @@ function paintCard(id, card, final) {
     card.querySelectorAll('.fb').forEach((x) => x.remove());
     if (final) {
       const wrong = [];
-      gaps.forEach((g, k) => { if (grade(card.querySelectorAll('input.blank')[k].value, g.a) === -1) wrong.push('(' + g.n + ') ' + g.a[0]); });
+      gaps.forEach((g, k) => { if (grade(card.querySelectorAll('.blank')[k].value, g.a) === -1) wrong.push('(' + g.n + ') ' + g.a[0]); });
       if (wrong.length) card.querySelector('.ex-b').insertAdjacentHTML('beforeend', '<div class="fb">Answers to fix: <b>' + esc(wrong.join('  ·  ')) + '</b></div>');
     }
   }
@@ -189,26 +187,28 @@ function persist(id, card, final) {
 
 /* ---------- rendering of one exercise ---------- */
 function txt(q) {
-  return esc(q).replace(/\[\[(.+?)\]\]/g, '<u>$1</u>');
+  return esc(q).replace(/\[\[(.+?)\]\]/g, '<u>$1</u>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 }
 function widthFor(alts) { const n = Math.max(...alts.map((x) => x.length)); return Math.max(5, Math.min(34, n + 2)); }
+const typedInp = (inp, j, cls) => '<input class="' + cls + '" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"' + (cls === 'blank' ? ' style="width:' + widthFor(inp.a) + 'ch"' : '') + ' data-j="' + j + '">';
+function chipsHTML(id, k, j, o, lab) {
+  SH[id] = SH[id] || {}; SH[id][k + '_' + j] = SH[id][k + '_' + j] || shuffle(o);
+  const arr = SH[id][k + '_' + j];
+  const long = arr.some((x) => x.length > 26);
+  return (lab ? '<span class="lab">' + esc(lab) + '</span>' : '') + '<div class="chips' + (long ? ' long' : '') + '" data-j="' + j + '">' + arr.map((x) => '<button type="button" class="chip" data-v="' + esc(x) + '">' + esc(x) + '</button>').join('') + '</div><input type="hidden" data-j="' + j + '">';
+}
 function itemHTML(e, it, k) {
+  const id = e.id;
   let h = '<div class="it" data-k="' + k + '"><span class="num">' + it.n + '</span><div class="body">';
   const parts = it.q.split('____');
-  const gapHTML = (j) => {
-    if (it.chips) return '<span class="chips inl">' + it.chips.map((c, i) => '<button type="button" class="chip" data-i="' + i + '">' + esc(c) + '</button>').join('') + '</span>';
-    if (it.opts) return '<b>____</b>';
-    const inp = it.in[j] || it.in[0];
-    return '<input class="blank" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:' + widthFor(inp.a) + 'ch" data-j="' + j + '" aria-label="answer ' + it.n + '">';
-  };
-  if (it.in && it.in.length === 2 && it.in[0].lab) {
-    h += '<span class="t">' + txt(it.q) + '</span>';
-    it.in.forEach((inp, j) => { h += '<span class="lab">' + esc(inp.lab) + '</span><input class="line" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-j="' + j + '">'; });
-  } else {
-    parts.forEach((p, i) => { h += '<span class="t">' + txt(p) + '</span>'; if (i < parts.length - 1) h += gapHTML(i); });
-    if (it.opts) h += '<div class="chips">' + it.opts.map((o, i) => '<button type="button" class="chip" data-i="' + i + '">' + esc(o) + '</button>').join('') + '</div>';
-    if (it.line) h += '<input class="line" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-j="0">';
-  }
+  const choose = (inp) => inp.o && (mode === 'choose' || it.mc);
+  const ng = parts.length - 1;
+  h += parts.map((p, i) => '<span class="t">' + txt(p) + '</span>' + (i < ng ? (choose(it.in[i] || it.in[0]) ? '<b>' + (ng > 1 ? '(' + (i + 1) + ') ' : '') + '____</b>' : typedInp(it.in[i] || it.in[0], i, 'blank')) : '')).join('');
+  it.in.forEach((inp, j) => {
+    const inGap = j < ng && ng > 0;
+    if (choose(inp)) h += chipsHTML(id, k, j, inp.o, inp.lab || (it.in.length > 1 ? 'Blank ' + (j + 1) : ''));
+    else if (!inGap) h += (inp.lab ? '<span class="lab">' + esc(inp.lab) + '</span>' : '') + typedInp(inp, j, 'line');
+  });
   return h + '</div></div>';
 }
 function exHTML(id) {
@@ -217,7 +217,7 @@ function exHTML(id) {
   h += '<div class="ex-i">' + esc(e.instr) + '</div><div class="ex-b">';
   if (e.kind === 'items') h += e.items.map((it, k) => itemHTML(e, it, k)).join('');
   else if (e.kind === 'story') {
-    h += '<div class="story">' + e.story.map((s) => s.n ? '<span class="sg"><span class="sn">' + s.n + '</span><input class="blank" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:' + widthFor(s.a.concat(['xxxxxx'])) + 'ch"><span class="hint">' + esc(s.h) + '</span></span>' : esc(s.t)).join('') + '</div>';
+    h += '<div class="story">' + e.story.map((s) => s.n ? '<span class="sg"><span class="sn">' + s.n + '</span>' + (mode === 'choose' && s.o ? '<select class="blank sel"><option value="">…</option>' + shuffle(s.o).map((x) => '<option value="' + esc(x) + '">' + esc(x) + '</option>').join('') + '</select>' : '<input class="blank" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:' + widthFor(s.a.concat(['xxxxxx'])) + 'ch">') + '<span class="hint">' + esc(s.h) + '</span></span>' : esc(s.t)).join('') + '</div>';
   } else {
     h += '<textarea class="wr" placeholder="Write here…" aria-label="your writing"></textarea><div class="fb wc"></div>';
     if (e.checks && e.checks.length) h += '<div style="margin-top:6px">' + e.checks.map((c, i) => '<label class="chk"><input type="checkbox" data-i="' + i + '"> ' + esc(c) + '</label>').join('') + '</div>';
@@ -237,12 +237,11 @@ function restore(id, card) {
     if (a.done) { card.dataset.done = '1'; const n = $('.note', card); n.hidden = false; n.textContent = 'Model note: ' + e.note; $('[data-act=done]', card).textContent = 'Finished ✓'; }
     wc(card);
   } else if (e.kind === 'story') {
-    card.querySelectorAll('input.blank').forEach((i, k) => { i.value = (a.v || [])[k] || ''; });
+    card.querySelectorAll('.blank').forEach((i, k) => { const v = (a.v || [])[k] || ''; if (i.tagName === 'SELECT' && v && ![...i.options].some((o) => o.value === v)) { const o = document.createElement('option'); o.value = v; o.textContent = v; i.appendChild(o); } i.value = v; });
   } else {
     e.items.forEach((it, k) => {
       const row = card.querySelector('.it[data-k="' + k + '"]'), v = (a.v || [])[k] || [];
-      if (it.opts || it.chips) { const c = row.querySelector('.chip[data-i="' + v[0] + '"]'); if (c) c.classList.add('on'); }
-      else row.querySelectorAll('input').forEach((i, j) => { i.value = v[j] || ''; });
+      row.querySelectorAll('input').forEach((i, j) => { i.value = v[j] || ''; });
     });
   }
   paintCard(id, card, false);
@@ -286,7 +285,7 @@ function showGroup(id, noScroll) {
   cur = g.id; try { localStorage.setItem('pronoms-booklet-last', cur); } catch (e) {}
   history.replaceState(null, '', '#g=' + encodeURIComponent(cur));
   const i = D.groups.indexOf(g);
-  let h = '<div class="ghead"><h2>' + (g.id === 'intro' ? 'Welcome' : esc(g.id + '  ' + g.title)) + '</h2><small>' + esc(unitOf(g)) + '</small></div>';
+  let h = '<div class="ghead"><h2>' + (g.id === 'intro' ? 'Welcome' : esc(g.id + '  ' + g.title)) + '</h2><small>' + esc(unitOf(g)) + '</small>' + (g.blocks.some((b) => b.t === 'e') ? '<span class="modes" role="group" aria-label="How to answer"><span>Answer by</span><button type="button" data-mode="choose" aria-pressed="' + (mode === 'choose') + '">Choosing</button><button type="button" data-mode="type" aria-pressed="' + (mode === 'type') + '">Typing</button></span>' : '') + '</div>';
   g.blocks.forEach((b) => { h += b.t === 'i' ? '<img class="pg-img" loading="lazy" src="pages/' + b.s + '" width="' + b.w + '" height="' + b.h + '" alt="Booklet page">' : exHTML(b.id); });
   h += '<div class="pager"><button class="btn" data-go="' + (i - 1) + '"' + (i ? '' : ' disabled') + '>← Previous</button><button class="btn pri" data-go="' + (i + 1) + '"' + (i < D.groups.length - 1 ? '' : ' disabled') + '>Next →</button></div>';
   $('.page').innerHTML = h;
@@ -306,7 +305,7 @@ function shellHTML() {
     '<div class="shell wrap" id="shell"><nav class="nav" aria-label="Lessons"></nav><main class="page"></main></div><div class="wrap" id="report" hidden style="max-width:1180px;margin:18px auto 80px"></div>';
 }
 async function init() {
-  try { D = await (await fetch('data.json?v=2')).json(); } catch (e) { $('#app').innerHTML = '<p style="padding:20px">Could not load the booklet. Please try again.</p>'; return; }
+  try { D = await (await fetch('data.json?v=3')).json(); } catch (e) { $('#app').innerHTML = '<p style="padding:20px">Could not load the booklet. Please try again.</p>'; return; }
   try { const m = await (await fetch('/api/me', { credentials: 'same-origin' })).json(); role = m.role || null; myName = m.name || ''; } catch (e) { role = null; }
   if (role === 'student') {
     try { const r = await fetch('/api/student/booklet?b=' + BOOK, { credentials: 'same-origin' }); if (r.ok) { const j = await r.json(); Object.keys(j.exs).forEach((k) => { P[k] = j.exs[k]; }); } } catch (e) {}
@@ -324,6 +323,7 @@ function bind() {
     const t = ev.target;
     const a = t.closest('.nav a'); if (a) { showGroup(a.dataset.g); return; }
     if (t.closest('#navbtn')) { $('.nav').classList.toggle('open'); return; }
+    const mb = t.closest('[data-mode]'); if (mb) { mode = mb.dataset.mode; try { localStorage.setItem('pronoms-booklet-mode', mode); } catch (e) {} Object.keys(SH).forEach((k) => delete SH[k]); showGroup(cur, true); return; }
     const go = t.closest('[data-go]'); if (go && !go.disabled) { showGroup(D.groups[+go.dataset.go].id); return; }
     if (t.closest('#tBook')) { setTab('book'); return; }
     if (t.closest('#tRep')) { setTab('rep'); return; }
@@ -331,16 +331,17 @@ function bind() {
     const chip = t.closest('.chip');
     if (chip) {
       const row = chip.closest('.it'), card = chip.closest('.ex');
-      row.querySelectorAll('.chip').forEach((c) => c.classList.remove('on')); chip.classList.add('on');
-      const id = card.dataset.id, e = D.ex[id], it = e.items[+row.dataset.k];
+      const g = chip.closest('.chips'), inp = row.querySelectorAll('input')[+g.dataset.j];
+      inp.value = chip.dataset.v;
+      const id = card.dataset.id, e = D.ex[id], k = +row.dataset.k;
       persist(id, card, false);
-      paintItem(e, it, row, collect(id, card).v[+row.dataset.k], true); return;
+      paintItem(e, e.items[k], row, collect(id, card).v[k], true); return;
     }
     const btn = t.closest('[data-act]');
     if (btn) {
       const card = btn.closest('.ex'), id = card.dataset.id, e = D.ex[id];
       if (btn.dataset.act === 'check') { persist(id, card, true); const sm = summarize(id, collect(id, card)); card.querySelector('.msg').textContent = sm.s === sm.t ? 'Perfect! ' + sm.s + ' / ' + sm.t : sm.s + ' / ' + sm.t + ' right. Fix the red ones and check again.'; }
-      if (btn.dataset.act === 'clear') { card.querySelectorAll('input').forEach((i) => { i.value = ''; }); card.querySelectorAll('.chip.on').forEach((c) => c.classList.remove('on')); card.querySelectorAll('.fb').forEach((x) => x.remove()); delete P[id]; paintCard(id, card, false); card.querySelector('.msg').textContent = ''; P[id] = { s: 0, t: summarize(id, collect(id, card)).t, d: 0, a: collect(id, card), u: Date.now() }; paintNav(); paintTop(); queueSave(id); }
+      if (btn.dataset.act === 'clear') { card.querySelectorAll('input,select').forEach((i) => { i.value = ''; }); card.querySelectorAll('.chip').forEach((c) => c.classList.remove('on', 'ok', 'bad')); card.querySelectorAll('.fb').forEach((x) => x.remove()); delete P[id]; paintCard(id, card, false); card.querySelector('.msg').textContent = ''; P[id] = { s: 0, t: summarize(id, collect(id, card)).t, d: 0, a: collect(id, card), u: Date.now() }; paintNav(); paintTop(); queueSave(id); }
       if (btn.dataset.act === 'done') {
         const w = $('textarea', card).value.trim().split(/\s+/).filter(Boolean).length;
         if (w < (e.min || 1)) { card.querySelector('.msg').textContent = 'Write a little more first (at least ' + (e.min || 1) + ' words).'; return; }
@@ -357,7 +358,7 @@ function bind() {
   });
   app.addEventListener('change', (ev) => { const card = ev.target.closest('.ex'); if (card && ev.target.matches('.chk input')) persist(card.dataset.id, card, false); });
   app.addEventListener('focusout', (ev) => {
-    const inp = ev.target; if (!inp.matches || !inp.matches('input.blank,input.line')) return;
+    const inp = ev.target; if (!inp.matches || !inp.matches('input.blank,input.line,select.blank')) return;
     const card = inp.closest('.ex'); if (!card) return;
     const id = card.dataset.id, e = D.ex[id];
     if (e.kind === 'items') { const row = inp.closest('.it'); const k = +row.dataset.k; const v = collect(id, card).v[k]; if (v.every((x) => x.trim())) paintItem(e, e.items[k], row, v, true); }
