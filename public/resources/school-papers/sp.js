@@ -87,6 +87,9 @@ sc.onload=()=>{
    L.map((x)=>`<option value="${x[0]}"${x[0]===cur?' selected':''}>School paper ${x[0]}</option>`).join('')+`</select>`+
    (next?`<a style="${btn}" href="/resources/school-papers/school-${next[0]}/">Paper ${next[0]} ›</a>`:'');
   bar.querySelector('select').onchange=(e)=>{location.href='/resources/school-papers/school-'+e.target.value+'/';};
+  const pdf=document.createElement('a');pdf.href='/resources/school-papers/pdf/school-paper-'+cur+'.pdf';pdf.target='_blank';pdf.rel='noopener';
+  pdf.textContent='📄 Question paper (PDF)';pdf.setAttribute('style',btn+';background:#1f3fae;color:#fff;border-color:#1f3fae');
+  bar.appendChild(pdf);
   top.insertAdjacentElement('afterend',bar);
 };
 document.head.appendChild(sc);
