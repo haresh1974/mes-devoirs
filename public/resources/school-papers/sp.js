@@ -84,7 +84,7 @@ sc.onload=()=>{
   const prev=L.find((x)=>x[0]===cur-1),next=L.find((x)=>x[0]===cur+1);
   bar.innerHTML=(prev?`<a style="${btn}" href="/resources/school-papers/school-${prev[0]}/">‹ Paper ${prev[0]}</a>`:'')+
    `<select aria-label="Go to another paper" style="flex:1;min-width:150px;max-width:100%;padding:9px 10px;border-radius:12px;border:1px solid #c9d3e6;background:#fff;font:600 14px system-ui,sans-serif">`+
-   L.map((x)=>`<option value="${x[0]}"${x[0]===cur?' selected':''}>Paper ${x[0]}: ${String(x[1]).replace(/[<>&"]/g,"")}</option>`).join('')+`</select>`+
+   L.map((x)=>`<option value="${x[0]}"${x[0]===cur?' selected':''}>School paper ${x[0]}</option>`).join('')+`</select>`+
    (next?`<a style="${btn}" href="/resources/school-papers/school-${next[0]}/">Paper ${next[0]} ›</a>`:'');
   bar.querySelector('select').onchange=(e)=>{location.href='/resources/school-papers/school-'+e.target.value+'/';};
   top.insertAdjacentElement('afterend',bar);
