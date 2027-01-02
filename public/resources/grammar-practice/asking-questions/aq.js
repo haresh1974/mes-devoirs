@@ -6,7 +6,7 @@ var MODE='mc';try{MODE=localStorage.getItem('aqmode')||'mc'}catch(e){}
 var MC=MODE==='mc';st.typed='';
 function norm(x){return String(x).toLowerCase().replace(/\[\[|\]\]/g,'').replace(/[’‘`']/g,"'").replace(/[?!.]+\s*$/,'').replace(/\s+/g,' ').replace(/\s*-\s*/g,'-').trim()}
 var PL=function(x){return String(x).replace(/\[\[|\]\]/g,'')};
-function mix(it){var M=it.mc[Math.min(st.stage,it.mc.length-1)];if(!st.order||st.order.key!==st.s+'.'+st.i+'.'+st.stage){var o=M.map(function(_,k){return k});for(var a=o.length-1;a>0;a--){var b=Math.floor(Math.random()*(a+1)),t=o[a];o[a]=o[b];o[b]=t}o.key=st.s+'.'+st.i+'.'+st.stage;st.order=o}return st.order}
+function mix(it){var key=st.s+'.'+st.i;if(!st.order||st.order.key!==key){var F=it.mc.length,k=Math.floor(Math.random()*F),o2=(k+1)%F;var same=it.mc[k].slice(1),oth=F>1?it.mc[o2].slice(1):[];var valid=it.qs.map(function(q){return PL(q.fr).replace(/\s+/g,' ').trim()});var d=[];function push(x){if(x&&valid.indexOf(x)<0&&d.indexOf(x)<0&&x!==it.mc[k][0])d.push(x)}push(same[0]);push(same[1]);push(oth[0]);push(same[2]);push(oth[1]);push(oth[2]);d=d.slice(0,3);st.opts=[it.mc[k][0]].concat(d);var o=st.opts.map(function(_,i){return i});for(var a=o.length-1;a>0;a--){var b=Math.floor(Math.random()*(a+1)),t=o[a];o[a]=o[b];o[b]=t}o.key=key;st.order=o}return st.order}
 try{var sv=JSON.parse(localStorage.getItem('aqpos')||'null');if(sv&&sv.s>=0&&sv.s<S.length){st.s=sv.s}}catch(e){}
 function save(){try{localStorage.setItem('aqpos',JSON.stringify({s:st.s}))}catch(e){}}
 function label(q,n){
@@ -22,7 +22,7 @@ function label(q,n){
 function need(it){return it.qs.length}
 function way(q,n){var l=label(q,n);return l==='With est-ce que'?'with est-ce que':l==='With inversion'?'with inversion':l==='Informal'?'the informal way':l==='Formal'?'the formal way':l==='Short form'?'the short way (Qui)':l==='Longer form'?'the longer way (Qui est-ce qui)':''}
 function EM(it){return(MODE==='mc'&&!it.mc)?'show':MODE}
-function forms(it){return it.qs.length}
+function forms(it){return EM(it)==='show'?it.qs.length:1}
 function lastStage(it){return st.stage>=forms(it)-1}
 function render(){
   var sl=S[st.s],h='';
@@ -52,7 +52,7 @@ function render(){
       h+='<div class="aqopts" role="group" aria-label="Choose the question">';
       ord.forEach(function(oi){
         var cls='aqo';if(st.pick>=0){if(oi===0)cls+=' good';else if(oi===st.pick)cls+=' bad'}
-        h+='<button type="button" class="'+cls+'" data-o="'+oi+'"'+(st.pick>=0?' disabled':'')+'>'+PL(M[oi]).replace(/</g,'&lt;')+'</button>'});
+        h+='<button type="button" class="'+cls+'" data-o="'+oi+'"'+(st.pick>=0?' disabled':'')+'>'+PL(st.opts[oi]).replace(/</g,'&lt;')+'</button>'});
       h+='</div>';
       if(st.pick>=0)h+='<p class="aqfb '+(st.pick===0?'ok':'no')+'">'+(st.pick===0?'Correct!':'Not quite. The right question is in green.')+'</p>';
     }
@@ -60,7 +60,7 @@ function render(){
       h+='<div class="aqw"><input id="ans" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type the question here" value="'+st.typed.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'"'+(st.pick>=0?' readonly':'')+'></div>';
       if(st.pick>=0)h+='<p class="aqfb '+(st.pick===0?'ok':'no')+'">'+(st.pick===0?'Correct!':'Not quite. Compare with the answer below.')+'</p>';
     }
-    var rv=(EM(it)==='show')?st.r:(st.pick>=0?st.stage+1:st.stage);
+    var rv=(EM(it)==='show')?st.r:(st.pick>=0?it.qs.length:0);
     for(var k=0;k<rv;k++){var q=it.qs[k];var lb=label(q,it.qs.length);h+='<div class="aqa">'+(lb?'<p class="l">'+lb+'</p>':'')+'<p class="f">'+U(q.fr)+'</p>'+(q.en?'<p class="e">('+U(q.en)+')</p>':'')+'</div>'}
     if((EM(it)==='show'?st.r>=it.qs.length:(st.pick>=0&&lastStage(it)))&&it.note)h+='<div class="aqnote">'+U(it.note)+'</div>';
     if(useMC&&st.pick<0){go='Choose an answer';goOff=true}
@@ -82,7 +82,7 @@ function fwd(){
   var sl=S[st.s];
   if(sl.t==='d'){
     var it=sl.items[st.i];
-    if(MODE==='write'&&st.pick<0){var t=norm(st.typed);if(!t){return}var good=norm(it.qs[st.stage].fr)===t;st.pick=good?0:1;st.n++;if(good)st.ok++;render();return}
+    if(MODE==='write'&&st.pick<0){var t=norm(st.typed);if(!t){return}var good=it.qs.some(function(q){return norm(q.fr)===t});st.pick=good?0:1;st.n++;if(good)st.ok++;render();return}
     if(EM(it)!=='show'){
       if(st.pick>=0&&!lastStage(it)){st.stage++;st.pick=-1;st.typed='';render();return}
     }else if(st.r<it.qs.length){st.r++;render();return}
