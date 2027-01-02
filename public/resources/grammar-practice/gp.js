@@ -95,8 +95,24 @@ function qHtml(set,it,i){
   it.opts.forEach(function(o,j){h+='<label class="opt" data-o="'+i+'.0.'+j+'"><input type="radio" name="m'+i+'" data-u="'+i+'.0" value="'+j+'"><span>'+(W?wt(o):esc(o))+'<span class="why"></span></span></label>'});
   return h+'</div><div class="rv" id="rv'+i+'"></div></div>';
 }
+function shufSet(set){
+  /* Every time a set is opened, the options of each multiple-choice question are put in a new order. The answer, the alternatives and the reasons move with them. */
+  set.items.forEach(function(it){
+    if(it.t!=='mcq'||!it.opts||it.opts.length<3||it.keep)return;
+    if(it.opts.some(function(o){return /^\s*(tous|toutes|aucun|aucune|les deux|both|all|none)\b|\b(a et b|a and b|all of|none of)\b/i.test(o)}))return;
+    var n=it.opts.length,idx=[],i,j,t,inv={};
+    for(i=0;i<n;i++)idx.push(i);
+    for(i=n-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=idx[i];idx[i]=idx[j];idx[j]=t}
+    idx.forEach(function(o,k){inv[o]=k});
+    it.opts=idx.map(function(o){return it.opts[o]});
+    if(Array.isArray(it.why)&&it.why.length===n)it.why=idx.map(function(o){return it.why[o]});
+    it.ans=inv[it.ans];
+    if(it.alt)it.alt=it.alt.map(function(a){return inv[a]});
+  });
+}
 function render(){
   var set=G.sets[Math.max(cur,0)],h='';
+  if(cur>=0)shufSet(set);
   h+='<h1>'+esc(G.title)+'</h1><p class="lead">'+esc(G.sub||'')+'</p>';
   if(W)h+='<p class="wnote">Hover over a word (or tap it on a phone) to see what it means. Words with an orange line under them go together: the pop-up shows the meaning of the whole group. After you press Check, tap the correct verb to see its tense and meaning.</p>';
   if(G.rule||G.video){
