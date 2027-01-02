@@ -11993,6 +11993,110 @@
     "added": "2026-12-24"
   },
   {
+    "id": "rc-51",
+    "title": "Passage 51: Jessica",
+    "desc": "Grade 9 reading practice (Set 17).",
+    "group": "Reading comprehension (ICSE)",
+    "skill": "Reading",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/teacher/icse-comprehensions/#p-51",
+    "access": "assigned",
+    "added": "2027-01-02"
+  },
+  {
+    "id": "rc-52",
+    "title": "Passage 52: Sophie, la nouvelle étudiante",
+    "desc": "Grade 9 reading practice (Set 18).",
+    "group": "Reading comprehension (ICSE)",
+    "skill": "Reading",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/teacher/icse-comprehensions/#p-52",
+    "access": "assigned",
+    "added": "2027-01-02"
+  },
+  {
+    "id": "rc-53",
+    "title": "Passage 53: Marie et sa famille",
+    "desc": "Grade 9 reading practice (Set 19).",
+    "group": "Reading comprehension (ICSE)",
+    "skill": "Reading",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/teacher/icse-comprehensions/#p-53",
+    "access": "assigned",
+    "added": "2027-01-02"
+  },
+  {
+    "id": "rc-54",
+    "title": "Passage 54: Angélina Lavigne",
+    "desc": "Grade 9 reading practice (Set 20).",
+    "group": "Reading comprehension (ICSE)",
+    "skill": "Reading",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/teacher/icse-comprehensions/#p-54",
+    "access": "assigned",
+    "added": "2027-01-02"
+  },
+  {
+    "id": "rc-55",
+    "title": "Passage 55: Ma nouvelle maison",
+    "desc": "Grade 9 reading practice (Set 21).",
+    "group": "Reading comprehension (ICSE)",
+    "skill": "Reading",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/teacher/icse-comprehensions/#p-55",
+    "access": "assigned",
+    "added": "2027-01-02"
+  },
+  {
+    "id": "rc-56",
+    "title": "Passage 56: La ville de Paul",
+    "desc": "Grade 9 reading practice (Set 22).",
+    "group": "Reading comprehension (ICSE)",
+    "skill": "Reading",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/teacher/icse-comprehensions/#p-56",
+    "access": "assigned",
+    "added": "2027-01-02"
+  },
+  {
+    "id": "rc-57",
+    "title": "Passage 57: Le film",
+    "desc": "Grade 9 reading practice (Set 23).",
+    "group": "Reading comprehension (ICSE)",
+    "skill": "Reading",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/teacher/icse-comprehensions/#p-57",
+    "access": "assigned",
+    "added": "2027-01-02"
+  },
+  {
+    "id": "rc-58",
+    "title": "Passage 58: Une journée de vacances",
+    "desc": "Grade 9 reading practice (Set 24).",
+    "group": "Reading comprehension (ICSE)",
+    "skill": "Reading",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/teacher/icse-comprehensions/#p-58",
+    "access": "assigned",
+    "added": "2027-01-02"
+  },
+  {
     "id": "bp-icse-2023",
     "title": "ICSE 2023 board paper: solve the whole paper",
     "desc": "The ICSE specimen paper of 80 marks. Essay and picture, letter, reading with answer key, grammar with every mistake explained, translations and dialogue.",
