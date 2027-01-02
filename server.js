@@ -1382,7 +1382,7 @@ app.get('/api/teacher/resource-subs', teacherOnly(async (req, res) => {
   res.json({ title: r.title, scored: !!r.scored, classes: out });
 }));
 /* ---------- booklets with live exercises (pronouns booklet): progress per student + class report ---------- */
-const BOOKLETS = { pronoms: true };
+const BOOKLETS = { pronoms: true, tenses: true };
 app.get('/api/student/booklet', studentOnly(async (req, res) => {
   const b = String(req.query.b || '');
   if (!BOOKLETS[b]) return res.status(404).json({ error: 'Unknown booklet.' });

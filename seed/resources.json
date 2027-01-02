@@ -13153,6 +13153,19 @@
     "added": "2026-12-26"
   },
   {
+    "id": "gp-tenses-booklet",
+    "title": "Verbs and Tenses booklet (with live exercises)",
+    "desc": "The whole verbs and tenses booklet: the original pages with every exercise live and checked. Progress is saved for the teacher.",
+    "group": "Grammar practice: Practice by topic",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/tenses-booklet/",
+    "access": "open",
+    "added": "2027-01-02"
+  },
+  {
     "id": "gp-present-tense",
     "title": "The present tense",
     "desc": "Regular and irregular verbs. 14 sets. Explanation first, then exercises with the right answer and the reason.",
