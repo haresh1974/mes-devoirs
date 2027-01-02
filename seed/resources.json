@@ -12724,6 +12724,19 @@
     "added": "2026-12-26"
   },
   {
+    "id": "gp-pronouns-booklet",
+    "title": "Les Pronoms booklet (with live exercises)",
+    "desc": "The whole pronouns booklet: the original pages with every exercise live and checked. Progress is saved for the teacher.",
+    "group": "Grammar practice: Practice by topic",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/pronoms-booklet/",
+    "access": "open",
+    "added": "2026-12-26"
+  },
+  {
     "id": "gp-alltopics-1",
     "title": "All topics test 1",
     "desc": "Mixed grammar test, 16 questions: tenses, pronouns, negatives, relative pronouns and comparing. Answers and reasons after you check.",

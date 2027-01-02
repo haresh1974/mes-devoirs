@@ -1381,6 +1381,51 @@ app.get('/api/teacher/resource-subs', teacherOnly(async (req, res) => {
   }
   res.json({ title: r.title, scored: !!r.scored, classes: out });
 }));
+/* ---------- booklets with live exercises (pronouns booklet): progress per student + class report ---------- */
+const BOOKLETS = { pronoms: true };
+app.get('/api/student/booklet', studentOnly(async (req, res) => {
+  const b = String(req.query.b || '');
+  if (!BOOKLETS[b]) return res.status(404).json({ error: 'Unknown booklet.' });
+  const rows = await db.all('SELECT ex,score,total,done,answers,updated_at FROM booklet_progress WHERE student_id = ? AND book = ?', [req.student.id, b]);
+  const exs = {};
+  rows.forEach((r) => { let a = null; try { a = JSON.parse(r.answers); } catch (e) { a = null; } exs[r.ex] = { s: r.score, t: r.total, d: r.done, a, u: Number(r.updated_at) }; });
+  res.json({ name: req.student.name, exs });
+}));
+app.post('/api/student/booklet', studentOnly(async (req, res) => {
+  const x = req.body || {}, b = String(x.b || '');
+  if (!BOOKLETS[b]) return res.status(404).json({ error: 'Unknown booklet.' });
+  const ex = clean(x.ex, 12); if (!ex) return res.status(400).json({ error: 'Missing exercise.' });
+  const total = Math.max(0, Math.min(200, parseInt(x.t, 10) || 0));
+  const score = Math.max(0, Math.min(total, parseInt(x.s, 10) || 0));
+  const done = x.d ? 1 : 0;
+  const ans = JSON.stringify(x.a == null ? null : x.a).slice(0, 20000);
+  let okAns = ans; try { JSON.parse(okAns); } catch (e) { okAns = 'null'; }
+  const t = now(), day = new Date(t + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
+  const had = await db.get('SELECT ex FROM booklet_progress WHERE student_id = ? AND book = ? AND ex = ?', [req.student.id, b, ex]);
+  if (had) await db.run('UPDATE booklet_progress SET score = ?, total = ?, done = ?, answers = ?, updated_at = ? WHERE student_id = ? AND book = ? AND ex = ?', [score, total, done, okAns, t, req.student.id, b, ex]);
+  else await db.run('INSERT INTO booklet_progress (student_id,book,ex,score,total,done,answers,first_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?)', [req.student.id, b, ex, score, total, done, okAns, t, t]);
+  const dd = await db.get('SELECT day FROM booklet_days WHERE student_id = ? AND book = ? AND day = ?', [req.student.id, b, day]);
+  if (!dd) await db.run('INSERT INTO booklet_days (student_id,book,day) VALUES (?,?,?)', [req.student.id, b, day]);
+  await db.run('UPDATE students SET last_active = ? WHERE id = ?', [t, req.student.id]);
+  res.json({ ok: true, at: t });
+}));
+app.get('/api/teacher/booklet-report', teacherOnly(async (req, res) => {
+  const b = String(req.query.b || '');
+  if (!BOOKLETS[b]) return res.status(404).json({ error: 'Unknown booklet.' });
+  const classes = await db.all('SELECT id,name FROM classes WHERE teacher_id = ? ORDER BY created', [req.teacher.id]);
+  const out = [];
+  for (const c of classes) {
+    const students = await db.all('SELECT id,name FROM students WHERE class_id = ? ORDER BY name', [c.id]);
+    if (!students.length) continue;
+    const rows = await db.all('SELECT p.student_id,p.ex,p.score,p.total,p.done,p.updated_at FROM booklet_progress p JOIN students s ON s.id = p.student_id WHERE s.class_id = ? AND p.book = ?', [c.id, b]);
+    const days = await db.all('SELECT d.student_id,d.day FROM booklet_days d JOIN students s ON s.id = d.student_id WHERE s.class_id = ? AND d.book = ?', [c.id, b]);
+    const by = {}; students.forEach((s) => { by[s.id] = { id: s.id, name: s.name, exs: {}, days: 0, last: null }; });
+    rows.forEach((r) => { const o = by[r.student_id]; if (!o) return; o.exs[r.ex] = { s: r.score, t: r.total, d: r.done, u: Number(r.updated_at) }; if (!o.last || Number(r.updated_at) > o.last) o.last = Number(r.updated_at); });
+    days.forEach((d) => { if (by[d.student_id]) by[d.student_id].days++; });
+    out.push({ id: c.id, name: c.name, students: students.map((s) => by[s.id]) });
+  }
+  res.json({ classes: out, now: now() });
+}));
 /* ---------- written work sent for correction (essays, letters, translations, dialogues) ---------- */
 app.post('/api/student/writing-submit', studentOnly(async (req, res) => {
   const b = req.body || {};
