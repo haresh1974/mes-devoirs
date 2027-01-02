@@ -87,12 +87,9 @@ sc.onload=()=>{
    L.map((x)=>`<option value="${x[0]}"${x[0]===cur?' selected':''}>School paper ${x[0]}</option>`).join('')+`</select>`+
    (next?`<a style="${btn}" href="/resources/school-papers/school-${next[0]}/">Paper ${next[0]} ›</a>`:'');
   bar.querySelector('select').onchange=(e)=>{location.href='/resources/school-papers/school-'+e.target.value+'/';};
-  const pdf=document.createElement('a');pdf.href='/resources/school-papers/pdf/school-paper-'+cur+'.pdf';pdf.target='_blank';pdf.rel='noopener';
-  pdf.textContent='📄 Question paper (PDF)';pdf.setAttribute('style',btn+';background:#1f3fae;color:#fff;border-color:#1f3fae');
-  pdf.textContent='📄 View question paper';
-  const dl=document.createElement('a');dl.href=pdf.href;dl.download='Learn-French-with-Haresh-Sir-School-paper-'+cur+'.pdf';
-  dl.textContent='⬇ Download PDF';dl.setAttribute('style',btn+';background:#0e7a3d;color:#fff;border-color:#0e7a3d');
-  bar.appendChild(pdf);bar.appendChild(dl);
+  const pdf=document.createElement('a');pdf.href='/resources/school-papers/view/?n='+cur;
+  pdf.textContent='📄 Question paper (solve on your own)';pdf.setAttribute('style',btn+';background:#1f3fae;color:#fff;border-color:#1f3fae');
+  bar.appendChild(pdf);
   top.insertAdjacentElement('afterend',bar);
 };
 document.head.appendChild(sc);
