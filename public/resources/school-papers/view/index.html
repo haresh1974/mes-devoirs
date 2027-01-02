@@ -16,7 +16,7 @@ canvas{display:block;width:100%;height:auto;background:#fff;margin:0 0 12px;box-
 <script>
 (function(){
 var n=parseInt((location.search.match(/n=(\d+)/)||[])[1],10);
-if(!n||n<1||n>73){document.getElementById('msg').textContent='Paper not found.';return;}
+if(!n||n<1||n>999){document.getElementById('msg').textContent='Paper not found.';return;}
 document.getElementById('ttl').textContent='School paper '+n+' · question paper';
 document.getElementById('solved').href='/resources/school-papers/school-'+n+'/';
 document.addEventListener('contextmenu',function(e){e.preventDefault()});
