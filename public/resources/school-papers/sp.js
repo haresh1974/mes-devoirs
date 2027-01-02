@@ -69,3 +69,25 @@ $$('#tabs .tab').forEach((b)=>b.onclick=()=>show(b.dataset.k));
 document.addEventListener('click',(e)=>{const a=e.target.closest('a[href^="#q"]');if(a){e.preventDefault();show(a.getAttribute('href').slice(1))}});
 show((location.hash||'#plan').slice(1));
 })();
+
+/* paper switcher: previous / next / jump to any school paper, and a link to the list of all papers */
+(function(){
+const m=location.pathname.match(/school-(\d+)/);if(!m)return;
+const cur=+m[1],top=document.querySelector('.top');if(!top)return;
+const back=top.querySelector('.back');if(back){back.textContent='← All school papers';back.href='/resources/school-papers/';}
+const sc=document.createElement('script');sc.src='/resources/school-papers/list.js?v=20270102';
+sc.onload=()=>{
+  const L=window.SPLIST||[];if(!L.length)return;
+  const bar=document.createElement('div');bar.className='spnav';
+  bar.style.cssText='display:flex;gap:8px;align-items:center;margin:10px 0 2px;flex-wrap:wrap';
+  const btn='display:inline-block;padding:8px 12px;border-radius:999px;border:1px solid #c9d3e6;background:#fff;color:#1f3fae;font:700 14px system-ui,sans-serif;text-decoration:none';
+  const prev=L.find((x)=>x[0]===cur-1),next=L.find((x)=>x[0]===cur+1);
+  bar.innerHTML=(prev?`<a style="${btn}" href="/resources/school-papers/school-${prev[0]}/">‹ Paper ${prev[0]}</a>`:'')+
+   `<select aria-label="Go to another paper" style="flex:1;min-width:150px;max-width:100%;padding:9px 10px;border-radius:12px;border:1px solid #c9d3e6;background:#fff;font:600 14px system-ui,sans-serif">`+
+   L.map((x)=>`<option value="${x[0]}"${x[0]===cur?' selected':''}>Paper ${x[0]}: ${String(x[1]).replace(/[<>&"]/g,"")}</option>`).join('')+`</select>`+
+   (next?`<a style="${btn}" href="/resources/school-papers/school-${next[0]}/">Paper ${next[0]} ›</a>`:'');
+  bar.querySelector('select').onchange=(e)=>{location.href='/resources/school-papers/school-'+e.target.value+'/';};
+  top.insertAdjacentElement('afterend',bar);
+};
+document.head.appendChild(sc);
+})();

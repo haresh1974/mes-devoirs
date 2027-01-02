@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>School ICSE papers · Learn French with Haresh Sir</title>
+<link rel="stylesheet" href="/resources/papers/paper.css"></head>
+<body><div class="wrap"><div class="top"><div><b>Learn French with Haresh Sir</b><small>School ICSE papers</small></div><a class="back" href="/resources/">← Resources</a></div>
+<h1>School ICSE papers</h1><p class="sub">Every paper is solved step by step. Tap one to open it.</p>
+<input id="q" type="search" placeholder="Search a paper (e.g. Paris, essay, 2024)" style="width:100%;box-sizing:border-box;padding:11px 14px;border-radius:12px;border:1px solid #c9d3e6;font:600 15px system-ui,sans-serif;margin:8px 0 14px">
+<div id="list"></div></div>
+<script src="/resources/school-papers/list.js?v=20270102"></script>
+<script>
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+function draw(){var q=document.getElementById('q').value.toLowerCase();
+ document.getElementById('list').innerHTML=window.SPLIST.filter(function(x){return !q||(x[0]+' '+x[1]).toLowerCase().indexOf(q)>=0}).map(function(x){
+ return '<a href="/resources/school-papers/school-'+x[0]+'/" style="display:flex;gap:12px;align-items:center;padding:12px 14px;margin:0 0 8px;background:#fff;border:1px solid #dde4f2;border-radius:14px;text-decoration:none;color:#1a2238"><b style="min-width:34px;height:34px;border-radius:50%;background:#1f3fae;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px">'+x[0]+'</b><span style="font-weight:600">'+esc(x[1])+'</span></a>'}).join('')||'<p>No paper found.</p>'}
+document.getElementById('q').oninput=draw;draw();
+</script></body></html>
