@@ -21,7 +21,7 @@ document.getElementById('ttl').textContent='School paper '+n+' · question paper
 document.getElementById('solved').href='/resources/school-papers/school-'+n+'/';
 document.addEventListener('contextmenu',function(e){e.preventDefault()});
 pdfjsLib.GlobalWorkerOptions.workerSrc='/vendor/pdf.worker.min.js';
-pdfjsLib.getDocument('/resources/school-papers/pdf/school-paper-'+n+'.pdf').promise.then(async function(doc){
+pdfjsLib.getDocument('/qp/'+n).promise.then(async function(doc){
   var box=document.getElementById('pages');box.innerHTML='';
   var w=Math.min(box.clientWidth||360,900),dpr=Math.min(window.devicePixelRatio||1,2.5);
   for(var i=1;i<=doc.numPages;i++){

@@ -1712,6 +1712,17 @@ for (const kind of Object.keys(APP_LOOK)) {
     });
   });
 }
+/* question papers: only readable by the on-page viewer (not by opening the address directly) */
+app.get('/qp/:n', (req, res) => {
+  const n = parseInt(req.params.n, 10);
+  const dest = req.get('sec-fetch-dest'), ref = req.get('referer') || '';
+  const fromViewer = /\/resources\/school-papers\/view\//.test(ref) && ref.indexOf('//' + req.get('host')) >= 0;
+  if (!n || n < 1 || n > 999 || !fromViewer || (dest && dest !== 'empty')) return res.status(404).type('text').send('Not found');
+  const f = path.join(__dirname, 'private', 'school-qpapers', 'school-paper-' + n + '.pdf');
+  if (!fs.existsSync(f)) return res.status(404).type('text').send('Not found');
+  res.set({ 'Content-Type': 'application/pdf', 'Content-Disposition': 'inline', 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex' });
+  fs.createReadStream(f).pipe(res);
+});
 app.use(express.static(path.join(__dirname, 'public'), { etag: true, setHeaders: (res, f) => { if (/\.(js|css|html)$/.test(f)) res.set('Cache-Control', 'no-cache'); } }));
 app.get('*', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
 
