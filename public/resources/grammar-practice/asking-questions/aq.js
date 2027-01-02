@@ -2,7 +2,9 @@
 var S=window.AQ,app=document.getElementById('aq');
 function U(s){return String(s).replace(/\[\[/g,'<u>').replace(/\]\]/g,'</u>')}
 var st={s:0,i:0,r:0,pick:-1,order:null,ok:0,n:0};
-var MC=true;try{MC=localStorage.getItem('aqmc')!=='0'}catch(e){}
+var MODE='mc';try{MODE=localStorage.getItem('aqmode')||'mc'}catch(e){}
+var MC=MODE==='mc';st.typed='';
+function norm(x){return String(x).toLowerCase().replace(/\[\[|\]\]/g,'').replace(/[’‘`']/g,"'").replace(/[?!.]+\s*$/,'').replace(/\s+/g,' ').replace(/\s*-\s*/g,'-').trim()}
 var PL=function(x){return String(x).replace(/\[\[|\]\]/g,'')};
 function mix(it){if(!st.order||st.order.key!==st.s+'.'+st.i){var o=it.mc.map(function(_,k){return k});for(var a=o.length-1;a>0;a--){var b=Math.floor(Math.random()*(a+1)),t=o[a];o[a]=o[b];o[b]=t}o.key=st.s+'.'+st.i;st.order=o}return st.order}
 try{var sv=JSON.parse(localStorage.getItem('aqpos')||'null');if(sv&&sv.s>=0&&sv.s<S.length){st.s=sv.s}}catch(e){}
@@ -20,11 +22,11 @@ function label(q,n){
 function need(it){return it.qs.length}
 function render(){
   var sl=S[st.s],h='';
-  var top='<div class="aqtop"><select id="jump" aria-label="Jump to">'+S.map(function(x,k){return '<option value="'+k+'"'+(k===st.s?' selected':'')+'>'+(k+1)+'. '+x.h.replace(/</g,'&lt;')+'</option>'}).join('')+'</select><button class="aqtg" id="tg" type="button">'+(MC?'Choices: on':'Choices: off')+'</button></div><div class="aqbar"><i style="width:'+Math.round((st.s+1)/S.length*100)+'%"></i></div>';
+  var top='<div class="aqtop"><select id="jump" aria-label="Jump to">'+S.map(function(x,k){return '<option value="'+k+'"'+(k===st.s?' selected':'')+'>'+(k+1)+'. '+x.h.replace(/</g,'&lt;')+'</option>'}).join('')+'</select><button class="aqtg" id="tg" type="button">'+(MODE==='mc'?'Mode: Choices':MODE==='write'?'Mode: Write':'Mode: Show')+'</button></div><div class="aqbar"><i style="width:'+Math.round((st.s+1)/S.length*100)+'%"></i></div>';
   var go='Next →',bkd=false,lastGo=false,goOff=false;
   if(sl.t==='c'){
     h='<h1>'+U(sl.h)+'</h1>'+sl.ps.map(function(p){return '<p>'+U(p)+'</p>'}).join('');
-    if(st.s===S.length-1&&st.n)h+='<p><b>Your score on the choice questions: '+st.ok+' out of '+st.n+'.</b></p>';
+    if(st.s===S.length-1&&st.n)h+='<p><b>Your score on the questions you answered: '+st.ok+' out of '+st.n+'.</b></p>';
     if(st.s===S.length-1)h+='<div class="aqlinks"><a href="../question-words/">Question words: practice</a><a href="../finding-the-question/">Finding the question: practice</a><a href="../">Grammar practice</a></div>';
     if(st.s===0)go='Start →';
   }else if(sl.t==='x'){
@@ -49,39 +51,47 @@ function render(){
       h+='</div>';
       if(st.pick>=0)h+='<p class="aqfb '+(st.pick===0?'ok':'no')+'">'+(st.pick===0?'Correct!':'Not quite. The right question is in green.')+'</p>';
     }
+    if(MODE==='write'){
+      h+='<div class="aqw"><input id="ans" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type the question here" value="'+st.typed.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'"'+(st.pick>=0?' readonly':'')+'></div>';
+      if(st.pick>=0)h+='<p class="aqfb '+(st.pick===0?'ok':'no')+'">'+(st.pick===0?'Correct!':'Not quite. Compare with the answer below.')+'</p>';
+    }
     for(var k=0;k<st.r;k++){var q=it.qs[k];var lb=label(q,it.qs.length);h+='<div class="aqa">'+(lb?'<p class="l">'+lb+'</p>':'')+'<p class="f">'+U(q.fr)+'</p>'+(q.en?'<p class="e">('+U(q.en)+')</p>':'')+'</div>'}
     if(st.r>=it.qs.length&&it.note)h+='<div class="aqnote">'+U(it.note)+'</div>';
     if(useMC&&st.pick<0){go='Choose an answer';goOff=true}
+    else if(MODE==='write'&&st.pick<0){go='Check my answer'}
     else if(st.r<it.qs.length){go=st.r===0?'Show answer':(it.qs.length>2?'Show next answer':'Show the other form')}
     else{go=(st.i<n-1)?'Next sentence →':'Next →'}
   }
   var canBack=st.s>0||st.i>0||st.r>0;
   app.innerHTML=top+'<div class="aqc" id="card">'+h+'</div><div class="aqnav"><button class="bk" id="bk"'+(canBack?'':' disabled')+'>← Back</button><button class="go" id="go"'+(goOff?' disabled':'')+'>'+go+'</button></div>';
-  document.getElementById('jump').onchange=function(){st.s=+this.value;st.i=0;st.r=0;st.pick=-1;save();render();window.scrollTo(0,0)};
+  document.getElementById('jump').onchange=function(){st.s=+this.value;st.i=0;st.r=0;st.pick=-1;st.typed='';save();render();window.scrollTo(0,0)};
   document.getElementById('go').onclick=fwd;
-  document.getElementById('tg').onclick=function(){MC=!MC;try{localStorage.setItem('aqmc',MC?'1':'0')}catch(e){}st.pick=-1;st.r=0;render()};
+  document.getElementById('tg').onclick=function(){MODE=MODE==='mc'?'write':MODE==='write'?'show':'mc';MC=MODE==='mc';try{localStorage.setItem('aqmode',MODE)}catch(e){}st.pick=-1;st.r=0;st.typed='';render()};
+  var an=document.getElementById('ans');if(an){an.oninput=function(){st.typed=an.value};an.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();e.stopPropagation();fwd()}};if(st.pick<0&&window.innerWidth>700)an.focus()}
   Array.prototype.forEach.call(document.querySelectorAll('.aqo'),function(b){b.onclick=function(){var it=S[st.s].items[st.i];st.pick=+b.getAttribute('data-o');st.n++;if(st.pick===0)st.ok++;st.r=it.qs.length;render()}});document.getElementById('bk').onclick=back;
   var ctr=document.getElementById('card');
 }
 function fwd(){
   var sl=S[st.s];st.lastPick=st.pick;
+  if(sl.t==='d'&&MODE==='write'&&st.pick<0){var it0=sl.items[st.i];var t=norm(st.typed);if(!t){return}var good=it0.qs.some(function(q){return norm(q.fr)===t});st.pick=good?0:1;st.n++;if(good)st.ok++;st.r=it0.qs.length;render();return}
   if(sl.t==='d'){
     var it=sl.items[st.i];
     if(st.r<it.qs.length){st.r++;render();return}
-    if(st.i<sl.items.length-1){st.i++;st.r=0;st.pick=-1;render();window.scrollTo(0,0);return}
+    if(st.i<sl.items.length-1){st.i++;st.r=0;st.pick=-1;st.typed='';render();window.scrollTo(0,0);return}
   }
-  if(st.s<S.length-1){st.s++;st.i=0;st.r=0;st.pick=-1;save();render();window.scrollTo(0,0)}
+  if(st.s<S.length-1){st.s++;st.i=0;st.r=0;st.pick=-1;st.typed='';save();render();window.scrollTo(0,0)}
 }
 function back(){
   var sl=S[st.s];
   if(sl.t==='d'){
-    if(st.pick>=0){st.pick=-1;st.r=0;render();return}
+    if(st.pick>=0){st.pick=-1;st.r=0;st.typed='';render();return}
     if(st.r>0){st.r--;render();return}
-    if(st.i>0){st.i--;st.r=0;st.pick=-1;render();return}
+    if(st.i>0){st.i--;st.r=0;st.pick=-1;st.typed='';render();return}
   }
-  if(st.s>0){st.s--;var p=S[st.s];st.i=0;st.r=0;st.pick=-1;if(p.t==='d'){st.i=p.items.length-1;st.r=0}save();render();window.scrollTo(0,0)}
+  if(st.s>0){st.s--;var p=S[st.s];st.i=0;st.r=0;st.pick=-1;st.typed='';if(p.t==='d'){st.i=p.items.length-1;st.r=0}save();render();window.scrollTo(0,0)}
 }
 document.addEventListener('keydown',function(e){
+  if(/^(SELECT|INPUT|TEXTAREA|BUTTON)$/.test((e.target||{}).tagName)&&e.key!=='ArrowRight'){return}
   if(/^(SELECT|INPUT|TEXTAREA)$/.test((e.target||{}).tagName))return;
   if(e.key==='ArrowRight'||e.key===' '||e.key==='Enter'){e.preventDefault();var g=document.getElementById('go');if(g&&!g.disabled)fwd()}
   else if(e.key==='ArrowLeft'){back()}

@@ -42,3 +42,5 @@
 .aqo.bad{border-color:var(--red);background:var(--badbg)}
 .aqo:disabled{cursor:default;color:var(--ink)}
 .aqfb{font-weight:800;margin:6px 0}.aqfb.ok{color:var(--ok)}.aqfb.no{color:var(--red)}
+
+.aqw{margin:12px 0}.aqw input{width:100%;font:600 1.3rem Figtree,system-ui,sans-serif;border:2px solid var(--line);border-radius:14px;padding:13px 14px;background:var(--surface);color:var(--ink)}.aqw input:focus{outline:3px solid var(--blue);border-color:var(--blue)}
