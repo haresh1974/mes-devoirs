@@ -13543,6 +13543,19 @@
     "added": "2026-12-26"
   },
   {
+    "id": "gp-asking-questions",
+    "title": "How to ask questions in French",
+    "desc": "A guided lesson, slide by slide. Each rule is explained, then practised straight away: est-ce que, intonation, inversion, si, and all the question words. 174 sentences with the answers shown one at a time.",
+    "group": "Grammar practice: Practice by topic",
+    "skill": "Grammar",
+    "boards": [
+      "ICSE"
+    ],
+    "url": "/resources/grammar-practice/asking-questions/",
+    "access": "open",
+    "added": "2027-01-02"
+  },
+  {
     "id": "gp-question-words",
     "title": "Question words",
     "desc": "qui, que, quand, où, comment, combien. 2 sets. Explanation first, then exercises with the right answer and the reason.",
